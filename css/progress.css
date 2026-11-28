@@ -27,6 +27,7 @@
    nothing as a shape: in the anime mood it sits at 2.92:1 on its own track. */
 .um-progress__bar {
   height: 100%;
+  position: relative;
   border-radius: var(--um-radius-round);
   background: var(--um-color-primary-graphic);
   transition: width var(--um-motion);
@@ -43,6 +44,37 @@
 /* The percentage sits under the bar on a line of its own, so it does not
    read as part of a label the host wrote beside it. */
 .um-progress--show-text .um-progress__label { display: block; }
+
+/* The percentage inside the bar. The bar is then a fill rather than a
+   graphic — a word on a graphic cannot be measured, because the graphic form
+   only promises 3:1 — and the word takes the foreground that was derived for
+   that fill. */
+.um-progress--text-inside .um-progress__bar { background: var(--um-color-primary); }
+.um-progress--text-inside.um-progress--success .um-progress__bar { background: var(--um-color-success); }
+.um-progress--text-inside.um-progress--warning .um-progress__bar { background: var(--um-color-warning); }
+.um-progress--text-inside.um-progress--danger .um-progress__bar { background: var(--um-color-danger); }
+
+/* The word is centred in the fill rather than placed at one end of it, so it
+   belongs to the fill wherever the fill ends. It is centred with a translate
+   rather than with a pair of offsets, because the middle of a thing does not
+   move when the reading direction does. */
+.um-progress--text-inside .um-progress__label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--um-color-primary-on);
+}
+.um-progress--text-inside.um-progress--success .um-progress__label { color: var(--um-color-success-on); }
+.um-progress--text-inside.um-progress--warning .um-progress__label { color: var(--um-color-warning-on); }
+.um-progress--text-inside.um-progress--danger .um-progress__label { color: var(--um-color-danger-on); }
+
+/* The track stops clipping in this run: the word may reach past the fill when
+   the fill is narrow, and a clipped word is no word at all. The bar carries
+   its own round ends, so nothing else was relying on the clip. */
+.um-progress--text-inside .um-progress__track { overflow: visible; }
 
 /* The striped run: the fill is striped, the way a bar of hazard tape is. The
    stripe is the track's own colour, so the stripes read as gaps in the fill

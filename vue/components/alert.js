@@ -17,6 +17,7 @@ export const UMAlert = defineComponent({
     center: { type: Boolean, default: false },
     closable: { type: Boolean, default: false },
     showIcon: { type: Boolean, default: false },
+    effect: { type: String, default: "light" },
   },
   emits: ["close"],
   setup(props, { slots, emit }) {
@@ -30,6 +31,10 @@ export const UMAlert = defineComponent({
             props.center ? "um-alert--center" : null,
             props.closable ? "um-alert--closable" : null,
             props.showIcon ? "um-alert--show-icon" : null,
+            // The light surface is the base class on its own; the other two
+            // are the runs that paint the panel itself.
+            props.effect === "dark" ? "um-alert--effect-dark" : null,
+            props.effect === "plain" ? "um-alert--effect-plain" : null,
           ],
         },
         [

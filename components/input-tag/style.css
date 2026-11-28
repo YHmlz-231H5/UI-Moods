@@ -233,3 +233,9 @@
   --um-input-tag-chip: var(--um-height-lg);
   min-height: var(--um-height-lg);
 }
+
+/* The tags are folded away: only the first of them is shown, so the field
+   keeps one line. How many were folded is the host's to say. */
+.um-input-tag--collapse-tags .um-input-tag__tag ~ .um-input-tag__tag {
+  display: none;
+}

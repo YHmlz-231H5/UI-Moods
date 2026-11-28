@@ -41,8 +41,8 @@ npm install
 npm run validate             # expect 32/32 moods PASS, 14/14 apps PASS, registry PASS
 
 # 4. Measure the rendered result
-node tools/audit-render.mjs contrast      # 51 328 measurements, 0 failures
-node tools/audit-render.mjs geometry      # 115 488 measurements, 0 failures
+node tools/audit-render.mjs contrast      # 56 768 measurements, 0 failures
+node tools/audit-render.mjs geometry      # 129 408 measurements, 0 failures
 node tools/audit-render.mjs package       # the split stylesheet, same numbers
 node tools/audit-render.mjs motion --reduced-motion   # the motion contract
 node tools/audit-render.mjs validity      # the rules the browser kept
@@ -74,7 +74,7 @@ login this session cannot answer:
 ```bash
 npm login             # or: npm adduser
 npm run build:package # the published files are generated
-npm pack --dry-run    # 601 files, 862 KB — check what went in
+npm pack --dry-run    # 631 files, 1.2 MB — check what went in
 npm publish
 ```
 

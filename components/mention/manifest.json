@@ -28,7 +28,9 @@
     { "id": "disabled", "name": "Disabled", "nameZh": "禁用", "selector": ":disabled", "native": true, "note": "The field paints the flat control surface and takes the derived disabled colour." },
     { "id": "clearable", "name": "Clearable", "nameZh": "可清空", "selector": ".um-mention--clearable", "note": "The field carries a button that empties it." },
     { "id": "loading", "name": "Loading", "nameZh": "加载中", "selector": ".um-mention--loading", "note": "The field says it is busy: the mark appears and the names wait." },
-    { "id": "show-arrow", "name": "Show arrow", "nameZh": "显示箭头", "selector": ".um-mention--show-arrow", "note": "The field carries the arrow that says a list is behind it." }
+    { "id": "show-arrow", "name": "Show arrow", "nameZh": "显示箭头", "selector": ".um-mention--show-arrow", "note": "The field carries the arrow that says a list is behind it." },
+    { "id": "autosize", "name": "Autosize", "nameZh": "自适应高度", "selector": ".um-mention--autosize", "note": "The field is a multi-line one that grows with the text in it." },
+    { "id": "show-word-limit", "name": "Show word limit", "nameZh": "显示字数", "selector": ".um-mention--show-word-limit", "note": "The field counts the characters written in it." }
   ],
   "parts": [
     { "id": "field", "name": "Field", "nameZh": "输入框", "note": "The box the input sits in. It owns the field's fill and border, so the input inside it paints none." },
@@ -42,7 +44,8 @@
     { "id": "footer", "name": "Footer", "nameZh": "表尾", "note": "The line below the list of names." },
     { "id": "loading", "name": "Loading", "nameZh": "加载中", "note": "The mark that says the names are on their way. It is drawn, and the caller may write its own instead." },
     { "id": "clear", "name": "Clear", "nameZh": "清空按钮", "note": "The button that empties the field. It is a real button, and its mark is drawn from two bars." },
-    { "id": "arrow", "name": "Arrow", "nameZh": "箭头", "note": "The chevron that says a list is behind the field. It is drawn from two borders." }
+    { "id": "arrow", "name": "Arrow", "nameZh": "箭头", "note": "The chevron that says a list is behind the field. It is drawn from two borders." },
+    { "id": "count", "name": "Count", "nameZh": "字数", "note": "The number of characters written in the field. It sits under the field at the end of the line, the way a word limit reads." }
   ],
   "props": [
     { "name": "variant", "type": "enum", "values": ["bordered", "plain", "round"], "default": "bordered", "description": "The shape of the field.", "descriptionZh": "输入框的形态。" },
@@ -58,7 +61,9 @@
     { "name": "prefix", "type": "string", "default": "@", "since": "1.1.0", "description": "The character that starts a mention. It is written in the field, the way the reader will see it in the sentence.", "descriptionZh": "开始一次提及的那个字符。它写在输入框里,就像读者在句子里会看到的那样。" },
     { "name": "show-arrow", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the chevron at the end of the field, so the field says a list is behind it. The list here is a panel on the page, but it opens and closes with the field, so the arrow says what the reader cannot see.", "descriptionZh": "在输入框末尾放上那个小箭头,让输入框表明背后有一份名单。这里的名单是页面上的一个面板,但它跟着输入框开关,所以这个箭头说的正是读者看不见的那件事。" },
     { "name": "type", "type": "string", "default": "text", "since": "1.1.0", "description": "The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it.", "descriptionZh": "输入框是哪一种字段。它是 input 自己的 type 属性,所以浏览器会带上它自己的键盘和校验。" },
-    { "name": "form", "type": "string", "since": "1.1.0", "description": "The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it.", "descriptionZh": "这个输入框属于哪个表单。它是 input 自己的 form 属性,所以输入框可以放在表单外面,仍然跟着那个表单一起提交。" }
+    { "name": "form", "type": "string", "since": "1.1.0", "description": "The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it.", "descriptionZh": "这个输入框属于哪个表单。它是 input 自己的 form 属性,所以输入框可以放在表单外面,仍然跟着那个表单一起提交。" },
+    { "name": "autosize", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Turns the field into a multi-line one that grows with the text in it. It is the browser's own field-sizing: the browser measures the text and the field follows, so nothing in the library has to. The reader cannot drag the field taller than its own text.", "descriptionZh": "把输入框变成会随文字长高的多行框。它是浏览器自己的 field-sizing:浏览器量了文字,框跟着长,库里什么都不用做。读者也拖不高它 —— 最多就是它自己的文字那么高。" },
+    { "name": "show-word-limit", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Counts the characters written in the field. The count sits under the field at the end of the line, the way a word limit reads.", "descriptionZh": "数着输入框里写了多少字。字数在框下面一行末尾,就像字数限制那样读。" }
   ],
   "slots": [
     { "name": "default", "description": "The names in the list. Each one is a list item holding a button.", "descriptionZh": "列表里的名字,每个名字是一个列表项,里面放一个按钮。" },

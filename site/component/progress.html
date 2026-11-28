@@ -196,6 +196,22 @@
   &lt;span class=&quot;um-progress__label&quot;&gt;68% of the plan limit&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">The percentage inside · 百分比在内</div>
+        <div class="example__desc">The percentage is written inside the bar. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more. The word is centred in the fill, so it belongs to the fill wherever the fill ends.</div>
+        <div class="example__demo">
+<div class="um-progress um-progress--text-inside" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+  <div class="um-progress__track">
+    <div class="um-progress__bar" style="width:68%"><span class="um-progress__label">68%</span></div>
+  </div>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-progress um-progress--text-inside&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;um-progress__track&quot;&gt;
+    &lt;div class=&quot;um-progress__bar&quot; style=&quot;width:68%&quot;&gt;&lt;span class=&quot;um-progress__label&quot;&gt;68%&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -211,6 +227,7 @@
       <tr><td><code>.um-progress--show-text</code></td><td>Show the percentage</td></tr>
       <tr><td><code>.um-progress--striped</code></td><td>Striped</td></tr>
       <tr><td><code>.um-progress--striped-flow</code></td><td>Striped and flowing</td></tr>
+      <tr><td><code>.um-progress--text-inside</code></td><td>Text inside</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -225,6 +242,7 @@
       <tr><td><span class="api__name"><code>show-text</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the percentage under the bar.</td></tr>
       <tr><td><span class="api__name"><code>striped</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Strips the fill, the way a bar of hazard tape is.</td></tr>
       <tr><td><span class="api__name"><code>striped-flow</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Lets the stripes travel along the bar. The animation is wrapped in the motion contract.</td></tr>
+      <tr><td><span class="api__name"><code>text-inside</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the percentage inside the bar instead of under it. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

@@ -132,3 +132,43 @@
 .um-date-picker--lg {
   height: var(--um-height-lg);
 }
+
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It stands at the end of the field, and it is a real button so the
+   keyboard can reach it. The field decides whether it is there at all. */
+.um-date-picker__clear {
+  position: relative;
+  flex: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-sm);
+  height: var(--um-space-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+
+.um-date-picker--clearable .um-date-picker__clear { display: inline-flex; }
+
+.um-date-picker__clear::before,
+.um-date-picker__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-date-picker__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-date-picker__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.um-date-picker__clear:hover { color: var(--um-color-primary-text); }
+
+.um-date-picker__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}

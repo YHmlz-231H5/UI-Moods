@@ -90,3 +90,237 @@
   height: auto;
   resize: none;
 }
+
+/* ============================================================================
+   The field — the box a control sits in when there is something around it
+   ========================================================================== */
+
+/* The field is the box around the control: it carries the border and the
+   surface, and the control inside gives up its own frame, so the control and
+   the marks around it read as one field rather than as a field with something
+   stuck to it.
+
+   A control on its own keeps its own frame: the field is only for a control
+   that has marks around it, so the old way of writing an input still looks
+   exactly the way it did. */
+.um-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  min-height: var(--um-height-md);
+  padding: 0 var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-small);
+  background: var(--um-surface-input);
+  color: var(--um-text-primary);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-body);
+}
+
+/* Inside the field the control has no frame of its own: the field owns the
+   border and the surface, so the two read as one control. */
+.um-input__field .um-input,
+.um-input__field .um-textarea,
+.um-input__field .um-select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* The select keeps the room its own arrow needs, and gives the room back
+   when the arrow is taken away. */
+.um-input__field .um-select { padding-inline-end: var(--um-space-lg); }
+.um-input__field .um-select.um-input--no-arrow { padding-inline-end: 0; }
+
+/* The ring goes on the field, because the field is what the reader is typing
+   in — the control is inside it, not beside it. The control gives up its own
+   focus paint inside the field, or the reader would be shown two rings. */
+.um-input__field:has(.um-input:focus-visible),
+.um-input__field:has(.um-textarea:focus-visible),
+.um-input__field:has(.um-select:focus-visible) {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+.um-input__field .um-input:focus,
+.um-input__field .um-textarea:focus,
+.um-input__field .um-select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The border of the field takes the brand colour when the control inside it
+   has the focus, the way the bare control does. */
+.um-input__field:has(.um-input:focus),
+.um-input__field:has(.um-textarea:focus),
+.um-input__field:has(.um-select:focus) {
+  border-color: var(--um-color-primary);
+}
+
+/* The field lights up on hover, the way the bare control does — unless what
+   is inside it is switched off, or the field is the filled run, which has no
+   frame to light up. */
+.um-input__field:hover:not(:has(:disabled)):not(:has(.um-input--filled)) {
+  border-color: var(--um-color-primary-soft-6);
+}
+
+/* The filled run puts the field on a recessed surface and drops its frame, so
+   it reads as a well rather than as a box. The light run is the base class on
+   its own, so it needs no rule. */
+.um-input__field:has(.um-input--filled) {
+  border-color: transparent;
+  background: var(--um-fill-light);
+}
+
+/* The field follows the size of the control it holds: a small control makes a
+   small field, a large one a large field. */
+.um-input__field:has(.um-input--sm) { min-height: var(--um-height-sm); }
+.um-input__field:has(.um-input--lg) { min-height: var(--um-height-lg); }
+
+/* A disabled field paints a flat surface and takes the derived disabled
+   colour, the way every other disabled control does. */
+.um-input__field:has(:disabled) {
+  background: var(--um-surface-control);
+  color: var(--um-text-disabled);
+  cursor: not-allowed;
+}
+.um-input__field:has(:disabled) .um-input__prefix,
+.um-input__field:has(:disabled) .um-input__suffix,
+.um-input__field:has(:disabled) .um-input__prepend,
+.um-input__field:has(:disabled) .um-input__append,
+.um-input__field:has(:disabled) .um-input__count {
+  color: var(--um-text-disabled);
+}
+
+/* The prefix and the suffix sit either side of the text, so a unit or a mark
+   can be written next to it; the prepended and appended content sit at the
+   two edges of the field, away from the text.
+
+   They are words, and they take the body role rather than the muted one: the
+   muted role is derived to read on the page, on an overlay and on a
+   container, and a field is none of those — it has a surface of its own. In
+   the two moods whose field is dark enough for the muted role to fall short,
+   the body role clears 4.5:1 on that surface with room to spare. */
+.um-input__prefix,
+.um-input__suffix,
+.um-input__prepend,
+.um-input__append {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--um-text-regular);
+  font-size: var(--um-font-size-caption);
+}
+
+/* A mark with nothing in it takes no room: a field with nothing in front of
+   it does not carry the gap where the mark would have been. */
+.um-input__prefix:empty,
+.um-input__suffix:empty,
+.um-input__prepend:empty,
+.um-input__append:empty {
+  display: none;
+}
+
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It is a real button, so the keyboard can reach it, and the field says
+   whether it is there at all. */
+.um-input__clear {
+  position: relative;
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-input__field:has(.um-input--clearable) .um-input__clear { display: inline-flex; }
+.um-input__clear::before,
+.um-input__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-input__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-input__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-input__clear:hover { color: var(--um-text-primary); }
+.um-input__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The password mark is an eye drawn from a border with a pupil in it: the
+   library ships no glyph, and the eye is the shape a reader already knows for
+   a field whose text can be seen. */
+.um-input__password {
+  position: relative;
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-input__field:has(.um-input--show-password) .um-input__password { display: inline-flex; }
+.um-input__password::before {
+  content: "";
+  width: 1.3em;
+  height: 0.8em;
+  border: var(--um-border-width) var(--um-border-style) currentColor;
+  border-radius: 50%;
+}
+.um-input__password::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.um-input__password:hover { color: var(--um-text-primary); }
+.um-input__password:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* A button that is switched off is dimmed like every other disabled
+   control. */
+.um-input__clear:disabled,
+.um-input__password:disabled {
+  color: var(--um-text-disabled);
+  cursor: not-allowed;
+}
+
+/* The word count is text, so it takes the body role and the caption size —
+   the body role for the same reason the marks above do: the field has a
+   surface of its own, and the muted role is not derived for it.
+   The count itself is the host's text: a class cannot count characters. */
+.um-input__count {
+  display: none;
+  flex: none;
+  align-items: center;
+  color: var(--um-text-regular);
+  font-size: var(--um-font-size-caption);
+}
+.um-input__field:has(.um-input--show-word-limit) .um-input__count { display: inline-flex; }
+.um-input__count:empty { display: none; }

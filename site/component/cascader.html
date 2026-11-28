@@ -328,6 +328,58 @@
   &lt;/details&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">A chosen path · 选中的路径</div>
+        <div class="example__desc">The field above the levels carries the choice as a chip, and the chip holds the chosen path one level at a time. The class asks for the whole path; without it the chip shows the level that was picked. The option the path ends on is the one marked as chosen.</div>
+        <div class="example__demo">
+<div class="um-cascader um-cascader--inline um-cascader--show-all-levels">
+  <div class="um-cascader__field">
+    <div class="um-cascader__tags">
+      <span class="um-cascader__tag">
+        <span class="um-cascader__level">Asia</span>
+        <span class="um-cascader__level">China</span>
+      </span>
+    </div>
+  </div>
+  <details class="um-cascader__panel" open>
+    <summary class="um-cascader__option">
+      <span class="um-cascader__label">Asia</span>
+      <span class="um-cascader__arrow" aria-hidden="true"></span>
+    </summary>
+    <div class="um-cascader__children">
+      <details class="um-cascader__panel">
+        <summary class="um-cascader__option um-cascader__option--selected">
+          <span class="um-cascader__label">China</span>
+        </summary>
+      </details>
+    </div>
+  </details>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-cascader um-cascader--inline um-cascader--show-all-levels&quot;&gt;
+  &lt;div class=&quot;um-cascader__field&quot;&gt;
+    &lt;div class=&quot;um-cascader__tags&quot;&gt;
+      &lt;span class=&quot;um-cascader__tag&quot;&gt;
+        &lt;span class=&quot;um-cascader__level&quot;&gt;Asia&lt;/span&gt;
+        &lt;span class=&quot;um-cascader__level&quot;&gt;China&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;details class=&quot;um-cascader__panel&quot; open&gt;
+    &lt;summary class=&quot;um-cascader__option&quot;&gt;
+      &lt;span class=&quot;um-cascader__label&quot;&gt;Asia&lt;/span&gt;
+      &lt;span class=&quot;um-cascader__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/summary&gt;
+    &lt;div class=&quot;um-cascader__children&quot;&gt;
+      &lt;details class=&quot;um-cascader__panel&quot;&gt;
+        &lt;summary class=&quot;um-cascader__option um-cascader__option--selected&quot;&gt;
+          &lt;span class=&quot;um-cascader__label&quot;&gt;China&lt;/span&gt;
+        &lt;/summary&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -352,6 +404,7 @@
       <tr><td><code>um-cascader__header</code></td><td>Header</td></tr>
       <tr><td><code>um-cascader__footer</code></td><td>Footer</td></tr>
       <tr><td><code>um-cascader__empty</code></td><td>Empty</td></tr>
+      <tr><td><code>um-cascader__level</code></td><td>Level</td></tr>
       <tr><td><code>[open]</code></td><td>Open</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       <tr><td><code>.um-cascader--disabled</code></td><td>Disabled</td></tr>
@@ -368,6 +421,8 @@
       <tr><td><code>.um-cascader--tag-info</code></td><td>Tag in info</td></tr>
       <tr><td><code>.um-cascader--tag-effect-dark</code></td><td>Tag effect dark</td></tr>
       <tr><td><code>.um-cascader--tag-effect-plain</code></td><td>Tag effect plain</td></tr>
+      <tr><td><code>.um-cascader--show-all-levels</code></td><td>Show all levels</td></tr>
+      <tr><td><code>.um-cascader__option--selected</code></td><td>Selected</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -388,6 +443,8 @@
       <tr><td><span class="api__name"><code>tag-type</code></span></td><td><code>enum = primary | success | warning | danger | info</code></td><td><code>primary</code></td><td>Which colour the chips take. The primary colour is the one the library draws, so it needs no modifier; the other four add um-cascader--tag-success, um-cascader--tag-warning, um-cascader--tag-danger and um-cascader--tag-info.</td></tr>
       <tr><td><span class="api__name"><code>tag-effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the chips are painted: a tint, a solid fill or an outline with no fill. The tint is the one the library draws, so it needs no modifier; the solid fill adds um-cascader--tag-effect-dark and the outline adds um-cascader--tag-effect-plain.</td></tr>
       <tr><td><span class="api__name"><code>virtual-scroll</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the levels far from the reader are left out of the layout. The browser is told how tall such a level is, so the scrollbar is right without every level being built. It adds um-cascader--virtual-scroll.</td></tr>
+      <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>array</code></td><td>—</td><td>The chosen path, one value per level. It answers to `v-model` in Vue, and the option it names at each depth is the one marked as chosen.</td></tr>
+      <tr><td><span class="api__name"><code>show-all-levels</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the chip shows every level of the chosen path, the way Element Plus shows it. It is on by default; the plain class list is the shorter form, where the chip shows the level that was picked. It adds um-cascader--show-all-levels.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -410,12 +467,13 @@
       <tbody>
       <tr><td><span class="api__name"><code>toggle</code></span></td><td>Fires when a level opens or closes. It is the browser's own event on the details — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the clear mark is pressed. The value that follows is the empty one, and the host writes it back.</td></tr>
+      <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the reader picks an option, carrying the path up to that level. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
       <h2>Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
-        <p>Every level is a real &lt;details&gt; and every option is a real &lt;summary&gt;, so the browser announces each option as a disclosure button and says whether its level is open. The keyboard is the browser's own: Tab reaches the options, Enter or Space opens the level below. The arrow is drawn from borders, so it carries no text — the level below is announced by the browser, not by the mark. A library with no JavaScript cannot work out the chosen path, so the path a reader has picked is the host's to write.</p>
+        <p>Every level is a real &lt;details&gt; and every option is a real &lt;summary&gt;, so the browser announces each option as a disclosure button and says whether its level is open. The keyboard is the browser's own: Tab reaches the options, Enter or Space opens the level below. The arrow is drawn from borders, so it carries no text — the level below is announced by the browser, not by the mark. A library with no JavaScript cannot work out the chosen path, so in plain markup the path a reader has picked is the host's to write; a host that binds the value gets the option on that path marked as chosen, and the chip to show it.</p>
 
     </main>
   </div>

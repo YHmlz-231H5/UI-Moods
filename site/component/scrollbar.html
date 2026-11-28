@@ -216,6 +216,74 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Masked edges · 边缘渐隐</div>
+        <div class="example__desc">The same box with its edges faded out, so the reader sees that there is more of the list above and below than is shown. The fade is a mask, so it keeps the alpha channel and throws the colour away.</div>
+        <div class="example__demo">
+<div class="um-scrollbar um-scrollbar--solid um-scrollbar--mask">
+  <div class="um-scrollbar__wrap" tabindex="0" style="height: 10em;" aria-label="Scrollable region">
+    <div class="um-scrollbar__view">
+      <p>Inbox</p>
+      <p>Drafts</p>
+      <p>Sent</p>
+      <p>Archive</p>
+      <p>Spam</p>
+      <p>Trash</p>
+      <p>Scheduled</p>
+      <p>Outbox</p>
+    </div>
+  </div>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-scrollbar um-scrollbar--solid um-scrollbar--mask&quot;&gt;
+  &lt;div class=&quot;um-scrollbar__wrap&quot; tabindex=&quot;0&quot; style=&quot;height: 10em;&quot; aria-label=&quot;Scrollable region&quot;&gt;
+    &lt;div class=&quot;um-scrollbar__view&quot;&gt;
+      &lt;p&gt;Inbox&lt;/p&gt;
+      &lt;p&gt;Drafts&lt;/p&gt;
+      &lt;p&gt;Sent&lt;/p&gt;
+      &lt;p&gt;Archive&lt;/p&gt;
+      &lt;p&gt;Spam&lt;/p&gt;
+      &lt;p&gt;Trash&lt;/p&gt;
+      &lt;p&gt;Scheduled&lt;/p&gt;
+      &lt;p&gt;Outbox&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
+<div class="example">
+        <div class="example__title">The platform's own scrollbar · 平台自己的滚动条</div>
+        <div class="example__desc">The same box with the platform's scrollbar instead of the library's. The rules that draw the library's bar do not reach the element at all, so the browser draws its own, at its own width and in its own colours.</div>
+        <div class="example__demo">
+<div class="um-scrollbar um-scrollbar--solid um-scrollbar--native">
+  <div class="um-scrollbar__wrap" tabindex="0" style="height: 10em;" aria-label="Scrollable region">
+    <div class="um-scrollbar__view">
+      <p>Inbox</p>
+      <p>Drafts</p>
+      <p>Sent</p>
+      <p>Archive</p>
+      <p>Spam</p>
+      <p>Trash</p>
+      <p>Scheduled</p>
+      <p>Outbox</p>
+    </div>
+  </div>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-scrollbar um-scrollbar--solid um-scrollbar--native&quot;&gt;
+  &lt;div class=&quot;um-scrollbar__wrap&quot; tabindex=&quot;0&quot; style=&quot;height: 10em;&quot; aria-label=&quot;Scrollable region&quot;&gt;
+    &lt;div class=&quot;um-scrollbar__view&quot;&gt;
+      &lt;p&gt;Inbox&lt;/p&gt;
+      &lt;p&gt;Drafts&lt;/p&gt;
+      &lt;p&gt;Sent&lt;/p&gt;
+      &lt;p&gt;Archive&lt;/p&gt;
+      &lt;p&gt;Spam&lt;/p&gt;
+      &lt;p&gt;Trash&lt;/p&gt;
+      &lt;p&gt;Scheduled&lt;/p&gt;
+      &lt;p&gt;Outbox&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -229,6 +297,8 @@
       <tr><td><code>um-scrollbar__wrap</code></td><td>Wrap</td></tr>
       <tr><td><code>um-scrollbar__view</code></td><td>View</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
+      <tr><td><code>.um-scrollbar--mask</code></td><td>Mask</td></tr>
+      <tr><td><code>.um-scrollbar--native</code></td><td>Native scrollbar</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -238,6 +308,8 @@
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = solid | ghost</code></td><td><code>solid</code></td><td>Whether the track is painted. The solid run is the base class on its own; the ghost run adds um-scrollbar--ghost.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How thick the bar is.</td></tr>
       <tr><td><span class="api__name"><code>height</code></span></td><td><code>string</code></td><td>—</td><td>How tall the scrolling box is. The library cannot guess it: a box that is not given a height never scrolls, because its content is what gives it one.</td></tr>
+      <tr><td><span class="api__name"><code>mask</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the edges of the scrolling box fade out, so the reader sees that there is more of the content above and below than is shown. It adds um-scrollbar--mask.</td></tr>
+      <tr><td><span class="api__name"><code>native</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the bar is the platform's own rather than the library's. It adds um-scrollbar--native: the rules that draw the library's bar do not reach the element, so the browser draws its own.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

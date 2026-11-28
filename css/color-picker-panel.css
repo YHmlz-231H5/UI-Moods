@@ -249,6 +249,27 @@
   font-size: var(--um-font-size-body);
 }
 
+/* The borderless run drops the panel's frame, so the panel reads as a group
+   of controls on the surface rather than as a card. */
+.um-color-picker-panel--borderless .um-color-picker-panel__panel {
+  border-color: transparent;
+}
+
+/* The opacity slider is a real range input, so the drag, the steps and the
+   value are the platform's. The accent colour is the brand's fill, which is
+   the one colour the slider draws itself with. */
+.um-color-picker-panel__alpha {
+  display: none;
+  width: 100%;
+  height: var(--um-space-sm);
+  accent-color: var(--um-color-primary);
+}
+.um-color-picker-panel--show-alpha .um-color-picker-panel__alpha { display: block; }
+.um-color-picker-panel__alpha:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

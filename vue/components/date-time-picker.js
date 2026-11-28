@@ -36,8 +36,9 @@ export const UMDateTimePicker = defineComponent({
     modelValue: { type: String, default: undefined },
     editable: { type: Boolean, default: true },
     placeholder: { type: String, default: "" },
+    clearable: { type: Boolean, default: false },
   },
-  emits: ["change", "input", "update:modelValue"],
+  emits: ["change", "input", "update:modelValue", "clear"],
   setup(props, { slots, emit, attrs }) {
     // The field needs an id of its own, so two pickers on one page may not
     // share one.
@@ -89,6 +90,7 @@ export const UMDateTimePicker = defineComponent({
               : props.size === "lg"
                 ? "um-date-time-picker--lg"
                 : null,
+            props.clearable ? "um-date-time-picker--clearable" : null,
           ],
         },
         [
@@ -118,6 +120,19 @@ export const UMDateTimePicker = defineComponent({
           ...(range
             ? [moment(undefined, `${fieldId}-to`, undefined, "End of the range")]
             : []),
+          // The clear mark is in the markup either way: the field says whether
+          // it is there. It is a real button, so the keyboard can reach it.
+          h("button", {
+            class: "um-date-time-picker__clear",
+            type: "button",
+            "aria-label": "Clear the date and time",
+            onClick: () => {
+              // The moment is gone, so the field says so: the value that
+              // follows is the empty one.
+              emit("clear");
+              emit("update:modelValue", "");
+            },
+          }),
         ],
       );
     };

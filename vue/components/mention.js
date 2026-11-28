@@ -34,6 +34,8 @@ export const UMMention = defineComponent({
     loading: { type: Boolean, default: false },
     prefix: { type: String, default: "@" },
     showArrow: { type: Boolean, default: false },
+    autosize: { type: Boolean, default: false },
+    showWordLimit: { type: Boolean, default: false },
     type: { type: String, default: "text" },
     form: { type: String, default: "" },
   },
@@ -50,29 +52,39 @@ export const UMMention = defineComponent({
             props.clearable ? "um-mention--clearable" : null,
             props.loading ? "um-mention--loading" : null,
             props.showArrow ? "um-mention--show-arrow" : null,
+            props.autosize ? "um-mention--autosize" : null,
+            props.showWordLimit ? "um-mention--show-word-limit" : null,
           ],
         },
         [
           h("div", { class: "um-mention__field" }, [
             h("span", { class: "um-mention__prefix" }, props.prefix),
-            h("input", {
-              class: "um-mention__input",
-              type: props.type || "text",
-              value: modelValue(props, props.value) || undefined,
-              placeholder: props.placeholder || undefined,
-              disabled: props.disabled,
-              readonly: props.readonly,
-              form: props.form || undefined,
-              "aria-label": props.label || undefined,
-              onInput: (e) => {
-                const next = eventValue(e);
-                emit("update:modelValue", next);
-                emit("input", e);
-                // The host is looking for names: the mention gives that
-                // moment its own name.
-                emit("search", next);
-              },
-            }),
+            // A field that grows with its own text is a multi-line one, so the
+            // autosize run swaps the input for a textarea. The browser's own
+            // field-sizing does the measuring.
+            props.autosize
+              ? h("textarea", {
+                  class: "um-mention__input",
+                  rows: 1,
+                  value: modelValue(props, props.value) || undefined,
+                  placeholder: props.placeholder || undefined,
+                  disabled: props.disabled,
+                  readonly: props.readonly,
+                  form: props.form || undefined,
+                  "aria-label": props.label || undefined,
+                  onInput: onInput,
+                })
+              : h("input", {
+                  class: "um-mention__input",
+                  type: props.type || "text",
+                  value: modelValue(props, props.value) || undefined,
+                  placeholder: props.placeholder || undefined,
+                  disabled: props.disabled,
+                  readonly: props.readonly,
+                  form: props.form || undefined,
+                  "aria-label": props.label || undefined,
+                  onInput: onInput,
+                }),
             h(
               "span",
               { class: "um-mention__loading" },
@@ -89,11 +101,24 @@ export const UMMention = defineComponent({
             }),
             h("span", { class: "um-mention__arrow" }),
           ]),
+          // The count is the host's own text: a class cannot count characters,
+          // so the part is empty until the caller writes the number into it.
+          h("span", { class: "um-mention__count" }, slots.count ? slots.count() : []),
           h("div", { class: "um-mention__header" }, slots.header ? slots.header() : []),
           h("ul", { class: "um-mention__list" }, slots.default ? slots.default() : fallbackMentions(slots.label, emit)),
           h("div", { class: "um-mention__footer" }, slots.footer ? slots.footer() : []),
         ],
       );
+
+    /** The field's own input event, shared by the two shapes of the field. */
+    function onInput(e) {
+      const next = eventValue(e);
+      emit("update:modelValue", next);
+      emit("input", e);
+      // The host is looking for names: the mention gives that moment its own
+      // name.
+      emit("search", next);
+    }
   },
 });
 

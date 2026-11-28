@@ -24,8 +24,10 @@ export const UMTabs = defineComponent({
     stretch: { type: Boolean, default: false },
     tabPosition: { type: String, default: "top" },
     disabled: { type: Boolean, default: false },
+    closable: { type: Boolean, default: false },
+    addable: { type: Boolean, default: false },
   },
-  emits: ["change", "update:modelValue"],
+  emits: ["change", "update:modelValue", "tab-add", "tab-remove"],
   setup(props, { slots, emit, attrs }) {
     return () => {
       const labels = slots.default ? slots.default() : [];
@@ -73,6 +75,19 @@ export const UMTabs = defineComponent({
             ],
           ),
         );
+        // The close mark stands beside its own tab rather than inside it: a
+        // button inside a label would take the label's own click — the one
+        // that picks the tab — with it.
+        if (props.closable) {
+          items.push(
+            h("button", {
+              class: "um-tabs__close",
+              type: "button",
+              "aria-label": `Close tab ${i}`,
+              onClick: () => emit("tab-remove", i),
+            }),
+          );
+        }
         panels.push(
           h(
             "section",
@@ -87,6 +102,18 @@ export const UMTabs = defineComponent({
           ),
         );
       }
+      // The add mark stands at the end of the row of tabs, where a new one
+      // would go.
+      if (props.addable) {
+        items.push(
+          h("button", {
+            class: "um-tabs__add",
+            type: "button",
+            "aria-label": "Add a tab",
+            onClick: () => emit("tab-add"),
+          }),
+        );
+      }
 
       return h(
         "div",
@@ -97,6 +124,8 @@ export const UMTabs = defineComponent({
             props.stretch ? "um-tabs--stretch" : null,
             props.tabPosition === "bottom" ? "um-tabs--bottom" : null,
             props.disabled ? "um-tabs--disabled" : null,
+            props.closable ? "um-tabs--closable" : null,
+            props.addable ? "um-tabs--addable" : null,
           ],
         },
         [

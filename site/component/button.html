@@ -194,6 +194,30 @@
 &lt;button class=&quot;um-button um-button--default&quot; disabled&gt;Disabled&lt;/button&gt;
 &lt;button class=&quot;um-button um-button--primary um-button--loading&quot;&gt;Loading&lt;/button&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Effects · 效果</div>
+        <div class="example__desc">The text button keeps its fill all the time instead of only while the reader is on it, so it reads as a button rather than as a piece of text. The dark run paints the button as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill.</div>
+        <div class="example__demo">
+<button class="um-button um-button--text um-button--bg">Share</button>
+<button class="um-button um-button--default um-button--dark">Save</button>
+        </div>
+        <pre class="example__code">&lt;button class=&quot;um-button um-button--text um-button--bg&quot;&gt;Share&lt;/button&gt;
+&lt;button class=&quot;um-button um-button--default um-button--dark&quot;&gt;Save&lt;/button&gt;</pre>
+      </div>
+<div class="example">
+        <div class="example__title">Loading · 载入中</div>
+        <div class="example__desc">The ring is an element of its own, so the host may put its own mark there instead of the library's. The label stays where it was, so the button does not change its width while it is busy.</div>
+        <div class="example__demo">
+<button class="um-button um-button--primary um-button--loading">
+  <span class="um-button__loading"></span>
+  <span>Saving</span>
+</button>
+        </div>
+        <pre class="example__code">&lt;button class=&quot;um-button um-button--primary um-button--loading&quot;&gt;
+  &lt;span class=&quot;um-button__loading&quot;&gt;&lt;/span&gt;
+  &lt;span&gt;Saving&lt;/span&gt;
+&lt;/button&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -208,6 +232,7 @@
       <tr><td><code>um-button--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-button--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-button--lg</code></td><td>Size: lg</td></tr>
+      <tr><td><code>um-button__loading</code></td><td>Loading</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-button--loading</code></td><td>Loading</td></tr>
       <tr><td><code>.um-button--glow</code></td><td>Glow</td></tr>
@@ -216,6 +241,8 @@
       <tr><td><code>.um-button--dashed</code></td><td>Dashed</td></tr>
       <tr><td><code>.um-button--link</code></td><td>Link</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
+      <tr><td><code>.um-button--bg</code></td><td>Background on</td></tr>
+      <tr><td><code>.um-button--dark</code></td><td>Dark effect</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -231,6 +258,8 @@
       <tr><td><span class="api__name"><code>circle</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the button a disc: as wide as it is tall.</td></tr>
       <tr><td><span class="api__name"><code>dashed</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Draws the outline as a dashed line.</td></tr>
       <tr><td><span class="api__name"><code>link</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the button read as a link: no fill, no border, and an underlined label.</td></tr>
+      <tr><td><span class="api__name"><code>bg</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Keeps the text button's fill on all the time instead of only while the reader is on it. The fill is the one the hover uses, so the button reads as a button rather than as a piece of text.</td></tr>
+      <tr><td><span class="api__name"><code>dark</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Paints the button as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill. A component cannot own a second palette, so this is the one surface the library can offer that reads on a dark page.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -238,6 +267,7 @@
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The label of the button.</td></tr>
+      <tr><td><span class="api__name"><code>loading</code></span></td><td>The mark that replaces the label while the button is busy. The library's own ring is drawn when the slot is empty.</td></tr>
       </tbody>
     </table>
 

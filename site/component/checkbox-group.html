@@ -244,6 +244,52 @@
   &lt;/div&gt;
 &lt;/fieldset&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">The caller's own options · 使用方自己的选项</div>
+        <div class="example__desc">The group owns the fieldset, the legend and the panel; the options inside them are the caller's own markup, written through the default slot, so the group may hold as many of them as the form needs. Here they are drawn as chips.</div>
+        <div class="example__demo">
+<fieldset class="um-checkbox-group um-checkbox-group--button">
+  <legend class="um-checkbox-group__legend">Channels</legend>
+  <div class="um-checkbox-group__options">
+    <label class="um-checkbox-group__option">
+      <input class="um-checkbox__input" type="checkbox" name="um-checkbox-group-own-channel" value="email" checked />
+      <span class="um-checkbox__box"></span>
+      <span class="um-checkbox-group__label">Email</span>
+    </label>
+    <label class="um-checkbox-group__option">
+      <input class="um-checkbox__input" type="checkbox" name="um-checkbox-group-own-channel" value="sms" />
+      <span class="um-checkbox__box"></span>
+      <span class="um-checkbox-group__label">SMS</span>
+    </label>
+    <label class="um-checkbox-group__option">
+      <input class="um-checkbox__input" type="checkbox" name="um-checkbox-group-own-channel" value="push" />
+      <span class="um-checkbox__box"></span>
+      <span class="um-checkbox-group__label">Push</span>
+    </label>
+  </div>
+</fieldset>
+        </div>
+        <pre class="example__code">&lt;fieldset class=&quot;um-checkbox-group um-checkbox-group--button&quot;&gt;
+  &lt;legend class=&quot;um-checkbox-group__legend&quot;&gt;Channels&lt;/legend&gt;
+  &lt;div class=&quot;um-checkbox-group__options&quot;&gt;
+    &lt;label class=&quot;um-checkbox-group__option&quot;&gt;
+      &lt;input class=&quot;um-checkbox__input&quot; type=&quot;checkbox&quot; name=&quot;um-checkbox-group-own-channel&quot; value=&quot;email&quot; checked /&gt;
+      &lt;span class=&quot;um-checkbox__box&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-checkbox-group__label&quot;&gt;Email&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;um-checkbox-group__option&quot;&gt;
+      &lt;input class=&quot;um-checkbox__input&quot; type=&quot;checkbox&quot; name=&quot;um-checkbox-group-own-channel&quot; value=&quot;sms&quot; /&gt;
+      &lt;span class=&quot;um-checkbox__box&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-checkbox-group__label&quot;&gt;SMS&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;um-checkbox-group__option&quot;&gt;
+      &lt;input class=&quot;um-checkbox__input&quot; type=&quot;checkbox&quot; name=&quot;um-checkbox-group-own-channel&quot; value=&quot;push&quot; /&gt;
+      &lt;span class=&quot;um-checkbox__box&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-checkbox-group__label&quot;&gt;Push&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -285,6 +331,7 @@
       <tbody>
       <tr><td><span class="api__name"><code>legend</code></span></td><td>The legend text, above the options.</td></tr>
       <tr><td><span class="api__name"><code>option</code></span></td><td>One option: the real input, the checkbox component's box and the text.</td></tr>
+      <tr><td><span class="api__name"><code>default</code></span></td><td>The options in the group. The group owns the fieldset, the legend and the panel; the options themselves are the caller's own markup, so a group may hold as many of them as the form needs.</td></tr>
       </tbody>
     </table>
       <h2>Events</h2>

@@ -72,6 +72,17 @@
   color: var(--um-color-primary-text);
 }
 
+/* The option the chosen path runs through. It takes the brand tint and the
+   foreground derived for that tint — the pair the contract measures for a
+   soft surface that carries a word. The rule is written after the hover on
+   purpose: a reader who is on the chosen option should still see that it is
+   the chosen one. */
+.um-cascader__option.um-cascader__option--selected,
+.um-cascader__option.um-cascader__option--selected:hover {
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
+}
+
 .um-cascader__label {
   flex: 1;
   min-width: 0;
@@ -201,8 +212,30 @@
   font-size: var(--um-font-size-caption);
 }
 
-.um-cascader__tag:empty {
+/* The chip is not drawn when it holds nothing. A chip that holds one empty
+   level — which is what a chip with nothing chosen holds — is nothing, so it
+   goes the way an empty chip always went. */
+.um-cascader__tag:empty,
+.um-cascader__tag:has(> .um-cascader__level:only-child:empty) {
   display: none;
+}
+
+/* One level of the chosen path, inside the chip. The chip shows the level
+   that was picked — the last one — and the show-all-levels class asks for
+   the path itself, one level after another. */
+.um-cascader__level:not(:last-child) {
+  display: none;
+}
+
+.um-cascader--show-all-levels .um-cascader__level:not(:last-child) {
+  display: inline;
+}
+
+/* The separator between two levels is a character rather than a shape, so
+   it is read out as one: it says where one level ends and the next begins. */
+.um-cascader--show-all-levels .um-cascader__level:not(:last-child)::after {
+  content: " / ";
+  color: var(--um-text-secondary);
 }
 
 /* The type of the chip says which colour it takes. */

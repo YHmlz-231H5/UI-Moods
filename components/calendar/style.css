@@ -139,6 +139,33 @@
   color: var(--um-text-disabled);
 }
 
+/* The days between the two ends of a range are one run. The fill is the
+   brand's barely-there tint and the foreground on it is the one the contract
+   writes for that tint. The shadow runs the band a pixel into the gap on
+   either side, so the run reads as one band and not as seven squares. */
+.um-calendar__cell--in-range,
+.um-calendar__cell--range-start,
+.um-calendar__cell--range-end {
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
+  box-shadow: 0 0 0 1px var(--um-color-primary-soft-8);
+}
+
+/* The two ends of the range are marked as well. Their number stands on the
+   brand's tint rather than on the panel's surface, so it takes the
+   foreground the contract writes for the tint, and the ring around it takes
+   the brand colour as text — the pair the contract writes for an outline on
+   a soft surface.
+
+   A day that is also today keeps today's treatment: its number sits on a
+   solid fill, not on the tint. */
+.um-calendar__cell--range-start:not(.um-calendar__cell--today) .um-calendar__number,
+.um-calendar__cell--range-end:not(.um-calendar__cell--today) .um-calendar__number {
+  color: var(--um-color-primary-on-soft);
+  outline: var(--um-border-width) solid var(--um-color-primary-text);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 .um-calendar--sm .um-calendar__cell {
   min-height: var(--um-height-sm);
   font-size: var(--um-font-size-caption);

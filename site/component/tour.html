@@ -248,6 +248,7 @@
       <tr><td><code>um-tour__dots</code></td><td>Dots</td></tr>
       <tr><td><code>um-tour__dot</code></td><td>Dot</td></tr>
       <tr><td><code>um-tour__action</code></td><td>Action</td></tr>
+      <tr><td><code>um-tour__close</code></td><td>Close</td></tr>
       <tr><td><code>.um-tour__dot--active</code></td><td>Active step</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
@@ -275,7 +276,13 @@
       <tr><td><span class="api__name"><code>action</code></span></td><td>The label of the button that moves the walkthrough on.</td></tr>
       </tbody>
     </table>
-
+      <h2>Events</h2>
+<table class="api">
+      <thead><tr><th>Name</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><span class="api__name"><code>close</code></span></td><td>Fires when the reader presses the button that takes the walkthrough away. The library installs no listener — the walkthrough is the host's, and so is what happens to the page when it ends.</td></tr>
+      </tbody>
+    </table>
       <h2>Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>

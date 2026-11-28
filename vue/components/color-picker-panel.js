@@ -49,8 +49,11 @@ export const UMColorPickerPanel = defineComponent({
     modelValue: { type: String, default: undefined },
     showPreview: { type: Boolean, default: true },
     disabled: { type: Boolean, default: false },
+    border: { type: Boolean, default: true },
+    showAlpha: { type: Boolean, default: false },
+    alpha: { type: Number, default: 100 },
   },
-  emits: ["change"],
+  emits: ["change", "alpha"],
   setup(props, { slots, emit }) {
     // The radios share a name, so it has to be this instance's own — two
     // panels on one page may not steal each other's colours.
@@ -62,7 +65,15 @@ export const UMColorPickerPanel = defineComponent({
 
       return h(
         "div",
-        { class: ["um-color-picker-panel", "um-color-picker-panel--inline"] },
+        {
+          class: [
+            "um-color-picker-panel",
+            "um-color-picker-panel--inline",
+            // The panel carries a frame unless the host says it does not.
+            props.border ? null : "um-color-picker-panel--borderless",
+            props.showAlpha ? "um-color-picker-panel--show-alpha" : null,
+          ],
+        },
         [
           h("div", { class: "um-color-picker-panel__panel" }, [
             h(
@@ -133,6 +144,19 @@ export const UMColorPickerPanel = defineComponent({
                 : null,
             ]),
             h("div", { class: "um-color-picker-panel__footer" }, slots.footer ? slots.footer() : []),
+            // The opacity slider. The library has no colour maths, so the
+            // slider carries the opacity on its own and the host writes the
+            // colour it wants into the value.
+            h("input", {
+              class: "um-color-picker-panel__alpha",
+              type: "range",
+              min: 0,
+              max: 100,
+              value: props.alpha,
+              disabled: props.disabled,
+              "aria-label": "Opacity",
+              onInput: (e) => emit("alpha", Number(e.target.value)),
+            }),
           ]),
         ],
       );

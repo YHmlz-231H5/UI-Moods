@@ -303,11 +303,14 @@
       <tr><td><code>um-mention__loading</code></td><td>Loading</td></tr>
       <tr><td><code>um-mention__clear</code></td><td>Clear</td></tr>
       <tr><td><code>um-mention__arrow</code></td><td>Arrow</td></tr>
+      <tr><td><code>um-mention__count</code></td><td>Count</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-mention--clearable</code></td><td>Clearable</td></tr>
       <tr><td><code>.um-mention--loading</code></td><td>Loading</td></tr>
       <tr><td><code>.um-mention--show-arrow</code></td><td>Show arrow</td></tr>
+      <tr><td><code>.um-mention--autosize</code></td><td>Autosize</td></tr>
+      <tr><td><code>.um-mention--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -328,6 +331,8 @@
       <tr><td><span class="api__name"><code>show-arrow</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the chevron at the end of the field, so the field says a list is behind it. The list here is a panel on the page, but it opens and closes with the field, so the arrow says what the reader cannot see.</td></tr>
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>string</code></td><td><code>text</code></td><td>The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it.</td></tr>
       <tr><td><span class="api__name"><code>form</code></span></td><td><code>string</code></td><td>—</td><td>The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it.</td></tr>
+      <tr><td><span class="api__name"><code>autosize</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Turns the field into a multi-line one that grows with the text in it. It is the browser's own field-sizing: the browser measures the text and the field follows, so nothing in the library has to. The reader cannot drag the field taller than its own text.</td></tr>
+      <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The count sits under the field at the end of the line, the way a word limit reads.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

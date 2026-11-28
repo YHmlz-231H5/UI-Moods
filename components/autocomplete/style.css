@@ -202,3 +202,80 @@
   color: var(--um-text-secondary);
 }
 .um-autocomplete--show-arrow .um-autocomplete__arrow { display: inline-flex; }
+
+/* The autosize run turns the field into a multi-line one that grows with the
+   text in it. It is the browser's own field-sizing: the browser measures the
+   text and the field follows, so nothing in the library has to. The field
+   keeps one line's height as a floor, and the reader cannot drag it taller
+   than its own text. */
+.um-autocomplete--autosize {
+  height: auto;
+  min-height: var(--um-height-md);
+  align-items: flex-start;
+}
+.um-autocomplete--autosize .um-autocomplete__input {
+  field-sizing: content;
+  height: auto;
+  min-height: var(--um-height-md);
+  /* The text sits in the middle of one line while there is one line, and the
+     field grows with it after that. */
+  padding-block: calc((var(--um-height-md) - var(--um-font-size-body) * 1.5) / 2);
+  resize: none;
+  line-height: 1.5;
+}
+
+/* The password mark is an eye drawn from a border with a pupil in it: the
+   library ships no glyph, and the eye is the shape a reader already knows for
+   a field whose text can be seen. */
+.um-autocomplete__password {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: none;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-autocomplete--show-password .um-autocomplete__password { display: inline-flex; }
+.um-autocomplete__password::before {
+  content: "";
+  width: 1.3em;
+  height: 0.8em;
+  border: var(--um-border-width) var(--um-border-style) currentColor;
+  border-radius: 50%;
+}
+.um-autocomplete__password::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.um-autocomplete__password:hover { color: var(--um-text-primary); }
+.um-autocomplete__password:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The count says how many characters are in the field. The number is the
+   host's own text — a class cannot count characters — so the part stays empty
+   until the caller writes into it. */
+.um-autocomplete__count {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.um-autocomplete--show-word-limit .um-autocomplete__count { display: inline-flex; }
+.um-autocomplete--show-word-limit .um-autocomplete__count:empty { display: none; }

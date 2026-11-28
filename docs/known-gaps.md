@@ -175,11 +175,11 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 51 328 measurements, zero failures. A host that puts the library
+  32 moods: 56 768 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
-  each other: 3 713 boxes, zero failures. What is outside it: the mood
+  each other: 4 116 boxes, zero failures. What is outside it: the mood
   specimens and the 60 app-pack screens are still written left-to-right, and
   the library cannot tell a host that a *placement* should follow the reading
   direction. The modifiers that name a side — `.um-drawer--left`,

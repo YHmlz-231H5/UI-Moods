@@ -90,6 +90,30 @@
 
 .um-menu__group > details[open] > .um-menu__title::after { transform: rotate(calc(135deg * var(--um-mirror))); }
 
+/* The hover trigger opens a group on the pointer or on the keyboard focus.
+
+   The submenu is hidden by `display` and shown again by the pointer, the way
+   the dropdown and the popover hide their panels: the browser's own
+   closed-details rendering is not a rule the library leans on. The submenu is
+   a child of the group, so the pointer that is over the submenu is over the
+   group too, and the panel stays open while the reader is on it. */
+.um-menu--menu-trigger-hover .um-menu__group > details > .um-menu__submenu {
+  display: none;
+}
+
+.um-menu--menu-trigger-hover .um-menu__group > details[open] > .um-menu__submenu,
+.um-menu--menu-trigger-hover .um-menu__group:hover > details > .um-menu__submenu,
+.um-menu--menu-trigger-hover .um-menu__group:focus-within > details > .um-menu__submenu {
+  display: block;
+}
+
+/* The marker turns over with the submenu, so the reader can see that the
+   group is open. */
+.um-menu--menu-trigger-hover .um-menu__group:hover > details > .um-menu__title::after,
+.um-menu--menu-trigger-hover .um-menu__group:focus-within > details > .um-menu__title::after {
+  transform: rotate(calc(135deg * var(--um-mirror)));
+}
+
 /* The icon slot is empty on purpose: the host fills it with its own glyph.
    The slot only holds the space, so the text does not move when it does. */
 .um-menu__icon {

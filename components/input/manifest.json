@@ -23,9 +23,21 @@
     { "id": "disabled", "name": "Disabled", "nameZh": "禁用", "selector": ":disabled", "native": true, "note": "The shared layer paints a flat surface and the derived disabled text colour, so the value stays measurable." },
     { "id": "autosize", "name": "Autosize", "nameZh": "自动增高", "selector": ".um-input--autosize", "note": "The textarea grows with the text in it. It is the browser's own field-sizing, so nothing in the library measures the text — the browser measures it and the field follows." },
     { "id": "filled", "name": "Filled", "nameZh": "填充", "selector": ".um-input--filled", "note": "The control sits on a recessed surface and drops its border, so it reads as a well rather than as a box. The light run is the base class on its own." },
-    { "id": "no-arrow", "name": "No arrow", "nameZh": "无箭头", "selector": ".um-input--no-arrow", "note": "The select does not draw its arrow, and the text takes the room the arrow was in." }
+    { "id": "no-arrow", "name": "No arrow", "nameZh": "无箭头", "selector": ".um-input--no-arrow", "note": "The select does not draw its arrow, and the text takes the room the arrow was in." },
+    { "id": "clearable", "name": "Clearable", "nameZh": "可清空", "selector": ".um-input--clearable", "note": "The field carries a button that empties it. The button is at the end of the field, after the control." },
+    { "id": "show-password", "name": "Show password", "nameZh": "显示密码", "selector": ".um-input--show-password", "note": "The field carries the button that shows or hides what was typed. Whether the text is hidden or shown is the host's to switch; the class is the button's." },
+    { "id": "show-word-limit", "name": "Show word limit", "nameZh": "显示字数", "selector": ".um-input--show-word-limit", "note": "The field counts the characters written in it. The number is the host's own text, so the count stays empty until the host writes it." }
   ],
-  "parts": [],
+  "parts": [
+    { "id": "field", "name": "Field", "nameZh": "输入框", "note": "The box around the control when there is something beside it. It owns the field's fill and border, and the control inside gives up its own frame, so the two read as one field. A control on its own keeps its own frame — the field is only for a control with marks around it." },
+    { "id": "prepend", "name": "Prepend", "nameZh": "前置内容", "note": "The content at the start of the field, away from the text: a label the reader cannot miss." },
+    { "id": "prefix", "name": "Prefix", "nameZh": "前缀", "note": "The mark next to the text, on the inside: a unit, a currency sign." },
+    { "id": "suffix", "name": "Suffix", "nameZh": "后缀", "note": "The mark next to the text at the other end: the unit the value is in." },
+    { "id": "append", "name": "Append", "nameZh": "追加内容", "note": "The content at the end of the field, away from the text: a button the reader presses." },
+    { "id": "clear", "name": "Clear", "nameZh": "清空按钮", "note": "The button that empties the field. It is a real button, and its mark is two bars crossed." },
+    { "id": "password", "name": "Password", "nameZh": "密码按钮", "note": "The button that shows or hides what was typed. The mark is an eye drawn from a border with a pupil in it." },
+    { "id": "count", "name": "Count", "nameZh": "字数", "note": "The number of characters written in the field. The number is the host's own text — a class cannot count characters." }
+  ],
   "props": [
     { "name": "control", "type": "enum", "values": ["input", "textarea", "select"], "default": "input", "description": "Which member of the family this is. Each one is its own class: um-input, um-textarea, um-select.", "descriptionZh": "这一族里的哪一个。三者各有一个类:um-input、um-textarea、um-select。" },
     { "name": "placeholder", "type": "string", "description": "The hint text for the input and the textarea. It takes the muted placeholder role, not the body colour.", "descriptionZh": "输入框和文本域的提示文字。它用的是弱化的占位文字色,不是正文色。" },
@@ -37,17 +49,25 @@
     { "name": "effect", "type": "enum", "values": ["light", "filled"], "default": "light", "since": "1.1.0", "description": "The surface of the control. The light run is the base class on its own; the filled run adds um-input--filled, and the control sits on a recessed surface instead of in a frame.", "descriptionZh": "控件的底面。浅色这一跑就是只写基础类;填充这一跑再加上 um-input--filled,控件坐在凹陷的面上,而不是坐在一个框里。" },
     { "name": "type", "type": "string", "default": "text", "since": "1.1.0", "description": "The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it. The textarea and the select are named by the `control` prop instead.", "descriptionZh": "输入框是哪一种字段。它是 input 自己的 type 属性,所以浏览器会带上它自己的键盘和校验。文本域和选择器则由 `control` 这个属性来点名。" },
     { "name": "form", "type": "string", "since": "1.1.0", "description": "The id of the form the control belongs to. It is the input's own form attribute, so a control may live outside its form and still be submitted with it.", "descriptionZh": "这个控件属于哪个表单。它是 input 自己的 form 属性,所以控件可以放在表单外面,仍然跟着那个表单一起提交。" },
-    { "name": "show-arrow", "type": "boolean", "default": "true", "since": "1.1.0", "description": "Whether the select draws its arrow. The arrow is part of the control and is drawn by default, because a select without one does not say it opens a list; turning it off adds um-input--no-arrow, which takes the drawn arrow away and gives the text the whole width of the field.", "descriptionZh": "选择器画不画自己的箭头。箭头是控件的一部分,默认就画着 —— 没有箭头的选择器不会说明自己会打开一份名单;关掉它会加上 um-input--no-arrow,把画出来的箭头拿走,把整条宽度让给文字。" }
+    { "name": "show-arrow", "type": "boolean", "default": "true", "since": "1.1.0", "description": "Whether the select draws its arrow. The arrow is part of the control and is drawn by default, because a select without one does not say it opens a list; turning it off adds um-input--no-arrow, which takes the drawn arrow away and gives the text the whole width of the field.", "descriptionZh": "选择器画不画自己的箭头。箭头是控件的一部分,默认就画着 —— 没有箭头的选择器不会说明自己会打开一份名单;关掉它会加上 um-input--no-arrow,把画出来的箭头拿走,把整条宽度让给文字。" },
+    { "name": "clearable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard.", "descriptionZh": "在输入框末尾放一个把它清空的按钮。这个按钮是真的,所以它在 Tab 顺序里,也能用键盘按。" },
+    { "name": "show-password", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the button that shows or hides what was typed at the end of the field. Whether the text is hidden or shown is the host's to switch — the library paints the button and leaves the switching to the host.", "descriptionZh": "在输入框末尾放上那个「显示/隐藏」的按钮。字是藏起来还是露出来由使用方决定 —— 库负责画这个按钮,切换交给使用方。" },
+    { "name": "show-word-limit", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.", "descriptionZh": "数着输入框里写了多少字。数字是使用方自己的文字 —— 类不会数字符 —— 所以在使用方写进去之前,字数一直是空的。" }
   ],
   "slots": [
-    { "name": "default", "description": "The content of the control. For the select it is the options; the input and the textarea hold their own value and take no content.", "descriptionZh": "控件里的内容。选择器放的是选项;输入框和文本域自己装着值,不装内容。" }
+    { "name": "default", "description": "The content of the control. For the select it is the options; the input and the textarea hold their own value and take no content.", "descriptionZh": "控件里的内容。选择器放的是选项;输入框和文本域自己装着值,不装内容。" },
+    { "name": "prefix", "description": "The mark next to the text, on the inside: a unit, a currency sign.", "descriptionZh": "紧挨着文字的那个记号,在里面:一个单位,一个货币符号。" },
+    { "name": "suffix", "description": "The mark next to the text at the other end: the unit the value is in.", "descriptionZh": "另一头紧挨着文字的那个记号:这个值用的单位。" },
+    { "name": "prepend", "description": "The content at the start of the field, away from the text.", "descriptionZh": "输入框开头、离文字远一点的那块内容。" },
+    { "name": "append", "description": "The content at the end of the field, away from the text.", "descriptionZh": "输入框末尾、离文字远一点的那块内容。" }
   ],
   "events": [
     { "name": "input", "description": "Fires on the input and the textarea while the value is typed. It is the browser's own event — the library installs no listener.", "descriptionZh": "在输入框和文本域里输入内容时触发。这是浏览器自己的事件 —— 库没有安装任何监听器。" },
     { "name": "change", "description": "Fires when the value is committed: on blur for the input and the textarea, and when an option is picked for the select.", "descriptionZh": "值被提交时触发:输入框和文本域在失焦时触发,选择器在选定选项时触发。" },
     { "name": "update:modelValue", "description": "Fires when the value changes, carrying the new value. This is the event `v-model` listens to.", "descriptionZh": "值变化时触发,携带新的值。v-model 监听的就是这个事件。" },
     { "name": "focus", "description": "Fires when the control takes focus. The stylesheet reacts to :focus, so the brand border and the soft ring appear without a line of script.", "descriptionZh": "控件获得焦点时触发。样式表响应 :focus,所以品牌色描边和柔和的聚焦环不靠一行脚本就能出现。" },
-    { "name": "blur", "description": "Fires when the control loses focus.", "descriptionZh": "控件失去焦点时触发。" }
+    { "name": "blur", "description": "Fires when the control loses focus.", "descriptionZh": "控件失去焦点时触发。" },
+    { "name": "clear", "description": "Fires when the reader presses the button that empties the field. The library installs no listener — the field is emptied by the host that owns the value.", "descriptionZh": "读者按下那个把输入框清空的按钮时触发。库没有安装任何监听器 —— 值归宿主管,清空也由宿主来做。" }
   ],
   "a11y": {
     "keyboard": [],
@@ -70,6 +90,22 @@
       "description": "A disabled control paints a flat surface and takes the derived disabled text colour rather than being dimmed with opacity, so what is written in it can still be measured.",
       "descriptionZh": "禁用的控件铺一层扁平底色,文字用派生出来的禁用色,而不是用 opacity 变淡 —— 这样里面写的内容依然可以被测量。",
       "markup": "<input class=\"um-input\" type=\"text\" placeholder=\"Disabled\" disabled />\n<textarea class=\"um-textarea\" rows=\"3\" placeholder=\"Disabled\" disabled></textarea>\n<select class=\"um-select\" disabled>\n  <option>Disabled</option>\n</select>"
+    },
+    {
+      "id": "field",
+      "title": "A field with marks around it",
+      "titleZh": "带记号的输入框",
+      "description": "A control with something beside it sits in a field: the box owns the border and the fill, and the control inside gives up its own frame, so the two read as one field rather than as a box with something stuck to it. The prepended and appended content sit at the two edges; the prefix and the suffix sit next to the text.",
+      "descriptionZh": "旁边有东西的控件待在一个框里:框负责边框和底色,里面的控件让出自己的边框,于是两者读起来是一个框,而不是一个框旁边粘了点东西。前置和追加的内容站在两头;前缀和后缀紧挨着文字。",
+      "markup": "<span class=\"um-input__field\">\n  <span class=\"um-input__prepend\">Port</span>\n  <span class=\"um-input__prefix\">$</span>\n  <input class=\"um-input\" type=\"text\" placeholder=\"0.00\" aria-label=\"Amount\" />\n  <span class=\"um-input__suffix\">USD</span>\n  <span class=\"um-input__append\">per month</span>\n</span>"
+    },
+    {
+      "id": "clearable",
+      "title": "Clearable, with a count",
+      "titleZh": "可清空，带字数",
+      "description": "The button that empties the field is a real button, so it is in the tab order. The count is the host's own text — a class cannot count characters — so it stays empty until the host writes the number into it.",
+      "descriptionZh": "那个把输入框清空的按钮是真的按钮,所以它在 Tab 顺序里。字数是使用方自己的文字 —— 类不会数字符 —— 所以在调用方写进数字之前,它一直是空的。",
+      "markup": "<span class=\"um-input__field\">\n  <input class=\"um-input um-input--clearable um-input--show-word-limit\" type=\"text\" placeholder=\"Your name\" aria-label=\"Your name\" />\n  <button class=\"um-input__clear\" type=\"button\" aria-label=\"Clear the field\"></button>\n  <span class=\"um-input__count\">0 / 40</span>\n</span>"
     }
   ],
   "notes": "The three controls are three classes, not three variants: um-textarea and um-select carry no modifier, so the family is told apart by the class you write rather than by a modifier you add. The textarea is three control-heights tall and resizes vertically. The select drops the platform arrow and draws its own, because the platform arrow does not follow the theme.",

@@ -13,8 +13,18 @@
 // the prefix, the chips that show the choice, the filter and the clear mark.
 // Each of them is drawn only when its own class is on, so an empty field
 // takes no room at all.
+//
+// The chosen path is an array, one value per level. A level knows how deep it
+// is because the level above publishes itself to the level below, so a nested
+// cascader reads its own value out of the path rather than out of a binding of
+// its own — and the option the path names at that depth is the one marked as
+// chosen.
 
-import { defineComponent, h } from "vue";
+import { defineComponent, h, inject, provide } from "vue";
+import { modelValue } from "../lib/model.mjs";
+
+/** The key a level publishes itself under, so the level below knows its depth. */
+const LEVEL = Symbol("um.cascader.level");
 
 /** The chip colours the stylesheet paints. */
 const TAG_TYPES = ["success", "warning", "danger", "info"];
@@ -37,11 +47,49 @@ export const UMCascader = defineComponent({
     tagType: { type: String, default: "primary" },
     tagEffect: { type: String, default: "light" },
     virtualScroll: { type: Boolean, default: false },
+    modelValue: { type: Array, default: undefined },
+    showAllLevels: { type: Boolean, default: true },
   },
-  emits: ["toggle", "clear"],
+  emits: ["toggle", "clear", "update:modelValue"],
   setup(props, { slots, emit }) {
-    return () =>
-      h(
+    // The level above publishes its own depth and the path it knows. A level
+    // that is not inside another one is the first one, so it is at depth zero.
+    const parent = inject(LEVEL, null);
+    const depth = parent ? parent.depth : 0;
+
+    /** The path in force: the binding, or the path the level above knows. */
+    const path = () => {
+      const bound = modelValue(props, undefined);
+      if (Array.isArray(bound)) return bound;
+      return parent?.path ?? [];
+    };
+
+    // The level below finds this level through the same key.
+    provide(LEVEL, {
+      get depth() {
+        return depth + 1;
+      },
+      get path() {
+        return path();
+      },
+    });
+
+    return () => {
+      const chosen = path();
+      // What this level holds in the path: the value at this depth.
+      const mine = chosen[depth];
+      // The option is the chosen one when the path names it at this depth.
+      const selected = mine !== undefined && mine === props.label;
+
+      // The chip holds the path, one level at a time. The stylesheet shows the
+      // last of them, and the show-all-levels class asks for the whole path.
+      const levels = chosen.length
+        ? chosen.map((value, i) =>
+            h("span", { class: "um-cascader__level", key: i }, String(value)),
+          )
+        : [h("span", { class: "um-cascader__level" }, props.label)];
+
+      return h(
         "div",
         {
           class: [
@@ -65,6 +113,7 @@ export const UMCascader = defineComponent({
             props.tagEffect === "dark" ? "um-cascader--tag-effect-dark" : null,
             props.tagEffect === "plain" ? "um-cascader--tag-effect-plain" : null,
             props.virtualScroll ? "um-cascader--virtual-scroll" : null,
+            props.showAllLevels ? "um-cascader--show-all-levels" : null,
           ],
           // A level is a disclosure rather than a form control, so it cannot
           // carry the disabled attribute itself.
@@ -83,7 +132,7 @@ export const UMCascader = defineComponent({
               h(
                 "span",
                 { class: "um-cascader__tag" },
-                slots.tag ? slots.tag({ label: props.label, index: 0 }) : [],
+                slots.tag ? slots.tag({ label: props.label, index: 0 }) : levels,
               ),
             ]),
             h("input", {
@@ -110,7 +159,21 @@ export const UMCascader = defineComponent({
             [
               h(
                 "summary",
-                { class: "um-cascader__option" },
+                {
+                  class: [
+                    "um-cascader__option",
+                    selected ? "um-cascader__option--selected" : null,
+                  ],
+                  // The option on the chosen path is the one the reader is on
+                  // in the list of options, so it says so.
+                  "aria-current": selected ? "true" : undefined,
+                  onClick: () => {
+                    // Picking an option publishes the path up to this level:
+                    // the levels above it and this one.
+                    if (!props.label) return;
+                    emit("update:modelValue", [...chosen.slice(0, depth), props.label]);
+                  },
+                },
                 slots.option
                   ? slots.option({ label: props.label, open: props.open })
                   : slots.default
@@ -139,5 +202,6 @@ export const UMCascader = defineComponent({
           h("div", { class: "um-cascader__footer" }, slots.footer ? slots.footer() : []),
         ],
       );
+    };
   },
 });

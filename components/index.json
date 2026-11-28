@@ -199,9 +199,9 @@
       "doc": "site/component/scrollbar.html",
       "variants": 2,
       "sizes": 3,
-      "states": 1,
+      "states": 3,
       "parts": 2,
-      "props": 3
+      "props": 5
     },
     {
       "id": "space",
@@ -284,9 +284,9 @@
       "doc": "site/component/autocomplete.html",
       "variants": 2,
       "sizes": 3,
-      "states": 7,
-      "parts": 10,
-      "props": 16
+      "states": 10,
+      "parts": 12,
+      "props": 19
     },
     {
       "id": "button",
@@ -301,9 +301,9 @@
       "doc": "site/component/button.html",
       "variants": 6,
       "sizes": 3,
-      "states": 8,
-      "parts": 0,
-      "props": 9
+      "states": 10,
+      "parts": 1,
+      "props": 11
     },
     {
       "id": "checkbox",
@@ -352,9 +352,9 @@
       "doc": "site/component/color-picker.html",
       "variants": 2,
       "sizes": 3,
-      "states": 3,
-      "parts": 6,
-      "props": 9
+      "states": 5,
+      "parts": 8,
+      "props": 12
     },
     {
       "id": "color-picker-panel",
@@ -369,9 +369,9 @@
       "doc": "site/component/color-picker-panel.html",
       "variants": 2,
       "sizes": 3,
-      "states": 3,
-      "parts": 9,
-      "props": 6
+      "states": 5,
+      "parts": 10,
+      "props": 9
     },
     {
       "id": "date-picker",
@@ -386,9 +386,9 @@
       "doc": "site/component/date-picker.html",
       "variants": 2,
       "sizes": 3,
-      "states": 3,
-      "parts": 3,
-      "props": 11
+      "states": 4,
+      "parts": 4,
+      "props": 12
     },
     {
       "id": "date-picker-panel",
@@ -403,9 +403,9 @@
       "doc": "site/component/date-picker-panel.html",
       "variants": 2,
       "sizes": 3,
-      "states": 8,
-      "parts": 16,
-      "props": 14
+      "states": 9,
+      "parts": 18,
+      "props": 15
     },
     {
       "id": "date-time-picker",
@@ -420,9 +420,9 @@
       "doc": "site/component/date-time-picker.html",
       "variants": 2,
       "sizes": 3,
-      "states": 3,
-      "parts": 2,
-      "props": 12
+      "states": 4,
+      "parts": 3,
+      "props": 13
     },
     {
       "id": "field",
@@ -454,9 +454,9 @@
       "doc": "site/component/input.html",
       "variants": 0,
       "sizes": 3,
-      "states": 5,
-      "parts": 0,
-      "props": 11
+      "states": 8,
+      "parts": 8,
+      "props": 14
     },
     {
       "id": "input-number",
@@ -505,9 +505,9 @@
       "doc": "site/component/input-tag.html",
       "variants": 4,
       "sizes": 3,
-      "states": 6,
+      "states": 7,
       "parts": 7,
-      "props": 11
+      "props": 12
     },
     {
       "id": "mention",
@@ -522,9 +522,9 @@
       "doc": "site/component/mention.html",
       "variants": 3,
       "sizes": 3,
-      "states": 5,
-      "parts": 12,
-      "props": 14
+      "states": 7,
+      "parts": 13,
+      "props": 16
     },
     {
       "id": "radio",
@@ -692,9 +692,9 @@
       "doc": "site/component/virtual-select.html",
       "variants": 2,
       "sizes": 3,
-      "states": 18,
-      "parts": 14,
-      "props": 16
+      "states": 19,
+      "parts": 15,
+      "props": 17
     },
     {
       "id": "avatar",
@@ -743,9 +743,9 @@
       "doc": "site/component/calendar.html",
       "variants": 2,
       "sizes": 3,
-      "states": 3,
+      "states": 6,
       "parts": 7,
-      "props": 8
+      "props": 9
     },
     {
       "id": "card",
@@ -794,9 +794,9 @@
       "doc": "site/component/cascader.html",
       "variants": 2,
       "sizes": 3,
-      "states": 16,
-      "parts": 14,
-      "props": 14
+      "states": 18,
+      "parts": 15,
+      "props": 16
     },
     {
       "id": "collapse",
@@ -811,9 +811,9 @@
       "doc": "site/component/collapse.html",
       "variants": 2,
       "sizes": 3,
-      "states": 4,
+      "states": 5,
       "parts": 4,
-      "props": 7
+      "props": 8
     },
     {
       "id": "descriptions",
@@ -896,9 +896,9 @@
       "doc": "site/component/progress.html",
       "variants": 3,
       "sizes": 0,
-      "states": 4,
+      "states": 5,
       "parts": 3,
-      "props": 8
+      "props": 9
     },
     {
       "id": "result",
@@ -981,9 +981,9 @@
       "doc": "site/component/table.html",
       "variants": 2,
       "sizes": 3,
-      "states": 14,
+      "states": 20,
       "parts": 8,
-      "props": 13
+      "props": 15
     },
     {
       "id": "tag",
@@ -1033,7 +1033,7 @@
       "variants": 4,
       "sizes": 3,
       "states": 3,
-      "parts": 8,
+      "parts": 9,
       "props": 6
     },
     {
@@ -1166,11 +1166,11 @@
       "file": "components/dropdown/manifest.json",
       "style": "components/dropdown/style.css",
       "doc": "site/component/dropdown.html",
-      "variants": 1,
+      "variants": 6,
       "sizes": 3,
-      "states": 3,
-      "parts": 4,
-      "props": 5
+      "states": 7,
+      "parts": 6,
+      "props": 9
     },
     {
       "id": "menu",
@@ -1185,9 +1185,9 @@
       "doc": "site/component/menu.html",
       "variants": 1,
       "sizes": 0,
-      "states": 5,
+      "states": 6,
       "parts": 7,
-      "props": 7
+      "props": 8
     },
     {
       "id": "pagination",
@@ -1236,9 +1236,9 @@
       "doc": "site/component/tabs.html",
       "variants": 1,
       "sizes": 0,
-      "states": 4,
-      "parts": 6,
-      "props": 7
+      "states": 6,
+      "parts": 8,
+      "props": 9
     },
     {
       "id": "alert",
@@ -1253,9 +1253,9 @@
       "doc": "site/component/alert.html",
       "variants": 5,
       "sizes": 0,
-      "states": 3,
+      "states": 5,
       "parts": 6,
-      "props": 4
+      "props": 5
     },
     {
       "id": "dialog",

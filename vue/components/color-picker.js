@@ -48,8 +48,11 @@ export const UMColorPicker = defineComponent({
     variant: { type: String, default: "inline" },
     size: { type: String, default: "md" },
     modelValue: { type: String, default: undefined },
+    clearable: { type: Boolean, default: false },
+    showAlpha: { type: Boolean, default: false },
+    alpha: { type: Number, default: 100 },
   },
-  emits: ["input", "change", "update:modelValue"],
+  emits: ["input", "change", "update:modelValue", "clear", "alpha"],
   setup(props, { emit }) {
     // The radios share a name, so it has to be this instance's own — two
     // pickers on one page may not steal each other's palette.
@@ -73,6 +76,8 @@ export const UMColorPicker = defineComponent({
               : props.size === "lg"
                 ? "um-color-picker--lg"
                 : null,
+            props.clearable ? "um-color-picker--clearable" : null,
+            props.showAlpha ? "um-color-picker--show-alpha" : null,
           ],
         },
         [
@@ -140,6 +145,29 @@ export const UMColorPicker = defineComponent({
             onChange: (e) => {
               emit("update:modelValue", eventValue(e));
               emit("change", e);
+            },
+          }),
+          // The opacity slider. The library has no colour maths, so the slider
+          // carries the opacity on its own and the host writes the colour it
+          // wants into the value.
+          h("input", {
+            class: "um-color-picker__alpha",
+            type: "range",
+            min: 0,
+            max: 100,
+            value: props.alpha,
+            disabled: props.disabled,
+            "aria-label": "Opacity",
+            onInput: (e) => emit("alpha", Number(eventValue(e))),
+          }),
+          // The clear mark is a real button, so the keyboard can reach it.
+          h("button", {
+            class: "um-color-picker__clear",
+            type: "button",
+            "aria-label": "Clear the colour",
+            onClick: () => {
+              emit("update:modelValue", "");
+              emit("clear");
             },
           }),
         ],

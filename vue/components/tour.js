@@ -19,7 +19,8 @@ export const UMTour = defineComponent({
     step: { type: Number, default: 1 },
     total: { type: Number, default: 3 },
   },
-  setup(props, { slots }) {
+  emits: ["close"],
+  setup(props, { slots, emit }) {
     return () => {
       const count = Math.max(props.total, 0);
       const dots = Array.from({ length: count }, (_, index) =>
@@ -48,6 +49,15 @@ export const UMTour = defineComponent({
           slots.default ? slots.default() : [],
           h("div", { class: "um-tour__panel" }, [
             h("span", { class: "um-tour__arrow", "aria-hidden": "true" }),
+            // The close button takes the walkthrough away. It is a real
+            // button, so the keyboard can reach it, and it only says that the
+            // walkthrough is over — what happens to the page is the host's.
+            h("button", {
+              class: "um-tour__close",
+              type: "button",
+              "aria-label": "Close the walkthrough",
+              onClick: () => emit("close"),
+            }),
             h("p", { class: "um-tour__title" }, slots.title ? slots.title() : props.title),
             h(
               "p",

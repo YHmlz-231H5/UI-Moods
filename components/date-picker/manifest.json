@@ -25,12 +25,14 @@
   "states": [
     { "id": "disabled", "name": "Disabled", "nameZh": "禁用", "selector": ":disabled", "native": true, "note": "The field paints a flat surface and takes the derived disabled colour, so its date is still readable." },
     { "id": "invalid", "name": "Invalid", "nameZh": "无效", "selector": ":user-invalid", "native": true, "note": "The border turns to the danger colour when the browser says the date is out of range. The user-invalid pseudo-class waits for the reader to have been there, so an empty field is not red before anyone touches it." },
-    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true, "note": "The ring goes on the field, because the field is what the reader is typing in." }
+    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true, "note": "The ring goes on the field, because the field is what the reader is typing in." },
+    { "id": "clearable", "name": "Clearable", "nameZh": "可清空", "selector": ".um-date-picker--clearable", "note": "The field carries a button that empties it. The button is at the end of the field." }
   ],
   "parts": [
     { "id": "input", "name": "Input", "nameZh": "输入框", "note": "The real <input type=\"date\">. It is borderless inside the field, so the field and the calendar read as one control." },
     { "id": "icon", "name": "Icon", "nameZh": "日历图标", "note": "The calendar glyph, drawn from borders. It is decorative: the button that actually opens the picker is the browser's own." },
-    { "id": "separator", "name": "Separator", "nameZh": "分隔线", "note": "The rule between the two dates of a range." }
+    { "id": "separator", "name": "Separator", "nameZh": "分隔线", "note": "The rule between the two dates of a range." },
+    { "id": "clear", "name": "Clear", "nameZh": "清空按钮", "note": "The button that empties the field. It is a real button, and its mark is two bars crossed." }
   ],
   "props": [
     { "name": "value", "type": "string", "description": "The date in the field. It is the input's own value, in the browser's own format — a class cannot carry a date.", "descriptionZh": "字段里的日期。它是 input 自己的值,用浏览器自己的格式 —— 类带不了日期。" },
@@ -43,7 +45,8 @@
     { "name": "model-value", "type": "string", "description": "The date in the field, bound with v-model in Vue. Leave it out and the `value` prop is the date; bind it and the field answers to the binding.", "descriptionZh": "字段里的日期,在 Vue 里用 v-model 绑定。不传就以 value 属性为准;传了就以绑定为准。" },
     { "name": "readonly", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Keeps the date visible but stops it being edited. It is the native readonly attribute, so the browser refuses the edit. The library does not repaint a read-only field — it is not a state it measures.", "descriptionZh": "日期仍然可见,但不能编辑。它是原生 readonly 属性,浏览器会拒绝编辑。库不会给只读字段单独配色 —— 这不是它测量过的状态。" },
     { "name": "editable", "type": "boolean", "default": "true", "description": "Whether the date can be typed in. It is the input's own readonly attribute: an editable field carries none, and a field that is not editable carries the attribute and the browser refuses the edit. This is Element Plus's name for the same thing; either one of them says it.", "descriptionZh": "日期能不能直接敲进去。它是 input 自己的 readonly 属性:可以编辑的字段不带这个属性,不能编辑的字段带着它,浏览器就会拒绝编辑。这是 Element Plus 对同一件事的叫法,两个都能决定。" },
-    { "name": "placeholder", "type": "string", "description": "The text that stands in for the date. It is the input's own placeholder attribute — the browser decides whether the field shows it, and a date field usually shows its own segments instead.", "descriptionZh": "代替日期的那段字。它是 input 自己的 placeholder 属性 —— 显不显示由浏览器决定,日期字段通常显示的是它自己那几段。" }
+    { "name": "placeholder", "type": "string", "description": "The text that stands in for the date. It is the input's own placeholder attribute — the browser decides whether the field shows it, and a date field usually shows its own segments instead.", "descriptionZh": "代替日期的那段字。它是 input 自己的 placeholder 属性 —— 显不显示由浏览器决定,日期字段通常显示的是它自己那几段。" },
+    { "name": "clearable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard.", "descriptionZh": "在输入框末尾放一个把它清空的按钮。这个按钮是真的,所以它在 Tab 顺序里,也能用键盘按。" }
   ],
   "slots": [
     { "name": "icon", "description": "The calendar glyph. It is decorative and drawn by the library, so it takes no text of its own.", "descriptionZh": "日历图标。它是装饰性的,由库画出来,所以自己不带文字。" },
@@ -52,7 +55,8 @@
   "events": [
     { "name": "change", "description": "Fires when the date changes. It is the browser's own event on the input — the library installs no listener.", "descriptionZh": "日期变了的时候触发。这是 input 上的浏览器原生事件 —— 库没有安装任何监听器。" },
     { "name": "input", "description": "Fires on every keystroke in the field. It is the browser's own event on the input.", "descriptionZh": "在字段里每敲一个字就触发。这是 input 上的浏览器原生事件。" },
-    { "name": "update:modelValue", "description": "Fires when the value changes, carrying the new value. This is the event `v-model` listens to.", "descriptionZh": "值变化时触发,携带新的值。v-model 监听的就是这个事件。" }
+    { "name": "update:modelValue", "description": "Fires when the value changes, carrying the new value. This is the event `v-model` listens to.", "descriptionZh": "值变化时触发,携带新的值。v-model 监听的就是这个事件。" },
+    { "name": "clear", "description": "Fires when the reader presses the button that empties the field. The library installs no listener — the date is the host's, and so is what an empty field means.", "descriptionZh": "读者按下那个把输入框清空的按钮时触发。库没有安装任何监听器 —— 日期归宿主,清空意味着什么也归宿主。" }
   ],
   "a11y": {
     "role": "textbox",

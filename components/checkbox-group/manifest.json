@@ -47,7 +47,8 @@
   ],
   "slots": [
     { "name": "legend", "description": "The legend text, above the options.", "descriptionZh": "选项上方的标题文字。" },
-    { "name": "option", "description": "One option: the real input, the checkbox component's box and the text.", "descriptionZh": "一个选项:真正的 input、复选框组件的方框和文字。" }
+    { "name": "option", "description": "One option: the real input, the checkbox component's box and the text.", "descriptionZh": "一个选项:真正的 input、复选框组件的方框和文字。" },
+    { "name": "default", "description": "The options in the group. The group owns the fieldset, the legend and the panel; the options themselves are the caller's own markup, so a group may hold as many of them as the form needs.", "descriptionZh": "组里的选项。组拥有 fieldset、标题和选项区;选项本身是使用方自己的标记,所以一个组想放多少个就放多少个。" }
   ],
   "events": [
     { "name": "change", "description": "Fires when an option is ticked or unticked. It is the browser's own event on the input — the library installs no listener.", "descriptionZh": "某个选项被勾选或取消勾选时触发。这是 input 上的浏览器原生事件 —— 库没有安装任何监听器。" },
@@ -75,6 +76,14 @@
       "description": "The options run across the panel and wrap onto the next line. Only the modifier class changes; the markup is the same.",
       "descriptionZh": "选项横向排开,放不下就换行。变的只有那个修饰类,标记是同一份。",
       "markup": "<fieldset class=\"um-checkbox-group um-checkbox-group--inline\">\n  <legend class=\"um-checkbox-group__legend\">Channels</legend>\n  <div class=\"um-checkbox-group__options\">\n    <label class=\"um-checkbox-group__option\">\n      <input class=\"um-checkbox__input\" type=\"checkbox\" name=\"um-checkbox-group-channel\" value=\"email\" checked />\n      <span class=\"um-checkbox__box\"></span>\n      <span class=\"um-checkbox-group__label\">Email</span>\n    </label>\n    <label class=\"um-checkbox-group__option\">\n      <input class=\"um-checkbox__input\" type=\"checkbox\" name=\"um-checkbox-group-channel\" value=\"sms\" />\n      <span class=\"um-checkbox__box\"></span>\n      <span class=\"um-checkbox-group__label\">SMS</span>\n    </label>\n    <label class=\"um-checkbox-group__option\">\n      <input class=\"um-checkbox__input\" type=\"checkbox\" name=\"um-checkbox-group-channel\" value=\"push\" />\n      <span class=\"um-checkbox__box\"></span>\n      <span class=\"um-checkbox-group__label\">Push</span>\n    </label>\n  </div>\n</fieldset>"
+    },
+    {
+      "id": "own-options",
+      "title": "The caller's own options",
+      "titleZh": "使用方自己的选项",
+      "description": "The group owns the fieldset, the legend and the panel; the options inside them are the caller's own markup, written through the default slot, so the group may hold as many of them as the form needs. Here they are drawn as chips.",
+      "descriptionZh": "组拥有 fieldset、标题和选项区;里面的选项是使用方自己的标记,通过默认插槽写进来,所以组里想放多少个就放多少个。这里它们画成了小牌。",
+      "markup": "<fieldset class=\"um-checkbox-group um-checkbox-group--button\">\n  <legend class=\"um-checkbox-group__legend\">Channels</legend>\n  <div class=\"um-checkbox-group__options\">\n    <label class=\"um-checkbox-group__option\">\n      <input class=\"um-checkbox__input\" type=\"checkbox\" name=\"um-checkbox-group-own-channel\" value=\"email\" checked />\n      <span class=\"um-checkbox__box\"></span>\n      <span class=\"um-checkbox-group__label\">Email</span>\n    </label>\n    <label class=\"um-checkbox-group__option\">\n      <input class=\"um-checkbox__input\" type=\"checkbox\" name=\"um-checkbox-group-own-channel\" value=\"sms\" />\n      <span class=\"um-checkbox__box\"></span>\n      <span class=\"um-checkbox-group__label\">SMS</span>\n    </label>\n    <label class=\"um-checkbox-group__option\">\n      <input class=\"um-checkbox__input\" type=\"checkbox\" name=\"um-checkbox-group-own-channel\" value=\"push\" />\n      <span class=\"um-checkbox__box\"></span>\n      <span class=\"um-checkbox-group__label\">Push</span>\n    </label>\n  </div>\n</fieldset>"
     }
   ],
   "notes": "The group owns the row and the text of an option, but not the box: the box and the real input are the checkbox component's own classes, so a tick inside a group is drawn exactly like a tick outside one. The group's size reaches the boxes through one inherited number rather than by redrawing them, and a box with a size of its own keeps it. The selected row is found with :has(), which is the only way CSS can ask an element what its child is doing.",

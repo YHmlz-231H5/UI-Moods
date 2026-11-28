@@ -34,9 +34,13 @@
     { "id": "circle", "name": "Circle", "nameZh": "圆形", "selector": ".um-button--circle", "note": "The disc: the button is as wide as it is tall, so the label sits in the middle of a circle." },
     { "id": "dashed", "name": "Dashed", "nameZh": "虚线", "selector": ".um-button--dashed", "note": "The outline is drawn as a dashed line rather than a solid one." },
     { "id": "link", "name": "Link", "nameZh": "链接", "selector": ".um-button--link", "note": "The button reads as a link: the fill and the border are gone and the label is underlined." },
-    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true }
+    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true },
+    { "id": "bg", "name": "Background on", "nameZh": "常驻底色", "selector": ".um-button--bg", "note": "The text button keeps its fill all the time instead of only while the reader is on it, so it reads as a button rather than as a piece of text." },
+    { "id": "dark", "name": "Dark effect", "nameZh": "深色效果", "selector": ".um-button--dark", "note": "The button is painted as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill." }
   ],
-  "parts": [],
+  "parts": [
+    { "id": "loading", "name": "Loading", "nameZh": "载入中", "note": "The ring that says the button is busy. It is an element of its own, so the host may put its own mark there instead of the library's." }
+  ],
   "props": [
     { "name": "variant", "type": "enum", "values": ["primary", "default", "text", "success", "warning", "danger"], "default": "default", "description": "Which action this is.", "descriptionZh": "这个按钮代表哪一类动作。" },
     { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "The control height.", "descriptionZh": "控件高度。" },
@@ -46,10 +50,13 @@
     { "name": "round", "type": "boolean", "default": "false", "description": "Gives the button the pill shape, whatever height it is.", "descriptionZh": "按钮变成胶囊形,不论高度多少。" },
     { "name": "circle", "type": "boolean", "default": "false", "description": "Makes the button a disc: as wide as it is tall.", "descriptionZh": "按钮变成圆形:宽和高一样大。" },
     { "name": "dashed", "type": "boolean", "default": "false", "description": "Draws the outline as a dashed line.", "descriptionZh": "边框用虚线绘制。" },
-    { "name": "link", "type": "boolean", "default": "false", "description": "Makes the button read as a link: no fill, no border, and an underlined label.", "descriptionZh": "按钮看起来像链接:没有底色、没有边框,文字带下划线。" }
+    { "name": "link", "type": "boolean", "default": "false", "description": "Makes the button read as a link: no fill, no border, and an underlined label.", "descriptionZh": "按钮看起来像链接:没有底色、没有边框,文字带下划线。" },
+    { "name": "bg", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Keeps the text button's fill on all the time instead of only while the reader is on it. The fill is the one the hover uses, so the button reads as a button rather than as a piece of text.", "descriptionZh": "让文字按钮的底色一直留着,而不是只在读者指上去的时候才有。那个底色就是悬停时用的那个,所以它读起来是个按钮,而不是一段文字。" },
+    { "name": "dark", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Paints the button as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill. A component cannot own a second palette, so this is the one surface the library can offer that reads on a dark page.", "descriptionZh": "把按钮画成像它待在深色表面上那样:品牌色实心填充,标签用为那个填充色配出来的前景色。一个组件不能自己拥有第二套调色板,所以这是库里唯一能给得出、在深色页面上也读得清的表面。" }
   ],
   "slots": [
-    { "name": "default", "description": "The label of the button.", "descriptionZh": "按钮的文字。" }
+    { "name": "default", "description": "The label of the button.", "descriptionZh": "按钮的文字。" },
+    { "name": "loading", "description": "The mark that replaces the label while the button is busy. The library's own ring is drawn when the slot is empty.", "descriptionZh": "按钮忙着的时候替掉标签的那个记号。插槽是空的时候,库里自己画的那个圈就在那里。" }
   ],
   "events": [],
   "a11y": {
@@ -82,6 +89,22 @@
       "description": "A disabled button paints a flat surface and takes the derived disabled colour, so its label is still measurable. It is not dimmed with opacity, because opacity is not a colour and nothing about it can be checked.",
       "descriptionZh": "禁用按钮使用扁平底色和派生的禁用色,文字依然可测量。它不用 opacity 变淡 —— opacity 不是颜色,无法被校验。",
       "markup": "<button class=\"um-button um-button--primary\" disabled>Disabled</button>\n<button class=\"um-button um-button--default\" disabled>Disabled</button>\n<button class=\"um-button um-button--primary um-button--loading\">Loading</button>"
+    },
+    {
+      "id": "effects",
+      "title": "Effects",
+      "titleZh": "效果",
+      "description": "The text button keeps its fill all the time instead of only while the reader is on it, so it reads as a button rather than as a piece of text. The dark run paints the button as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill.",
+      "descriptionZh": "文字按钮的底色一直留着,而不是只在读者指上去的时候才有,所以它读起来是个按钮,而不是一段文字。dark 把按钮画成像它待在深色表面上那样:品牌色实心填充,标签用为那个填充色配出来的前景色。",
+      "markup": "<button class=\"um-button um-button--text um-button--bg\">Share</button>\n<button class=\"um-button um-button--default um-button--dark\">Save</button>"
+    },
+    {
+      "id": "loading",
+      "title": "Loading",
+      "titleZh": "载入中",
+      "description": "The ring is an element of its own, so the host may put its own mark there instead of the library's. The label stays where it was, so the button does not change its width while it is busy.",
+      "descriptionZh": "那个圈是一个独立的元素,所以使用方可以放自己的记号进去,不用库里那个。标签留在原处,所以按钮忙着的时候宽度不会变。",
+      "markup": "<button class=\"um-button um-button--primary um-button--loading\">\n  <span class=\"um-button__loading\"></span>\n  <span>Saving</span>\n</button>"
     }
   ],
   "notes": "The quality hook `.um-button--glow` lives in the shared hooks layer rather than in this component, because it is a mood capability and not a button variant. The loading spinner is painted in the label's own colour — the label colour lives in one variable that both read — so the spinner is always as legible as the label it replaced, on every variant and in every mood.",

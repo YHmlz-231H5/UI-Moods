@@ -9,7 +9,7 @@
 // panel back when the close button is pressed, and a host that writes
 // `:model-value` gets exactly what it got before.
 
-import { defineComponent, h, useId } from "vue";
+import { defineComponent, h, useId, computed, watch } from "vue";
 import { modelValue } from "../lib/model.mjs";
 
 export const UMDrawer = defineComponent({
@@ -24,12 +24,22 @@ export const UMDrawer = defineComponent({
     showClose: { type: Boolean, default: true },
     withHeader: { type: Boolean, default: true },
   },
-  emits: ["close", "update:modelValue"],
+  emits: ["close", "open", "update:modelValue"],
   setup(props, { slots, emit }) {
     const titleId = `um-drawer-title-${useId()}`;
 
+    // Whether the panel is showing. It is open unless the host says otherwise,
+    // so a drawer that is not bound is a drawer that is there.
+    const open = computed(() => modelValue(props, true));
+
+    // The panel says when it opens, so a host can hang something off the
+    // moment it appears — the library has no script of its own to do it with.
+    watch(open, (now, before) => {
+      if (now && !before) emit("open");
+    });
+
     return () => {
-      const open = modelValue(props, true);
+      const shown = open.value;
 
       return h(
         "aside",
@@ -40,7 +50,7 @@ export const UMDrawer = defineComponent({
             props.size !== "md" ? `um-drawer--${props.size}` : null,
             props.inline ? "um-drawer--inline" : null,
           ],
-          hidden: !open,
+          hidden: !shown,
           "aria-labelledby": titleId,
         },
         [

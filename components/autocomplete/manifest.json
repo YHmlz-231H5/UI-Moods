@@ -29,7 +29,10 @@
     { "id": "clearable", "name": "Clearable", "nameZh": "可清空", "selector": ".um-autocomplete--clearable", "note": "The field carries a button that empties it." },
     { "id": "loading", "name": "Loading", "nameZh": "加载中", "selector": ".um-autocomplete--loading", "note": "The field says the suggestions are on their way." },
     { "id": "hide-loading", "name": "Hide loading", "nameZh": "隐藏加载中", "selector": ".um-autocomplete--hide-loading", "note": "The loading mark is taken away even when the caller has written one." },
-    { "id": "show-arrow", "name": "Show arrow", "nameZh": "显示箭头", "selector": ".um-autocomplete--show-arrow", "note": "The field carries the arrow that says a list is behind it." }
+    { "id": "show-arrow", "name": "Show arrow", "nameZh": "显示箭头", "selector": ".um-autocomplete--show-arrow", "note": "The field carries the arrow that says a list is behind it." },
+    { "id": "autosize", "name": "Autosize", "nameZh": "自适应高度", "selector": ".um-autocomplete--autosize", "note": "The field is a multi-line one that grows with the text in it. It is the browser's own field-sizing, so the browser measures the text and the field follows." },
+    { "id": "show-password", "name": "Show password", "nameZh": "显示密码", "selector": ".um-autocomplete--show-password", "note": "The field carries the button that shows or hides what was typed. Whether the text is hidden or shown is the host's to switch; the class is the button's." },
+    { "id": "show-word-limit", "name": "Show word limit", "nameZh": "显示字数", "selector": ".um-autocomplete--show-word-limit", "note": "The field counts the characters written in it. The number is the host's own text, so the count stays empty until the host writes it." }
   ],
   "parts": [
     { "id": "input", "name": "Input", "nameZh": "输入框", "note": "The real <input type=\"text\">. It is borderless inside the field, so the field and the suggestions read as one control." },
@@ -41,7 +44,9 @@
     { "id": "append", "name": "Append", "nameZh": "后挂", "note": "The content at the far edge of the field, away from the text — the box Element Plus puts outside the input." },
     { "id": "clear", "name": "Clear", "nameZh": "清空按钮", "note": "The button that empties the field. It is a real button, and its mark is drawn from two bars." },
     { "id": "loading", "name": "Loading", "nameZh": "加载中", "note": "The mark that says the suggestions are on their way. It is drawn, and the caller may write its own instead." },
-    { "id": "arrow", "name": "Arrow", "nameZh": "箭头", "note": "The chevron that says a list is behind the field. It is drawn from two borders." }
+    { "id": "arrow", "name": "Arrow", "nameZh": "箭头", "note": "The chevron that says a list is behind the field. It is drawn from two borders." },
+    { "id": "password", "name": "Password", "nameZh": "密码按钮", "note": "The button that shows or hides what was typed. The mark is an eye drawn from a border with a pupil in it." },
+    { "id": "count", "name": "Count", "nameZh": "字数", "note": "The number of characters written in the field. The number is the host's own text — a class cannot count characters." }
   ],
   "props": [
     { "name": "value", "type": "string", "description": "The text in the field. It is the input's own value — a class cannot carry a word.", "descriptionZh": "字段里的文字。它是 input 自己的值 —— 类带不了词。" },
@@ -59,7 +64,10 @@
     { "name": "hide-loading", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Takes the loading mark away, even when the caller has written one. The mark is the caller's to put there: the library has no fetching of its own.", "descriptionZh": "把加载标记藏起来,哪怕调用方自己写了一个。这个标记是调用方放的:库里没有自己的取数。" },
     { "name": "show-arrow", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the chevron at the end of the field, so the field says a list is behind it. The suggestion list here is the browser's own, so the arrow says what the reader cannot see.", "descriptionZh": "在字段末尾放上那个小箭头,让字段表明背后有一份名单。这里的建议列表是浏览器自己的,所以这个箭头说的正是读者看不见的那件事。" },
     { "name": "type", "type": "string", "default": "text", "since": "1.1.0", "description": "The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it.", "descriptionZh": "输入框是哪一种字段。它是 input 自己的 type 属性,所以浏览器会带上它自己的键盘和校验。" },
-    { "name": "form", "type": "string", "since": "1.1.0", "description": "The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it.", "descriptionZh": "这个字段属于哪个表单。它是 input 自己的 form 属性,所以字段可以放在表单外面,仍然跟着那个表单一起提交。" }
+    { "name": "form", "type": "string", "since": "1.1.0", "description": "The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it.", "descriptionZh": "这个字段属于哪个表单。它是 input 自己的 form 属性,所以字段可以放在表单外面,仍然跟着那个表单一起提交。" },
+    { "name": "autosize", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Turns the field into a multi-line one that grows with the text in it. It is the browser's own field-sizing: the browser measures the text and the field follows, so nothing in the library has to.", "descriptionZh": "把输入框变成会随文字长高的多行框。它是浏览器自己的 field-sizing:浏览器量了文字,框跟着长,库里什么都不用做。" },
+    { "name": "show-password", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the button that shows or hides what was typed at the end of the field. Whether the text is hidden or shown is the host's to switch — the library paints the button and leaves the switching to the host.", "descriptionZh": "在输入框末尾放上那个「显示/隐藏」的按钮。字是藏起来还是露出来由使用方决定 —— 库负责画这个按钮,切换交给使用方。" },
+    { "name": "show-word-limit", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.", "descriptionZh": "数着输入框里写了多少字。数字是使用方自己的文字 —— 类不会数字符 —— 所以在使用方写进去之前,字数一直是空的。" }
   ],
   "slots": [
     { "name": "prefix", "description": "The mark in front of the text.", "descriptionZh": "文字前面的标记。" },

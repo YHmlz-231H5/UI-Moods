@@ -236,6 +236,48 @@
   &lt;/div&gt;
 &lt;/details&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Accordion · 手风琴</div>
+        <div class="example__desc">Two panels in a row, both marked as belonging to the same accordion. The second one is open in the markup, but only the first open panel of the row shows what it holds, so the reader sees one panel at a time.</div>
+        <div class="example__demo">
+<details class="um-collapse um-collapse--plain um-collapse--accordion" open>
+  <summary class="um-collapse__header">
+    <span class="um-collapse__title">Shipping</span>
+    <span class="um-collapse__arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="um-collapse__content">
+    <p>Orders leave the warehouse on the next working day.</p>
+  </div>
+</details>
+<details class="um-collapse um-collapse--plain um-collapse--accordion" open>
+  <summary class="um-collapse__header">
+    <span class="um-collapse__title">Returns</span>
+    <span class="um-collapse__arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="um-collapse__content">
+    <p>Anything unused can go back within thirty days.</p>
+  </div>
+</details>
+        </div>
+        <pre class="example__code">&lt;details class=&quot;um-collapse um-collapse--plain um-collapse--accordion&quot; open&gt;
+  &lt;summary class=&quot;um-collapse__header&quot;&gt;
+    &lt;span class=&quot;um-collapse__title&quot;&gt;Shipping&lt;/span&gt;
+    &lt;span class=&quot;um-collapse__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+  &lt;div class=&quot;um-collapse__content&quot;&gt;
+    &lt;p&gt;Orders leave the warehouse on the next working day.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/details&gt;
+&lt;details class=&quot;um-collapse um-collapse--plain um-collapse--accordion&quot; open&gt;
+  &lt;summary class=&quot;um-collapse__header&quot;&gt;
+    &lt;span class=&quot;um-collapse__title&quot;&gt;Returns&lt;/span&gt;
+    &lt;span class=&quot;um-collapse__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+  &lt;div class=&quot;um-collapse__content&quot;&gt;
+    &lt;p&gt;Anything unused can go back within thirty days.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -254,6 +296,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       <tr><td><code>.um-collapse--disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-collapse--icon-start</code></td><td>Arrow at the start</td></tr>
+      <tr><td><code>.um-collapse--accordion</code></td><td>Accordion</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -267,6 +310,7 @@
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>boolean</code></td><td>—</td><td>Whether the panel is open, bound with v-model in Vue. Leave it out and the `open` prop is the state; bind it and the panel answers to the binding.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the panel inert: it cannot be opened, and it takes the derived disabled colour.</td></tr>
       <tr><td><span class="api__name"><code>expand-icon-position</code></span></td><td><code>enum = start | end</code></td><td><code>end</code></td><td>Which end of the header the arrow sits on. The ends are written logically, so a right-to-left reader gets the other side; the end run is the base class on its own.</td></tr>
+      <tr><td><span class="api__name"><code>accordion</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the panel in a row that opens one panel at a time: only the first open panel of the row shows what it holds, so the reader sees one panel at a time. Which panels belong to that row is the host's to say — the class is what marks one as belonging to it.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

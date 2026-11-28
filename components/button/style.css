@@ -57,8 +57,25 @@
 .um-button--text {
   --um-button-label: var(--um-color-primary-text);
 }
-.um-button--text:hover:not(:disabled) { background: var(--um-color-primary-soft-2); }
-.um-button--text:active:not(:disabled) { background: var(--um-color-primary-soft-4); }
+
+/* The fill the text button takes while the reader is on it.
+
+   The fill is the brand's barely-there tint, and the word on it takes the
+   foreground the contract writes for that tint. The brand colour as a word
+   reads on the page and on a plain surface; it does not read on the brand's
+   strong tints — in every mood the strong tint is a step away from the brand
+   colour itself, and the word on it falls to about 2:1. The pale tint is the
+   only one of the four that carries a word, and it carries it at 4.5:1 in
+   every mood. */
+.um-button--text:hover:not(:disabled) {
+  --um-button-label: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+}
+.um-button--text:active:not(:disabled) {
+  --um-button-label: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+  border-color: var(--um-color-primary-soft-6);
+}
 
 .um-button--success {
   --um-button-label: var(--um-color-success-on);
@@ -82,14 +99,15 @@
 .um-button--danger:hover:not(:disabled) { background: var(--um-color-danger-strong); border-color: var(--um-color-danger-strong); }
 
 /* A loading button keeps its label so the width does not jump. The label is
-   hidden with a transparent colour, which is why the spinner cannot simply
+   hidden with a transparent colour, which is why the ring cannot simply
    inherit `currentColor` — it takes the label's own colour from the variable
-   instead, and is therefore as legible as the label it replaced.
-   The selector carries both classes so it still wins against the disabled
-   rule, which paints the label of an inert control. */
+   instead, and is therefore as legible as the label it replaced. */
 .um-button.um-button--loading { position: relative; color: transparent; pointer-events: none; }
-.um-button.um-button--loading::before {
-  content: "";
+
+/* The ring is an element of its own rather than a mark drawn on the button,
+   so the host may put its own there instead of the library's. */
+.um-button__loading {
+  display: none;
   position: absolute;
   width: var(--um-space-sm);
   height: var(--um-space-sm);
@@ -98,6 +116,31 @@
   border-radius: var(--um-radius-circle);
   color: var(--um-button-label);
   animation: um-spin 0.7s linear infinite;
+}
+.um-button.um-button--loading .um-button__loading { display: block; }
+
+/* The text button keeps its fill all the time instead of only while the
+   reader is on it. The fill is the one the hover uses, so the button reads as
+   a button rather than as a piece of text. The rule carries the base class
+   beside it, because the fill variants are painted earlier in this file and
+   would otherwise win. */
+.um-button.um-button--bg {
+  --um-button-label: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+}
+
+/* The dark effect: the button is painted as if it sat on a dark surface — a
+   solid fill in the brand colour, with the label in the foreground that was
+   derived for that fill. A component cannot own a second palette, so this is
+   the one surface the library can offer that reads on a dark page. */
+.um-button.um-button--dark {
+  --um-button-label: var(--um-color-primary-on);
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+}
+.um-button.um-button--dark:hover:not(:disabled) {
+  background: var(--um-color-primary-strong);
+  border-color: var(--um-color-primary-strong);
 }
 
 /* A round button keeps the pill shape whatever height it is: the ends are as

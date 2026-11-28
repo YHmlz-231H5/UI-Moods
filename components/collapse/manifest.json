@@ -26,7 +26,8 @@
     { "id": "open", "name": "Open", "nameZh": "展开", "selector": "[open]", "native": true, "note": "The panel is open. The browser announces it, and the arrow turns over." },
     { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true, "note": "The ring goes on the header, because the header is what the reader is on." },
     { "id": "disabled", "name": "Disabled", "nameZh": "禁用", "selector": ".um-collapse--disabled", "note": "The panel cannot be opened. A disclosure is not a form control, so it cannot carry the disabled attribute itself — the wrapper writes aria-disabled instead." },
-    { "id": "icon-start", "name": "Arrow at the start", "nameZh": "箭头在开头", "selector": ".um-collapse--icon-start", "note": "The arrow sits at the start of the header rather than at its end." }
+    { "id": "icon-start", "name": "Arrow at the start", "nameZh": "箭头在开头", "selector": ".um-collapse--icon-start", "note": "The arrow sits at the start of the header rather than at its end." },
+    { "id": "accordion", "name": "Accordion", "nameZh": "手风琴", "selector": ".um-collapse--accordion", "note": "The panel belongs to a row that opens one panel at a time: only the first open panel of the row shows what it holds." }
   ],
   "parts": [
     { "id": "header", "name": "Header", "nameZh": "标题栏", "note": "The summary. It is the element the browser turns into a disclosure button, so it carries the focus and the keyboard." },
@@ -41,7 +42,8 @@
     { "name": "title", "type": "string", "description": "The text of the header. A panel with no text needs an accessible name of its own.", "descriptionZh": "标题栏上的文字。没有文字的面板也得有自己的可访问名称。" },
     { "name": "model-value", "type": "boolean", "description": "Whether the panel is open, bound with v-model in Vue. Leave it out and the `open` prop is the state; bind it and the panel answers to the binding.", "descriptionZh": "面板是否展开,在 Vue 里用 v-model 绑定。不传就以 open 属性为准;传了就以绑定为准。" },
     { "name": "disabled", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Makes the panel inert: it cannot be opened, and it takes the derived disabled colour.", "descriptionZh": "让面板不可用:打不开,并且用派生的禁用色。" },
-    { "name": "expand-icon-position", "type": "enum", "values": ["start", "end"], "default": "end", "since": "1.1.0", "description": "Which end of the header the arrow sits on. The ends are written logically, so a right-to-left reader gets the other side; the end run is the base class on its own.", "descriptionZh": "箭头放在标题栏的哪一头。两头是按阅读方向写的,所以从右往左读的读者拿到的是另一头;放在末尾就是只写基类。" }
+    { "name": "expand-icon-position", "type": "enum", "values": ["start", "end"], "default": "end", "since": "1.1.0", "description": "Which end of the header the arrow sits on. The ends are written logically, so a right-to-left reader gets the other side; the end run is the base class on its own.", "descriptionZh": "箭头放在标题栏的哪一头。两头是按阅读方向写的,所以从右往左读的读者拿到的是另一头;放在末尾就是只写基类。" },
+    { "name": "accordion", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the panel in a row that opens one panel at a time: only the first open panel of the row shows what it holds, so the reader sees one panel at a time. Which panels belong to that row is the host's to say — the class is what marks one as belonging to it.", "descriptionZh": "把面板放进一个一次只开一块的队列:队列里只有第一个展开的面板会露出内容,所以读者一次只看一块。哪些面板属于这一队由使用方决定 —— 那个类就是「这一块属于这一队」的意思。" }
   ],
   "slots": [
     { "name": "default", "description": "The body of the panel: what the panel hides and shows.", "descriptionZh": "面板的内容:面板收起和展开时露出来的那部分。" }
@@ -72,6 +74,14 @@
       "description": "Each panel is a card of its own, with a frame and a fill. Only the modifier class changes; the markup is the same.",
       "descriptionZh": "每块面板都是自己的一张卡片,带外框和底色。变的只有那个修饰类,标记是同一份。",
       "markup": "<details class=\"um-collapse um-collapse--card\" open>\n  <summary class=\"um-collapse__header\">\n    <span class=\"um-collapse__title\">Shipping</span>\n    <span class=\"um-collapse__arrow\" aria-hidden=\"true\"></span>\n  </summary>\n  <div class=\"um-collapse__content\">\n    <p>Orders leave the warehouse on the next working day.</p>\n  </div>\n</details>\n<details class=\"um-collapse um-collapse--card\">\n  <summary class=\"um-collapse__header\">\n    <span class=\"um-collapse__title\">Returns</span>\n    <span class=\"um-collapse__arrow\" aria-hidden=\"true\"></span>\n  </summary>\n  <div class=\"um-collapse__content\">\n    <p>Anything unused can go back within thirty days.</p>\n  </div>\n</details>"
+    },
+    {
+      "id": "accordion",
+      "title": "Accordion",
+      "titleZh": "手风琴",
+      "description": "Two panels in a row, both marked as belonging to the same accordion. The second one is open in the markup, but only the first open panel of the row shows what it holds, so the reader sees one panel at a time.",
+      "descriptionZh": "一排两块面板,都标成属于同一个手风琴。第二块在标记里是展开的,但队列里只有第一个展开的面板会露出内容,所以读者一次只看一块。",
+      "markup": "<details class=\"um-collapse um-collapse--plain um-collapse--accordion\" open>\n  <summary class=\"um-collapse__header\">\n    <span class=\"um-collapse__title\">Shipping</span>\n    <span class=\"um-collapse__arrow\" aria-hidden=\"true\"></span>\n  </summary>\n  <div class=\"um-collapse__content\">\n    <p>Orders leave the warehouse on the next working day.</p>\n  </div>\n</details>\n<details class=\"um-collapse um-collapse--plain um-collapse--accordion\" open>\n  <summary class=\"um-collapse__header\">\n    <span class=\"um-collapse__title\">Returns</span>\n    <span class=\"um-collapse__arrow\" aria-hidden=\"true\"></span>\n  </summary>\n  <div class=\"um-collapse__content\">\n    <p>Anything unused can go back within thirty days.</p>\n  </div>\n</details>"
     }
   ],
   "notes": "A panel is a disclosure and not a menu: the browser owns the open state, so it stays open across a reload and the reader gets the collapsed and expanded announcement for free. The rule between two plain panels is drawn by the panel below as a top border, so a group of panels needs no wrapper and a group of one has no stray line above it. The arrow is drawn from two borders, so it takes the header's own colour and a disabled panel dims with it.",

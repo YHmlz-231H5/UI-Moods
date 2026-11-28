@@ -244,6 +244,52 @@
   &lt;/div&gt;
 &lt;/fieldset&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">The caller's own options · 使用方自己的选项</div>
+        <div class="example__desc">The group owns the fieldset, the legend and the panel; the options inside them are the caller's own markup, written through the default slot, so the group may hold as many of them as the form needs. Here they are drawn as chips.</div>
+        <div class="example__demo">
+<fieldset class="um-radio-group um-radio-group--button">
+  <legend class="um-radio-group__legend">Plan</legend>
+  <div class="um-radio-group__options">
+    <label class="um-radio-group__option">
+      <input class="um-radio__input" type="radio" name="um-radio-group-own-plan" value="monthly" checked />
+      <span class="um-radio__dot"></span>
+      <span class="um-radio-group__label">Monthly</span>
+    </label>
+    <label class="um-radio-group__option">
+      <input class="um-radio__input" type="radio" name="um-radio-group-own-plan" value="yearly" />
+      <span class="um-radio__dot"></span>
+      <span class="um-radio-group__label">Yearly</span>
+    </label>
+    <label class="um-radio-group__option">
+      <input class="um-radio__input" type="radio" name="um-radio-group-own-plan" value="lifetime" />
+      <span class="um-radio__dot"></span>
+      <span class="um-radio-group__label">Lifetime</span>
+    </label>
+  </div>
+</fieldset>
+        </div>
+        <pre class="example__code">&lt;fieldset class=&quot;um-radio-group um-radio-group--button&quot;&gt;
+  &lt;legend class=&quot;um-radio-group__legend&quot;&gt;Plan&lt;/legend&gt;
+  &lt;div class=&quot;um-radio-group__options&quot;&gt;
+    &lt;label class=&quot;um-radio-group__option&quot;&gt;
+      &lt;input class=&quot;um-radio__input&quot; type=&quot;radio&quot; name=&quot;um-radio-group-own-plan&quot; value=&quot;monthly&quot; checked /&gt;
+      &lt;span class=&quot;um-radio__dot&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-radio-group__label&quot;&gt;Monthly&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;um-radio-group__option&quot;&gt;
+      &lt;input class=&quot;um-radio__input&quot; type=&quot;radio&quot; name=&quot;um-radio-group-own-plan&quot; value=&quot;yearly&quot; /&gt;
+      &lt;span class=&quot;um-radio__dot&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-radio-group__label&quot;&gt;Yearly&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;um-radio-group__option&quot;&gt;
+      &lt;input class=&quot;um-radio__input&quot; type=&quot;radio&quot; name=&quot;um-radio-group-own-plan&quot; value=&quot;lifetime&quot; /&gt;
+      &lt;span class=&quot;um-radio__dot&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-radio-group__label&quot;&gt;Lifetime&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -285,6 +331,7 @@
       <tbody>
       <tr><td><span class="api__name"><code>legend</code></span></td><td>The legend text, above the options.</td></tr>
       <tr><td><span class="api__name"><code>option</code></span></td><td>One option: the real input, the radio component's circle and the text.</td></tr>
+      <tr><td><span class="api__name"><code>default</code></span></td><td>The options in the group. The group owns the fieldset, the legend and the panel; the options themselves are the caller's own markup, so a group may hold as many of them as the form needs.</td></tr>
       </tbody>
     </table>
       <h2>Events</h2>

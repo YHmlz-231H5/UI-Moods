@@ -369,6 +369,34 @@
   outline-offset: var(--um-focus-ring-offset);
 }
 
+/* The arrow is a shape drawn from two borders, so it carries no text of its
+   own. It stands at the end of the field and points down, the way the
+   time-select's chevron points. The field asks for it by name: without the
+   show-arrow class it is not drawn at all, so the field takes no room for it
+   in the run that does not want one. */
+.um-virtual-select__arrow {
+  display: none;
+  flex: none;
+  margin-inline-start: auto;
+  width: var(--um-space-xs);
+  height: var(--um-space-xs);
+  border-inline-end: var(--um-border-width) var(--um-border-style) currentColor;
+  border-bottom: var(--um-border-width) var(--um-border-style) currentColor;
+  color: var(--um-text-secondary);
+  transform: rotate(calc(45deg * var(--um-mirror)));
+  pointer-events: none;
+}
+
+.um-virtual-select--show-arrow .um-virtual-select__arrow {
+  display: block;
+}
+
+/* The dark effect fills the component's own surface with the brand colour, so
+   the arrow on it takes the foreground that is derived for that fill. */
+.um-virtual-select--effect-dark .um-virtual-select__arrow {
+  color: var(--um-color-primary-on);
+}
+
 /* The loading message takes the place of the list while the data is on its
    way. It is not drawn at all when nothing is loading, so it is never a
    strip of nothing under the list. */

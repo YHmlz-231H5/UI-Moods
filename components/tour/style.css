@@ -124,9 +124,49 @@
 
 .um-tour__title {
   margin: 0;
+  /* The room for the close button at the end of the top edge, so the title
+     cannot run under it. */
+  padding-inline-end: var(--um-space-md);
   color: var(--um-text-primary);
   font-size: var(--um-font-size-title);
   font-weight: var(--um-font-weight-medium);
+}
+
+/* The close button is a real button, so the keyboard can reach it. Its mark is
+   two bars crossed: the library ships no glyph for it to use. It sits at the
+   end of the card's top edge, which is where a reader looks for it. */
+.um-tour__close {
+  position: absolute;
+  inset-block-start: var(--um-space-xs);
+  inset-inline-end: var(--um-space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-tour__close::before,
+.um-tour__close::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-tour__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-tour__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-tour__close:hover { color: var(--um-text-primary); }
+.um-tour__close:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
 }
 
 .um-tour__content {

@@ -199,6 +199,10 @@ export interface ScrollbarProps {
   size?: ScrollbarSize;
   /** How tall the scrolling box is. The library cannot guess it: a box that is not given a height never scrolls, because its content is what gives it one. */
   height?: string;
+  /** Whether the edges of the scrolling box fade out, so the reader sees that there is more of the content above and below than is shown. It adds um-scrollbar--mask. */
+  mask?: boolean;
+  /** Whether the bar is the platform's own rather than the library's. It adds um-scrollbar--native: the rules that draw the library's bar do not reach the element, so the browser draws its own. */
+  native?: boolean;
 }
 
 /** Space · 间距 — A run of things with the same space between them. The space is one gap on the container, not a margin on each child, so the last child carries no trailing space and the run wraps without a gap of its own. */
@@ -304,6 +308,12 @@ export interface AutocompleteProps {
   type?: string;
   /** The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it. */
   form?: string;
+  /** Turns the field into a multi-line one that grows with the text in it. It is the browser's own field-sizing: the browser measures the text and the field follows, so nothing in the library has to. */
+  autosize?: boolean;
+  /** Puts the button that shows or hides what was typed at the end of the field. Whether the text is hidden or shown is the host's to switch — the library paints the button and leaves the switching to the host. */
+  showPassword?: boolean;
+  /** Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it. */
+  showWordLimit?: boolean;
 }
 
 /** Button · 按钮 — An action the user takes. The one component every interface needs, and the one that has to look right in thirty-two different moods. */
@@ -329,6 +339,10 @@ export interface ButtonProps {
   dashed?: boolean;
   /** Makes the button read as a link: no fill, no border, and an underlined label. */
   link?: boolean;
+  /** Keeps the text button's fill on all the time instead of only while the reader is on it. The fill is the one the hover uses, so the button reads as a button rather than as a piece of text. */
+  bg?: boolean;
+  /** Paints the button as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill. A component cannot own a second palette, so this is the one surface the library can offer that reads on a dark page. */
+  dark?: boolean;
 }
 
 /** Checkbox — the sizes it can be rendered at. */
@@ -403,6 +417,12 @@ export interface ColorPickerProps {
   disabled?: boolean;
   /** The colour in the control, bound with v-model in Vue. Leave it out and the `value` prop is the colour; bind it and the control answers to the binding. */
   modelValue?: string;
+  /** Puts a button at the end of the control that empties it. The button is a real one, so it is in the tab order. */
+  clearable?: boolean;
+  /** Puts the opacity slider in the control. The library carries no colour maths, so the slider holds the opacity on its own and the host writes the colour it wants into the value. */
+  showAlpha?: boolean;
+  /** The opacity the slider shows, from 0 to 100. It is the slider's own value: the library has no colour maths, so the host composes the colour it wants from this and the value. */
+  alpha?: number;
 }
 
 /** Color Picker Panel · 颜色选择面板 — The panel a colour picker drops: the colours the host has predefined, a choice among the theme's own named colours, and the hexadecimal value written out. Every swatch is a real radio, so the choice is in the tab order and the browser announces it. */
@@ -426,6 +446,12 @@ export interface ColorPickerPanelProps {
   showPreview?: boolean;
   /** Makes the panel inert. It uses the real disabled attribute on the radios and on the field, so they leave the tab order and the swatches dim, the way every other disabled control in the library dims. */
   disabled?: boolean;
+  /** Whether the panel carries a frame. Without one the panel reads as a group of controls on the surface rather than as a card. */
+  border?: boolean;
+  /** Puts the opacity slider in the panel. The library carries no colour maths, so the slider holds the opacity on its own and the host writes the colour it wants into the value. */
+  showAlpha?: boolean;
+  /** The opacity the slider shows, from 0 to 100. It is the slider's own value: the library has no colour maths, so the host composes the colour it wants from this and the value. */
+  alpha?: number;
 }
 
 /** Date Picker · 日期选择器 — A field for a date. It is a real <input type="date"> inside a box the library draws, so the browser validates the date, the arrow keys walk through it and the reader's own calendar opens it. */
@@ -457,6 +483,8 @@ export interface DatePickerProps {
   editable?: boolean;
   /** The text that stands in for the date. It is the input's own placeholder attribute — the browser decides whether the field shows it, and a date field usually shows its own segments instead. */
   placeholder?: string;
+  /** Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard. */
+  clearable?: boolean;
 }
 
 /** Date Picker Panel · 日期选择面板 — The month panel a date picker drops: the month and its navigation, the week grid, and the two actions in the footer. The panel does not keep a month, so the host owns the month and the buttons that change it. */
@@ -494,6 +522,8 @@ export interface DatePickerPanelProps {
   singlePanel?: boolean;
   /** Whether the footer carries a clear action. It adds um-date-picker-panel--clearable. The panel keeps no value, so what a press on it means is the host's business, the way it is for the other two actions. */
   clearable?: boolean;
+  /** Whether the two months of a range have a frame each instead of sharing one. The frame that held them goes with them, and the actions under the pair keep the surface the panel's own frame gave them. It adds um-date-picker-panel--unlink-panels. */
+  unlinkPanels?: boolean;
   /** Whether each week says which week of the year it is. It adds um-date-picker-panel--week-number, and the numbers are a column of their own on the start side of the grid. */
   showWeekNumber?: boolean;
 }
@@ -529,6 +559,8 @@ export interface DateTimePickerProps {
   editable?: boolean;
   /** The text that stands in for the value. It is the input's own placeholder attribute — the browser decides whether the field shows it, and a date-time field usually shows its own segments instead. */
   placeholder?: string;
+  /** Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard. */
+  clearable?: boolean;
 }
 
 /** Field — the sizes it can be rendered at. */
@@ -575,6 +607,12 @@ export interface InputProps {
   form?: string;
   /** Whether the select draws its arrow. The arrow is part of the control and is drawn by default, because a select without one does not say it opens a list; turning it off adds um-input--no-arrow, which takes the drawn arrow away and gives the text the whole width of the field. */
   showArrow?: boolean;
+  /** Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard. */
+  clearable?: boolean;
+  /** Puts the button that shows or hides what was typed at the end of the field. Whether the text is hidden or shown is the host's to switch — the library paints the button and leaves the switching to the host. */
+  showPassword?: boolean;
+  /** Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it. */
+  showWordLimit?: boolean;
 }
 
 /** Input Number · 数字输入框 — A field for a number, with a pair of buttons that step it up and down. The buttons are real buttons, so they are in the tab order and the browser announces them; the browser's own spin buttons are taken away so there is only one pair. */
@@ -660,6 +698,8 @@ export interface InputTagProps {
   effect?: "light" | "filled";
   /** The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline. */
   tagEffect?: "light" | "dark" | "plain";
+  /** Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say. */
+  collapseTags?: boolean;
 }
 
 /** Mention · 提及 — A field with a list of people under it. The reader types, the host decides which names to offer, and each name is a button that carries an avatar slot and an @name. */
@@ -695,6 +735,10 @@ export interface MentionProps {
   type?: string;
   /** The id of the form the field belongs to. It is the input's own form attribute, so a field may live outside its form and still be submitted with it. */
   form?: string;
+  /** Turns the field into a multi-line one that grows with the text in it. It is the browser's own field-sizing: the browser measures the text and the field follows, so nothing in the library has to. The reader cannot drag the field taller than its own text. */
+  autosize?: boolean;
+  /** Counts the characters written in the field. The count sits under the field at the end of the line, the way a word limit reads. */
+  showWordLimit?: boolean;
 }
 
 /** Radio — the sizes it can be rendered at. */
@@ -1000,6 +1044,8 @@ export interface VirtualSelectProps {
   tagType?: "primary" | "success" | "warning" | "danger" | "info";
   /** How the chips are painted: a tint, a solid fill or an outline with no fill. The tint is the one the library draws, so it needs no modifier; the solid fill adds um-virtual-select--tag-effect-dark and the outline adds um-virtual-select--tag-effect-plain. */
   tagEffect?: "light" | "dark" | "plain";
+  /** Whether the field carries the chevron that says the list opens below it. It adds um-virtual-select--show-arrow. */
+  showArrow?: boolean;
 }
 
 /** Avatar · 头像 — A small picture of a person. It takes a photo, a pair of initials or an icon, and it keeps the shape of whichever mood it is in. */
@@ -1058,6 +1104,8 @@ export interface CalendarProps {
   modelValue?: string;
   /** The dates that cannot be picked, written as YYYY-MM-DD and separated by commas. The days they name are marked with aria-disabled, so the reader is told they cannot be picked. */
   disabled?: string;
+  /** The range the grid draws, as the two days that end it: the first and the last. The days between them are one run, and the two ends are marked. While a range is given the single selected day is not marked as well — the range says what has been chosen. */
+  range?: string[];
 }
 
 /** Card · 卡片 — A surface that groups one thing: a title, a body, a footer. Its border, radius, shadow and fill all come from the mood, so one card reads correctly in all thirty-two of them. */
@@ -1132,6 +1180,10 @@ export interface CascaderProps {
   tagEffect?: "light" | "dark" | "plain";
   /** Whether the levels far from the reader are left out of the layout. The browser is told how tall such a level is, so the scrollbar is right without every level being built. It adds um-cascader--virtual-scroll. */
   virtualScroll?: boolean;
+  /** The chosen path, one value per level. It answers to `v-model` in Vue, and the option it names at each depth is the one marked as chosen. */
+  modelValue?: string[];
+  /** Whether the chip shows every level of the chosen path, the way Element Plus shows it. It is on by default; the plain class list is the shorter form, where the chip shows the level that was picked. It adds um-cascader--show-all-levels. */
+  showAllLevels?: boolean;
 }
 
 /** Collapse · 折叠面板 — A panel that opens and closes. It is a real disclosure, so the browser does the opening and the closing and the state survives a reload. */
@@ -1153,6 +1205,8 @@ export interface CollapseProps {
   disabled?: boolean;
   /** Which end of the header the arrow sits on. The ends are written logically, so a right-to-left reader gets the other side; the end run is the base class on its own. */
   expandIconPosition?: "start" | "end";
+  /** Puts the panel in a row that opens one panel at a time: only the first open panel of the row shows what it holds, so the reader sees one panel at a time. Which panels belong to that row is the host's to say — the class is what marks one as belonging to it. */
+  accordion?: boolean;
 }
 
 /** Descriptions · 描述列表 — The facts about one thing, as label and value pairs. It is a definition list, so a screen reader announces each label before the value it belongs to. */
@@ -1245,6 +1299,8 @@ export interface ProgressProps {
   striped?: boolean;
   /** Lets the stripes travel along the bar. The animation is wrapped in the motion contract. */
   stripedFlow?: boolean;
+  /** Writes the percentage inside the bar instead of under it. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more. */
+  textInside?: boolean;
 }
 
 /** Result · 结果 — The end of a flow: one statement of what happened, a line of explanation, and the way out. It is the whole answer on one screen, not a toast that disappears. */
@@ -1343,6 +1399,10 @@ export interface TableProps {
   defaultExpandAll?: boolean;
   /** Whether the frame keeps its scrollbar whether the table needs one or not, so the rows do not move sideways as the table grows. It adds um-table--scrollbar-always-on. */
   scrollbarAlwaysOn?: boolean;
+  /** Whether the table has a column that stays put while the frame scrolls sideways. A column is a set of cells in the host's own markup, so the cells of that column carry um-table__cell--fixed as well; the class on the table says that the table has such a column. It adds um-table--fixed. */
+  fixed?: boolean;
+  /** Whether the table has a column that can be sorted. The header cell of that column carries um-table__cell--sortable as well, and it is the one that carries the mark; sorting the rows is the host's script. It adds um-table--sortable. */
+  sortable?: boolean;
 }
 
 /** Tag · 标签 — A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. */
@@ -1554,7 +1614,7 @@ export interface BreadcrumbProps {
 }
 
 /** Dropdown · 下拉菜单 — A row of actions that stays out of the way until it is wanted. The trigger is a <summary>, so the panel opens and closes with the browser's own disclosure behaviour. */
-export type DropdownVariant = "end";
+export type DropdownVariant = "end" | "primary" | "text" | "success" | "warning" | "danger";
 /** Dropdown — the sizes it can be rendered at. */
 export type DropdownSize = "sm" | "md" | "lg";
 export interface DropdownProps {
@@ -1570,6 +1630,14 @@ export interface DropdownProps {
   disabled?: boolean;
   /** Whether the menu draws a rule between its items. It adds um-dropdown--divided. */
   divided?: boolean;
+  /** How the menu itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the brand colour, so the words in it take the foreground derived for that fill. The plain run drops the fill altogether. */
+  effect?: "light" | "dark" | "plain";
+  /** Puts the triangle on the menu that points back at the trigger it belongs to. The triangle is the menu's own surface reaching past its edge, so it is one colour and not two. */
+  showArrow?: boolean;
+  /** Splits the trigger into two parts of one control: the words and the marker. Pressing either of them opens the menu. */
+  splitButton?: boolean;
+  /** The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame. */
+  type?: "default" | "primary" | "text" | "success" | "warning" | "danger";
 }
 
 /** Menu · 菜单 — A list of places to go, with groups that fold away. The groups are <details> elements, so the browser opens and closes them and keeps them open across a reload. */
@@ -1592,6 +1660,8 @@ export interface MenuProps {
   ellipsis?: boolean;
   /** How the floating submenu is filled. The light run is the base class on its own; the dark run fills the panel with the mood's strong text colour and adds um-menu--popper-dark. */
   popperEffect?: "light" | "dark";
+  /** How a group opens. The click trigger is the base class on its own, and the group opens when its title is pressed, because the group is a <details> and the browser owns that. The hover trigger adds um-menu--menu-trigger-hover, and the group also opens while the pointer is on it or while the focus is inside it. */
+  menuTrigger?: "click" | "hover";
 }
 
 /** Pagination — the sizes it can be rendered at. */
@@ -1656,6 +1726,10 @@ export interface TabsProps {
   tabPosition?: "top" | "bottom";
   /** Whether the tabs can be picked. The radios carry the real disabled attribute, so the browser refuses to select them and the tab leaves the tab order; the class paints the disabled treatment. A single tab is disabled by putting the same attribute on its own radio in the markup. */
   disabled?: boolean;
+  /** Whether every tab carries the mark that closes it. The mark is a real button beside its own tab, so the keyboard reaches it; what closing a tab does to the document is the host's script. It adds um-tabs--closable. */
+  closable?: boolean;
+  /** Whether the bar of tabs carries the mark that adds a tab. The mark stands at the end of the row, and it is a real button, so the keyboard reaches it; writing the new radio and the new panel is the host's script. It adds um-tabs--addable. */
+  addable?: boolean;
 }
 
 /** Alert · 警告 — A message that stays in the page and says what the reader has to know: the run failed, the quota is nearly gone, the sync is through. The variant colours the border and the mark, not the text. */
@@ -1670,6 +1744,8 @@ export interface AlertProps {
   closable?: boolean;
   /** Puts the drawn mark in front of the body, so the kind of message is readable before the words are. */
   showIcon?: boolean;
+  /** How the panel itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the variant's own colour, so the words on it take the foreground derived for that fill. The plain run drops the fill altogether. */
+  effect?: "light" | "dark" | "plain";
 }
 
 /** Dialog · 对话框 — A panel that asks the reader something, written as a <dialog>. It is shown the way a dialog is shown without JavaScript — open in the markup — and it is closed the way the browser closes one: the close button submits the form around it, and the form's method is dialog. */

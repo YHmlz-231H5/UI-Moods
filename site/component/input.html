@@ -188,6 +188,42 @@
   &lt;option&gt;Disabled&lt;/option&gt;
 &lt;/select&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">A field with marks around it · 带记号的输入框</div>
+        <div class="example__desc">A control with something beside it sits in a field: the box owns the border and the fill, and the control inside gives up its own frame, so the two read as one field rather than as a box with something stuck to it. The prepended and appended content sit at the two edges; the prefix and the suffix sit next to the text.</div>
+        <div class="example__demo">
+<span class="um-input__field">
+  <span class="um-input__prepend">Port</span>
+  <span class="um-input__prefix">$</span>
+  <input class="um-input" type="text" placeholder="0.00" aria-label="Amount" />
+  <span class="um-input__suffix">USD</span>
+  <span class="um-input__append">per month</span>
+</span>
+        </div>
+        <pre class="example__code">&lt;span class=&quot;um-input__field&quot;&gt;
+  &lt;span class=&quot;um-input__prepend&quot;&gt;Port&lt;/span&gt;
+  &lt;span class=&quot;um-input__prefix&quot;&gt;$&lt;/span&gt;
+  &lt;input class=&quot;um-input&quot; type=&quot;text&quot; placeholder=&quot;0.00&quot; aria-label=&quot;Amount&quot; /&gt;
+  &lt;span class=&quot;um-input__suffix&quot;&gt;USD&lt;/span&gt;
+  &lt;span class=&quot;um-input__append&quot;&gt;per month&lt;/span&gt;
+&lt;/span&gt;</pre>
+      </div>
+<div class="example">
+        <div class="example__title">Clearable, with a count · 可清空，带字数</div>
+        <div class="example__desc">The button that empties the field is a real button, so it is in the tab order. The count is the host's own text — a class cannot count characters — so it stays empty until the host writes the number into it.</div>
+        <div class="example__demo">
+<span class="um-input__field">
+  <input class="um-input um-input--clearable um-input--show-word-limit" type="text" placeholder="Your name" aria-label="Your name" />
+  <button class="um-input__clear" type="button" aria-label="Clear the field"></button>
+  <span class="um-input__count">0 / 40</span>
+</span>
+        </div>
+        <pre class="example__code">&lt;span class=&quot;um-input__field&quot;&gt;
+  &lt;input class=&quot;um-input um-input--clearable um-input--show-word-limit&quot; type=&quot;text&quot; placeholder=&quot;Your name&quot; aria-label=&quot;Your name&quot; /&gt;
+  &lt;button class=&quot;um-input__clear&quot; type=&quot;button&quot; aria-label=&quot;Clear the field&quot;&gt;&lt;/button&gt;
+  &lt;span class=&quot;um-input__count&quot;&gt;0 / 40&lt;/span&gt;
+&lt;/span&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -196,11 +232,22 @@
       <tr><td><code>um-input--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-input--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-input--lg</code></td><td>Size: lg</td></tr>
+      <tr><td><code>um-input__field</code></td><td>Field</td></tr>
+      <tr><td><code>um-input__prepend</code></td><td>Prepend</td></tr>
+      <tr><td><code>um-input__prefix</code></td><td>Prefix</td></tr>
+      <tr><td><code>um-input__suffix</code></td><td>Suffix</td></tr>
+      <tr><td><code>um-input__append</code></td><td>Append</td></tr>
+      <tr><td><code>um-input__clear</code></td><td>Clear</td></tr>
+      <tr><td><code>um-input__password</code></td><td>Password</td></tr>
+      <tr><td><code>um-input__count</code></td><td>Count</td></tr>
       <tr><td><code>:focus</code></td><td>Focus</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-input--autosize</code></td><td>Autosize</td></tr>
       <tr><td><code>.um-input--filled</code></td><td>Filled</td></tr>
       <tr><td><code>.um-input--no-arrow</code></td><td>No arrow</td></tr>
+      <tr><td><code>.um-input--clearable</code></td><td>Clearable</td></tr>
+      <tr><td><code>.um-input--show-password</code></td><td>Show password</td></tr>
+      <tr><td><code>.um-input--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -218,6 +265,9 @@
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>string</code></td><td><code>text</code></td><td>The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it. The textarea and the select are named by the `control` prop instead.</td></tr>
       <tr><td><span class="api__name"><code>form</code></span></td><td><code>string</code></td><td>—</td><td>The id of the form the control belongs to. It is the input's own form attribute, so a control may live outside its form and still be submitted with it.</td></tr>
       <tr><td><span class="api__name"><code>show-arrow</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the select draws its arrow. The arrow is part of the control and is drawn by default, because a select without one does not say it opens a list; turning it off adds um-input--no-arrow, which takes the drawn arrow away and gives the text the whole width of the field.</td></tr>
+      <tr><td><span class="api__name"><code>clearable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard.</td></tr>
+      <tr><td><span class="api__name"><code>show-password</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the button that shows or hides what was typed at the end of the field. Whether the text is hidden or shown is the host's to switch — the library paints the button and leaves the switching to the host.</td></tr>
+      <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -225,6 +275,10 @@
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The content of the control. For the select it is the options; the input and the textarea hold their own value and take no content.</td></tr>
+      <tr><td><span class="api__name"><code>prefix</code></span></td><td>The mark next to the text, on the inside: a unit, a currency sign.</td></tr>
+      <tr><td><span class="api__name"><code>suffix</code></span></td><td>The mark next to the text at the other end: the unit the value is in.</td></tr>
+      <tr><td><span class="api__name"><code>prepend</code></span></td><td>The content at the start of the field, away from the text.</td></tr>
+      <tr><td><span class="api__name"><code>append</code></span></td><td>The content at the end of the field, away from the text.</td></tr>
       </tbody>
     </table>
       <h2>Events</h2>
@@ -236,6 +290,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       <tr><td><span class="api__name"><code>focus</code></span></td><td>Fires when the control takes focus. The stylesheet reacts to :focus, so the brand border and the soft ring appear without a line of script.</td></tr>
       <tr><td><span class="api__name"><code>blur</code></span></td><td>Fires when the control loses focus.</td></tr>
+      <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the button that empties the field. The library installs no listener — the field is emptied by the host that owns the value.</td></tr>
       </tbody>
     </table>
       <h2>Accessibility</h2>

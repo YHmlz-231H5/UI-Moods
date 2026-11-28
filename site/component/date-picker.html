@@ -229,9 +229,11 @@
       <tr><td><code>um-date-picker__input</code></td><td>Input</td></tr>
       <tr><td><code>um-date-picker__icon</code></td><td>Icon</td></tr>
       <tr><td><code>um-date-picker__separator</code></td><td>Separator</td></tr>
+      <tr><td><code>um-date-picker__clear</code></td><td>Clear</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>:user-invalid</code></td><td>Invalid</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
+      <tr><td><code>.um-date-picker--clearable</code></td><td>Clearable</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -249,6 +251,7 @@
       <tr><td><span class="api__name"><code>readonly</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Keeps the date visible but stops it being edited. It is the native readonly attribute, so the browser refuses the edit. The library does not repaint a read-only field — it is not a state it measures.</td></tr>
       <tr><td><span class="api__name"><code>editable</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the date can be typed in. It is the input's own readonly attribute: an editable field carries none, and a field that is not editable carries the attribute and the browser refuses the edit. This is Element Plus's name for the same thing; either one of them says it.</td></tr>
       <tr><td><span class="api__name"><code>placeholder</code></span></td><td><code>string</code></td><td>—</td><td>The text that stands in for the date. It is the input's own placeholder attribute — the browser decides whether the field shows it, and a date field usually shows its own segments instead.</td></tr>
+      <tr><td><span class="api__name"><code>clearable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -266,6 +269,7 @@
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when the date changes. It is the browser's own event on the input — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires on every keystroke in the field. It is the browser's own event on the input.</td></tr>
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
+      <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the button that empties the field. The library installs no listener — the date is the host's, and so is what an empty field means.</td></tr>
       </tbody>
     </table>
       <h2>Accessibility</h2>

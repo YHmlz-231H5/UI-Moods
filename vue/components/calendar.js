@@ -31,6 +31,7 @@ export const UMCalendar = defineComponent({
     selected: { type: String, default: "2026-11-20" },
     modelValue: { type: String, default: undefined },
     disabled: { type: String, default: "2026-11-05,2026-11-06" },
+    range: { type: Array, default: undefined },
   },
   setup(props, { slots }) {
     return () => {
@@ -129,8 +130,24 @@ function cell(date, props, blocked, dateCell) {
   if (!date) return h("div", { class: "um-calendar__cell", role: "gridcell" });
 
   const classes = ["um-calendar__cell"];
-  if (date === props.today) classes.push("um-calendar__cell--today");
-  else if (date === modelValue(props, props.selected)) classes.push("um-calendar__cell--selected");
+  // The range is a pair of dates, and the dates are written as YYYY-MM-DD, so
+  // they can be compared as the strings they are.
+  const range = Array.isArray(props.range) ? props.range : [];
+  const start = range[0];
+  const end = range[range.length - 1];
+  const inRange = Boolean(start && end && date >= start && date <= end);
+
+  if (inRange) {
+    classes.push("um-calendar__cell--in-range");
+    if (date === start) classes.push("um-calendar__cell--range-start");
+    if (date === end) classes.push("um-calendar__cell--range-end");
+  } else if (date === props.today) {
+    classes.push("um-calendar__cell--today");
+  } else if (!range.length && date === modelValue(props, props.selected)) {
+    // While a range is given it says what has been chosen, so the single
+    // selected day is not marked as well.
+    classes.push("um-calendar__cell--selected");
+  }
 
   // A day that cannot be picked is marked with `aria-disabled` rather than
   // with a class: a grid cell has no `disabled` attribute, and the reader has

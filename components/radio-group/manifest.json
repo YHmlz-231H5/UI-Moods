@@ -47,7 +47,8 @@
   ],
   "slots": [
     { "name": "legend", "description": "The legend text, above the options.", "descriptionZh": "选项上方的标题文字。" },
-    { "name": "option", "description": "One option: the real input, the radio component's circle and the text.", "descriptionZh": "一个选项:真正的 input、单选框组件的圆圈和文字。" }
+    { "name": "option", "description": "One option: the real input, the radio component's circle and the text.", "descriptionZh": "一个选项:真正的 input、单选框组件的圆圈和文字。" },
+    { "name": "default", "description": "The options in the group. The group owns the fieldset, the legend and the panel; the options themselves are the caller's own markup, so a group may hold as many of them as the form needs.", "descriptionZh": "组里的选项。组拥有 fieldset、标题和选项区;选项本身是使用方自己的标记,所以一个组想放多少个就放多少个。" }
   ],
   "events": [
     { "name": "change", "description": "Fires when the selection moves to an option. It is the browser's own event on the input — the library installs no listener.", "descriptionZh": "选中项移到某一个选项时触发。这是 input 上的浏览器原生事件 —— 库没有安装任何监听器。" },
@@ -75,6 +76,14 @@
       "description": "The options run across the panel and wrap onto the next line. Only the modifier class changes; the markup is the same.",
       "descriptionZh": "选项横向排开,放不下就换行。变的只有那个修饰类,标记是同一份。",
       "markup": "<fieldset class=\"um-radio-group um-radio-group--inline\">\n  <legend class=\"um-radio-group__legend\">Size</legend>\n  <div class=\"um-radio-group__options\">\n    <label class=\"um-radio-group__option\">\n      <input class=\"um-radio__input\" type=\"radio\" name=\"um-radio-group-size\" value=\"s\" />\n      <span class=\"um-radio__dot\"></span>\n      <span class=\"um-radio-group__label\">Small</span>\n    </label>\n    <label class=\"um-radio-group__option\">\n      <input class=\"um-radio__input\" type=\"radio\" name=\"um-radio-group-size\" value=\"m\" checked />\n      <span class=\"um-radio__dot\"></span>\n      <span class=\"um-radio-group__label\">Medium</span>\n    </label>\n    <label class=\"um-radio-group__option\">\n      <input class=\"um-radio__input\" type=\"radio\" name=\"um-radio-group-size\" value=\"l\" />\n      <span class=\"um-radio__dot\"></span>\n      <span class=\"um-radio-group__label\">Large</span>\n    </label>\n  </div>\n</fieldset>"
+    },
+    {
+      "id": "own-options",
+      "title": "The caller's own options",
+      "titleZh": "使用方自己的选项",
+      "description": "The group owns the fieldset, the legend and the panel; the options inside them are the caller's own markup, written through the default slot, so the group may hold as many of them as the form needs. Here they are drawn as chips.",
+      "descriptionZh": "组拥有 fieldset、标题和选项区;里面的选项是使用方自己的标记,通过默认插槽写进来,所以组里想放多少个就放多少个。这里它们画成了小牌。",
+      "markup": "<fieldset class=\"um-radio-group um-radio-group--button\">\n  <legend class=\"um-radio-group__legend\">Plan</legend>\n  <div class=\"um-radio-group__options\">\n    <label class=\"um-radio-group__option\">\n      <input class=\"um-radio__input\" type=\"radio\" name=\"um-radio-group-own-plan\" value=\"monthly\" checked />\n      <span class=\"um-radio__dot\"></span>\n      <span class=\"um-radio-group__label\">Monthly</span>\n    </label>\n    <label class=\"um-radio-group__option\">\n      <input class=\"um-radio__input\" type=\"radio\" name=\"um-radio-group-own-plan\" value=\"yearly\" />\n      <span class=\"um-radio__dot\"></span>\n      <span class=\"um-radio-group__label\">Yearly</span>\n    </label>\n    <label class=\"um-radio-group__option\">\n      <input class=\"um-radio__input\" type=\"radio\" name=\"um-radio-group-own-plan\" value=\"lifetime\" />\n      <span class=\"um-radio__dot\"></span>\n      <span class=\"um-radio-group__label\">Lifetime</span>\n    </label>\n  </div>\n</fieldset>"
     }
   ],
   "notes": "The group owns the row and the text of an option, but not the circle: the circle and the real input are the radio component's own classes, so a picked option is drawn exactly like a lone radio. The group's size reaches the circles through one inherited number rather than by redrawing them, and a circle with a size of its own keeps it. The selected row is found with :has(), which is the only way CSS can ask an element what its child is doing.",

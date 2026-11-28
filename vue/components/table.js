@@ -39,6 +39,8 @@ export const UMTable = defineComponent({
     type: { type: String, default: "" },
     defaultExpandAll: { type: Boolean, default: false },
     scrollbarAlwaysOn: { type: Boolean, default: false },
+    fixed: { type: Boolean, default: false },
+    sortable: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
     return () => {
@@ -96,6 +98,11 @@ function modifiers(props) {
   if (TYPES.includes(props.type)) classes.push(`um-table--type-${props.type}`);
   if (props.defaultExpandAll) classes.push("um-table--default-expand-all");
   if (props.scrollbarAlwaysOn) classes.push("um-table--scrollbar-always-on");
+  // A column that stays put, and a column that can be sorted: the cells of
+  // those columns are the caller's own, and they carry the classes that say
+  // which cell is which.
+  if (props.fixed) classes.push("um-table--fixed");
+  if (props.sortable) classes.push("um-table--sortable");
 
   return classes;
 }

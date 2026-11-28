@@ -149,7 +149,7 @@
         <span class="tag">data</span>
         <span class="tag">since 1.1.0</span>
       </p>
-      <div class="note">The frame belongs to the wrapper and the lines to the cells, so the outside edge is one line everywhere and the inner lines meet it instead of doubling it. The stripe and the header fill are two different fills on purpose: the stripe has to stay behind the text without pulling the eye off it.</div>
+      <div class="note">The frame belongs to the wrapper and the lines to the cells, so the outside edge is one line everywhere and the inner lines meet it instead of doubling it. The stripe and the header fill are two different fills on purpose: the stripe has to stay behind the text without pulling the eye off it. A column that stays put is pinned with `position: sticky`, and a pinned cell has to carry a background of its own — a transparent one would show the rows sliding under it — so the pinned cell takes the fill of the row it is in.</div>
 
       <h2>Examples</h2>
 <div class="example">
@@ -322,6 +322,58 @@
   &lt;/table&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">A fixed, sortable column · 固定列与可排序列</div>
+        <div class="example__desc">The first column stays put when the frame scrolls sideways, and it is the column that can be sorted: the header cell carries the two triangles, and the one that points up is in the brand colour because the rows are sorted with the smallest value first. Sorting the rows is the host's script — the library draws the mark that says a column can be sorted.</div>
+        <div class="example__demo">
+<div class="um-table__wrapper">
+  <table class="um-table um-table--fixed um-table--sortable">
+    <thead class="um-table__header">
+      <tr class="um-table__row">
+        <th class="um-table__cell um-table__cell--fixed um-table__cell--sortable um-table__cell--sort-asc" scope="col">Node</th>
+        <th class="um-table__cell" scope="col">Build</th>
+        <th class="um-table__cell" scope="col">State</th>
+      </tr>
+    </thead>
+    <tbody class="um-table__body">
+      <tr class="um-table__row">
+        <td class="um-table__cell um-table__cell--fixed">node-a</td>
+        <td class="um-table__cell">214</td>
+        <td class="um-table__cell">passing</td>
+      </tr>
+      <tr class="um-table__row">
+        <td class="um-table__cell um-table__cell--fixed">node-b</td>
+        <td class="um-table__cell">198</td>
+        <td class="um-table__cell">passing</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-table__wrapper&quot;&gt;
+  &lt;table class=&quot;um-table um-table--fixed um-table--sortable&quot;&gt;
+    &lt;thead class=&quot;um-table__header&quot;&gt;
+      &lt;tr class=&quot;um-table__row&quot;&gt;
+        &lt;th class=&quot;um-table__cell um-table__cell--fixed um-table__cell--sortable um-table__cell--sort-asc&quot; scope=&quot;col&quot;&gt;Node&lt;/th&gt;
+        &lt;th class=&quot;um-table__cell&quot; scope=&quot;col&quot;&gt;Build&lt;/th&gt;
+        &lt;th class=&quot;um-table__cell&quot; scope=&quot;col&quot;&gt;State&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody class=&quot;um-table__body&quot;&gt;
+      &lt;tr class=&quot;um-table__row&quot;&gt;
+        &lt;td class=&quot;um-table__cell um-table__cell--fixed&quot;&gt;node-a&lt;/td&gt;
+        &lt;td class=&quot;um-table__cell&quot;&gt;214&lt;/td&gt;
+        &lt;td class=&quot;um-table__cell&quot;&gt;passing&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class=&quot;um-table__row&quot;&gt;
+        &lt;td class=&quot;um-table__cell um-table__cell--fixed&quot;&gt;node-b&lt;/td&gt;
+        &lt;td class=&quot;um-table__cell&quot;&gt;198&lt;/td&gt;
+        &lt;td class=&quot;um-table__cell&quot;&gt;passing&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -354,6 +406,12 @@
       <tr><td><code>.um-table--scrollbar-always-on</code></td><td>Scrollbar always on</td></tr>
       <tr><td><code>.um-table__row--expanded</code></td><td>Expanded row</td></tr>
       <tr><td><code>.um-table--default-expand-all</code></td><td>Expand all</td></tr>
+      <tr><td><code>.um-table--fixed</code></td><td>Fixed column</td></tr>
+      <tr><td><code>.um-table__cell--fixed</code></td><td>Fixed cell</td></tr>
+      <tr><td><code>.um-table--sortable</code></td><td>Sortable</td></tr>
+      <tr><td><code>.um-table__cell--sortable</code></td><td>Sortable header</td></tr>
+      <tr><td><code>.um-table__cell--sort-asc</code></td><td>Sorted ascending</td></tr>
+      <tr><td><code>.um-table__cell--sort-desc</code></td><td>Sorted descending</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -373,6 +431,8 @@
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum =  | selection | index | expand</code></td><td>—</td><td>The extra column the table carries: the tick, the row's number, or the marker that opens a record. The cell is the host's own, and the class says how that column is painted.</td></tr>
       <tr><td><span class="api__name"><code>default-expand-all</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether every record's expanded area is drawn, whether the record is marked as open or not. It adds um-table--default-expand-all.</td></tr>
       <tr><td><span class="api__name"><code>scrollbar-always-on</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the frame keeps its scrollbar whether the table needs one or not, so the rows do not move sideways as the table grows. It adds um-table--scrollbar-always-on.</td></tr>
+      <tr><td><span class="api__name"><code>fixed</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the table has a column that stays put while the frame scrolls sideways. A column is a set of cells in the host's own markup, so the cells of that column carry um-table__cell--fixed as well; the class on the table says that the table has such a column. It adds um-table--fixed.</td></tr>
+      <tr><td><span class="api__name"><code>sortable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the table has a column that can be sorted. The header cell of that column carries um-table__cell--sortable as well, and it is the one that carries the mark; sorting the rows is the host's script. It adds um-table--sortable.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

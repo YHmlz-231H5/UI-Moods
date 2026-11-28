@@ -153,3 +153,55 @@
   height: var(--um-height-lg);
   font-size: var(--um-font-size-body);
 }
+
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It is a real button, so the keyboard can reach it, and the field says
+   whether it is there at all. */
+.um-color-picker__clear {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: none;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-color-picker--clearable .um-color-picker__clear { display: inline-flex; }
+.um-color-picker__clear::before,
+.um-color-picker__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-color-picker__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-color-picker__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-color-picker__clear:hover { color: var(--um-text-primary); }
+.um-color-picker__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The opacity slider is a real range input, so the drag, the steps and the
+   value are the platform's. The accent colour is the brand's fill, which is
+   the one colour the slider draws itself with. */
+.um-color-picker__alpha {
+  display: none;
+  width: 8em;
+  height: var(--um-space-sm);
+  accent-color: var(--um-color-primary);
+}
+.um-color-picker--show-alpha .um-color-picker__alpha { display: inline-block; }
+.um-color-picker__alpha:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}

@@ -24,7 +24,9 @@
   "states": [
     { "id": "center", "name": "Center", "nameZh": "居中", "selector": ".um-alert--center", "note": "The body sits in the middle of the panel and the mark beside it." },
     { "id": "closable", "name": "Closable", "nameZh": "可关闭", "selector": ".um-alert--closable", "note": "The panel carries a close button at its end. The button is there in the markup either way; the class is what shows it." },
-    { "id": "show-icon", "name": "Show icon", "nameZh": "显示图标", "selector": ".um-alert--show-icon", "note": "The mark in front of the body appears. It is there in the markup either way; the class is what shows it." }
+    { "id": "show-icon", "name": "Show icon", "nameZh": "显示图标", "selector": ".um-alert--show-icon", "note": "The mark in front of the body appears. It is there in the markup either way; the class is what shows it." },
+    { "id": "effect-dark", "name": "Dark effect", "nameZh": "深色效果", "selector": ".um-alert--effect-dark", "note": "The panel is filled with the variant's own colour and its words take the foreground that was derived for that fill. The variant still says what it says — the panel says it louder." },
+    { "id": "effect-plain", "name": "Plain effect", "nameZh": "素色效果", "selector": ".um-alert--effect-plain", "note": "The panel drops its fill, so the alert reads as a line of words on the page rather than as a box." }
   ],
   "parts": [
     { "id": "icon", "name": "Icon", "nameZh": "图标", "note": "The mark in front of the body. It is drawn here rather than borrowed, because a component may not lean on another's class, and it takes the variant's graphic colour: it is a shape that carries its meaning on its own, and the graphic form is the one contracted to 3:1." },
@@ -38,7 +40,8 @@
     { "name": "variant", "type": "enum", "values": ["primary", "success", "warning", "danger", "info"], "description": "Which kind of message this is.", "descriptionZh": "这是哪一类消息。" },
     { "name": "center", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the body in the middle of the panel, so the alert reads as a line rather than as a paragraph against the edge.", "descriptionZh": "把正文放在面板中间,提示条读起来是一行,而不是贴着边的一段话。" },
     { "name": "closable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts a close button at the end of the panel. The button is a real one, so it is in the tab order and it is pressed with the keyboard.", "descriptionZh": "在面板末尾放一个关闭按钮。这个按钮是真的,所以它在 Tab 顺序里,也能用键盘按。" },
-    { "name": "show-icon", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the drawn mark in front of the body, so the kind of message is readable before the words are.", "descriptionZh": "在正文前面放上画出来的标记,这样还没读字就知道是哪一类消息。" }
+    { "name": "show-icon", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the drawn mark in front of the body, so the kind of message is readable before the words are.", "descriptionZh": "在正文前面放上画出来的标记,这样还没读字就知道是哪一类消息。" },
+    { "name": "effect", "type": "enum", "values": ["light", "dark", "plain"], "default": "light", "since": "1.1.0", "description": "How the panel itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the variant's own colour, so the words on it take the foreground derived for that fill. The plain run drops the fill altogether.", "descriptionZh": "面板本身是怎么画的。light 就是只写基类:一个有底色的面板。dark 把它填成变体自己的颜色,于是上面的字取那个填充色配出来的前景色。plain 则把填充整个去掉。" }
   ],
   "slots": [
     { "name": "default", "description": "The body of the alert: the text under the title.", "descriptionZh": "提示条的正文:标题下面那段文字。" },
@@ -76,6 +79,14 @@
       "description": "An alert that arrives without the reader asking for it needs a live region. The mark is hidden here, because the title already carries the meaning.",
       "descriptionZh": "读者没操作它就出现的提示条,需要一个 live region。这里把标记藏起来了,因为标题已经说明了意思。",
       "markup": "<div class=\"um-alert um-alert--danger\" role=\"alert\">\n  <span class=\"um-alert__mark\" aria-hidden=\"true\">Stop</span>\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Replica unreachable</span>\n    <span class=\"um-alert__description\">The last sync failed 12 minutes ago.</span>\n  </div>\n</div>"
+    },
+    {
+      "id": "effects",
+      "title": "Effects",
+      "titleZh": "效果",
+      "description": "The effect says how the panel itself is painted. The dark run fills it with the variant's own colour, so the words on it take the foreground that was derived for that fill; the plain run drops the fill, so the alert reads as words on the page.",
+      "descriptionZh": "效果说的是面板本身怎么画。dark 把它填成变体自己的颜色,于是上面的字取为那个填充色配出来的前景色;plain 把填充整个去掉,提示条就读起来像页面上的几句话。",
+      "markup": "<div class=\"um-alert um-alert--warning um-alert--effect-dark\">\n  <span class=\"um-alert__mark\">Review</span>\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Storage at 68%</span>\n    <span class=\"um-alert__description\">Two more connectors will exceed the plan limit.</span>\n  </div>\n</div>\n<div class=\"um-alert um-alert--info um-alert--effect-plain\">\n  <span class=\"um-alert__mark\">Info</span>\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Maintenance window</span>\n    <span class=\"um-alert__description\">The console is read-only from 02:00 to 02:30.</span>\n  </div>\n</div>"
     }
   ],
   "notes": "The variant colours the border, the mark chip and the icon, and nothing else. The body text stays in the mood's regular text colour, so an alert never changes the reading colour of the paragraph it interrupts. The icon takes the variant's graphic colour rather than its fill colour, because it is a shape that carries its meaning on its own.",

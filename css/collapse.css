@@ -121,6 +121,19 @@
    page: `order` is the flow order, not a side. */
 .um-collapse--icon-start .um-collapse__arrow { order: -1; }
 
+/* The accordion: a row that opens one panel at a time. Only the first open
+   panel of the row shows what it holds, so the row reads as one panel at a
+   time, and the mark of the panels that are pushed out turns back, so a
+   panel that is closed reads as closed as well. The panels that belong to
+   the row are the ones the host marked with the class. */
+.um-collapse--accordion[open] ~ .um-collapse[open] > .um-collapse__content {
+  display: none;
+}
+
+.um-collapse--accordion[open] ~ .um-collapse[open] .um-collapse__arrow {
+  transform: rotate(calc(45deg * var(--um-mirror)));
+}
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

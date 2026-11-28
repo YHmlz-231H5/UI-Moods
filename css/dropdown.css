@@ -152,6 +152,109 @@
   outline-offset: var(--um-focus-ring-offset);
 }
 
+/* The trigger's tone. The solid tones fill the trigger with their own colour
+   and take the foreground that was derived for that fill; the ghost tone
+   drops both the fill and the frame, and the marker that goes with the frame
+   goes with it. */
+.um-dropdown--primary .um-dropdown__trigger {
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-dropdown--primary .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--text .um-dropdown__trigger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--um-color-primary-text);
+}
+.um-dropdown--text .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--success .um-dropdown__trigger {
+  background: var(--um-color-success);
+  border-color: var(--um-color-success);
+  color: var(--um-color-success-on);
+}
+.um-dropdown--success .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--warning .um-dropdown__trigger {
+  background: var(--um-color-warning);
+  border-color: var(--um-color-warning);
+  color: var(--um-color-warning-on);
+}
+.um-dropdown--warning .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--danger .um-dropdown__trigger {
+  background: var(--um-color-danger);
+  border-color: var(--um-color-danger);
+  color: var(--um-color-danger-on);
+}
+.um-dropdown--danger .um-dropdown__trigger::after { border-color: currentColor; }
+
+/* The effect says how the menu itself is painted. The dark effect fills it
+   with the brand colour, and its items take the foreground that was derived
+   for that fill; the plain effect drops the fill, so the menu reads as a list
+   of words on the page. */
+.um-dropdown--effect-dark .um-dropdown__menu {
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+}
+.um-dropdown--effect-dark .um-dropdown__item { color: var(--um-color-primary-on); }
+.um-dropdown--effect-dark .um-dropdown__item:hover {
+  background: var(--um-color-primary-strong);
+  color: var(--um-color-primary-on);
+}
+.um-dropdown--effect-dark .um-dropdown__divider { background: var(--um-color-primary-on); }
+
+.um-dropdown--effect-plain .um-dropdown__menu { background: transparent; }
+
+/* The arrow is the menu's own surface reaching past the menu's edge, so it is
+   one colour and not two: a triangle in a second colour would be a colour the
+   vocabulary does not name. It points back at the trigger it belongs to. */
+.um-dropdown--show-arrow .um-dropdown__menu::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--um-space-xs));
+  inset-inline-start: var(--um-space-sm);
+  width: 0;
+  height: 0;
+  border-inline-start: var(--um-space-xs) solid transparent;
+  border-inline-end: var(--um-space-xs) solid transparent;
+  border-bottom: var(--um-space-xs) solid var(--um-bg-overlay);
+}
+.um-dropdown--effect-dark .um-dropdown__menu::before {
+  border-bottom-color: var(--um-color-primary);
+}
+
+/* The split button: the trigger carries the label and the caret as two parts
+   of one control, so the reader can press either of them. The frame is drawn
+   around the pair, and the rule between them says they are one control. */
+.um-dropdown--split-button .um-dropdown__trigger { padding: 0; gap: 0; }
+.um-dropdown--split-button .um-dropdown__trigger::after { display: none; }
+
+.um-dropdown__button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--um-space-xs) var(--um-space-sm);
+}
+
+.um-dropdown__caret {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--um-space-xs) var(--um-space-xs);
+  border-inline-start: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+}
+
+/* The caret carries the same corner the trigger carries on its own. */
+.um-dropdown__caret::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-top: var(--um-border-width) var(--um-border-style) currentColor;
+  border-inline-end: var(--um-border-width) var(--um-border-style) currentColor;
+  transform: rotate(calc(135deg * var(--um-mirror)));
+}
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

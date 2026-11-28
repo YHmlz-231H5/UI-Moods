@@ -206,6 +206,11 @@
       <tbody>
       <tr><td><code>um-dropdown</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-dropdown--end</code></td><td>Aligned to the end</td></tr>
+      <tr><td><code>um-dropdown--primary</code></td><td>Primary</td></tr>
+      <tr><td><code>um-dropdown--text</code></td><td>Text</td></tr>
+      <tr><td><code>um-dropdown--success</code></td><td>Success</td></tr>
+      <tr><td><code>um-dropdown--warning</code></td><td>Warning</td></tr>
+      <tr><td><code>um-dropdown--danger</code></td><td>Danger</td></tr>
       <tr><td><code>um-dropdown--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-dropdown--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-dropdown--lg</code></td><td>Size: lg</td></tr>
@@ -213,9 +218,15 @@
       <tr><td><code>um-dropdown__menu</code></td><td>Menu</td></tr>
       <tr><td><code>um-dropdown__item</code></td><td>Item</td></tr>
       <tr><td><code>um-dropdown__divider</code></td><td>Divider</td></tr>
+      <tr><td><code>um-dropdown__button</code></td><td>Button</td></tr>
+      <tr><td><code>um-dropdown__caret</code></td><td>Caret</td></tr>
       <tr><td><code>[open]</code></td><td>Open</td></tr>
       <tr><td><code>.um-dropdown--disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-dropdown--divided</code></td><td>Divided</td></tr>
+      <tr><td><code>.um-dropdown--effect-dark</code></td><td>Dark effect</td></tr>
+      <tr><td><code>.um-dropdown--effect-plain</code></td><td>Plain effect</td></tr>
+      <tr><td><code>.um-dropdown--show-arrow</code></td><td>Show arrow</td></tr>
+      <tr><td><code>.um-dropdown--split-button</code></td><td>Split button</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -227,6 +238,10 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the trigger and the items are. The default size is the base class on its own; the other two add um-dropdown--sm or um-dropdown--lg.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the dropdown is switched off. A disabled dropdown never opens. It adds um-dropdown--disabled.</td></tr>
       <tr><td><span class="api__name"><code>divided</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the menu draws a rule between its items. It adds um-dropdown--divided.</td></tr>
+      <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the menu itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the brand colour, so the words in it take the foreground derived for that fill. The plain run drops the fill altogether.</td></tr>
+      <tr><td><span class="api__name"><code>show-arrow</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the triangle on the menu that points back at the trigger it belongs to. The triangle is the menu's own surface reaching past its edge, so it is one colour and not two.</td></tr>
+      <tr><td><span class="api__name"><code>split-button</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Splits the trigger into two parts of one control: the words and the marker. Pressing either of them opens the menu.</td></tr>
+      <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = default | primary | text | success | warning | danger</code></td><td><code>default</code></td><td>The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

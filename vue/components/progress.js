@@ -25,6 +25,7 @@ export const UMProgress = defineComponent({
     showText: { type: Boolean, default: false },
     striped: { type: Boolean, default: false },
     stripedFlow: { type: Boolean, default: false },
+    textInside: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
     return () => {
@@ -33,7 +34,11 @@ export const UMProgress = defineComponent({
       const tone = props.status || props.variant;
       const label = slots.label
         ? slots.label()
-        : props.label || (props.showText ? `${props.value}%` : "");
+        : props.label || (props.showText || props.textInside ? `${props.value}%` : "");
+
+      // The word inside the bar sits in the bar, so the two are one thing: it
+      // is the fill that says how much, and the word says how much of it.
+      const word = h("span", { class: "um-progress__label" }, label);
 
       return h(
         "div",
@@ -43,6 +48,7 @@ export const UMProgress = defineComponent({
             VARIANTS.includes(tone) ? `um-progress--${tone}` : null,
             props.indeterminate ? "um-progress--indeterminate" : null,
             props.showText ? "um-progress--show-text" : null,
+            props.textInside ? "um-progress--text-inside" : null,
             // The flowing run is a striped run that moves.
             props.striped || props.stripedFlow ? "um-progress--striped" : null,
             props.stripedFlow ? "um-progress--striped-flow" : null,
@@ -61,10 +67,13 @@ export const UMProgress = defineComponent({
                 class: "um-progress__bar",
                 style: props.indeterminate ? null : { width: `${props.value}%` },
               },
-              slots.default ? slots.default() : [],
+              [
+                ...(props.textInside ? [word] : []),
+                ...(slots.default ? slots.default() : []),
+              ],
             ),
           ]),
-          h("span", { class: "um-progress__label" }, label),
+          ...(props.textInside ? [] : [word]),
         ],
       );
     };

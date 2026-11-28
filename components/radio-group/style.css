@@ -106,3 +106,12 @@
 .um-radio-group--button .um-radio-group__option:has(input:checked) .um-radio-group__label {
   color: var(--um-color-primary-on);
 }
+
+/* A picked chip carries the brand's fill, and the focus ring has to read
+   against what it sits on. On that fill the ring takes the foreground the
+   contract writes for the fill — the way the label does — because the ring's
+   own role is drawn against the page, and the page is not what the ring sits
+   on here. */
+.um-radio-group--button .um-radio-group__option:has(input:checked) .um-radio__input:focus-visible + .um-radio__dot {
+  outline-color: var(--um-color-primary-on);
+}

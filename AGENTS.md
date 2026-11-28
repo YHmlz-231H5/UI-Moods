@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **51 328 measurements with zero failures**, and a change that
+   current run is **56 768 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — and the word `apps`
@@ -158,7 +158,7 @@ language in every mood, and it is the only path whose contrast is measured.
     fires. The rule is generated from the manifests (`tools/lib/motion.mjs`),
     so it covers every component without anyone remembering to add it. The
     rendered audit measures both states: `node tools/audit-render.mjs motion`
-    is the baseline (371 elements move) and
+    is the baseline (360 elements move) and
     `node tools/audit-render.mjs motion --reduced-motion` is the contract
     (none of them do).
 
@@ -237,7 +237,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **3 713 boxes read in two directions, zero failures**.
+    current run is **4 116 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the

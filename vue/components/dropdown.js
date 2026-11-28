@@ -16,9 +16,17 @@ export const UMDropdown = defineComponent({
     size: { type: String, default: "md" },
     disabled: { type: Boolean, default: false },
     divided: { type: Boolean, default: false },
+    effect: { type: String, default: "light" },
+    showArrow: { type: Boolean, default: false },
+    splitButton: { type: Boolean, default: false },
+    type: { type: String, default: "default" },
   },
   emits: ["toggle"],
   setup(props, { slots, emit }) {
+    // The tones the trigger can take. The default one is the trigger on its
+    // own, so it needs no class.
+    const TONES = ["primary", "text", "success", "warning", "danger"];
+
     return () =>
       h(
         "details",
@@ -29,6 +37,13 @@ export const UMDropdown = defineComponent({
             props.size !== "md" ? `um-dropdown--${props.size}` : null,
             props.disabled ? "um-dropdown--disabled" : null,
             props.divided ? "um-dropdown--divided" : null,
+            TONES.includes(props.type) ? `um-dropdown--${props.type}` : null,
+            // The light surface is the base class on its own; the other two
+            // are the runs that paint the menu itself.
+            props.effect === "dark" ? "um-dropdown--effect-dark" : null,
+            props.effect === "plain" ? "um-dropdown--effect-plain" : null,
+            props.showArrow ? "um-dropdown--show-arrow" : null,
+            props.splitButton ? "um-dropdown--split-button" : null,
           ],
           onToggle: (e) => emit("toggle", e),
         },
@@ -36,7 +51,16 @@ export const UMDropdown = defineComponent({
           h(
             "summary",
             { class: "um-dropdown__trigger" },
-            slots.trigger ? slots.trigger() : props.label,
+            // The split button is two parts of one control: the label and the
+            // caret. Pressing either of them opens the menu.
+            props.splitButton
+              ? [
+                  h("span", { class: "um-dropdown__button" }, slots.trigger ? slots.trigger() : props.label),
+                  h("span", { class: "um-dropdown__caret", "aria-hidden": "true" }),
+                ]
+              : slots.trigger
+                ? slots.trigger()
+                : props.label,
           ),
           h(
             "div",

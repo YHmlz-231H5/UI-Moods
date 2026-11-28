@@ -409,9 +409,12 @@
       <tr><td><code>um-color-picker-panel__input</code></td><td>Hexadecimal field</td></tr>
       <tr><td><code>um-color-picker-panel__preview</code></td><td>Preview</td></tr>
       <tr><td><code>um-color-picker-panel__footer</code></td><td>Footer</td></tr>
+      <tr><td><code>um-color-picker-panel__alpha</code></td><td>Alpha</td></tr>
       <tr><td><code>:checked</code></td><td>Checked</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
+      <tr><td><code>.um-color-picker-panel--borderless</code></td><td>Borderless</td></tr>
+      <tr><td><code>.um-color-picker-panel--show-alpha</code></td><td>Show alpha</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -424,6 +427,9 @@
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The bound colour. It answers to `v-model` as well as to `value`, and the binding wins when it is there.</td></tr>
       <tr><td><span class="api__name"><code>show-preview</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the preview chip is shown. Without it the panel has no chip in the value row.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the panel inert. It uses the real disabled attribute on the radios and on the field, so they leave the tab order and the swatches dim, the way every other disabled control in the library dims.</td></tr>
+      <tr><td><span class="api__name"><code>border</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the panel carries a frame. Without one the panel reads as a group of controls on the surface rather than as a card.</td></tr>
+      <tr><td><span class="api__name"><code>show-alpha</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the opacity slider in the panel. The library carries no colour maths, so the slider holds the opacity on its own and the host writes the colour it wants into the value.</td></tr>
+      <tr><td><span class="api__name"><code>alpha</code></span></td><td><code>number</code></td><td><code>100</code></td><td>The opacity the slider shows, from 0 to 100. It is the slider's own value: the library has no colour maths, so the host composes the colour it wants from this and the value.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -438,6 +444,7 @@
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when a colour is picked or the value field is edited. It is the browser's own event on the radios and on the field — the library installs no listener.</td></tr>
+      <tr><td><span class="api__name"><code>alpha</code></span></td><td>Fires when the opacity slider moves, carrying the new number. The library does no colour maths, so it reports the opacity and leaves the colour to the host.</td></tr>
       </tbody>
     </table>
       <h2>Accessibility</h2>

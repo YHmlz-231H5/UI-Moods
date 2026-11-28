@@ -57,6 +57,13 @@
       "nameZh": "深色浮层",
       "selector": ".um-menu--popper-dark",
       "note": "The submenu panel is filled with the mood's strong text colour and the entries on it take the plain surface, the way a dark tag is filled."
+    },
+    {
+      "id": "menu-trigger-hover",
+      "name": "Hover trigger",
+      "nameZh": "悬停展开",
+      "selector": ".um-menu--menu-trigger-hover",
+      "note": "The group opens on the pointer or on the keyboard focus as well as on the browser's own click: the submenu shows while the pointer is on the group, and while the focus is inside it."
     }
   ],
   "parts": [
@@ -154,6 +161,15 @@
       "default": "light",
       "description": "How the floating submenu is filled. The light run is the base class on its own; the dark run fills the panel with the mood's strong text colour and adds um-menu--popper-dark.",
       "descriptionZh": "浮起来的子菜单是怎么填的。浅色是只写基类;深色用这套 mood 的强文字色填满面板,并加上 um-menu--popper-dark。"
+    },
+    {
+      "name": "menu-trigger",
+      "type": "enum",
+      "values": ["click", "hover"],
+      "default": "click",
+      "since": "1.1.0",
+      "description": "How a group opens. The click trigger is the base class on its own, and the group opens when its title is pressed, because the group is a <details> and the browser owns that. The hover trigger adds um-menu--menu-trigger-hover, and the group also opens while the pointer is on it or while the focus is inside it.",
+      "descriptionZh": "分组怎么展开。点击这一档是只写基类,按下标题就展开,因为分组是一个 <details>,开关归浏览器管。悬停这一档加上 um-menu--menu-trigger-hover,于是指针停在分组上、或者焦点在分组里的时候,分组也会展开。"
     }
   ],
   "slots": [
@@ -212,6 +228,14 @@
       "description": "The horizontal variant runs the entries along the top and hangs the submenu under the group. The submenu is a panel of its own there, so it sits on the overlay surface and carries a shadow.",
       "descriptionZh": "横向变体把条目排在上面,子菜单吊在分组下面。这时候子菜单自己就是一块面板,所以它压在浮层底色上,还带一层阴影。",
       "markup": "<ul class=\"um-menu um-menu--horizontal\">\n  <li class=\"um-menu__item um-menu__active\">\n    <a class=\"um-menu__link\" href=\"#\">Product</a>\n  </li>\n  <li class=\"um-menu__item\">\n    <a class=\"um-menu__link\" href=\"#\">Pricing</a>\n  </li>\n  <li class=\"um-menu__group\">\n    <details>\n      <summary class=\"um-menu__title\">\n        <span class=\"um-menu__icon\" aria-hidden=\"true\"></span>\n        Docs\n      </summary>\n      <ul class=\"um-menu__submenu\">\n        <li class=\"um-menu__item\">\n          <a class=\"um-menu__link\" href=\"#\">Getting started</a>\n        </li>\n        <li class=\"um-menu__item\">\n          <a class=\"um-menu__link\" href=\"#\">API</a>\n        </li>\n      </ul>\n    </details>\n  </li>\n</ul>"
+    },
+    {
+      "id": "hover-trigger",
+      "title": "Opens on hover",
+      "titleZh": "悬停展开",
+      "description": "A vertical menu whose group opens while the pointer is on it, and while the keyboard focus is inside it. The group is still a <details>, so the browser's own click opens it too: a stylesheet can add a way in, but it cannot take the browser's way away.",
+      "descriptionZh": "一个纵向菜单,分组在指针停上去的时候展开,在焦点进到分组里的时候也展开。分组仍然是一个 <details>,所以浏览器自己的点击照样能把它打开:样式表可以加一条路进来,但拿不掉浏览器那条路。",
+      "markup": "<ul class=\"um-menu um-menu--menu-trigger-hover\">\n  <li class=\"um-menu__item um-menu__active\">\n    <a class=\"um-menu__link\" href=\"#\">Dashboard</a>\n  </li>\n  <li class=\"um-menu__group\">\n    <details>\n      <summary class=\"um-menu__title\">\n        <span class=\"um-menu__icon\" aria-hidden=\"true\"></span>\n        Reports\n      </summary>\n      <ul class=\"um-menu__submenu\">\n        <li class=\"um-menu__item\">\n          <a class=\"um-menu__link\" href=\"#\">Monthly</a>\n        </li>\n        <li class=\"um-menu__item\">\n          <a class=\"um-menu__link\" href=\"#\">Year to date</a>\n        </li>\n      </ul>\n    </details>\n  </li>\n</ul>"
     }
   ],
   "notes": "The icon slot is deliberately empty. The library ships no icon font and no image, so the slot is a sized empty span the host fills with whatever it already uses — an inline SVG, a sprite, a character. It carries the space either way, so adding a glyph does not move the text.",

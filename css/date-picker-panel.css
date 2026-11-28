@@ -55,6 +55,36 @@
   display: none;
 }
 
+/* The two months of a range do not share a frame: each has one of its own,
+   so the pair reads as two panels rather than one wide one. The frame that
+   held them goes with them, and the actions under the pair keep the surface
+   the panel's own frame gave them, so nothing is left standing on the page
+   where the frame used to be. */
+.um-date-picker-panel.um-date-picker-panel--unlink-panels {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.um-date-picker-panel.um-date-picker-panel--unlink-panels .um-date-picker-panel__panel {
+  padding: var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+}
+
+.um-date-picker-panel.um-date-picker-panel--unlink-panels .um-date-picker-panel__footer {
+  padding: var(--um-space-xs) var(--um-space-sm);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+}
+
+/* A panel that draws no frame of its own draws no frame on the months of a
+   range either. */
+.um-date-picker-panel.um-date-picker-panel--borderless.um-date-picker-panel--unlink-panels .um-date-picker-panel__panel {
+  border: 0;
+}
+
 /* One month of the panel. It does not shrink: the days are laid out in
    seven columns, and a squeezed month would squeeze the days. */
 .um-date-picker-panel__panel {
@@ -64,25 +94,31 @@
   gap: var(--um-space-xs);
 }
 
-/* The header holds the month and the two buttons that change it. */
+/* The header holds the month and the four buttons that change it: the two
+   that step a year and the two that step a month. The month takes the room
+   that is left and centres its own text in it, so the two pairs of buttons
+   sit at the two ends of the header and the month stays in the middle. */
 .um-date-picker-panel__header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--um-space-sm);
 }
 
 .um-date-picker-panel__title {
+  flex: 1;
   color: var(--um-text-primary);
   font-size: var(--um-font-size-title);
   font-weight: var(--um-font-weight-medium);
+  text-align: center;
 }
 
 /* The two buttons are real buttons, so they are in the tab order and the
    browser announces them. The arrow is a shape drawn from two borders, so it
    carries no text of its own. */
 .um-date-picker-panel__prev,
-.um-date-picker-panel__next {
+.um-date-picker-panel__next,
+.um-date-picker-panel__prev-year,
+.um-date-picker-panel__next-year {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -114,8 +150,40 @@
   transform: rotate(calc(-135deg * var(--um-mirror)));
 }
 
+/* A year is the bigger step, so its button carries a pair of chevrons. They
+   are drawn from four borders — two corners, one on each side of the other —
+   so they carry no text of their own, and they are the same shape as the
+   month button's, only twice. */
+.um-date-picker-panel__prev-year,
+.um-date-picker-panel__next-year {
+  gap: 2px;
+}
+
+.um-date-picker-panel__prev-year::before,
+.um-date-picker-panel__prev-year::after,
+.um-date-picker-panel__next-year::before,
+.um-date-picker-panel__next-year::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-top: var(--um-border-width) var(--um-border-style) currentColor;
+  border-inline-end: var(--um-border-width) var(--um-border-style) currentColor;
+}
+
+.um-date-picker-panel__next-year::before,
+.um-date-picker-panel__next-year::after {
+  transform: rotate(calc(45deg * var(--um-mirror)));
+}
+
+.um-date-picker-panel__prev-year::before,
+.um-date-picker-panel__prev-year::after {
+  transform: rotate(calc(-135deg * var(--um-mirror)));
+}
+
 .um-date-picker-panel__prev:focus-visible,
 .um-date-picker-panel__next:focus-visible,
+.um-date-picker-panel__prev-year:focus-visible,
+.um-date-picker-panel__next-year:focus-visible,
 .um-date-picker-panel__today:focus-visible,
 .um-date-picker-panel__confirm:focus-visible {
   outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
@@ -324,6 +392,17 @@
 }
 .um-date-picker-panel__prev:has(> *)::after,
 .um-date-picker-panel__next:has(> *)::after {
+  display: none;
+}
+
+.um-date-picker-panel__prev-year:has(> *),
+.um-date-picker-panel__next-year:has(> *) {
+  width: auto;
+}
+.um-date-picker-panel__prev-year:has(> *)::before,
+.um-date-picker-panel__prev-year:has(> *)::after,
+.um-date-picker-panel__next-year:has(> *)::before,
+.um-date-picker-panel__next-year:has(> *)::after {
   display: none;
 }
 

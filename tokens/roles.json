@@ -851,6 +851,20 @@
       "doc": "Placeholder text. A hint, not content: WCAG exempts it when the field carries a visible label, and Element Plus ships a comparable ~2:1."
     },
     {
+      "name": "body on a field",
+      "fg": "text-regular",
+      "bg": "surface-input",
+      "min": 4.5,
+      "doc": "The words that sit inside a field — a unit, a mark, a word count. A field has a surface of its own, so the muted role is not derived for it: the body role is the one that reads there in every mood."
+    },
+    {
+      "name": "heading on a field",
+      "fg": "text-primary",
+      "bg": "surface-input",
+      "min": 4.5,
+      "doc": "The value the reader typed, on the field's own surface."
+    },
+    {
       "name": "placeholder on a container",
       "fg": "text-placeholder",
       "bg": "bg-container",

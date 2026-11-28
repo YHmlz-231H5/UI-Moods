@@ -157,7 +157,7 @@ Link every mood once, and the mood becomes an attribute on the document:
 document.documentElement.setAttribute('data-um-theme', 'night');
 ```
 
-`themes/all.css` carries all 32 moods — 116 KB, one request, gzipping to a
+`themes/all.css` carries all 32 moods — 118 KB, one request, gzipping to a
 fraction of that. Each mood claims its own scope at a specificity one step
 above `:root`, so the mood that matches the attribute wins the cascade
 whatever order the files were linked in. **Switching costs no network
@@ -211,7 +211,7 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **3 713 boxes
+example twice and holds the two readings against each other: **4 116 boxes
 read in two directions, zero failures**.
 
 ### The CSS is the product; Vue is a thin layer on top
@@ -312,7 +312,7 @@ Or, without Vue — the switcher is the only JavaScript the project ships:
 <script>UMTheme.set("night")</script>
 ```
 
-**What lands in your bundle.** `css/all.css` is the whole library, 288 KB
+**What lands in your bundle.** `css/all.css` is the whole library, 455 KB
 uncompressed. If that is more than you use, link `css/base.css` and one file
 per component instead. Both are published, and
 `node tools/check-package.mjs` proves that every public name in
@@ -334,14 +334,14 @@ The rules the component layer obeys, and `validate` enforces:
   state is `:checked` and `:disabled`.
 - **Every theme defines every role.** A missing role is invisible in a
   screenshot of one theme and breaks the component in every other one.
-- **Every guarantee holds in every theme.** 68 pairs × 32 themes = **2 176
+- **Every guarantee holds in every theme.** 75 pairs × 32 themes = **2 400
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **51 328 measurements, zero failures**. A second
+  browser actually painted: **56 768 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
-  fourth measures the *published* package: the same 51 328 measurements against
+  fourth measures the *published* package: the same 56 768 measurements against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
 - **Motion is a reader's choice.** 371 of the library's elements move when the
@@ -359,7 +359,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 3 713 boxes are read in two
+  along the reading direction turns with it. 4 116 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -642,8 +642,8 @@ And for the component library:
   `schemas/component-allowlist.json`, with a stated reason;
 - **every theme defines every role** in the contract, and defines nothing
   that is not in it;
-- every contrast guarantee in the contract holds in every theme — 68 pairs ×
-  32 themes = 2 176 measurements;
+- every contrast guarantee in the contract holds in every theme — 75 pairs ×
+  32 themes = 2 400 measurements;
 - every Vue wrapper agrees with the manifest it was written from — the props
   are the manifest's props, and every class it paints is a class the
   stylesheet declares;
@@ -660,14 +660,14 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 50 912 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 114 848 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 50 912 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 3 970 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 1 705 rules, 0 failures |
-| `state` | does a selected thing look different from an unselected one? | 37 states, 0 failures |
-| `rtl` | does the library still read from the right? | 3 693 boxes, 0 failures |
-| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 39 744 measurements, 0 failures |
+| `contrast` | do the colours read? | 56 768 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 129 408 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 56 768 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 414 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 1 877 rules, 0 failures |
+| `state` | does a selected thing look different from an unselected one? | 41 states, 0 failures |
+| `rtl` | does the library still read from the right? | 4 116 boxes, 0 failures |
+| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 43 008 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 364 measurements, 0 failures |
 
@@ -718,7 +718,7 @@ are fixed: the focus ring was painted in the raw brand colour, which in several
 moods did not read against the surface it sat on; a number of controls had no
 ring of the library's own; a few fields had no name; and two components put
 an interactive role on a wrapper while the real control was a radio inside
-it. It reads 39 744 measurements and **0 failures** now, and it reads them in
+it. It reads 43 008 measurements and **0 failures** now, and it reads them in
 a browser that has been told a real Tab key was pressed — a probe that
 focused things with a script would ask the browser a question it answers
 "no" to, and blame the library for the answer.

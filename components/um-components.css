@@ -942,52 +942,92 @@
   --um-scrollbar-size: 8px;
 }
 
-/* The wrap is the element that scrolls, and it carries the bar itself. The
-   solid run is the base class on its own; the modifier carries the same rule,
-   so the class list can name it.
+/* The wrap is the element that scrolls. */
+.um-scrollbar__wrap {
+  overflow: auto;
+}
+
+/* The bar the library draws.
 
    Firefox paints the bar from scrollbar-color and knows nothing of the
    WebKit pseudo-elements, so the two are written out separately: the same
-   bar, drawn twice, one engine each. */
-.um-scrollbar__wrap,
-.um-scrollbar--solid .um-scrollbar__wrap {
-  overflow: auto;
+   bar, drawn twice, one engine each.
+
+   The native run hands the bar back to the platform, so none of these rules
+   reach the element at all: a browser cannot paint its own bar on top of one
+   the page drew, and the only way to give the bar back is to stop drawing
+   it. The solid run is the base class on its own; the modifier carries the
+   same rule, so the class list can name it. */
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap {
   scrollbar-color: var(--um-shape-muted) var(--um-fill-lighter);
 }
 
-.um-scrollbar__wrap::-webkit-scrollbar,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar {
   width: var(--um-scrollbar-size);
   height: var(--um-scrollbar-size);
 }
 
-.um-scrollbar__wrap::-webkit-scrollbar-track,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar-track {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-track,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-track {
   background: var(--um-fill-lighter);
 }
 
 /* The thumb is a shape with no label of its own, so it takes the muted-shape
    role rather than a border colour: in the clay mood the border role is
    literally the page colour, which is a thumb nobody can find. */
-.um-scrollbar__wrap::-webkit-scrollbar-thumb,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar-thumb {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb {
   border-radius: var(--um-radius-round);
   background: var(--um-shape-muted);
 }
 
-.um-scrollbar__wrap::-webkit-scrollbar-thumb:hover,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar-thumb:hover {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb:hover,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb:hover {
   background: var(--um-text-secondary);
 }
 
 /* The ghost run leaves the track unpainted, so the content is not framed by a
    box. Only the thumb is drawn, and it still comes forward on hover. */
-.um-scrollbar--ghost .um-scrollbar__wrap {
+.um-scrollbar--ghost:not(.um-scrollbar--native) .um-scrollbar__wrap {
   scrollbar-color: var(--um-shape-muted) transparent;
 }
 
-.um-scrollbar--ghost .um-scrollbar__wrap::-webkit-scrollbar-track {
+.um-scrollbar--ghost:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* The native run: the bar is the platform's own, in the platform's colours
+   and at the platform's width. The rules above do not reach the element, so
+   there is nothing left of the library's bar to take back — only the colour
+   property, which says so in as many words. */
+.um-scrollbar--native .um-scrollbar__wrap {
+  scrollbar-color: auto;
+}
+
+/* The mask run fades the content out at the edges of the scrolling box, so
+   the reader sees that there is more of it above and below than is shown.
+
+   A mask is a shape and not a picture: it keeps the alpha channel and throws
+   the colour away, so the colour in the gradient is there only to be opaque.
+   The four gradients are stacked and intersected, because a fade that was
+   added to the others would leave the corners whole.
+
+   The fade is one padding deep, the same depth as the content's own padding,
+   so the fade on the sides falls on the padding and no word is dimmed at the
+   edge it starts at. The fade above and below is what tells the reader that
+   the list goes on.
+
+   The fade is the same on every side, so it does not turn with the reading
+   direction: there is nothing on one side of it that is not on the other. */
+.um-scrollbar--mask .um-scrollbar__wrap {
+  mask-image:
+    linear-gradient(to right, transparent 0, var(--um-text-primary) var(--um-space-xs)),
+    linear-gradient(to left, transparent 0, var(--um-text-primary) var(--um-space-xs)),
+    linear-gradient(to bottom, transparent 0, var(--um-text-primary) var(--um-space-xs)),
+    linear-gradient(to top, transparent 0, var(--um-text-primary) var(--um-space-xs));
+  mask-composite: intersect;
 }
 
 /* The ring goes on the scrolling box and inside the frame: an outside ring
@@ -1535,6 +1575,83 @@
 }
 .um-autocomplete--show-arrow .um-autocomplete__arrow { display: inline-flex; }
 
+/* The autosize run turns the field into a multi-line one that grows with the
+   text in it. It is the browser's own field-sizing: the browser measures the
+   text and the field follows, so nothing in the library has to. The field
+   keeps one line's height as a floor, and the reader cannot drag it taller
+   than its own text. */
+.um-autocomplete--autosize {
+  height: auto;
+  min-height: var(--um-height-md);
+  align-items: flex-start;
+}
+.um-autocomplete--autosize .um-autocomplete__input {
+  field-sizing: content;
+  height: auto;
+  min-height: var(--um-height-md);
+  /* The text sits in the middle of one line while there is one line, and the
+     field grows with it after that. */
+  padding-block: calc((var(--um-height-md) - var(--um-font-size-body) * 1.5) / 2);
+  resize: none;
+  line-height: 1.5;
+}
+
+/* The password mark is an eye drawn from a border with a pupil in it: the
+   library ships no glyph, and the eye is the shape a reader already knows for
+   a field whose text can be seen. */
+.um-autocomplete__password {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: none;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-autocomplete--show-password .um-autocomplete__password { display: inline-flex; }
+.um-autocomplete__password::before {
+  content: "";
+  width: 1.3em;
+  height: 0.8em;
+  border: var(--um-border-width) var(--um-border-style) currentColor;
+  border-radius: 50%;
+}
+.um-autocomplete__password::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.um-autocomplete__password:hover { color: var(--um-text-primary); }
+.um-autocomplete__password:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The count says how many characters are in the field. The number is the
+   host's own text — a class cannot count characters — so the part stays empty
+   until the caller writes into it. */
+.um-autocomplete__count {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.um-autocomplete--show-word-limit .um-autocomplete__count { display: inline-flex; }
+.um-autocomplete--show-word-limit .um-autocomplete__count:empty { display: none; }
+
 /* ============================================================================
    Button
    ========================================================================== */
@@ -1594,8 +1711,25 @@
 .um-button--text {
   --um-button-label: var(--um-color-primary-text);
 }
-.um-button--text:hover:not(:disabled) { background: var(--um-color-primary-soft-2); }
-.um-button--text:active:not(:disabled) { background: var(--um-color-primary-soft-4); }
+
+/* The fill the text button takes while the reader is on it.
+
+   The fill is the brand's barely-there tint, and the word on it takes the
+   foreground the contract writes for that tint. The brand colour as a word
+   reads on the page and on a plain surface; it does not read on the brand's
+   strong tints — in every mood the strong tint is a step away from the brand
+   colour itself, and the word on it falls to about 2:1. The pale tint is the
+   only one of the four that carries a word, and it carries it at 4.5:1 in
+   every mood. */
+.um-button--text:hover:not(:disabled) {
+  --um-button-label: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+}
+.um-button--text:active:not(:disabled) {
+  --um-button-label: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+  border-color: var(--um-color-primary-soft-6);
+}
 
 .um-button--success {
   --um-button-label: var(--um-color-success-on);
@@ -1619,14 +1753,15 @@
 .um-button--danger:hover:not(:disabled) { background: var(--um-color-danger-strong); border-color: var(--um-color-danger-strong); }
 
 /* A loading button keeps its label so the width does not jump. The label is
-   hidden with a transparent colour, which is why the spinner cannot simply
+   hidden with a transparent colour, which is why the ring cannot simply
    inherit `currentColor` — it takes the label's own colour from the variable
-   instead, and is therefore as legible as the label it replaced.
-   The selector carries both classes so it still wins against the disabled
-   rule, which paints the label of an inert control. */
+   instead, and is therefore as legible as the label it replaced. */
 .um-button.um-button--loading { position: relative; color: transparent; pointer-events: none; }
-.um-button.um-button--loading::before {
-  content: "";
+
+/* The ring is an element of its own rather than a mark drawn on the button,
+   so the host may put its own there instead of the library's. */
+.um-button__loading {
+  display: none;
   position: absolute;
   width: var(--um-space-sm);
   height: var(--um-space-sm);
@@ -1635,6 +1770,31 @@
   border-radius: var(--um-radius-circle);
   color: var(--um-button-label);
   animation: um-spin 0.7s linear infinite;
+}
+.um-button.um-button--loading .um-button__loading { display: block; }
+
+/* The text button keeps its fill all the time instead of only while the
+   reader is on it. The fill is the one the hover uses, so the button reads as
+   a button rather than as a piece of text. The rule carries the base class
+   beside it, because the fill variants are painted earlier in this file and
+   would otherwise win. */
+.um-button.um-button--bg {
+  --um-button-label: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+}
+
+/* The dark effect: the button is painted as if it sat on a dark surface — a
+   solid fill in the brand colour, with the label in the foreground that was
+   derived for that fill. A component cannot own a second palette, so this is
+   the one surface the library can offer that reads on a dark page. */
+.um-button.um-button--dark {
+  --um-button-label: var(--um-color-primary-on);
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+}
+.um-button.um-button--dark:hover:not(:disabled) {
+  background: var(--um-color-primary-strong);
+  border-color: var(--um-color-primary-strong);
 }
 
 /* A round button keeps the pill shape whatever height it is: the ends are as
@@ -1858,6 +2018,15 @@
   color: var(--um-color-primary-on);
 }
 
+/* A ticked chip carries the brand's fill, and the focus ring has to read
+   against what it sits on. On that fill the ring takes the foreground the
+   contract writes for the fill — the way the label does — because the ring's
+   own role is drawn against the page, and the page is not what the ring sits
+   on here. */
+.um-checkbox-group--button .um-checkbox-group__option:has(input:checked) .um-checkbox__input:focus-visible + .um-checkbox__box {
+  outline-color: var(--um-color-primary-on);
+}
+
 /* ============================================================================
    Color Picker
    ========================================================================== */
@@ -2012,6 +2181,58 @@
 .um-color-picker--lg .um-color-picker__hex {
   height: var(--um-height-lg);
   font-size: var(--um-font-size-body);
+}
+
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It is a real button, so the keyboard can reach it, and the field says
+   whether it is there at all. */
+.um-color-picker__clear {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: none;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-color-picker--clearable .um-color-picker__clear { display: inline-flex; }
+.um-color-picker__clear::before,
+.um-color-picker__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-color-picker__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-color-picker__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-color-picker__clear:hover { color: var(--um-text-primary); }
+.um-color-picker__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The opacity slider is a real range input, so the drag, the steps and the
+   value are the platform's. The accent colour is the brand's fill, which is
+   the one colour the slider draws itself with. */
+.um-color-picker__alpha {
+  display: none;
+  width: 8em;
+  height: var(--um-space-sm);
+  accent-color: var(--um-color-primary);
+}
+.um-color-picker--show-alpha .um-color-picker__alpha { display: inline-block; }
+.um-color-picker__alpha:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
 }
 
 /* ============================================================================
@@ -2253,6 +2474,27 @@
   font-size: var(--um-font-size-body);
 }
 
+/* The borderless run drops the panel's frame, so the panel reads as a group
+   of controls on the surface rather than as a card. */
+.um-color-picker-panel--borderless .um-color-picker-panel__panel {
+  border-color: transparent;
+}
+
+/* The opacity slider is a real range input, so the drag, the steps and the
+   value are the platform's. The accent colour is the brand's fill, which is
+   the one colour the slider draws itself with. */
+.um-color-picker-panel__alpha {
+  display: none;
+  width: 100%;
+  height: var(--um-space-sm);
+  accent-color: var(--um-color-primary);
+}
+.um-color-picker-panel--show-alpha .um-color-picker-panel__alpha { display: block; }
+.um-color-picker-panel__alpha:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 /* ============================================================================
    Date Picker
    ========================================================================== */
@@ -2388,6 +2630,46 @@
   height: var(--um-height-lg);
 }
 
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It stands at the end of the field, and it is a real button so the
+   keyboard can reach it. The field decides whether it is there at all. */
+.um-date-picker__clear {
+  position: relative;
+  flex: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-sm);
+  height: var(--um-space-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+
+.um-date-picker--clearable .um-date-picker__clear { display: inline-flex; }
+
+.um-date-picker__clear::before,
+.um-date-picker__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-date-picker__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-date-picker__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.um-date-picker__clear:hover { color: var(--um-color-primary-text); }
+
+.um-date-picker__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 /* ============================================================================
    Date Picker Panel
    ========================================================================== */
@@ -2433,6 +2715,36 @@
   display: none;
 }
 
+/* The two months of a range do not share a frame: each has one of its own,
+   so the pair reads as two panels rather than one wide one. The frame that
+   held them goes with them, and the actions under the pair keep the surface
+   the panel's own frame gave them, so nothing is left standing on the page
+   where the frame used to be. */
+.um-date-picker-panel.um-date-picker-panel--unlink-panels {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.um-date-picker-panel.um-date-picker-panel--unlink-panels .um-date-picker-panel__panel {
+  padding: var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+}
+
+.um-date-picker-panel.um-date-picker-panel--unlink-panels .um-date-picker-panel__footer {
+  padding: var(--um-space-xs) var(--um-space-sm);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+}
+
+/* A panel that draws no frame of its own draws no frame on the months of a
+   range either. */
+.um-date-picker-panel.um-date-picker-panel--borderless.um-date-picker-panel--unlink-panels .um-date-picker-panel__panel {
+  border: 0;
+}
+
 /* One month of the panel. It does not shrink: the days are laid out in
    seven columns, and a squeezed month would squeeze the days. */
 .um-date-picker-panel__panel {
@@ -2442,25 +2754,31 @@
   gap: var(--um-space-xs);
 }
 
-/* The header holds the month and the two buttons that change it. */
+/* The header holds the month and the four buttons that change it: the two
+   that step a year and the two that step a month. The month takes the room
+   that is left and centres its own text in it, so the two pairs of buttons
+   sit at the two ends of the header and the month stays in the middle. */
 .um-date-picker-panel__header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--um-space-sm);
 }
 
 .um-date-picker-panel__title {
+  flex: 1;
   color: var(--um-text-primary);
   font-size: var(--um-font-size-title);
   font-weight: var(--um-font-weight-medium);
+  text-align: center;
 }
 
 /* The two buttons are real buttons, so they are in the tab order and the
    browser announces them. The arrow is a shape drawn from two borders, so it
    carries no text of its own. */
 .um-date-picker-panel__prev,
-.um-date-picker-panel__next {
+.um-date-picker-panel__next,
+.um-date-picker-panel__prev-year,
+.um-date-picker-panel__next-year {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2492,8 +2810,40 @@
   transform: rotate(calc(-135deg * var(--um-mirror)));
 }
 
+/* A year is the bigger step, so its button carries a pair of chevrons. They
+   are drawn from four borders — two corners, one on each side of the other —
+   so they carry no text of their own, and they are the same shape as the
+   month button's, only twice. */
+.um-date-picker-panel__prev-year,
+.um-date-picker-panel__next-year {
+  gap: 2px;
+}
+
+.um-date-picker-panel__prev-year::before,
+.um-date-picker-panel__prev-year::after,
+.um-date-picker-panel__next-year::before,
+.um-date-picker-panel__next-year::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-top: var(--um-border-width) var(--um-border-style) currentColor;
+  border-inline-end: var(--um-border-width) var(--um-border-style) currentColor;
+}
+
+.um-date-picker-panel__next-year::before,
+.um-date-picker-panel__next-year::after {
+  transform: rotate(calc(45deg * var(--um-mirror)));
+}
+
+.um-date-picker-panel__prev-year::before,
+.um-date-picker-panel__prev-year::after {
+  transform: rotate(calc(-135deg * var(--um-mirror)));
+}
+
 .um-date-picker-panel__prev:focus-visible,
 .um-date-picker-panel__next:focus-visible,
+.um-date-picker-panel__prev-year:focus-visible,
+.um-date-picker-panel__next-year:focus-visible,
 .um-date-picker-panel__today:focus-visible,
 .um-date-picker-panel__confirm:focus-visible {
   outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
@@ -2705,6 +3055,17 @@
   display: none;
 }
 
+.um-date-picker-panel__prev-year:has(> *),
+.um-date-picker-panel__next-year:has(> *) {
+  width: auto;
+}
+.um-date-picker-panel__prev-year:has(> *)::before,
+.um-date-picker-panel__prev-year:has(> *)::after,
+.um-date-picker-panel__next-year:has(> *)::before,
+.um-date-picker-panel__next-year:has(> *)::after {
+  display: none;
+}
+
 .um-date-picker-panel--sm .um-date-picker-panel__cell {
   min-height: var(--um-height-sm);
   font-size: var(--um-font-size-caption);
@@ -2829,6 +3190,46 @@
 
 .um-date-time-picker--lg {
   height: var(--um-height-lg);
+}
+
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It stands at the end of the field, and it is a real button so the
+   keyboard can reach it. The field decides whether it is there at all. */
+.um-date-time-picker__clear {
+  position: relative;
+  flex: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-sm);
+  height: var(--um-space-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+
+.um-date-time-picker--clearable .um-date-time-picker__clear { display: inline-flex; }
+
+.um-date-time-picker__clear::before,
+.um-date-time-picker__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-date-time-picker__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-date-time-picker__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.um-date-time-picker__clear:hover { color: var(--um-color-primary-text); }
+
+.um-date-time-picker__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
 }
 
 /* ============================================================================
@@ -2982,6 +3383,240 @@
   height: auto;
   resize: none;
 }
+
+/* ============================================================================
+   The field — the box a control sits in when there is something around it
+   ========================================================================== */
+
+/* The field is the box around the control: it carries the border and the
+   surface, and the control inside gives up its own frame, so the control and
+   the marks around it read as one field rather than as a field with something
+   stuck to it.
+
+   A control on its own keeps its own frame: the field is only for a control
+   that has marks around it, so the old way of writing an input still looks
+   exactly the way it did. */
+.um-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  min-height: var(--um-height-md);
+  padding: 0 var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-small);
+  background: var(--um-surface-input);
+  color: var(--um-text-primary);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-body);
+}
+
+/* Inside the field the control has no frame of its own: the field owns the
+   border and the surface, so the two read as one control. */
+.um-input__field .um-input,
+.um-input__field .um-textarea,
+.um-input__field .um-select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* The select keeps the room its own arrow needs, and gives the room back
+   when the arrow is taken away. */
+.um-input__field .um-select { padding-inline-end: var(--um-space-lg); }
+.um-input__field .um-select.um-input--no-arrow { padding-inline-end: 0; }
+
+/* The ring goes on the field, because the field is what the reader is typing
+   in — the control is inside it, not beside it. The control gives up its own
+   focus paint inside the field, or the reader would be shown two rings. */
+.um-input__field:has(.um-input:focus-visible),
+.um-input__field:has(.um-textarea:focus-visible),
+.um-input__field:has(.um-select:focus-visible) {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+.um-input__field .um-input:focus,
+.um-input__field .um-textarea:focus,
+.um-input__field .um-select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The border of the field takes the brand colour when the control inside it
+   has the focus, the way the bare control does. */
+.um-input__field:has(.um-input:focus),
+.um-input__field:has(.um-textarea:focus),
+.um-input__field:has(.um-select:focus) {
+  border-color: var(--um-color-primary);
+}
+
+/* The field lights up on hover, the way the bare control does — unless what
+   is inside it is switched off, or the field is the filled run, which has no
+   frame to light up. */
+.um-input__field:hover:not(:has(:disabled)):not(:has(.um-input--filled)) {
+  border-color: var(--um-color-primary-soft-6);
+}
+
+/* The filled run puts the field on a recessed surface and drops its frame, so
+   it reads as a well rather than as a box. The light run is the base class on
+   its own, so it needs no rule. */
+.um-input__field:has(.um-input--filled) {
+  border-color: transparent;
+  background: var(--um-fill-light);
+}
+
+/* The field follows the size of the control it holds: a small control makes a
+   small field, a large one a large field. */
+.um-input__field:has(.um-input--sm) { min-height: var(--um-height-sm); }
+.um-input__field:has(.um-input--lg) { min-height: var(--um-height-lg); }
+
+/* A disabled field paints a flat surface and takes the derived disabled
+   colour, the way every other disabled control does. */
+.um-input__field:has(:disabled) {
+  background: var(--um-surface-control);
+  color: var(--um-text-disabled);
+  cursor: not-allowed;
+}
+.um-input__field:has(:disabled) .um-input__prefix,
+.um-input__field:has(:disabled) .um-input__suffix,
+.um-input__field:has(:disabled) .um-input__prepend,
+.um-input__field:has(:disabled) .um-input__append,
+.um-input__field:has(:disabled) .um-input__count {
+  color: var(--um-text-disabled);
+}
+
+/* The prefix and the suffix sit either side of the text, so a unit or a mark
+   can be written next to it; the prepended and appended content sit at the
+   two edges of the field, away from the text.
+
+   They are words, and they take the body role rather than the muted one: the
+   muted role is derived to read on the page, on an overlay and on a
+   container, and a field is none of those — it has a surface of its own. In
+   the two moods whose field is dark enough for the muted role to fall short,
+   the body role clears 4.5:1 on that surface with room to spare. */
+.um-input__prefix,
+.um-input__suffix,
+.um-input__prepend,
+.um-input__append {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--um-text-regular);
+  font-size: var(--um-font-size-caption);
+}
+
+/* A mark with nothing in it takes no room: a field with nothing in front of
+   it does not carry the gap where the mark would have been. */
+.um-input__prefix:empty,
+.um-input__suffix:empty,
+.um-input__prepend:empty,
+.um-input__append:empty {
+  display: none;
+}
+
+/* The clear mark is a cross drawn from two bars, so it carries no text of its
+   own. It is a real button, so the keyboard can reach it, and the field says
+   whether it is there at all. */
+.um-input__clear {
+  position: relative;
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-input__field:has(.um-input--clearable) .um-input__clear { display: inline-flex; }
+.um-input__clear::before,
+.um-input__clear::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-input__clear::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-input__clear::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-input__clear:hover { color: var(--um-text-primary); }
+.um-input__clear:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The password mark is an eye drawn from a border with a pupil in it: the
+   library ships no glyph, and the eye is the shape a reader already knows for
+   a field whose text can be seen. */
+.um-input__password {
+  position: relative;
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-input__field:has(.um-input--show-password) .um-input__password { display: inline-flex; }
+.um-input__password::before {
+  content: "";
+  width: 1.3em;
+  height: 0.8em;
+  border: var(--um-border-width) var(--um-border-style) currentColor;
+  border-radius: 50%;
+}
+.um-input__password::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.um-input__password:hover { color: var(--um-text-primary); }
+.um-input__password:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* A button that is switched off is dimmed like every other disabled
+   control. */
+.um-input__clear:disabled,
+.um-input__password:disabled {
+  color: var(--um-text-disabled);
+  cursor: not-allowed;
+}
+
+/* The word count is text, so it takes the body role and the caption size —
+   the body role for the same reason the marks above do: the field has a
+   surface of its own, and the muted role is not derived for it.
+   The count itself is the host's text: a class cannot count characters. */
+.um-input__count {
+  display: none;
+  flex: none;
+  align-items: center;
+  color: var(--um-text-regular);
+  font-size: var(--um-font-size-caption);
+}
+.um-input__field:has(.um-input--show-word-limit) .um-input__count { display: inline-flex; }
+.um-input__count:empty { display: none; }
 
 /* ============================================================================
    Input Number
@@ -3436,6 +4071,12 @@
   min-height: var(--um-height-lg);
 }
 
+/* The tags are folded away: only the first of them is shown, so the field
+   keeps one line. How many were folded is the host's to say. */
+.um-input-tag--collapse-tags .um-input-tag__tag ~ .um-input-tag__tag {
+  display: none;
+}
+
 /* ============================================================================
    Mention
    ========================================================================== */
@@ -3668,6 +4309,29 @@
 .um-mention--lg { font-size: var(--um-font-size-title); }
 .um-mention--lg .um-mention__field { min-height: var(--um-height-lg); }
 
+/* The autosize run turns the field into a multi-line one that grows with the
+   text in it. It is the browser's own field-sizing: the browser measures the
+   text and the field follows, so nothing in the library has to. The reader
+   cannot drag the field taller than its own text either. */
+.um-mention--autosize .um-mention__input {
+  field-sizing: content;
+  height: auto;
+  resize: none;
+}
+
+/* The count says how many characters are in the field. The number is the
+   host's own text — a class cannot count characters — so the part stays empty
+   until the caller writes into it. It sits under the field, at the end of the
+   line, the way a word limit reads. */
+.um-mention__count {
+  display: none;
+  align-self: flex-end;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.um-mention--show-word-limit .um-mention__count { display: block; }
+.um-mention--show-word-limit .um-mention__count:empty { display: none; }
+
 /* ============================================================================
    Radio
    ========================================================================== */
@@ -3833,6 +4497,15 @@
 }
 .um-radio-group--button .um-radio-group__option:has(input:checked) .um-radio-group__label {
   color: var(--um-color-primary-on);
+}
+
+/* A picked chip carries the brand's fill, and the focus ring has to read
+   against what it sits on. On that fill the ring takes the foreground the
+   contract writes for the fill — the way the label does — because the ring's
+   own role is drawn against the page, and the page is not what the ring sits
+   on here. */
+.um-radio-group--button .um-radio-group__option:has(input:checked) .um-radio__input:focus-visible + .um-radio__dot {
+  outline-color: var(--um-color-primary-on);
 }
 
 /* ============================================================================
@@ -5498,6 +6171,34 @@
   outline-offset: var(--um-focus-ring-offset);
 }
 
+/* The arrow is a shape drawn from two borders, so it carries no text of its
+   own. It stands at the end of the field and points down, the way the
+   time-select's chevron points. The field asks for it by name: without the
+   show-arrow class it is not drawn at all, so the field takes no room for it
+   in the run that does not want one. */
+.um-virtual-select__arrow {
+  display: none;
+  flex: none;
+  margin-inline-start: auto;
+  width: var(--um-space-xs);
+  height: var(--um-space-xs);
+  border-inline-end: var(--um-border-width) var(--um-border-style) currentColor;
+  border-bottom: var(--um-border-width) var(--um-border-style) currentColor;
+  color: var(--um-text-secondary);
+  transform: rotate(calc(45deg * var(--um-mirror)));
+  pointer-events: none;
+}
+
+.um-virtual-select--show-arrow .um-virtual-select__arrow {
+  display: block;
+}
+
+/* The dark effect fills the component's own surface with the brand colour, so
+   the arrow on it takes the foreground that is derived for that fill. */
+.um-virtual-select--effect-dark .um-virtual-select__arrow {
+  color: var(--um-color-primary-on);
+}
+
 /* The loading message takes the place of the list while the data is on its
    way. It is not drawn at all when nothing is loading, so it is never a
    strip of nothing under the list. */
@@ -5804,6 +6505,33 @@
   color: var(--um-text-disabled);
 }
 
+/* The days between the two ends of a range are one run. The fill is the
+   brand's barely-there tint and the foreground on it is the one the contract
+   writes for that tint. The shadow runs the band a pixel into the gap on
+   either side, so the run reads as one band and not as seven squares. */
+.um-calendar__cell--in-range,
+.um-calendar__cell--range-start,
+.um-calendar__cell--range-end {
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
+  box-shadow: 0 0 0 1px var(--um-color-primary-soft-8);
+}
+
+/* The two ends of the range are marked as well. Their number stands on the
+   brand's tint rather than on the panel's surface, so it takes the
+   foreground the contract writes for the tint, and the ring around it takes
+   the brand colour as text — the pair the contract writes for an outline on
+   a soft surface.
+
+   A day that is also today keeps today's treatment: its number sits on a
+   solid fill, not on the tint. */
+.um-calendar__cell--range-start:not(.um-calendar__cell--today) .um-calendar__number,
+.um-calendar__cell--range-end:not(.um-calendar__cell--today) .um-calendar__number {
+  color: var(--um-color-primary-on-soft);
+  outline: var(--um-border-width) solid var(--um-color-primary-text);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 .um-calendar--sm .um-calendar__cell {
   min-height: var(--um-height-sm);
   font-size: var(--um-font-size-caption);
@@ -6108,6 +6836,17 @@
   color: var(--um-color-primary-text);
 }
 
+/* The option the chosen path runs through. It takes the brand tint and the
+   foreground derived for that tint — the pair the contract measures for a
+   soft surface that carries a word. The rule is written after the hover on
+   purpose: a reader who is on the chosen option should still see that it is
+   the chosen one. */
+.um-cascader__option.um-cascader__option--selected,
+.um-cascader__option.um-cascader__option--selected:hover {
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
+}
+
 .um-cascader__label {
   flex: 1;
   min-width: 0;
@@ -6237,8 +6976,30 @@
   font-size: var(--um-font-size-caption);
 }
 
-.um-cascader__tag:empty {
+/* The chip is not drawn when it holds nothing. A chip that holds one empty
+   level — which is what a chip with nothing chosen holds — is nothing, so it
+   goes the way an empty chip always went. */
+.um-cascader__tag:empty,
+.um-cascader__tag:has(> .um-cascader__level:only-child:empty) {
   display: none;
+}
+
+/* One level of the chosen path, inside the chip. The chip shows the level
+   that was picked — the last one — and the show-all-levels class asks for
+   the path itself, one level after another. */
+.um-cascader__level:not(:last-child) {
+  display: none;
+}
+
+.um-cascader--show-all-levels .um-cascader__level:not(:last-child) {
+  display: inline;
+}
+
+/* The separator between two levels is a character rather than a shape, so
+   it is read out as one: it says where one level ends and the next begins. */
+.um-cascader--show-all-levels .um-cascader__level:not(:last-child)::after {
+  content: " / ";
+  color: var(--um-text-secondary);
 }
 
 /* The type of the chip says which colour it takes. */
@@ -6519,6 +7280,19 @@
    other end, and it moves with the reading direction rather than with the
    page: `order` is the flow order, not a side. */
 .um-collapse--icon-start .um-collapse__arrow { order: -1; }
+
+/* The accordion: a row that opens one panel at a time. Only the first open
+   panel of the row shows what it holds, so the row reads as one panel at a
+   time, and the mark of the panels that are pushed out turns back, so a
+   panel that is closed reads as closed as well. The panels that belong to
+   the row are the ones the host marked with the class. */
+.um-collapse--accordion[open] ~ .um-collapse[open] > .um-collapse__content {
+  display: none;
+}
+
+.um-collapse--accordion[open] ~ .um-collapse[open] .um-collapse__arrow {
+  transform: rotate(calc(45deg * var(--um-mirror)));
+}
 
 /* ============================================================================
    Descriptions
@@ -6923,6 +7697,7 @@
    nothing as a shape: in the anime mood it sits at 2.92:1 on its own track. */
 .um-progress__bar {
   height: 100%;
+  position: relative;
   border-radius: var(--um-radius-round);
   background: var(--um-color-primary-graphic);
   transition: width var(--um-motion);
@@ -6939,6 +7714,37 @@
 /* The percentage sits under the bar on a line of its own, so it does not
    read as part of a label the host wrote beside it. */
 .um-progress--show-text .um-progress__label { display: block; }
+
+/* The percentage inside the bar. The bar is then a fill rather than a
+   graphic — a word on a graphic cannot be measured, because the graphic form
+   only promises 3:1 — and the word takes the foreground that was derived for
+   that fill. */
+.um-progress--text-inside .um-progress__bar { background: var(--um-color-primary); }
+.um-progress--text-inside.um-progress--success .um-progress__bar { background: var(--um-color-success); }
+.um-progress--text-inside.um-progress--warning .um-progress__bar { background: var(--um-color-warning); }
+.um-progress--text-inside.um-progress--danger .um-progress__bar { background: var(--um-color-danger); }
+
+/* The word is centred in the fill rather than placed at one end of it, so it
+   belongs to the fill wherever the fill ends. It is centred with a translate
+   rather than with a pair of offsets, because the middle of a thing does not
+   move when the reading direction does. */
+.um-progress--text-inside .um-progress__label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--um-color-primary-on);
+}
+.um-progress--text-inside.um-progress--success .um-progress__label { color: var(--um-color-success-on); }
+.um-progress--text-inside.um-progress--warning .um-progress__label { color: var(--um-color-warning-on); }
+.um-progress--text-inside.um-progress--danger .um-progress__label { color: var(--um-color-danger-on); }
+
+/* The track stops clipping in this run: the word may reach past the fill when
+   the fill is narrow, and a clipped word is no word at all. The bar carries
+   its own round ends, so nothing else was relying on the clip. */
+.um-progress--text-inside .um-progress__track { overflow: visible; }
 
 /* The striped run: the fill is striped, the way a bar of hazard tape is. The
    stripe is the track's own colour, so the stripes read as gaps in the fill
@@ -7411,6 +8217,82 @@
   display: table-row;
 }
 
+/* A column that stays put while the frame scrolls sideways under it. The cell
+   is pinned to the start of its row with `position: sticky`, and it carries a
+   background of its own: a pinned cell with a transparent background shows
+   the rows sliding under it. */
+.um-table--fixed .um-table__cell--fixed {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--um-fill-blank);
+}
+
+/* The pinned cell belongs to the row it is in, so it takes that row's own
+   fill: the header's fill at the top, the summary's fill at the foot, the
+   stripe's fill on a striped row and the hover's fill under the pointer. */
+.um-table--fixed .um-table__header .um-table__cell--fixed,
+.um-table--fixed .um-table__summary .um-table__cell--fixed {
+  z-index: 2;
+  background: var(--um-fill-base);
+}
+
+.um-table--striped.um-table--fixed .um-table__body .um-table__row:nth-child(even) .um-table__cell--fixed {
+  background: var(--um-fill-lighter);
+}
+
+.um-table__body .um-table__row:hover .um-table__cell--fixed {
+  background: var(--um-fill-light);
+}
+
+.um-table--striped.um-table--fixed .um-table__body .um-table__row:nth-child(even):hover .um-table__cell--fixed {
+  background: var(--um-fill-light);
+}
+
+/* The header cell of a column that can be sorted carries two small triangles,
+   one up and one down. They are drawn from borders, so they carry no text of
+   their own, and the pair is the state of a column that is not sorted yet. */
+.um-table--sortable .um-table__cell--sortable {
+  cursor: pointer;
+}
+
+.um-table__cell--sortable::before,
+.um-table__cell--sortable::after,
+.um-table__cell--sort-asc::before,
+.um-table__cell--sort-asc::after,
+.um-table__cell--sort-desc::before,
+.um-table__cell--sort-desc::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  vertical-align: middle;
+}
+
+.um-table__cell--sortable::before,
+.um-table__cell--sort-asc::before,
+.um-table__cell--sort-desc::before {
+  margin-inline-start: var(--um-space-xs);
+  border-bottom: 4px solid var(--um-text-secondary);
+}
+
+.um-table__cell--sortable::after,
+.um-table__cell--sort-asc::after,
+.um-table__cell--sort-desc::after {
+  border-top: 4px solid var(--um-text-secondary);
+}
+
+/* The column that is sorted takes one of the two triangles in the brand
+   colour, and that triangle is the one that says which way the rows run. */
+.um-table__cell--sort-asc::before {
+  border-bottom-color: var(--um-color-primary);
+}
+
+.um-table__cell--sort-desc::after {
+  border-top-color: var(--um-color-primary);
+}
+
 /* ============================================================================
    Tag
    ========================================================================== */
@@ -7776,9 +8658,49 @@
 
 .um-tour__title {
   margin: 0;
+  /* The room for the close button at the end of the top edge, so the title
+     cannot run under it. */
+  padding-inline-end: var(--um-space-md);
   color: var(--um-text-primary);
   font-size: var(--um-font-size-title);
   font-weight: var(--um-font-weight-medium);
+}
+
+/* The close button is a real button, so the keyboard can reach it. Its mark is
+   two bars crossed: the library ships no glyph for it to use. It sits at the
+   end of the card's top edge, which is where a reader looks for it. */
+.um-tour__close {
+  position: absolute;
+  inset-block-start: var(--um-space-xs);
+  inset-inline-end: var(--um-space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-md);
+  height: var(--um-space-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--um-radius-circle);
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+.um-tour__close::before,
+.um-tour__close::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+.um-tour__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-tour__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-tour__close:hover { color: var(--um-text-primary); }
+.um-tour__close:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
 }
 
 .um-tour__content {
@@ -9095,6 +10017,109 @@
   outline-offset: var(--um-focus-ring-offset);
 }
 
+/* The trigger's tone. The solid tones fill the trigger with their own colour
+   and take the foreground that was derived for that fill; the ghost tone
+   drops both the fill and the frame, and the marker that goes with the frame
+   goes with it. */
+.um-dropdown--primary .um-dropdown__trigger {
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-dropdown--primary .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--text .um-dropdown__trigger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--um-color-primary-text);
+}
+.um-dropdown--text .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--success .um-dropdown__trigger {
+  background: var(--um-color-success);
+  border-color: var(--um-color-success);
+  color: var(--um-color-success-on);
+}
+.um-dropdown--success .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--warning .um-dropdown__trigger {
+  background: var(--um-color-warning);
+  border-color: var(--um-color-warning);
+  color: var(--um-color-warning-on);
+}
+.um-dropdown--warning .um-dropdown__trigger::after { border-color: currentColor; }
+
+.um-dropdown--danger .um-dropdown__trigger {
+  background: var(--um-color-danger);
+  border-color: var(--um-color-danger);
+  color: var(--um-color-danger-on);
+}
+.um-dropdown--danger .um-dropdown__trigger::after { border-color: currentColor; }
+
+/* The effect says how the menu itself is painted. The dark effect fills it
+   with the brand colour, and its items take the foreground that was derived
+   for that fill; the plain effect drops the fill, so the menu reads as a list
+   of words on the page. */
+.um-dropdown--effect-dark .um-dropdown__menu {
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+}
+.um-dropdown--effect-dark .um-dropdown__item { color: var(--um-color-primary-on); }
+.um-dropdown--effect-dark .um-dropdown__item:hover {
+  background: var(--um-color-primary-strong);
+  color: var(--um-color-primary-on);
+}
+.um-dropdown--effect-dark .um-dropdown__divider { background: var(--um-color-primary-on); }
+
+.um-dropdown--effect-plain .um-dropdown__menu { background: transparent; }
+
+/* The arrow is the menu's own surface reaching past the menu's edge, so it is
+   one colour and not two: a triangle in a second colour would be a colour the
+   vocabulary does not name. It points back at the trigger it belongs to. */
+.um-dropdown--show-arrow .um-dropdown__menu::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--um-space-xs));
+  inset-inline-start: var(--um-space-sm);
+  width: 0;
+  height: 0;
+  border-inline-start: var(--um-space-xs) solid transparent;
+  border-inline-end: var(--um-space-xs) solid transparent;
+  border-bottom: var(--um-space-xs) solid var(--um-bg-overlay);
+}
+.um-dropdown--effect-dark .um-dropdown__menu::before {
+  border-bottom-color: var(--um-color-primary);
+}
+
+/* The split button: the trigger carries the label and the caret as two parts
+   of one control, so the reader can press either of them. The frame is drawn
+   around the pair, and the rule between them says they are one control. */
+.um-dropdown--split-button .um-dropdown__trigger { padding: 0; gap: 0; }
+.um-dropdown--split-button .um-dropdown__trigger::after { display: none; }
+
+.um-dropdown__button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--um-space-xs) var(--um-space-sm);
+}
+
+.um-dropdown__caret {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--um-space-xs) var(--um-space-xs);
+  border-inline-start: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+}
+
+/* The caret carries the same corner the trigger carries on its own. */
+.um-dropdown__caret::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-top: var(--um-border-width) var(--um-border-style) currentColor;
+  border-inline-end: var(--um-border-width) var(--um-border-style) currentColor;
+  transform: rotate(calc(135deg * var(--um-mirror)));
+}
+
 /* ============================================================================
    Menu
    ========================================================================== */
@@ -9174,6 +10199,30 @@
 }
 
 .um-menu__group > details[open] > .um-menu__title::after { transform: rotate(calc(135deg * var(--um-mirror))); }
+
+/* The hover trigger opens a group on the pointer or on the keyboard focus.
+
+   The submenu is hidden by `display` and shown again by the pointer, the way
+   the dropdown and the popover hide their panels: the browser's own
+   closed-details rendering is not a rule the library leans on. The submenu is
+   a child of the group, so the pointer that is over the submenu is over the
+   group too, and the panel stays open while the reader is on it. */
+.um-menu--menu-trigger-hover .um-menu__group > details > .um-menu__submenu {
+  display: none;
+}
+
+.um-menu--menu-trigger-hover .um-menu__group > details[open] > .um-menu__submenu,
+.um-menu--menu-trigger-hover .um-menu__group:hover > details > .um-menu__submenu,
+.um-menu--menu-trigger-hover .um-menu__group:focus-within > details > .um-menu__submenu {
+  display: block;
+}
+
+/* The marker turns over with the submenu, so the reader can see that the
+   group is open. */
+.um-menu--menu-trigger-hover .um-menu__group:hover > details > .um-menu__title::after,
+.um-menu--menu-trigger-hover .um-menu__group:focus-within > details > .um-menu__title::after {
+  transform: rotate(calc(135deg * var(--um-mirror)));
+}
 
 /* The icon slot is empty on purpose: the host fills it with its own glyph.
    The slot only holds the space, so the text does not move when it does. */
@@ -9646,7 +10695,11 @@
 .um-tabs__header {
   position: relative;
   display: flex;
-  gap: var(--um-space-md);
+  /* The gap between the tabs is held in a variable of its own, because the
+     close mark stands between a tab and the next one: it has to sit at the
+     tab's own spacing rather than at the row's. */
+  --um-tabs-gap: var(--um-space-md);
+  gap: var(--um-tabs-gap);
 }
 
 /* The rule under the tabs is drawn, not bordered. A border sits outside the
@@ -9734,6 +10787,7 @@
 }
 
 .um-tabs--card .um-tabs__header {
+  --um-tabs-gap: var(--um-space-xs);
   gap: var(--um-space-xs);
   padding: var(--um-space-xs);
   border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
@@ -9788,6 +10842,73 @@
   outline-offset: calc(-1 * var(--um-focus-ring-width));
 }
 
+/* The close mark and the add mark are real buttons: the keyboard reaches
+   them, and the browser says what they are. Their marks are drawn from two
+   bars, so they carry no text of their own — the label on the button says
+   which tab they belong to. They are hidden until the bar says they are
+   there, so a plain bar of tabs is still a plain bar of tabs. */
+.um-tabs__close,
+.um-tabs__add {
+  position: relative;
+  flex: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-space-sm);
+  height: var(--um-space-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--um-text-secondary);
+  cursor: pointer;
+}
+
+.um-tabs--closable .um-tabs__close {
+  display: inline-flex;
+}
+
+.um-tabs--addable .um-tabs__add {
+  display: inline-flex;
+}
+
+/* The close mark stands right after its own tab, so the space between the two
+   is the space inside a tab rather than the space between tabs. The mark
+   pulls itself back by the row's own gap to get there. */
+.um-tabs--closable .um-tabs__close {
+  margin-inline-start: calc(-1 * var(--um-tabs-gap) + var(--um-space-xs));
+}
+
+.um-tabs__close:hover,
+.um-tabs__add:hover {
+  color: var(--um-color-primary-text);
+}
+
+.um-tabs__close:focus-visible,
+.um-tabs__add:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The two marks are two bars each: crossed at an angle for the close mark,
+   and crossed upright for the add mark. */
+.um-tabs__close::before,
+.um-tabs__close::after,
+.um-tabs__add::before,
+.um-tabs__add::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--um-space-xs);
+  height: var(--um-border-width);
+  background: currentColor;
+}
+
+.um-tabs__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.um-tabs__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.um-tabs__add::before { transform: translate(-50%, -50%); }
+.um-tabs__add::after { transform: translate(-50%, -50%) rotate(90deg); }
+
 /* ============================================================================
    Alert
    ========================================================================== */
@@ -9819,16 +10940,49 @@
 .um-alert__title { display: block; color: var(--um-text-primary); font-weight: var(--um-font-weight-bold); }
 .um-alert__description { color: var(--um-text-regular); }
 
-.um-alert--primary { border-color: var(--um-color-primary-text); }
+.um-alert--primary { border-color: var(--um-color-primary-text); --um-alert-fill: var(--um-color-primary); --um-alert-on: var(--um-color-primary-on); }
 .um-alert--primary .um-alert__mark { background: var(--um-color-primary); color: var(--um-color-primary-on); }
-.um-alert--success { border-color: var(--um-color-success-text); }
+.um-alert--success { border-color: var(--um-color-success-text); --um-alert-fill: var(--um-color-success); --um-alert-on: var(--um-color-success-on); }
 .um-alert--success .um-alert__mark { background: var(--um-color-success); color: var(--um-color-success-on); }
-.um-alert--warning { border-color: var(--um-color-warning-text); }
+.um-alert--warning { border-color: var(--um-color-warning-text); --um-alert-fill: var(--um-color-warning); --um-alert-on: var(--um-color-warning-on); }
 .um-alert--warning .um-alert__mark { background: var(--um-color-warning); color: var(--um-color-warning-on); }
-.um-alert--danger { border-color: var(--um-color-danger-text); }
+.um-alert--danger { border-color: var(--um-color-danger-text); --um-alert-fill: var(--um-color-danger); --um-alert-on: var(--um-color-danger-on); }
 .um-alert--danger .um-alert__mark { background: var(--um-color-danger); color: var(--um-color-danger-on); }
-.um-alert--info { border-color: var(--um-color-info-text); }
+.um-alert--info { border-color: var(--um-color-info-text); --um-alert-fill: var(--um-color-info); --um-alert-on: var(--um-color-info-on); }
 .um-alert--info .um-alert__mark { background: var(--um-color-info); color: var(--um-color-info-on); }
+
+/* The effect says how the panel itself is painted. The dark effect fills it
+   with the variant's own colour, so the words on it take the foreground that
+   was derived for that fill — and the border is the fill's own edge, so it
+   takes the fill too rather than a second colour. The plain effect drops the
+   fill, so the alert reads as words on the page rather than as a box.
+
+   These rules come after the variants on purpose: they have the same
+   specificity, so the later one is the one that paints. */
+.um-alert--effect-dark {
+  border-color: var(--um-alert-fill, var(--um-color-primary));
+  background: var(--um-alert-fill, var(--um-color-primary));
+  color: var(--um-alert-on, var(--um-color-primary-on));
+}
+.um-alert--effect-plain {
+  background: transparent;
+}
+
+/* On the filled panel the chip cannot be a chip of the same colour, so it
+   becomes an outline: the panel's own words inside a ring of those words. */
+.um-alert--effect-dark .um-alert__mark {
+  background: transparent;
+  border: var(--um-border-width) var(--um-border-style) currentColor;
+  color: inherit;
+}
+
+/* The words on the filled panel are the panel's own words, not the page's:
+   the title, the description, the mark and the close button all take the
+   foreground that was derived for that fill. */
+.um-alert--effect-dark .um-alert__title,
+.um-alert--effect-dark .um-alert__description,
+.um-alert--effect-dark .um-alert__close,
+.um-alert--effect-dark .um-alert__icon { color: inherit; }
 
 /* The centred run puts the body in the middle of the panel. The mark stays
    with it, so the two read as one block rather than as a label beside a

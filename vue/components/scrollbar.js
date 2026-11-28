@@ -14,6 +14,8 @@ export const UMScrollbar = defineComponent({
     variant: { type: String, default: "solid" },
     size: { type: String, default: "md" },
     height: { type: String, default: "" },
+    mask: { type: Boolean, default: false },
+    native: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
     return () =>
@@ -24,6 +26,10 @@ export const UMScrollbar = defineComponent({
           // The medium size is the base class itself, so it needs no
           // modifier — a class the stylesheet does not have paints nothing.
           props.size !== "md" ? `um-scrollbar--${props.size}` : null,
+          // The mask fades the edges of the scrolling box, and the native
+          // run hands the bar back to the platform.
+          props.mask ? "um-scrollbar--mask" : null,
+          props.native ? "um-scrollbar--native" : null,
         ],
       }, [
         h(

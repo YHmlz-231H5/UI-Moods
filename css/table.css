@@ -170,6 +170,82 @@
   display: table-row;
 }
 
+/* A column that stays put while the frame scrolls sideways under it. The cell
+   is pinned to the start of its row with `position: sticky`, and it carries a
+   background of its own: a pinned cell with a transparent background shows
+   the rows sliding under it. */
+.um-table--fixed .um-table__cell--fixed {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--um-fill-blank);
+}
+
+/* The pinned cell belongs to the row it is in, so it takes that row's own
+   fill: the header's fill at the top, the summary's fill at the foot, the
+   stripe's fill on a striped row and the hover's fill under the pointer. */
+.um-table--fixed .um-table__header .um-table__cell--fixed,
+.um-table--fixed .um-table__summary .um-table__cell--fixed {
+  z-index: 2;
+  background: var(--um-fill-base);
+}
+
+.um-table--striped.um-table--fixed .um-table__body .um-table__row:nth-child(even) .um-table__cell--fixed {
+  background: var(--um-fill-lighter);
+}
+
+.um-table__body .um-table__row:hover .um-table__cell--fixed {
+  background: var(--um-fill-light);
+}
+
+.um-table--striped.um-table--fixed .um-table__body .um-table__row:nth-child(even):hover .um-table__cell--fixed {
+  background: var(--um-fill-light);
+}
+
+/* The header cell of a column that can be sorted carries two small triangles,
+   one up and one down. They are drawn from borders, so they carry no text of
+   their own, and the pair is the state of a column that is not sorted yet. */
+.um-table--sortable .um-table__cell--sortable {
+  cursor: pointer;
+}
+
+.um-table__cell--sortable::before,
+.um-table__cell--sortable::after,
+.um-table__cell--sort-asc::before,
+.um-table__cell--sort-asc::after,
+.um-table__cell--sort-desc::before,
+.um-table__cell--sort-desc::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  vertical-align: middle;
+}
+
+.um-table__cell--sortable::before,
+.um-table__cell--sort-asc::before,
+.um-table__cell--sort-desc::before {
+  margin-inline-start: var(--um-space-xs);
+  border-bottom: 4px solid var(--um-text-secondary);
+}
+
+.um-table__cell--sortable::after,
+.um-table__cell--sort-asc::after,
+.um-table__cell--sort-desc::after {
+  border-top: 4px solid var(--um-text-secondary);
+}
+
+/* The column that is sorted takes one of the two triangles in the brand
+   colour, and that triangle is the one that says which way the rows run. */
+.um-table__cell--sort-asc::before {
+  border-bottom-color: var(--um-color-primary);
+}
+
+.um-table__cell--sort-desc::after {
+  border-top-color: var(--um-color-primary);
+}
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

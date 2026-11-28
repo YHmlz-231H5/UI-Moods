@@ -52,6 +52,7 @@ export const UMVirtualSelect = defineComponent({
     loading: { type: Boolean, default: false },
     tagType: { type: String, default: "primary" },
     tagEffect: { type: String, default: "light" },
+    showArrow: { type: Boolean, default: false },
   },
   emits: ["change", "update:modelValue", "clear"],
   setup(props, { slots, emit }) {
@@ -131,6 +132,7 @@ export const UMVirtualSelect = defineComponent({
               : null,
             props.tagEffect === "dark" ? "um-virtual-select--tag-effect-dark" : null,
             props.tagEffect === "plain" ? "um-virtual-select--tag-effect-plain" : null,
+            props.showArrow ? "um-virtual-select--show-arrow" : null,
           ],
           style: { "--um-virtual-select-height": props.height },
         },
@@ -166,6 +168,10 @@ export const UMVirtualSelect = defineComponent({
                 emit("update:modelValue", "");
               },
             }),
+            // The chevron is in the markup either way: it is a shape with no
+            // text of its own, and the field draws it only when the show-arrow
+            // class is on.
+            h("span", { class: "um-virtual-select__arrow", "aria-hidden": "true" }),
           ]),
           h("div", { class: "um-virtual-select__scroller" }, [
             h("div", { class: "um-virtual-select__header" }, slots.header ? slots.header() : []),

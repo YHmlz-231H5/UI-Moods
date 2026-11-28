@@ -26,6 +26,7 @@ export const UMCollapse = defineComponent({
     title: { type: String, default: "" },
     disabled: { type: Boolean, default: false },
     expandIconPosition: { type: String, default: "end" },
+    accordion: { type: Boolean, default: false },
   },
   emits: ["toggle", "update:modelValue"],
   setup(props, { slots, emit }) {
@@ -53,6 +54,9 @@ export const UMCollapse = defineComponent({
             // reading direction. The end run is the base class; the modifier
             // would only repeat it.
             props.expandIconPosition === "start" ? "um-collapse--icon-start" : null,
+            // The accordion run says the panel belongs to a row that opens one
+            // panel at a time.
+            props.accordion ? "um-collapse--accordion" : null,
           ],
           open,
           // A disclosure is not a form control, so it cannot carry the

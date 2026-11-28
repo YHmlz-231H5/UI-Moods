@@ -38,6 +38,7 @@ export const UMInputTag = defineComponent({
     clearable: { type: Boolean, default: false },
     effect: { type: String, default: "light" },
     tagEffect: { type: String, default: "light" },
+    collapseTags: { type: Boolean, default: false },
   },
   emits: ["input", "update:modelValue", "clear"],
   setup(props, { slots, emit }) {
@@ -58,6 +59,9 @@ export const UMInputTag = defineComponent({
               ? `um-input-tag--tag-effect-${props.tagEffect}`
               : null,
             props.clearable ? "um-input-tag--clearable" : null,
+            // The folded run keeps one line: only the first of the chosen tags
+            // is shown.
+            props.collapseTags ? "um-input-tag--collapse-tags" : null,
           ],
         },
         [

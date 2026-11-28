@@ -266,6 +266,40 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Effects · 效果</div>
+        <div class="example__desc">The effect says how the panel itself is painted. The dark run fills it with the variant's own colour, so the words on it take the foreground that was derived for that fill; the plain run drops the fill, so the alert reads as words on the page.</div>
+        <div class="example__demo">
+<div class="um-alert um-alert--warning um-alert--effect-dark">
+  <span class="um-alert__mark">Review</span>
+  <div class="um-alert__body">
+    <span class="um-alert__title">Storage at 68%</span>
+    <span class="um-alert__description">Two more connectors will exceed the plan limit.</span>
+  </div>
+</div>
+<div class="um-alert um-alert--info um-alert--effect-plain">
+  <span class="um-alert__mark">Info</span>
+  <div class="um-alert__body">
+    <span class="um-alert__title">Maintenance window</span>
+    <span class="um-alert__description">The console is read-only from 02:00 to 02:30.</span>
+  </div>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-alert um-alert--warning um-alert--effect-dark&quot;&gt;
+  &lt;span class=&quot;um-alert__mark&quot;&gt;Review&lt;/span&gt;
+  &lt;div class=&quot;um-alert__body&quot;&gt;
+    &lt;span class=&quot;um-alert__title&quot;&gt;Storage at 68%&lt;/span&gt;
+    &lt;span class=&quot;um-alert__description&quot;&gt;Two more connectors will exceed the plan limit.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;um-alert um-alert--info um-alert--effect-plain&quot;&gt;
+  &lt;span class=&quot;um-alert__mark&quot;&gt;Info&lt;/span&gt;
+  &lt;div class=&quot;um-alert__body&quot;&gt;
+    &lt;span class=&quot;um-alert__title&quot;&gt;Maintenance window&lt;/span&gt;
+    &lt;span class=&quot;um-alert__description&quot;&gt;The console is read-only from 02:00 to 02:30.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -285,6 +319,8 @@
       <tr><td><code>.um-alert--center</code></td><td>Center</td></tr>
       <tr><td><code>.um-alert--closable</code></td><td>Closable</td></tr>
       <tr><td><code>.um-alert--show-icon</code></td><td>Show icon</td></tr>
+      <tr><td><code>.um-alert--effect-dark</code></td><td>Dark effect</td></tr>
+      <tr><td><code>.um-alert--effect-plain</code></td><td>Plain effect</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -295,6 +331,7 @@
       <tr><td><span class="api__name"><code>center</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the body in the middle of the panel, so the alert reads as a line rather than as a paragraph against the edge.</td></tr>
       <tr><td><span class="api__name"><code>closable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a close button at the end of the panel. The button is a real one, so it is in the tab order and it is pressed with the keyboard.</td></tr>
       <tr><td><span class="api__name"><code>show-icon</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the drawn mark in front of the body, so the kind of message is readable before the words are.</td></tr>
+      <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the panel itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the variant's own colour, so the words on it take the foreground derived for that fill. The plain run drops the fill altogether.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

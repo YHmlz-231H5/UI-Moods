@@ -40,52 +40,92 @@
   --um-scrollbar-size: 8px;
 }
 
-/* The wrap is the element that scrolls, and it carries the bar itself. The
-   solid run is the base class on its own; the modifier carries the same rule,
-   so the class list can name it.
+/* The wrap is the element that scrolls. */
+.um-scrollbar__wrap {
+  overflow: auto;
+}
+
+/* The bar the library draws.
 
    Firefox paints the bar from scrollbar-color and knows nothing of the
    WebKit pseudo-elements, so the two are written out separately: the same
-   bar, drawn twice, one engine each. */
-.um-scrollbar__wrap,
-.um-scrollbar--solid .um-scrollbar__wrap {
-  overflow: auto;
+   bar, drawn twice, one engine each.
+
+   The native run hands the bar back to the platform, so none of these rules
+   reach the element at all: a browser cannot paint its own bar on top of one
+   the page drew, and the only way to give the bar back is to stop drawing
+   it. The solid run is the base class on its own; the modifier carries the
+   same rule, so the class list can name it. */
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap {
   scrollbar-color: var(--um-shape-muted) var(--um-fill-lighter);
 }
 
-.um-scrollbar__wrap::-webkit-scrollbar,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar {
   width: var(--um-scrollbar-size);
   height: var(--um-scrollbar-size);
 }
 
-.um-scrollbar__wrap::-webkit-scrollbar-track,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar-track {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-track,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-track {
   background: var(--um-fill-lighter);
 }
 
 /* The thumb is a shape with no label of its own, so it takes the muted-shape
    role rather than a border colour: in the clay mood the border role is
    literally the page colour, which is a thumb nobody can find. */
-.um-scrollbar__wrap::-webkit-scrollbar-thumb,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar-thumb {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb {
   border-radius: var(--um-radius-round);
   background: var(--um-shape-muted);
 }
 
-.um-scrollbar__wrap::-webkit-scrollbar-thumb:hover,
-.um-scrollbar--solid .um-scrollbar__wrap::-webkit-scrollbar-thumb:hover {
+.um-scrollbar:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb:hover,
+.um-scrollbar--solid:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-thumb:hover {
   background: var(--um-text-secondary);
 }
 
 /* The ghost run leaves the track unpainted, so the content is not framed by a
    box. Only the thumb is drawn, and it still comes forward on hover. */
-.um-scrollbar--ghost .um-scrollbar__wrap {
+.um-scrollbar--ghost:not(.um-scrollbar--native) .um-scrollbar__wrap {
   scrollbar-color: var(--um-shape-muted) transparent;
 }
 
-.um-scrollbar--ghost .um-scrollbar__wrap::-webkit-scrollbar-track {
+.um-scrollbar--ghost:not(.um-scrollbar--native) .um-scrollbar__wrap::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* The native run: the bar is the platform's own, in the platform's colours
+   and at the platform's width. The rules above do not reach the element, so
+   there is nothing left of the library's bar to take back — only the colour
+   property, which says so in as many words. */
+.um-scrollbar--native .um-scrollbar__wrap {
+  scrollbar-color: auto;
+}
+
+/* The mask run fades the content out at the edges of the scrolling box, so
+   the reader sees that there is more of it above and below than is shown.
+
+   A mask is a shape and not a picture: it keeps the alpha channel and throws
+   the colour away, so the colour in the gradient is there only to be opaque.
+   The four gradients are stacked and intersected, because a fade that was
+   added to the others would leave the corners whole.
+
+   The fade is one padding deep, the same depth as the content's own padding,
+   so the fade on the sides falls on the padding and no word is dimmed at the
+   edge it starts at. The fade above and below is what tells the reader that
+   the list goes on.
+
+   The fade is the same on every side, so it does not turn with the reading
+   direction: there is nothing on one side of it that is not on the other. */
+.um-scrollbar--mask .um-scrollbar__wrap {
+  mask-image:
+    linear-gradient(to right, transparent 0, var(--um-text-primary) var(--um-space-xs)),
+    linear-gradient(to left, transparent 0, var(--um-text-primary) var(--um-space-xs)),
+    linear-gradient(to bottom, transparent 0, var(--um-text-primary) var(--um-space-xs)),
+    linear-gradient(to top, transparent 0, var(--um-text-primary) var(--um-space-xs));
+  mask-composite: intersect;
 }
 
 /* The ring goes on the scrolling box and inside the frame: an outside ring

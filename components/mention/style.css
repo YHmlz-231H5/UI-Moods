@@ -229,3 +229,26 @@
 .um-mention--sm .um-mention__field { min-height: var(--um-height-sm); }
 .um-mention--lg { font-size: var(--um-font-size-title); }
 .um-mention--lg .um-mention__field { min-height: var(--um-height-lg); }
+
+/* The autosize run turns the field into a multi-line one that grows with the
+   text in it. It is the browser's own field-sizing: the browser measures the
+   text and the field follows, so nothing in the library has to. The reader
+   cannot drag the field taller than its own text either. */
+.um-mention--autosize .um-mention__input {
+  field-sizing: content;
+  height: auto;
+  resize: none;
+}
+
+/* The count says how many characters are in the field. The number is the
+   host's own text — a class cannot count characters — so the part stays empty
+   until the caller writes into it. It sits under the field, at the end of the
+   line, the way a word limit reads. */
+.um-mention__count {
+  display: none;
+  align-self: flex-end;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.um-mention--show-word-limit .um-mention__count { display: block; }
+.um-mention--show-word-limit .um-mention__count:empty { display: none; }

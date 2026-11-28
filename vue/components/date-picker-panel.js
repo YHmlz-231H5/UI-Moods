@@ -38,6 +38,7 @@ export const UMDatePickerPanel = defineComponent({
     singlePanel: { type: Boolean, default: false },
     clearable: { type: Boolean, default: false },
     showWeekNumber: { type: Boolean, default: false },
+    unlinkPanels: { type: Boolean, default: false },
   },
   emits: ["click"],
   setup(props, { slots, emit }) {
@@ -68,11 +69,24 @@ export const UMDatePickerPanel = defineComponent({
             props.singlePanel ? "um-date-picker-panel--single-panel" : null,
             props.clearable ? "um-date-picker-panel--clearable" : null,
             props.showWeekNumber ? "um-date-picker-panel--week-number" : null,
+            props.unlinkPanels ? "um-date-picker-panel--unlink-panels" : null,
           ],
         },
         [
           h("div", { class: "um-date-picker-panel__panel" }, [
             h("div", { class: "um-date-picker-panel__header" }, [
+              // The year buttons stand outside the month buttons: a year is
+              // the bigger step, and it carries a pair of chevrons.
+              h(
+                "button",
+                {
+                  class: "um-date-picker-panel__prev-year",
+                  type: "button",
+                  "aria-label": "Previous year",
+                  onClick: (e) => emit("click", e),
+                },
+                slots["prev-year"] ? slots["prev-year"]() : [],
+              ),
               h(
                 "button",
                 {
@@ -99,6 +113,16 @@ export const UMDatePickerPanel = defineComponent({
                   onClick: (e) => emit("click", e),
                 },
                 slots["next-month"] ? slots["next-month"]() : [],
+              ),
+              h(
+                "button",
+                {
+                  class: "um-date-picker-panel__next-year",
+                  type: "button",
+                  "aria-label": "Next year",
+                  onClick: (e) => emit("click", e),
+                },
+                slots["next-year"] ? slots["next-year"]() : [],
               ),
             ]),
             h(

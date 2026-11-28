@@ -37,7 +37,8 @@
     { "id": "footer", "name": "Footer", "nameZh": "底部", "note": "The row under the text: the dots on one side and the action on the other." },
     { "id": "dots", "name": "Dots", "nameZh": "步骤点", "note": "The row of dots, one per step. The dots carry no text, so the row is what the host labels with the step it is on." },
     { "id": "dot", "name": "Dot", "nameZh": "点", "note": "One step of the walkthrough." },
-    { "id": "action", "name": "Action", "nameZh": "操作", "note": "The button that moves the walkthrough on. It is a real button in a real form-free element, so it is in the tab order and the browser's own space and enter press it." }
+    { "id": "action", "name": "Action", "nameZh": "操作", "note": "The button that moves the walkthrough on. It is a real button in a real form-free element, so it is in the tab order and the browser's own space and enter press it." },
+    { "id": "close", "name": "Close", "nameZh": "关闭按钮", "note": "The button that takes the walkthrough away. It is a real button, so the keyboard can reach it, and its mark is two bars crossed." }
   ],
   "props": [
     { "name": "placement", "type": "enum", "values": ["bottom", "top", "left", "right"], "default": "bottom", "description": "Where the card sits relative to the thing it points at. The card below is the base class on its own; the other three add um-tour--top, um-tour--left and um-tour--right.", "descriptionZh": "卡片相对被指的东西待在哪里。下方是只写基础类;另外三个分别加上 um-tour--top、um-tour--left 和 um-tour--right。" },
@@ -53,7 +54,9 @@
     { "name": "content", "description": "The sentence that says what to do.", "descriptionZh": "告诉你该怎么做的那句话。" },
     { "name": "action", "description": "The label of the button that moves the walkthrough on.", "descriptionZh": "把引导往前推一步那个按钮上的字。" }
   ],
-  "events": [],
+  "events": [
+    { "name": "close", "description": "Fires when the reader presses the button that takes the walkthrough away. The library installs no listener — the walkthrough is the host's, and so is what happens to the page when it ends.", "descriptionZh": "读者按下那个把导览关掉的按钮时触发。库没有安装任何监听器 —— 导览归宿主,结束后页面怎么办也归宿主。" }
+  ],
   "a11y": {
     "role": "group",
     "keyboard": ["Tab", "Enter", "Space"],

@@ -302,6 +302,42 @@
   &lt;input class=&quot;um-input-tag__input&quot; type=&quot;text&quot; placeholder=&quot;Add a tag&quot; aria-label=&quot;Add a tag&quot;&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Collapsed tags · 折叠标签</div>
+        <div class="example__desc">Three chosen tags, folded away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.</div>
+        <div class="example__demo">
+<div class="um-input-tag um-input-tag--collapse-tags">
+  <span class="um-input-tag__tag">
+    <span class="um-input-tag__text">Frontend</span>
+    <button type="button" class="um-input-tag__remove" aria-label="Remove Frontend"></button>
+  </span>
+  <span class="um-input-tag__tag">
+    <span class="um-input-tag__text">Nightly</span>
+    <button type="button" class="um-input-tag__remove" aria-label="Remove Nightly"></button>
+  </span>
+  <span class="um-input-tag__tag">
+    <span class="um-input-tag__text">Reconciliation</span>
+    <button type="button" class="um-input-tag__remove" aria-label="Remove Reconciliation"></button>
+  </span>
+  <input class="um-input-tag__input" type="text" placeholder="Add a tag" aria-label="Add a tag">
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-input-tag um-input-tag--collapse-tags&quot;&gt;
+  &lt;span class=&quot;um-input-tag__tag&quot;&gt;
+    &lt;span class=&quot;um-input-tag__text&quot;&gt;Frontend&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Frontend&quot;&gt;&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;um-input-tag__tag&quot;&gt;
+    &lt;span class=&quot;um-input-tag__text&quot;&gt;Nightly&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Nightly&quot;&gt;&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;um-input-tag__tag&quot;&gt;
+    &lt;span class=&quot;um-input-tag__text&quot;&gt;Reconciliation&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Reconciliation&quot;&gt;&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;input class=&quot;um-input-tag__input&quot; type=&quot;text&quot; placeholder=&quot;Add a tag&quot; aria-label=&quot;Add a tag&quot;&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -327,6 +363,7 @@
       <tr><td><code>.um-input-tag--filled</code></td><td>Filled</td></tr>
       <tr><td><code>.um-input-tag--tag-effect-dark</code></td><td>Tag effect dark</td></tr>
       <tr><td><code>.um-input-tag--tag-effect-plain</code></td><td>Tag effect plain</td></tr>
+      <tr><td><code>.um-input-tag--collapse-tags</code></td><td>Collapse tags</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -344,6 +381,7 @@
       <tr><td><span class="api__name"><code>clearable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a button at the end of the field that empties it. The text in the field goes with it; the tags are the host's to take away.</td></tr>
       <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | filled</code></td><td><code>light</code></td><td>The surface of the field. The light run is the base class on its own; the filled run adds um-input-tag--filled, and the field sits on a recessed surface instead of in a frame.</td></tr>
       <tr><td><span class="api__name"><code>tag-effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline.</td></tr>
+      <tr><td><span class="api__name"><code>collapse-tags</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

@@ -25,6 +25,8 @@ export const UMButton = defineComponent({
     circle: { type: Boolean, default: false },
     dashed: { type: Boolean, default: false },
     link: { type: Boolean, default: false },
+    bg: { type: Boolean, default: false },
+    dark: { type: Boolean, default: false },
   },
   emits: ["click"],
   setup(props, { slots, emit }) {
@@ -42,11 +44,18 @@ export const UMButton = defineComponent({
             props.circle ? "um-button--circle" : null,
             props.dashed ? "um-button--dashed" : null,
             props.link ? "um-button--link" : null,
+            props.bg ? "um-button--bg" : null,
+            props.dark ? "um-button--dark" : null,
           ],
           disabled: props.disabled || undefined,
           onClick: (e) => emit("click", e),
         },
-        slots.default ? slots.default() : [],
+        [
+          // The ring is an element of its own, so the host may put its own mark
+          // there instead of the library's.
+          h("span", { class: "um-button__loading" }, slots.loading ? slots.loading() : []),
+          ...(slots.default ? slots.default() : []),
+        ],
       );
   },
 });

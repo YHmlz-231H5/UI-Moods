@@ -119,6 +119,15 @@
   color: var(--um-color-primary-on);
 }
 
+/* A ticked chip carries the brand's fill, and the focus ring has to read
+   against what it sits on. On that fill the ring takes the foreground the
+   contract writes for the fill — the way the label does — because the ring's
+   own role is drawn against the page, and the page is not what the ring sits
+   on here. */
+.um-checkbox-group--button .um-checkbox-group__option:has(input:checked) .um-checkbox__input:focus-visible + .um-checkbox__box {
+  outline-color: var(--um-color-primary-on);
+}
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

@@ -108,6 +108,7 @@ export function compareEpApi(root, options = {}) {
     const equiv = mapping.equiv ?? {};
     const skipProps = mapping.skip?.props ?? {};
     const skipSlots = mapping.skip?.slots ?? {};
+    const skipEvents = mapping.skip?.events ?? {};
     const ignore = new Set(mapping.ignore ?? []);
 
     const epProps = new Map();
@@ -203,6 +204,18 @@ export function compareEpApi(root, options = {}) {
     for (const event of epEvents) {
       if (events.has(eventKey(event))) {
         eventRows.push({ name: event, status: "covered" });
+        continue;
+      }
+      // A component can write its own reason for an event it does not carry,
+      // the way it can for a prop or a slot: the shared groups are for reasons
+      // that hold everywhere, and an event that belongs to one widget belongs
+      // to that widget.
+      if (skipEvents[event] ?? skipEvents[eventKey(event)]) {
+        eventRows.push({
+          name: event,
+          status: "skipped",
+          why: skipEvents[event] ?? skipEvents[eventKey(event)],
+        });
         continue;
       }
       const reason = eventReasons.get(eventKey(event));
@@ -307,7 +320,10 @@ export function renderReport(comparison) {
   lines.push("| 跳过 | 本库不带它,并写明了为什么 |");
   lines.push("| **差口** | 本库既不带它,也没写为什么 —— 这是待办,报告里逐条列出 |");
   lines.push("");
-  lines.push("「跳过」的理由只有七种,写在 `schemas/ep-parity.json` 的 `skipGroups` 里:");
+  lines.push(
+    "「跳过」的理由有七个共享的组,写在 `schemas/ep-parity.json` 的 `skipGroups` 里;" +
+      "一个组件也可以写自己的理由,写在同一文件的 `skip` 里。",
+  );
   lines.push("");
   lines.push("| 组 | 为什么跳过 |");
   lines.push("| --- | --- |");
@@ -356,6 +372,60 @@ export function renderReport(comparison) {
       const note = m.description ? ` —— ${m.description}` : "";
       lines.push(`- ${m.kind} · \`${m.name}\`${note}`);
     }
+    lines.push("");
+  }
+  lines.push("## 跳过的属性与理由");
+  lines.push("");
+  lines.push(
+    "本库不带的东西,每一条都写明了为什么。这张表是那些理由本身 —— " +
+      "七个共享的组在上面(`schemas/ep-parity.json` 的 `skipGroups`)," +
+      "组件自己的理由写在同一文件的 `skip` 里,两者都在这里逐条列出。",
+  );
+  lines.push("");
+  let skippedAny = false;
+  for (const r of results) {
+    const rows = [
+      ...r.props.filter((x) => x.status === "skipped").map((x) => ({ ...x, kind: "prop" })),
+      ...r.slots.filter((x) => x.status === "skipped").map((x) => ({ ...x, kind: "slot" })),
+      ...r.events.filter((x) => x.status === "skipped").map((x) => ({ ...x, kind: "event" })),
+    ];
+    if (!rows.length) continue;
+    skippedAny = true;
+    lines.push(`### \`${r.id}\``);
+    lines.push("");
+    for (const row of rows) {
+      lines.push(`- ${row.kind} · \`${row.name}\` —— ${row.why}`);
+    }
+    lines.push("");
+  }
+  if (!skippedAny) {
+    lines.push("没有。");
+    lines.push("");
+  }
+  lines.push("## 改名与等价");
+  lines.push("");
+  lines.push(
+    "Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换成什么;" +
+      "本库用另一个属性的某个取值表达了同一件事的,也写着是哪一个。",
+  );
+  lines.push("");
+  let renamedAny = false;
+  for (const r of results) {
+    const rows = [
+      ...r.props.filter((x) => x.status === "renamed").map((x) => ({ ...x, kind: "prop" })),
+      ...r.props.filter((x) => x.status === "equivalent").map((x) => ({ ...x, kind: "prop" })),
+    ];
+    if (!rows.length) continue;
+    renamedAny = true;
+    lines.push(`### \`${r.id}\``);
+    lines.push("");
+    for (const row of rows) {
+      lines.push(`- ${row.kind} · \`${row.name}\` —— ${row.as}`);
+    }
+    lines.push("");
+  }
+  if (!renamedAny) {
+    lines.push("没有。");
     lines.push("");
   }
   lines.push("## 没有对应组件的地方");

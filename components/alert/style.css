@@ -29,16 +29,49 @@
 .um-alert__title { display: block; color: var(--um-text-primary); font-weight: var(--um-font-weight-bold); }
 .um-alert__description { color: var(--um-text-regular); }
 
-.um-alert--primary { border-color: var(--um-color-primary-text); }
+.um-alert--primary { border-color: var(--um-color-primary-text); --um-alert-fill: var(--um-color-primary); --um-alert-on: var(--um-color-primary-on); }
 .um-alert--primary .um-alert__mark { background: var(--um-color-primary); color: var(--um-color-primary-on); }
-.um-alert--success { border-color: var(--um-color-success-text); }
+.um-alert--success { border-color: var(--um-color-success-text); --um-alert-fill: var(--um-color-success); --um-alert-on: var(--um-color-success-on); }
 .um-alert--success .um-alert__mark { background: var(--um-color-success); color: var(--um-color-success-on); }
-.um-alert--warning { border-color: var(--um-color-warning-text); }
+.um-alert--warning { border-color: var(--um-color-warning-text); --um-alert-fill: var(--um-color-warning); --um-alert-on: var(--um-color-warning-on); }
 .um-alert--warning .um-alert__mark { background: var(--um-color-warning); color: var(--um-color-warning-on); }
-.um-alert--danger { border-color: var(--um-color-danger-text); }
+.um-alert--danger { border-color: var(--um-color-danger-text); --um-alert-fill: var(--um-color-danger); --um-alert-on: var(--um-color-danger-on); }
 .um-alert--danger .um-alert__mark { background: var(--um-color-danger); color: var(--um-color-danger-on); }
-.um-alert--info { border-color: var(--um-color-info-text); }
+.um-alert--info { border-color: var(--um-color-info-text); --um-alert-fill: var(--um-color-info); --um-alert-on: var(--um-color-info-on); }
 .um-alert--info .um-alert__mark { background: var(--um-color-info); color: var(--um-color-info-on); }
+
+/* The effect says how the panel itself is painted. The dark effect fills it
+   with the variant's own colour, so the words on it take the foreground that
+   was derived for that fill — and the border is the fill's own edge, so it
+   takes the fill too rather than a second colour. The plain effect drops the
+   fill, so the alert reads as words on the page rather than as a box.
+
+   These rules come after the variants on purpose: they have the same
+   specificity, so the later one is the one that paints. */
+.um-alert--effect-dark {
+  border-color: var(--um-alert-fill, var(--um-color-primary));
+  background: var(--um-alert-fill, var(--um-color-primary));
+  color: var(--um-alert-on, var(--um-color-primary-on));
+}
+.um-alert--effect-plain {
+  background: transparent;
+}
+
+/* On the filled panel the chip cannot be a chip of the same colour, so it
+   becomes an outline: the panel's own words inside a ring of those words. */
+.um-alert--effect-dark .um-alert__mark {
+  background: transparent;
+  border: var(--um-border-width) var(--um-border-style) currentColor;
+  color: inherit;
+}
+
+/* The words on the filled panel are the panel's own words, not the page's:
+   the title, the description, the mark and the close button all take the
+   foreground that was derived for that fill. */
+.um-alert--effect-dark .um-alert__title,
+.um-alert--effect-dark .um-alert__description,
+.um-alert--effect-dark .um-alert__close,
+.um-alert--effect-dark .um-alert__icon { color: inherit; }
 
 /* The centred run puts the body in the middle of the panel. The mark stays
    with it, so the two read as one block rather than as a label beside a

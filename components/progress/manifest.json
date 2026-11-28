@@ -23,7 +23,8 @@
     { "id": "indeterminate", "name": "Indeterminate", "nameZh": "不定进度", "selector": ".um-progress--indeterminate", "note": "The bar moves along the track without a value to show, so it says that something is happening and not how much of it is done." },
     { "id": "show-text", "name": "Show the percentage", "nameZh": "显示百分比", "selector": ".um-progress--show-text", "note": "The percentage is written under the bar." },
     { "id": "striped", "name": "Striped", "nameZh": "条纹", "selector": ".um-progress--striped", "note": "The fill is striped, the way a bar of hazard tape is." },
-    { "id": "striped-flow", "name": "Striped and flowing", "nameZh": "条纹流动", "selector": ".um-progress--striped-flow", "note": "The stripes travel along the bar." }
+    { "id": "striped-flow", "name": "Striped and flowing", "nameZh": "条纹流动", "selector": ".um-progress--striped-flow", "note": "The stripes travel along the bar." },
+    { "id": "text-inside", "name": "Text inside", "nameZh": "文字在内", "selector": ".um-progress--text-inside", "note": "The percentage is written inside the bar rather than under it. The bar then carries a fill rather than a graphic, because a word on a graphic cannot be measured." }
   ],
   "parts": [
     { "id": "track", "name": "Track", "nameZh": "轨道", "note": "The groove. It is the full width and hides what is behind the fill." },
@@ -38,7 +39,8 @@
     { "name": "indeterminate", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Runs the bar along the track without a value to show. The animation is wrapped in the motion contract, so a reader who asked for less motion gets a still bar.", "descriptionZh": "让填充条在轨道上走,不给一个具体的量。动画包在动效约定里,所以要求减弱动效的用户看到的是静止的进度条。" },
     { "name": "show-text", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Writes the percentage under the bar.", "descriptionZh": "在进度条下面写出百分比。" },
     { "name": "striped", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Strips the fill, the way a bar of hazard tape is.", "descriptionZh": "给填充加上条纹,像警示胶带那样。" },
-    { "name": "striped-flow", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Lets the stripes travel along the bar. The animation is wrapped in the motion contract.", "descriptionZh": "让条纹沿着进度条流动。动画包在动效约定里。" }
+    { "name": "striped-flow", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Lets the stripes travel along the bar. The animation is wrapped in the motion contract.", "descriptionZh": "让条纹沿着进度条流动。动画包在动效约定里。" },
+    { "name": "text-inside", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Writes the percentage inside the bar instead of under it. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more.", "descriptionZh": "把百分比写在进度条里面,而不是写在下面。这时进度条用的是那个色调的填充形态而不是图形形态 —— 图形形态只保证 3:1,一个字需要更多。" }
   ],
   "slots": [
     { "name": "default", "description": "The content of the bar. It sits on the fill, so it has to read against it.", "descriptionZh": "进度条里的内容。它压在填充上,所以得在填充上读得清。" },
@@ -67,6 +69,14 @@
       "description": "The label is a separate element, so it can be left out. The role and the aria values belong on the container, not on the bar.",
       "descriptionZh": "文字是独立的元素,可以不写。role 和 aria 的值要写在容器上,不是写在填充条上。",
       "markup": "<div class=\"um-progress\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\" style=\"width:68%\"></div></div>\n  <span class=\"um-progress__label\">68% of the plan limit</span>\n</div>"
+    },
+    {
+      "id": "text-inside",
+      "title": "The percentage inside",
+      "titleZh": "百分比在内",
+      "description": "The percentage is written inside the bar. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more. The word is centred in the fill, so it belongs to the fill wherever the fill ends.",
+      "descriptionZh": "百分比写在进度条里面。这时进度条用的是那个色调的填充形态而不是图形形态 —— 图形形态只保证 3:1,一个字需要更多。这个字在填充里居中,所以填充到哪里,它就属于哪里。",
+      "markup": "<div class=\"um-progress um-progress--text-inside\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n  <div class=\"um-progress__track\">\n    <div class=\"um-progress__bar\" style=\"width:68%\"><span class=\"um-progress__label\">68%</span></div>\n  </div>\n</div>"
     }
   ],
   "notes": "The width of the fill is set by the host, not by a class: it is a number that changes, and a class cannot carry a number. The track and the fill are both rounded, and the track hides what is behind it, so the fill never escapes the groove at any width.",

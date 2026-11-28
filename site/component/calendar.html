@@ -432,6 +432,146 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">A range · 一个区间</div>
+        <div class="example__desc">A range: the days between the two ends are one band, and the two ends are marked so the reader can see where the range begins and where it ends. The band crosses the week boundary, so it is one run and not seven squares.</div>
+        <div class="example__demo">
+<div class="um-calendar um-calendar--bordered" role="grid">
+  <div class="um-calendar__header" role="row">
+    <span class="um-calendar__weekday" role="columnheader">Mon</span>
+    <span class="um-calendar__weekday" role="columnheader">Tue</span>
+    <span class="um-calendar__weekday" role="columnheader">Wed</span>
+    <span class="um-calendar__weekday" role="columnheader">Thu</span>
+    <span class="um-calendar__weekday" role="columnheader">Fri</span>
+    <span class="um-calendar__weekday" role="columnheader">Sat</span>
+    <span class="um-calendar__weekday" role="columnheader">Sun</span>
+  </div>
+  <div class="um-calendar__grid" role="rowgroup">
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">1</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">2</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">3</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">4</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">5</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">6</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">7</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">8</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">9</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">10</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">11</span></div>
+      <div class="um-calendar__cell um-calendar__cell--in-range um-calendar__cell--range-start" role="gridcell"><span class="um-calendar__number">12</span></div>
+      <div class="um-calendar__cell um-calendar__cell--in-range" role="gridcell"><span class="um-calendar__number">13</span></div>
+      <div class="um-calendar__cell um-calendar__cell--in-range" role="gridcell"><span class="um-calendar__number">14</span></div>
+      <div class="um-calendar__cell um-calendar__cell--in-range" role="gridcell"><span class="um-calendar__number">15</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell um-calendar__cell--in-range" role="gridcell"><span class="um-calendar__number">16</span></div>
+      <div class="um-calendar__cell um-calendar__cell--in-range" role="gridcell"><span class="um-calendar__number">17</span></div>
+      <div class="um-calendar__cell um-calendar__cell--in-range um-calendar__cell--range-end" role="gridcell"><span class="um-calendar__number">18</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">19</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">20</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">21</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">22</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">23</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">24</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">25</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">26</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">27</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">28</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">29</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">30</span></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+    </div>
+  </div>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-calendar um-calendar--bordered&quot; role=&quot;grid&quot;&gt;
+  &lt;div class=&quot;um-calendar__header&quot; role=&quot;row&quot;&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Mon&lt;/span&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Tue&lt;/span&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Wed&lt;/span&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Thu&lt;/span&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Fri&lt;/span&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Sat&lt;/span&gt;
+    &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Sun&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;um-calendar__grid&quot; role=&quot;rowgroup&quot;&gt;
+    &lt;div class=&quot;um-calendar__week&quot; role=&quot;row&quot;&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;um-calendar__week&quot; role=&quot;row&quot;&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;2&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;3&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;4&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;5&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;6&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;7&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;8&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;um-calendar__week&quot; role=&quot;row&quot;&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;9&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;10&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;11&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range um-calendar__cell--range-start&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;12&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;13&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;14&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;15&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;um-calendar__week&quot; role=&quot;row&quot;&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;16&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;17&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell um-calendar__cell--in-range um-calendar__cell--range-end&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;18&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;19&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;20&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;21&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;22&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;um-calendar__week&quot; role=&quot;row&quot;&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;23&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;24&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;25&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;26&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;27&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;28&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;29&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;um-calendar__week&quot; role=&quot;row&quot;&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;span class=&quot;um-calendar__number&quot;&gt;30&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -452,6 +592,9 @@
       <tr><td><code>.um-calendar__cell--today</code></td><td>Today</td></tr>
       <tr><td><code>.um-calendar__cell--selected</code></td><td>Selected</td></tr>
       <tr><td><code>[aria-disabled=&quot;true&quot;]</code></td><td>Disabled</td></tr>
+      <tr><td><code>.um-calendar__cell--in-range</code></td><td>In the range</td></tr>
+      <tr><td><code>.um-calendar__cell--range-start</code></td><td>Start of the range</td></tr>
+      <tr><td><code>.um-calendar__cell--range-end</code></td><td>End of the range</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -466,6 +609,7 @@
       <tr><td><span class="api__name"><code>selected</code></span></td><td><code>string</code></td><td><code>2026-11-20</code></td><td>The date the reader has picked, written as YYYY-MM-DD. The day it names takes the selected marker.</td></tr>
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The bound date. It answers to `v-model` as well as to `selected`, and the binding wins when it is there.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>string</code></td><td><code>2026-11-05,2026-11-06</code></td><td>The dates that cannot be picked, written as YYYY-MM-DD and separated by commas. The days they name are marked with aria-disabled, so the reader is told they cannot be picked.</td></tr>
+      <tr><td><span class="api__name"><code>range</code></span></td><td><code>array</code></td><td>—</td><td>The range the grid draws, as the two days that end it: the first and the last. The days between them are one run, and the two ends are marked. While a range is given the single selected day is not marked as well — the range says what has been chosen.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

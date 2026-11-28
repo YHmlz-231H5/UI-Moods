@@ -381,8 +381,8 @@ browser composites what is really on the page — so the pages are measured too.
 `tools/probe/contrast.html` loads every component's live examples, walks the
 whole document once per mood, and measures the colours the browser actually
 painted: the foreground it resolved, and the background composited through
-every layer between the element and the page. the current run is **51 328
-measurements across 74 components and 32 moods, with zero failures**.
+every layer between the element and the page. the current run is **56 768
+measurements across 83 components and 32 moods, with zero failures**.
 
 Four things the probe had to learn, each of them a false alarm in the first
 place:
@@ -443,7 +443,7 @@ for a while, and the contrast probe reported zero failures on every one of
 its sixty examples in all thirty-two moods.
 
 `tools/probe/geometry.html` measures the boxes the browser laid out. The
-current run is **115 488 measurements across 83 components and 32 moods, with
+current run is **129 408 measurements across 83 components and 32 moods, with
 zero failures**, and it is a command in exactly the same way:
 
 ```
@@ -515,14 +515,14 @@ media query reads it, which is inside the browser:
 
 ```
 audit-render · the motion contract · motion
-  measurements: 3962
+  measurements: 4414
   failures: 0
   reader asked for reduced motion: true
-  elements with a declared duration: 3959
+  elements with a declared duration: 4402
   elements that visibly move: 0
 ```
 
-The baseline is the number that makes it mean something — **371 elements
+The baseline is the number that makes it mean something — **360 elements
 visibly move** when the reader has not asked otherwise. And the instrument was
 shown to fail: with the motion rule taken out, the same run reported **362
 failures** — every one of them an element moving for 0.4s, against a reader
@@ -560,7 +560,7 @@ audit-render · the published package · package
   failures: 0
 ```
 
-The same 51 328 measurements and the same zero failures. A host that links one
+The same 56 768 measurements and the same zero failures. A host that links one
 file per component gets the library the whole sheet would have given it.
 
 ### The fifth instrument: the rules the browser kept

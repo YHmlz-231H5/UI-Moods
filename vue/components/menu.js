@@ -27,6 +27,7 @@ export const UMMenu = defineComponent({
     disabled: { type: Boolean, default: false },
     ellipsis: { type: Boolean, default: false },
     popperEffect: { type: String, default: "light" },
+    menuTrigger: { type: String, default: "click" },
   },
   emits: ["open", "close", "select"],
   setup(props, { slots, emit }) {
@@ -47,6 +48,9 @@ export const UMMenu = defineComponent({
             props.ellipsis ? "um-menu--ellipsis" : null,
             // The light popper is the base class on its own.
             props.popperEffect === "dark" ? "um-menu--popper-dark" : null,
+            // The hover trigger opens a group on the pointer or on the
+            // keyboard focus; the click trigger is the base class on its own.
+            props.menuTrigger === "hover" ? "um-menu--menu-trigger-hover" : null,
           ],
           // The toggle event of a group does not bubble, so it is caught on
           // the way down instead of on the way up.

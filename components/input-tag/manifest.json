@@ -30,7 +30,8 @@
     { "id": "clearable", "name": "Clearable", "nameZh": "可清空", "selector": ".um-input-tag--clearable", "note": "The field carries a button that empties it." },
     { "id": "filled", "name": "Filled", "nameZh": "填充", "selector": ".um-input-tag--filled", "note": "The field sits on a recessed surface and drops its frame. The light run is the base class on its own." },
     { "id": "tag-effect-dark", "name": "Tag effect dark", "nameZh": "标签深色", "selector": ".um-input-tag--tag-effect-dark", "note": "The tags sit on the solid brand colour instead of on a tint of it." },
-    { "id": "tag-effect-plain", "name": "Tag effect plain", "nameZh": "标签无填充", "selector": ".um-input-tag--tag-effect-plain", "note": "The tags lose their fill and keep their outline." }
+    { "id": "tag-effect-plain", "name": "Tag effect plain", "nameZh": "标签无填充", "selector": ".um-input-tag--tag-effect-plain", "note": "The tags lose their fill and keep their outline." },
+    { "id": "collapse-tags", "name": "Collapse tags", "nameZh": "折叠标签", "selector": ".um-input-tag--collapse-tags", "note": "The chosen tags are folded away: only the first of them is shown, so the field keeps one line." }
   ],
   "parts": [
     { "id": "tag", "name": "Tag", "nameZh": "标签", "note": "One chosen tag. The variant tints the tags of the whole field, because in CSS the modifier sits on the root." },
@@ -52,7 +53,8 @@
     { "name": "model-value", "type": "string", "since": "1.1.0", "description": "The bound value. It answers to `v-model` as well as to `value`, and the binding wins when it is there.", "descriptionZh": "绑定的值。它和 `value` 一样能接 `v-model`,而且绑定在的时候以绑定为准。" },
     { "name": "clearable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts a button at the end of the field that empties it. The text in the field goes with it; the tags are the host's to take away.", "descriptionZh": "在字段末尾放一个按钮,按它就把字段清空。字段里的字跟着清掉;标签由宿主来拿走。" },
     { "name": "effect", "type": "enum", "values": ["light", "filled"], "default": "light", "since": "1.1.0", "description": "The surface of the field. The light run is the base class on its own; the filled run adds um-input-tag--filled, and the field sits on a recessed surface instead of in a frame.", "descriptionZh": "输入框的底面。浅色这一跑就是只写基础类;填充这一跑再加上 um-input-tag--filled,输入框坐在凹陷的面上,而不是坐在一个框里。" },
-    { "name": "tag-effect", "type": "enum", "values": ["light", "dark", "plain"], "default": "light", "since": "1.1.0", "description": "The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline.", "descriptionZh": "标签坐在哪种底面上。浅色这一跑就是只写基础类;深色这一跑把标签放到实色上,无填充这一跑则去掉底色,只留下描边。" }
+    { "name": "tag-effect", "type": "enum", "values": ["light", "dark", "plain"], "default": "light", "since": "1.1.0", "description": "The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline.", "descriptionZh": "标签坐在哪种底面上。浅色这一跑就是只写基础类;深色这一跑把标签放到实色上,无填充这一跑则去掉底色,只留下描边。" },
+    { "name": "collapse-tags", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.", "descriptionZh": "把选好的标签折起来:只显示第一个,输入框就还是一行。折掉了多少由使用方决定。" }
   ],
   "slots": [
     { "name": "default", "description": "The tags already chosen. Each one is a tag holding its text and its remove button.", "descriptionZh": "已经选好的标签,每个标签里装着它的文字和删除按钮。" },
@@ -93,6 +95,14 @@
       "description": "Three heights, and the tags grow with the field. The middle one is the base class on its own, because the base class is already the medium field.",
       "descriptionZh": "三种高度,标签跟着输入框一起长大。中间那个只写基础类,因为基础类本来就是中号输入框。",
       "markup": "<div class=\"um-input-tag um-input-tag--sm\">\n  <span class=\"um-input-tag__tag\">\n    <span class=\"um-input-tag__text\">Frontend</span>\n    <button type=\"button\" class=\"um-input-tag__remove\" aria-label=\"Remove Frontend\"></button>\n  </span>\n  <input class=\"um-input-tag__input\" type=\"text\" placeholder=\"Add a tag\" aria-label=\"Add a tag\">\n</div>\n<div class=\"um-input-tag\">\n  <span class=\"um-input-tag__tag\">\n    <span class=\"um-input-tag__text\">Frontend</span>\n    <button type=\"button\" class=\"um-input-tag__remove\" aria-label=\"Remove Frontend\"></button>\n  </span>\n  <input class=\"um-input-tag__input\" type=\"text\" placeholder=\"Add a tag\" aria-label=\"Add a tag\">\n</div>\n<div class=\"um-input-tag um-input-tag--lg\">\n  <span class=\"um-input-tag__tag\">\n    <span class=\"um-input-tag__text\">Frontend</span>\n    <button type=\"button\" class=\"um-input-tag__remove\" aria-label=\"Remove Frontend\"></button>\n  </span>\n  <input class=\"um-input-tag__input\" type=\"text\" placeholder=\"Add a tag\" aria-label=\"Add a tag\">\n</div>"
+    },
+    {
+      "id": "collapsed",
+      "title": "Collapsed tags",
+      "titleZh": "折叠标签",
+      "description": "Three chosen tags, folded away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.",
+      "descriptionZh": "三个已经选好的标签,折起来:只显示第一个,输入框就还是一行。折掉了多少由使用方决定。",
+      "markup": "<div class=\"um-input-tag um-input-tag--collapse-tags\">\n  <span class=\"um-input-tag__tag\">\n    <span class=\"um-input-tag__text\">Frontend</span>\n    <button type=\"button\" class=\"um-input-tag__remove\" aria-label=\"Remove Frontend\"></button>\n  </span>\n  <span class=\"um-input-tag__tag\">\n    <span class=\"um-input-tag__text\">Nightly</span>\n    <button type=\"button\" class=\"um-input-tag__remove\" aria-label=\"Remove Nightly\"></button>\n  </span>\n  <span class=\"um-input-tag__tag\">\n    <span class=\"um-input-tag__text\">Reconciliation</span>\n    <button type=\"button\" class=\"um-input-tag__remove\" aria-label=\"Remove Reconciliation\"></button>\n  </span>\n  <input class=\"um-input-tag__input\" type=\"text\" placeholder=\"Add a tag\" aria-label=\"Add a tag\">\n</div>"
     }
   ],
   "notes": "Adding a tag and taking one away both need a script, so this component is mostly the two shapes: the tag and its remove button. The field paints the surface and the input inside it paints none — two translucent layers would be a colour no role names. The variant tints the tags of the whole field rather than of one tag, because in CSS the modifier class sits on the root; a per-tag tone needs the host to write the tag's own class. The tag effect is a second modifier on the same root, so the two compose: one says which colour the tag carries, the other says which surface it sits on.",

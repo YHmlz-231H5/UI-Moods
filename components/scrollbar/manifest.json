@@ -23,7 +23,9 @@
     { "id": "lg", "name": "Large", "nameZh": "大", "note": "A wide bar, for a box that is read by touch as much as by eye." }
   ],
   "states": [
-    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true, "note": "The ring goes on the scrolling box, inside the frame: an outside ring would be cut off by the frame that holds it." }
+    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true, "note": "The ring goes on the scrolling box, inside the frame: an outside ring would be cut off by the frame that holds it." },
+    { "id": "mask", "name": "Mask", "nameZh": "遮罩", "selector": ".um-scrollbar--mask", "note": "The edges of the scrolling box fade out, so the reader sees that there is more of the content above and below than is shown." },
+    { "id": "native", "name": "Native scrollbar", "nameZh": "平台滚动条", "selector": ".um-scrollbar--native", "note": "The bar is the platform's own: the rules that draw the library's bar do not reach the element, so the browser draws its own, at its own width and in its own colours." }
   ],
   "parts": [
     { "id": "wrap", "name": "Wrap", "nameZh": "滚动区", "note": "The element that actually scrolls. It carries the overflow and the scrollbar itself; the frame around it never scrolls." },
@@ -32,7 +34,9 @@
   "props": [
     { "name": "variant", "type": "enum", "values": ["solid", "ghost"], "default": "solid", "description": "Whether the track is painted. The solid run is the base class on its own; the ghost run adds um-scrollbar--ghost.", "descriptionZh": "轨道画不画底色。实底是只写基础类;透明底再加上 um-scrollbar--ghost。" },
     { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "How thick the bar is.", "descriptionZh": "滚动条有多粗。" },
-    { "name": "height", "type": "string", "description": "How tall the scrolling box is. The library cannot guess it: a box that is not given a height never scrolls, because its content is what gives it one.", "descriptionZh": "滚动区有多高。库猜不出来:没给高度的盒子不会滚,因为给它高度的是它自己的内容。" }
+    { "name": "height", "type": "string", "description": "How tall the scrolling box is. The library cannot guess it: a box that is not given a height never scrolls, because its content is what gives it one.", "descriptionZh": "滚动区有多高。库猜不出来:没给高度的盒子不会滚,因为给它高度的是它自己的内容。" },
+    { "name": "mask", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Whether the edges of the scrolling box fade out, so the reader sees that there is more of the content above and below than is shown. It adds um-scrollbar--mask.", "descriptionZh": "滚动区的边缘是否渐隐,好让读者看出上下还有内容。它加上 um-scrollbar--mask。" },
+    { "name": "native", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Whether the bar is the platform's own rather than the library's. It adds um-scrollbar--native: the rules that draw the library's bar do not reach the element, so the browser draws its own.", "descriptionZh": "滚动条是不是平台自己的,而不是库画的。它加上 um-scrollbar--native:画库那条滚动条的规则到不了这个元素上,所以由浏览器自己画。" }
   ],
   "slots": [
     { "name": "default", "description": "The content that scrolls. It goes into the view.", "descriptionZh": "会滚动的内容。它放进内容区。" }
@@ -60,6 +64,22 @@
       "description": "The same box with the track left unpainted: only the thumb is drawn, so the content is not framed by a box. The thumb comes forward on hover.",
       "descriptionZh": "同一个盒子,轨道不画底色:只画滑块,所以内容没有被一个框框住。鼠标移上去的时候滑块会亮一点。",
       "markup": "<div class=\"um-scrollbar um-scrollbar--ghost\">\n  <div class=\"um-scrollbar__wrap\" tabindex=\"0\" style=\"height: 8em;\" aria-label=\"Scrollable region\">\n    <div class=\"um-scrollbar__view\">\n      <p>Drafts</p>\n      <p>Sent</p>\n      <p>Archive</p>\n      <p>Spam</p>\n      <p>Trash</p>\n      <p>Scheduled</p>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "id": "mask",
+      "title": "Masked edges",
+      "titleZh": "边缘渐隐",
+      "description": "The same box with its edges faded out, so the reader sees that there is more of the list above and below than is shown. The fade is a mask, so it keeps the alpha channel and throws the colour away.",
+      "descriptionZh": "同一个盒子,边缘渐隐,所以读者看得出上下还有没显示完的清单。这个渐隐是一层遮罩,只看透明度,颜色是不参与的。",
+      "markup": "<div class=\"um-scrollbar um-scrollbar--solid um-scrollbar--mask\">\n  <div class=\"um-scrollbar__wrap\" tabindex=\"0\" style=\"height: 10em;\" aria-label=\"Scrollable region\">\n    <div class=\"um-scrollbar__view\">\n      <p>Inbox</p>\n      <p>Drafts</p>\n      <p>Sent</p>\n      <p>Archive</p>\n      <p>Spam</p>\n      <p>Trash</p>\n      <p>Scheduled</p>\n      <p>Outbox</p>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "id": "native",
+      "title": "The platform's own scrollbar",
+      "titleZh": "平台自己的滚动条",
+      "description": "The same box with the platform's scrollbar instead of the library's. The rules that draw the library's bar do not reach the element at all, so the browser draws its own, at its own width and in its own colours.",
+      "descriptionZh": "同一个盒子,用平台自己的滚动条,不用库画的那条。画库那条滚动条的规则根本到不了这个元素上,所以由浏览器自己画:它自己的宽度,自己的颜色。",
+      "markup": "<div class=\"um-scrollbar um-scrollbar--solid um-scrollbar--native\">\n  <div class=\"um-scrollbar__wrap\" tabindex=\"0\" style=\"height: 10em;\" aria-label=\"Scrollable region\">\n    <div class=\"um-scrollbar__view\">\n      <p>Inbox</p>\n      <p>Drafts</p>\n      <p>Sent</p>\n      <p>Archive</p>\n      <p>Spam</p>\n      <p>Trash</p>\n      <p>Scheduled</p>\n      <p>Outbox</p>\n    </div>\n  </div>\n</div>"
     }
   ],
   "notes": "The frame paints the line and clips the corners; it paints no surface, because a fill here would put the scrollbar's own track on top of a second layer of the same translucent colour, and the colour under the bar would then be one that no role names. The scrollbar is drawn twice over, once for the WebKit engines with ::-webkit-scrollbar and once for Firefox with scrollbar-color, because the two engines do not share a way of painting it. The thickness is a component constant rather than a mood's spacing step: a scrollbar that is 28 pixels wide because the theme's section gap is 28 pixels is not a scrollbar.",

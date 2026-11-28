@@ -12,7 +12,7 @@
 // The clear button, the loading mark and the arrow are in the markup either
 // way — the stylesheet decides which of them the field shows.
 
-import { defineComponent, h, useId } from "vue";
+import { defineComponent, h, useId, ref } from "vue";
 import { modelValue, eventValue } from "../lib/model.mjs";
 
 export const UMAutocomplete = defineComponent({
@@ -36,6 +36,9 @@ export const UMAutocomplete = defineComponent({
     loading: { type: Boolean, default: false },
     hideLoading: { type: Boolean, default: false },
     showArrow: { type: Boolean, default: false },
+    autosize: { type: Boolean, default: false },
+    showPassword: { type: Boolean, default: false },
+    showWordLimit: { type: Boolean, default: false },
     type: { type: String, default: "text" },
     form: { type: String, default: "" },
   },
@@ -44,6 +47,10 @@ export const UMAutocomplete = defineComponent({
     // The field and its list need ids of their own, so two of them on one
     // page may not share one.
     const fieldId = `um-autocomplete-${useId()}`;
+
+    // Whether the text is showing. The wrapper keeps it, because the button
+    // that shows it is the wrapper's own.
+    const shown = ref(false);
 
     return () => {
       const listId = `${fieldId}-suggestions`;
@@ -71,6 +78,9 @@ export const UMAutocomplete = defineComponent({
             props.loading ? "um-autocomplete--loading" : null,
             props.hideLoading ? "um-autocomplete--hide-loading" : null,
             props.showArrow ? "um-autocomplete--show-arrow" : null,
+            props.autosize ? "um-autocomplete--autosize" : null,
+            props.showPassword ? "um-autocomplete--show-password" : null,
+            props.showWordLimit ? "um-autocomplete--show-word-limit" : null,
           ],
         },
         [
@@ -86,7 +96,8 @@ export const UMAutocomplete = defineComponent({
           ),
           h("input", {
             class: "um-autocomplete__input",
-            type: props.type || "text",
+            // The text is hidden until the reader asks to see it.
+            type: props.type === "password" && shown.value ? "text" : props.type || "text",
             id: fieldId,
             name: fieldId,
             list: listId,
@@ -137,6 +148,19 @@ export const UMAutocomplete = defineComponent({
             },
           ),
           h("span", { class: "um-autocomplete__arrow" }),
+          // The button that shows or hides what was typed. It is a real
+          // button, so the keyboard can reach it.
+          h("button", {
+            class: "um-autocomplete__password",
+            type: "button",
+            "aria-label": shown.value ? "Hide the text" : "Show the text",
+            onClick: () => {
+              shown.value = !shown.value;
+            },
+          }),
+          // The count is the host's own text: a class cannot count characters,
+          // so the part stays empty until the caller writes the number into it.
+          h("span", { class: "um-autocomplete__count" }, slots.count ? slots.count() : []),
           h(
             "span",
             { class: "um-autocomplete__append" },

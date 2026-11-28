@@ -260,6 +260,54 @@
   &lt;/li&gt;
 &lt;/ul&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Opens on hover · 悬停展开</div>
+        <div class="example__desc">A vertical menu whose group opens while the pointer is on it, and while the keyboard focus is inside it. The group is still a &lt;details&gt;, so the browser's own click opens it too: a stylesheet can add a way in, but it cannot take the browser's way away.</div>
+        <div class="example__demo">
+<ul class="um-menu um-menu--menu-trigger-hover">
+  <li class="um-menu__item um-menu__active">
+    <a class="um-menu__link" href="#">Dashboard</a>
+  </li>
+  <li class="um-menu__group">
+    <details>
+      <summary class="um-menu__title">
+        <span class="um-menu__icon" aria-hidden="true"></span>
+        Reports
+      </summary>
+      <ul class="um-menu__submenu">
+        <li class="um-menu__item">
+          <a class="um-menu__link" href="#">Monthly</a>
+        </li>
+        <li class="um-menu__item">
+          <a class="um-menu__link" href="#">Year to date</a>
+        </li>
+      </ul>
+    </details>
+  </li>
+</ul>
+        </div>
+        <pre class="example__code">&lt;ul class=&quot;um-menu um-menu--menu-trigger-hover&quot;&gt;
+  &lt;li class=&quot;um-menu__item um-menu__active&quot;&gt;
+    &lt;a class=&quot;um-menu__link&quot; href=&quot;#&quot;&gt;Dashboard&lt;/a&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;um-menu__group&quot;&gt;
+    &lt;details&gt;
+      &lt;summary class=&quot;um-menu__title&quot;&gt;
+        &lt;span class=&quot;um-menu__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        Reports
+      &lt;/summary&gt;
+      &lt;ul class=&quot;um-menu__submenu&quot;&gt;
+        &lt;li class=&quot;um-menu__item&quot;&gt;
+          &lt;a class=&quot;um-menu__link&quot; href=&quot;#&quot;&gt;Monthly&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;um-menu__item&quot;&gt;
+          &lt;a class=&quot;um-menu__link&quot; href=&quot;#&quot;&gt;Year to date&lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/details&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -278,6 +326,7 @@
       <tr><td><code>.um-menu--disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-menu--ellipsis</code></td><td>Ellipsis</td></tr>
       <tr><td><code>.um-menu--popper-dark</code></td><td>Dark popper</td></tr>
+      <tr><td><code>.um-menu--menu-trigger-hover</code></td><td>Hover trigger</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -291,6 +340,7 @@
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the menu is inert. It adds um-menu--disabled: the pointer does not reach the entries and they take the derived disabled colour.</td></tr>
       <tr><td><span class="api__name"><code>ellipsis</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether a group title that is too long is cut with an ellipsis instead of wrapping. It adds um-menu--ellipsis.</td></tr>
       <tr><td><span class="api__name"><code>popper-effect</code></span></td><td><code>enum = light | dark</code></td><td><code>light</code></td><td>How the floating submenu is filled. The light run is the base class on its own; the dark run fills the panel with the mood's strong text colour and adds um-menu--popper-dark.</td></tr>
+      <tr><td><span class="api__name"><code>menu-trigger</code></span></td><td><code>enum = click | hover</code></td><td><code>click</code></td><td>How a group opens. The click trigger is the base class on its own, and the group opens when its title is pressed, because the group is a &lt;details&gt; and the browser owns that. The hover trigger adds um-menu--menu-trigger-hover, and the group also opens while the pointer is on it or while the focus is inside it.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
