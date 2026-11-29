@@ -485,20 +485,24 @@
       "doc": "The curtain behind a floating layer: the dimmed page a modal sits on. Neutral near-black by default, at the weight Element Plus uses for its own lightest overlay. A factor above zero keeps the mood's own hue by scaling the page colour down instead of dropping it."
     },
     "radius-base": {
-      "from": "radii.card",
-      "doc": "Default corner radius."
+      "from": "radii.block",
+      "doc": "Default corner radius — panels, menus, dropdowns, alerts. The block radius is the mood's own radius for the surfaces it stands on, so the library's panels take the same shape the mood's own specimens do."
     },
     "radius-small": {
       "from": "radii.input",
       "doc": "Small corner radius — inputs, chips."
     },
+    "radius-button": {
+      "from": "radii.button",
+      "doc": "The button's own corner radius. A mood that draws its buttons as pills says so here, and the library's buttons follow it: eight of the thirty-two moods shape their buttons that way, and the library was drawing them all with the same rounded rectangle."
+    },
     "radius-large": {
-      "from": "radii.block",
-      "doc": "Large corner radius — cards, panels."
+      "from": "radii.card",
+      "doc": "Large corner radius — cards, dialogs, panels. The card radius is the mood's own radius for the card it draws, so the library's card is the same shape as the mood's card and not a step squarer than it."
     },
     "radius-round": {
       "from": "radii.badge",
-      "doc": "Pill radius — badges, tags, buttons."
+      "doc": "Pill radius — badges, tags, and the round button."
     },
     "font-size-caption": {
       "from": "typography.labelSize",

@@ -29,9 +29,10 @@
   --um-bg-page: #f0f7f8;
   --um-bg-container: #ffffff;
   --um-bg-overlay: #ffffff;
-  --um-radius-base: 14px;
+  --um-radius-base: 8px;
   --um-radius-small: 8px;
-  --um-radius-large: 8px;
+  --um-radius-button: 8px;
+  --um-radius-large: 14px;
   --um-radius-round: 999px;
   --um-font-size-caption: 12px;
   --um-font-size-body: 14px;

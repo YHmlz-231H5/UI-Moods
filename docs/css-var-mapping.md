@@ -198,7 +198,7 @@ The contract lives in **`tokens/roles.json`**:
 
 | Key | What it holds |
 | --- | --- |
-| `roles` | 101 roles: how to read them from the mood (`from`), how to derive them (`derive`), what operation produces them (`op`), and what each one is for (`doc`) |
+| `roles` | 102 roles: how to read them from the mood (`from`), how to derive them (`derive`), what operation produces them (`op`), and what each one is for (`doc`) |
 | `pairs` | 77 contrast guarantees, each a foreground role, a background role and a minimum ratio |
 | `componentConstants` | the 12 shape and layout constants the component layer declares itself |
 | `optional` | roles a mood may leave out (`glow`, `backdrop`) |
@@ -227,6 +227,38 @@ rather than by reading:
   floating point can come out as 4.496 once rounded to an 8-bit hex — and the
   hex is what the browser paints. Nine roles sat exactly on that knife edge
   before the check was moved.
+
+### The shape vocabulary
+
+Five roles carry the corner radii, and they are mapped by **what the thing
+is** — the mood's own vocabulary, not a new one:
+
+| Role | The mood's own | Who takes it |
+| --- | --- | --- |
+| `--um-radius-small` | `radii.input` | inputs, chips |
+| `--um-radius-button` | `radii.button` | buttons |
+| `--um-radius-base` | `radii.block` | panels, menus, dropdowns, alerts |
+| `--um-radius-large` | `radii.card` | cards, dialogs |
+| `--um-radius-round` | `radii.badge` | badges, tags, the round button |
+
+The order matters, and it is the mood's order: in all thirty-two moods
+`radii.card` is at least `radii.block`, and `radii.badge` is the pill. So
+the ladder the library walks — small, button, base, large, round — never
+goes backwards.
+
+Two of the five were wrong when this table was written, and the way they were
+wrong is the reason the table exists:
+
+- `radius-base` was reading `radii.card` and `radius-large` was reading
+  `radii.block`. The role named "large" was therefore **never larger** than
+  the one named "base" — in 32 of 32 moods — and the library's card was drawn
+  with a *smaller* radius than the library's own dropdown. The moods' own
+  specimens and the app packs draw their cards with `radii.card`; the
+  component layer did not agree with them.
+- `radii.button` had **no consumer at all**. Nine of the thirty-two moods
+  draw their buttons as pills — the README has called clay "pill buttons"
+  since the first release — and the library was drawing them all with the
+  same rounded rectangle.
 
 ### The curtain, and the modal that stands on it
 

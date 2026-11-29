@@ -17,7 +17,7 @@
   height: var(--um-height-md);
   padding: 0 var(--um-space-sm);
   border: var(--um-border-width) var(--um-border-style) transparent;
-  border-radius: var(--um-radius-base);
+  border-radius: var(--um-radius-button);
   background: transparent;
   color: var(--um-button-label);
   font-family: var(--um-font-family);

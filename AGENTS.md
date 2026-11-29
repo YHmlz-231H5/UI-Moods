@@ -384,6 +384,13 @@ switcher over all 32 themes.
 - Radii must resolve to `var(--mood-radii-*)`. A raw `border-radius: 12px` in
   a mood's own UI is a token violation even when `12px` happens to be a legal
   layout metric.
+- The **shape** is the mood's own, picked by what the thing is: an input takes
+  the input radius, a button the button radius, a panel the block radius, a
+  card the card radius, a pill the badge radius. In the component layer those
+  are `--um-radius-small`, `--um-radius-button`, `--um-radius-base`,
+  `--um-radius-large` and `--um-radius-round`. Do not reach for
+  `--um-radius-base` on a button — nine of the thirty-two moods draw their
+  buttons as pills, and the button radius is the one that says so.
 - Theme parameters must not leak outside their scope. Page structure may be
   extended (icons, empty states, charts, etc.), but visual parameters must
   stay within the tokens, or values explicitly justified in the task prompt.

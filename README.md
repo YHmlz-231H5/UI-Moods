@@ -333,13 +333,20 @@ byte-for-byte the stylesheet the whole sheet is cut from.
 ### The contract
 
 `tokens/roles.json` is the single source of the variable vocabulary. It
-declares **101 roles** (`--um-*`) and **77 contrast guarantees**, and every
+declares **102 roles** (`--um-*`) and **77 contrast guarantees**, and every
 theme file is generated from it.
 
 The rules the component layer obeys, and `validate` enforces:
 
 - **No literals.** The component CSS contains no colour, no raw
   `border-radius`, no raw `font-size`. Everything is `var(--um-*)`.
+- **The shape is the mood's own.** The corner radii are mapped by what the
+  thing is: an input takes the mood's input radius, a button its button
+  radius, a panel its block radius, a card its card radius, a pill its badge
+  radius. Nine of the thirty-two moods draw their buttons as pills, and the
+  library now draws them that way too — before this, every mood's buttons
+  were the same rounded rectangle, and the role named "large" was never
+  larger than the one named "base".
 - **No JavaScript.** The switch and the checkbox are real form elements; the
   state is `:checked` and `:disabled`.
 - **Every theme defines every role.** A missing role is invisible in a
