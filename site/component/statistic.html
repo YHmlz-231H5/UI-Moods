@@ -237,6 +237,26 @@
   &lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Tiles · 小块</div>
+        <div class="example__desc">The small form is the figure on a tile: the number takes the theme's title size, and the unit beside it steps down with it, so the unit still reads as a unit and not as a second number.</div>
+        <div class="example__demo">
+<div class="um-statistic um-statistic--sm">
+  <span class="um-statistic__title">Resting heart rate</span>
+  <span class="um-statistic__content">
+    <span class="um-statistic__value">68</span>
+    <span class="um-statistic__suffix">bpm</span>
+  </span>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-statistic um-statistic--sm&quot;&gt;
+  &lt;span class=&quot;um-statistic__title&quot;&gt;Resting heart rate&lt;/span&gt;
+  &lt;span class=&quot;um-statistic__content&quot;&gt;
+    &lt;span class=&quot;um-statistic__value&quot;&gt;68&lt;/span&gt;
+    &lt;span class=&quot;um-statistic__suffix&quot;&gt;bpm&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -245,6 +265,9 @@
       <tr><td><code>um-statistic--success</code></td><td>Success</td></tr>
       <tr><td><code>um-statistic--warning</code></td><td>Warning</td></tr>
       <tr><td><code>um-statistic--danger</code></td><td>Danger</td></tr>
+      <tr><td><code>um-statistic--sm</code></td><td>Size: sm</td></tr>
+      <tr><td><code>um-statistic--md</code></td><td>Size: md</td></tr>
+      <tr><td><code>um-statistic--lg</code></td><td>Size: lg</td></tr>
       <tr><td><code>um-statistic__title</code></td><td>Title</td></tr>
       <tr><td><code>um-statistic__content</code></td><td>Content</td></tr>
       <tr><td><code>um-statistic__value</code></td><td>Value</td></tr>
@@ -259,6 +282,7 @@
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = success | warning | danger</code></td><td>—</td><td>Which state the number reports. Without a variant the number is the ordinary text colour.</td></tr>
       <tr><td><span class="api__name"><code>title</code></span></td><td><code>string</code></td><td>—</td><td>What the number counts.</td></tr>
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The number, written the way it should be read: `9,999` and not `9999.0`.</td></tr>
+      <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the figure is. The middle size is the number a dashboard leads with, and the base class is already that size.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

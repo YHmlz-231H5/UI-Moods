@@ -41,7 +41,7 @@
     "skeleton": { "state": "migrated", "component": "skeleton", "why": "the bars are the library's skeleton; how wide each line is, is the pack's own — it is the shape of the content that is still on its way" },
     "slider": { "state": "migrated", "component": "slider", "why": "the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers" },
     "spacer": { "state": "own", "why": "a gap of a given height. There is nothing to draw" },
-    "statGrid": { "state": "planned", "component": "statistic", "why": "each figure is the library's statistic; the grid around the figures is a layout, and the layout is the app's" },
+    "statGrid": { "state": "migrated", "component": "statistic", "why": "the name of the figure and the figure itself are the library's statistic, at its small size. The tile around it is the app's own — a card that fits three across a phone is not the library's card — and so is the delta under it, because it is a figure with a tone" },
     "statusbar": { "state": "own", "why": "the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar" },
     "steps": { "state": "migrated", "component": "steps", "why": "the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none" },
     "tabbar": { "state": "own", "why": "the strip along the bottom. The library's menu runs down the side and its tabs run across the top; the bottom strip is the phone's" },

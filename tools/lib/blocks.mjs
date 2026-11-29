@@ -264,13 +264,22 @@ const BLOCKS = {
     return `<ul class="um-list um-list--bordered">${items}</ul>`;
   },
 
+  // The figure on a tile is the library's statistic: the name of what it
+  // counts and the number itself, at the small size — the display size is a
+  // number a dashboard leads with, and this is a number on a tile. The tile
+  // around it is the app's own: a card that fits three across a phone is not
+  // the library's card. The delta under it is the pack's own too, because it
+  // is a figure with a tone, and the library ships no numbers.
   statGrid: (b) => {
     const cells = (b.items ?? [])
       .map(
         (it) =>
           `<div class="stat">` +
-          `<span class="stat-label">${esc(it.label ?? "")}</span>` +
-          `<span class="stat-value">${esc(it.value ?? "")}</span>` +
+          `<div class="um-statistic um-statistic--sm">` +
+          `<span class="um-statistic__title">${esc(it.label ?? "")}</span>` +
+          `<span class="um-statistic__content">` +
+          `<span class="um-statistic__value">${esc(it.value ?? "")}</span>` +
+          `</span></div>` +
           (it.delta
             ? `<span class="stat-delta${toneClass(it.deltaTone)}">${esc(it.delta)}</span>`
             : "") +

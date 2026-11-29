@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **18 of 48 block types on the component layer** — 410 of the 596 block
-instances — with 11 planned and 19 the app pack's own.
+today: **19 of 48 block types on the component layer** — 428 of the 596 block
+instances — with 10 planned and 19 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -900,8 +900,16 @@ is a `<div>` and not a `<header>`, because a page has one banner and a
 section is not one — a screen with three section heads would tell a reader
 "banner" three times and mean it once.
 
+The eleventh is the figure on a tile: the name of what it counts and the
+number itself are the library's statistic, at a small size of its own — the
+display size is a number a dashboard leads with, and this is a number on a
+tile. The statistic had no sizes either, so it took one. The tile around it
+stays the app's own: a card that fits three across a phone is not the
+library's card, and the delta under it is the app's too, because it is a
+figure with a tone.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **9 438 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **9 256 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 

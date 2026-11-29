@@ -1326,6 +1326,8 @@ export interface UMStatisticProps {
   title?: string;
   /** The number, written the way it should be read: `9,999` and not `9999.0`. */
   value?: string;
+  /** How big the figure is. The middle size is the number a dashboard leads with, and the base class is already that size. */
+  size?: "sm" | "md" | "lg";
 }
 
 export declare const UMStatistic: DefineComponent<UMStatisticProps>;

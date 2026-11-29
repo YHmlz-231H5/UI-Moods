@@ -4,6 +4,9 @@
 // the parts that sit beside the number, and they are hidden when they carry
 // nothing — the content box is a flex row, so an empty part would still
 // count as a gap.
+//
+// The size modifier is left off for the default size, because the stylesheet
+// says the middle size needs no class.
 
 import { defineComponent, h } from "vue";
 
@@ -17,6 +20,7 @@ export const UMStatistic = defineComponent({
     variant: { type: String, default: "" },
     title: { type: String, default: "" },
     value: { type: String, default: "" },
+    size: { type: String, default: "md" },
   },
   setup(props, { slots }) {
     return () => {
@@ -29,6 +33,7 @@ export const UMStatistic = defineComponent({
           class: [
             "um-statistic",
             VARIANTS.includes(props.variant) ? `um-statistic--${props.variant}` : null,
+            props.size !== "md" ? `um-statistic--${props.size}` : null,
           ],
         },
         [

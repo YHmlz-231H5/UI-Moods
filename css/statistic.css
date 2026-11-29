@@ -57,6 +57,17 @@
 .um-statistic--warning .um-statistic__content { color: var(--um-color-warning-text); }
 .um-statistic--danger .um-statistic__content { color: var(--um-color-danger-text); }
 
+/* The size ladder. The middle form is the number a dashboard leads with: the
+   display size, with the unit beside it on the title size. The small form is
+   the figure on a tile — the number takes the title size, and the unit steps
+   down with it, so the unit still reads as a unit and not as a second
+   number. The large form is the middle one with a title under it that can be
+   read at a glance. */
+.um-statistic--sm .um-statistic__content { font-size: var(--um-font-size-title); }
+.um-statistic--sm .um-statistic__prefix,
+.um-statistic--sm .um-statistic__suffix { font-size: var(--um-font-size-body); }
+.um-statistic--lg .um-statistic__title { font-size: var(--um-font-size-title); }
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

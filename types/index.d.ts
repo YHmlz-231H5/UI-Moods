@@ -1376,10 +1376,13 @@ export interface SkeletonProps {
 
 /** Statistic · 统计数值 — One number with the name of what it counts. The number is the largest thing on the block and everything else is sized around it. */
 export type StatisticVariant = "success" | "warning" | "danger";
+/** Statistic — the sizes it can be rendered at. */
+export type StatisticSize = "sm" | "md" | "lg";
 export interface StatisticProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "statistic";
   variant?: StatisticVariant;
+  size?: StatisticSize;
   /** What the number counts. */
   title?: string;
   /** The number, written the way it should be read: `9,999` and not `9999.0`. */

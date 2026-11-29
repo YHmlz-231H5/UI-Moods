@@ -980,10 +980,10 @@
       "style": "components/statistic/style.css",
       "doc": "site/component/statistic.html",
       "variants": 3,
-      "sizes": 0,
+      "sizes": 3,
       "states": 0,
       "parts": 5,
-      "props": 3
+      "props": 4
     },
     {
       "id": "table",

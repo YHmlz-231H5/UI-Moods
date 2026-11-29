@@ -18,7 +18,11 @@
     { "id": "warning", "name": "Warning", "nameZh": "警告", "state": "ghost", "note": "The number takes the warning colour." },
     { "id": "danger", "name": "Danger", "nameZh": "危险", "state": "ghost", "note": "The number takes the danger colour." }
   ],
-  "sizes": [],
+  "sizes": [
+    { "id": "sm", "name": "Small", "nameZh": "小", "note": "The figure on a tile: the number takes the theme's title size, and the unit beside it steps down with it." },
+    { "id": "md", "name": "Medium", "nameZh": "中", "default": true, "note": "The number a dashboard leads with: the display size. The base class is already this size, so it needs no modifier." },
+    { "id": "lg", "name": "Large", "nameZh": "大", "note": "The middle form with a title under it that can be read at a glance." }
+  ],
   "states": [],
   "parts": [
     { "id": "title", "name": "Title", "nameZh": "标题", "note": "What the number counts. It stays small and secondary." },
@@ -30,7 +34,15 @@
   "props": [
     { "name": "variant", "type": "enum", "values": ["success", "warning", "danger"], "description": "Which state the number reports. Without a variant the number is the ordinary text colour.", "descriptionZh": "这个数字表示哪一种状态。不带变体时,数字用普通文字色。" },
     { "name": "title", "type": "string", "description": "What the number counts.", "descriptionZh": "这个数字统计的是什么。" },
-    { "name": "value", "type": "string", "description": "The number, written the way it should be read: `9,999` and not `9999.0`.", "descriptionZh": "数字,按该被读出来的样子写:`9,999`,而不是 `9999.0`。" }
+    { "name": "value", "type": "string", "description": "The number, written the way it should be read: `9,999` and not `9999.0`.", "descriptionZh": "数字,按该被读出来的样子写:`9,999`,而不是 `9999.0`。" },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "How big the figure is. The middle size is the number a dashboard leads with, and the base class is already that size.",
+      "descriptionZh": "这个数字有多大。中号是看板上的主数字,基础类本身就是这个尺寸。"
+    }
   ],
   "slots": [
     { "name": "title", "description": "What the number counts. It fills the same part as the title prop.", "descriptionZh": "这个数字统计的是什么。它和标题属性填的是同一块。" },
@@ -67,6 +79,14 @@
       "description": "Three variants paint the number. They use the colours derived for text, so the number stays readable on the page, on a card and inside a container.",
       "descriptionZh": "三个变体给数字上色。它们用的是为文字派生的那组颜色,所以数字在页面上、在卡片里、在容器里都读得清。",
       "markup": "<div class=\"um-statistic um-statistic--success\">\n  <span class=\"um-statistic__title\">Conversion</span>\n  <span class=\"um-statistic__content\">\n    <span class=\"um-statistic__value\">18.4</span>\n    <span class=\"um-statistic__suffix\">%</span>\n  </span>\n</div>\n<div class=\"um-statistic um-statistic--warning\">\n  <span class=\"um-statistic__title\">Jobs waiting</span>\n  <span class=\"um-statistic__content\">\n    <span class=\"um-statistic__value\">7</span>\n  </span>\n</div>\n<div class=\"um-statistic um-statistic--danger\">\n  <span class=\"um-statistic__title\">Failed checks</span>\n  <span class=\"um-statistic__content\">\n    <span class=\"um-statistic__value\">3</span>\n  </span>\n</div>"
+    },
+    {
+      "id": "tiles",
+      "title": "Tiles",
+      "titleZh": "小块",
+      "description": "The small form is the figure on a tile: the number takes the theme's title size, and the unit beside it steps down with it, so the unit still reads as a unit and not as a second number.",
+      "descriptionZh": "小号是小块上的那个数字:数值用 title 字号,旁边的单位跟着降一档,所以单位还是当单位读的,不会被当成第二个数字。",
+      "markup": "<div class=\"um-statistic um-statistic--sm\">\n  <span class=\"um-statistic__title\">Resting heart rate</span>\n  <span class=\"um-statistic__content\">\n    <span class=\"um-statistic__value\">68</span>\n    <span class=\"um-statistic__suffix\">bpm</span>\n  </span>\n</div>"
     }
   ],
   "notes": "The value takes the display size and the prefix and the suffix take the title size, so the eye lands on the number first and the unit is read beside it. The digits are set in equal-width figures: a row of statistics has to line up, and proportional digits move the number sideways every time the value changes.",
