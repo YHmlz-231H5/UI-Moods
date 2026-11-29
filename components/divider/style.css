@@ -40,6 +40,14 @@
 
 .um-divider--dotted.um-divider--vertical { border-inline-start-style: dotted; }
 
+/* The none rule is the border style that says there is no border. The label
+   stays and the space the rule would have taken stays with it, so the words
+   sit in the middle of an empty band. */
+.um-divider--none::before,
+.um-divider--none::after { border-top-style: none; }
+
+.um-divider--none.um-divider--vertical { border-inline-start-style: none; }
+
 /* The label sits in the middle by default. At the start or at the end, the
    rule that is not needed goes away and the other one takes the rest of the
    width. The gap is taken back with the rule, so the label sits flush

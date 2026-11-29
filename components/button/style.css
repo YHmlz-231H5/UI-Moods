@@ -98,6 +98,13 @@
 }
 .um-button--danger:hover:not(:disabled) { background: var(--um-color-danger-strong); border-color: var(--um-color-danger-strong); }
 
+.um-button--info {
+  --um-button-label: var(--um-color-info-on);
+  background: var(--um-color-info);
+  border-color: var(--um-color-info);
+}
+.um-button--info:hover:not(:disabled) { background: var(--um-color-info-strong); border-color: var(--um-color-info-strong); }
+
 /* A loading button keeps its label so the width does not jump. The label is
    hidden with a transparent colour, which is why the ring cannot simply
    inherit `currentColor` — it takes the label's own colour from the variable

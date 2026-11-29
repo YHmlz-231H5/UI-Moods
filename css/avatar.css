@@ -66,6 +66,11 @@
 .um-avatar--contain .um-avatar__image { object-fit: contain; }
 .um-avatar--fill .um-avatar__image { object-fit: fill; }
 
+/* The none run leaves the photo at its own size and the scale-down run never
+   enlarges it. Both are the ways a picture can be too big for its box. */
+.um-avatar--none .um-avatar__image { object-fit: none; }
+.um-avatar--scale-down .um-avatar__image { object-fit: scale-down; }
+
 /* The collapsed avatar stands in for the ones that did not fit, so it carries
    a count rather than a face, and the count is set smaller than a face's
    initials would be. */

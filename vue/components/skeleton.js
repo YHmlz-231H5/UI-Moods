@@ -11,7 +11,7 @@
 import { defineComponent, Fragment, h } from "vue";
 
 /** The placeholder shapes the stylesheet draws. */
-const SHAPES = ["text", "circle", "block"];
+const SHAPES = ["text", "circle", "block", "p", "h1", "h3", "caption", "button", "image", "rect"];
 
 export const UMSkeleton = defineComponent({
   name: "UMSkeleton",

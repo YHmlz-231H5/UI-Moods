@@ -63,7 +63,7 @@ export const UMInput = defineComponent({
           props.size !== "md" ? `um-input--${props.size}` : null,
           // The light surface is the base class on its own; the filled one is
           // the run that sits on a recessed surface.
-          props.effect === "filled" ? "um-input--filled" : null,
+          props.effect === "filled" ? "um-input--filled" : props.effect === "dark" ? "um-input--dark" : null,
           // The autosize run belongs to the textarea: a single-line field has
           // no text to grow with.
           control === "textarea" && props.autosize ? "um-input--autosize" : null,

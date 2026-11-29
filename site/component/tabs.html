@@ -422,12 +422,71 @@
   &lt;/section&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Runs · 形态</div>
+        <div class="example__desc">The border card frames the strip and every tab in it. The vertical bar stands down the side of the panel rather than above it.</div>
+        <div class="example__demo">
+<div class="um-tabs um-tabs--border-card">
+  <div class="um-tabs__header">
+    <label class="um-tabs__item">
+      <input class="um-tabs__radio" type="radio" name="um-tabs-runs" checked>
+      <span class="um-tabs__label">Overview</span>
+    </label>
+    <label class="um-tabs__item">
+      <input class="um-tabs__radio" type="radio" name="um-tabs-runs">
+      <span class="um-tabs__label">Activity</span>
+    </label>
+  </div>
+  <section class="um-tabs__panel">What happened, in order.</section>
+</div>
+<div class="um-tabs um-tabs--start">
+  <div class="um-tabs__header">
+    <label class="um-tabs__item">
+      <input class="um-tabs__radio" type="radio" name="um-tabs-side" checked>
+      <span class="um-tabs__label">Overview</span>
+    </label>
+    <label class="um-tabs__item">
+      <input class="um-tabs__radio" type="radio" name="um-tabs-side">
+      <span class="um-tabs__label">Activity</span>
+    </label>
+  </div>
+  <section class="um-tabs__panel">What happened, in order.</section>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-tabs um-tabs--border-card&quot;&gt;
+  &lt;div class=&quot;um-tabs__header&quot;&gt;
+    &lt;label class=&quot;um-tabs__item&quot;&gt;
+      &lt;input class=&quot;um-tabs__radio&quot; type=&quot;radio&quot; name=&quot;um-tabs-runs&quot; checked&gt;
+      &lt;span class=&quot;um-tabs__label&quot;&gt;Overview&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;um-tabs__item&quot;&gt;
+      &lt;input class=&quot;um-tabs__radio&quot; type=&quot;radio&quot; name=&quot;um-tabs-runs&quot;&gt;
+      &lt;span class=&quot;um-tabs__label&quot;&gt;Activity&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;um-tabs__panel&quot;&gt;What happened, in order.&lt;/section&gt;
+&lt;/div&gt;
+&lt;div class=&quot;um-tabs um-tabs--start&quot;&gt;
+  &lt;div class=&quot;um-tabs__header&quot;&gt;
+    &lt;label class=&quot;um-tabs__item&quot;&gt;
+      &lt;input class=&quot;um-tabs__radio&quot; type=&quot;radio&quot; name=&quot;um-tabs-side&quot; checked&gt;
+      &lt;span class=&quot;um-tabs__label&quot;&gt;Overview&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;um-tabs__item&quot;&gt;
+      &lt;input class=&quot;um-tabs__radio&quot; type=&quot;radio&quot; name=&quot;um-tabs-side&quot;&gt;
+      &lt;span class=&quot;um-tabs__label&quot;&gt;Activity&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;um-tabs__panel&quot;&gt;What happened, in order.&lt;/section&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-tabs</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-tabs--card</code></td><td>Card</td></tr>
+      <tr><td><code>um-tabs--border-card</code></td><td>Border card</td></tr>
       <tr><td><code>um-tabs__radio</code></td><td>Radio</td></tr>
       <tr><td><code>um-tabs__header</code></td><td>Header</td></tr>
       <tr><td><code>um-tabs__item</code></td><td>Item</td></tr>
@@ -437,6 +496,8 @@
       <tr><td><code>um-tabs__close</code></td><td>Close</td></tr>
       <tr><td><code>um-tabs__add</code></td><td>Add</td></tr>
       <tr><td><code>:checked</code></td><td>Selected</td></tr>
+      <tr><td><code>.um-tabs--start</code></td><td>Bar at the start</td></tr>
+      <tr><td><code>.um-tabs--end</code></td><td>Bar at the end</td></tr>
       <tr><td><code>.um-tabs--stretch</code></td><td>Stretched</td></tr>
       <tr><td><code>.um-tabs--bottom</code></td><td>At the bottom</td></tr>
       <tr><td><code>.um-tabs--disabled</code></td><td>Disabled</td></tr>
@@ -449,11 +510,11 @@
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name the radios share. Two tab groups with different names can be open at the same time.</td></tr>
-      <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = line | card</code></td><td><code>line</code></td><td>The shape of the tab row. The line type is the base class on its own; the card type adds um-tabs--card.</td></tr>
+      <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = line | card | border-card</code></td><td><code>line</code></td><td>The shape of the tab row. The line type is the base class on its own; the card type adds um-tabs--card and the border card um-tabs--border-card.</td></tr>
       <tr><td><span class="api__name"><code>selected</code></span></td><td><code>number</code></td><td><code>1</code></td><td>Which tab starts open. It is the checked attribute on that radio.</td></tr>
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>number</code></td><td>—</td><td>Which tab is open, counted from one. The binding wins over `selected`.</td></tr>
       <tr><td><span class="api__name"><code>stretch</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the tabs fill the width they are given. It adds um-tabs--stretch.</td></tr>
-      <tr><td><span class="api__name"><code>tab-position</code></span></td><td><code>enum = top | bottom</code></td><td><code>top</code></td><td>Where the bar of tabs sits. The bar on top is the base class on its own; the bar under the panel adds um-tabs--bottom.</td></tr>
+      <tr><td><span class="api__name"><code>tab-position</code></span></td><td><code>enum = top | bottom | start | end</code></td><td><code>top</code></td><td>Where the bar of tabs sits. The bar on top is the base class on its own; the bar under the panel adds um-tabs--bottom, and a bar down the side of the panel adds um-tabs--start or um-tabs--end.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the tabs can be picked. The radios carry the real disabled attribute, so the browser refuses to select them and the tab leaves the tab order; the class paints the disabled treatment. A single tab is disabled by putting the same attribute on its own radio in the markup.</td></tr>
       <tr><td><span class="api__name"><code>closable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether every tab carries the mark that closes it. The mark is a real button beside its own tab, so the keyboard reaches it; what closing a tab does to the document is the host's script. It adds um-tabs--closable.</td></tr>
       <tr><td><span class="api__name"><code>addable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the bar of tabs carries the mark that adds a tab. The mark stands at the end of the row, and it is a real button, so the keyboard reaches it; writing the new radio and the new panel is the host's script. It adds um-tabs--addable.</td></tr>

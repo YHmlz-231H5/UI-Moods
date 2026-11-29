@@ -21,6 +21,10 @@
 .um-field--warning .um-field__message { color: var(--um-color-warning-text); }
 .um-field--info .um-field__message { color: var(--um-color-info-text); }
 
+/* The validating run is the one state that is neither a success nor a failure:
+   the field is being checked. The message takes the brand colour as a word. */
+.um-field--validating .um-field__message { color: var(--um-color-primary-text); }
+
 /* The inline run puts the label beside the control instead of above it. */
 .um-field--inline {
   flex-direction: row;

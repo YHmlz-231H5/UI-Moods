@@ -211,7 +211,7 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **4 116 boxes
+example twice and holds the two readings against each other: **4 177 boxes
 read in two directions, zero failures**.
 
 ### The CSS is the product; Vue is a thin layer on top
@@ -312,7 +312,7 @@ Or, without Vue — the switcher is the only JavaScript the project ships:
 <script>UMTheme.set("night")</script>
 ```
 
-**What lands in your bundle.** `css/all.css` is the whole library, 455 KB
+**What lands in your bundle.** `css/all.css` is the whole library, 465 KB
 uncompressed. If that is more than you use, link `css/base.css` and one file
 per component instead. Both are published, and
 `node tools/check-package.mjs` proves that every public name in
@@ -338,10 +338,10 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **56 768 measurements, zero failures**. A second
+  browser actually painted: **57 216 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
-  fourth measures the *published* package: the same 56 768 measurements against
+  fourth measures the *published* package: the same 57 216 measurements against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
 - **Motion is a reader's choice.** 371 of the library's elements move when the
@@ -359,7 +359,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 4 116 boxes are read in two
+  along the reading direction turns with it. 4 177 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -660,14 +660,14 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 56 768 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 129 408 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 56 768 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 414 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 1 877 rules, 0 failures |
-| `state` | does a selected thing look different from an unselected one? | 41 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 116 boxes, 0 failures |
-| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 43 008 measurements, 0 failures |
+| `contrast` | do the colours read? | 57 216 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 131 520 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 57 216 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 489 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 1 936 rules, 0 failures |
+| `state` | does a selected thing look different from an unselected one? | 43 states, 0 failures |
+| `rtl` | does the library still read from the right? | 4 177 boxes, 0 failures |
+| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 352 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 364 measurements, 0 failures |
 
@@ -718,7 +718,7 @@ are fixed: the focus ring was painted in the raw brand colour, which in several
 moods did not read against the surface it sat on; a number of controls had no
 ring of the library's own; a few fields had no name; and two components put
 an interactive role on a wrapper while the real control was a radio inside
-it. It reads 43 008 measurements and **0 failures** now, and it reads them in
+it. It reads 44 352 measurements and **0 failures** now, and it reads them in
 a browser that has been told a real Tab key was pressed — a probe that
 focused things with a script would ask the browser a question it answers
 "no" to, and blame the library for the answer.
@@ -757,6 +757,23 @@ attribute of the native element, or a style string the host passes.
 The report lives in [`docs/ep-api-parity.md`](./docs/ep-api-parity.md), and
 `validate` checks that it still matches the sources — a stale report is a
 wrong report.
+
+A prop name is only half of a prop. The same comparison is made again for the
+**values** each prop accepts. Element Plus writes them in the prop's own type
+(`'primary' | 'success'`), this library writes them in the manifest's `values`,
+and both are published — so both are compared.
+
+```bash
+npm run audit-ep-values         # write the report, fail while gaps are left
+node tools/ep-value-parity.mjs --check   # fail if the report is out of date
+```
+
+Every value gets a verdict too: **covered**, **renamed** (the same value under
+this library's spelling — Element Plus's `large` is `lg` here, and its `left`
+is `start`), **equivalent** (the same thing expressed somewhere else — the
+`date-picker-panel` component rather than a `type` value), **skipped** with a
+stated reason, or a **gap**. The report lives in
+[`docs/ep-value-parity.md`](./docs/ep-value-parity.md).
 
 ## Current moods
 

@@ -16,7 +16,9 @@
   "variants": [
     { "id": "list", "name": "List", "nameZh": "列表", "note": "Each chosen file is a row of its own, with its name, its size and its status. The base class on its own is this layout, and the modifier paints the same thing so the class list can name it." },
     { "id": "text", "name": "Text", "nameZh": "文字", "note": "The files run along one line as a summary, and the boxes around them are dropped." }
-  ],
+  ,
+    { "id": "picture", "name": "Picture", "nameZh": "图片", "note": "The files run along one line as thumbnails, each one a square the file’s own picture would sit in." },
+    { "id": "picture-card", "name": "Picture card", "nameZh": "图片卡片", "note": "The thumbnails sit in cards of their own, so each file is a thing rather than a tile." }],
   "sizes": [
     { "id": "sm", "name": "Small", "nameZh": "小", "note": "The trigger follows the theme's small control height and the file names take the caption size." },
     { "id": "md", "name": "Medium", "nameZh": "中", "default": true, "note": "The default size. The base class is already this height, so it needs no modifier." },
@@ -39,6 +41,7 @@
     { "id": "name", "name": "Name", "nameZh": "文件名", "note": "The file's name. It takes the room it needs and cuts the rest off with an ellipsis." },
     { "id": "size", "name": "Size", "nameZh": "大小", "note": "The file's size. It is text, so it takes the muted role." },
     { "id": "status", "name": "Status", "nameZh": "状态", "note": "Where the file has got to. It is text about a state, so it takes that state's derived text colour." },
+    { "id": "thumb", "name": "Thumbnail", "nameZh": "缩略图", "note": "The square a file’s own picture would sit in. The library draws no picture, so the square is filled with the recessed fill and the host may put its own image inside it." },
     { "id": "tip", "name": "Tip", "nameZh": "提示", "note": "The line of help under the list. It is text, so it takes the muted role." }
   ],
   "props": [
@@ -46,7 +49,7 @@
     { "name": "accept", "type": "string", "description": "Which file types the picker offers. It is the native accept attribute, so the browser filters the list.", "descriptionZh": "选择器里提供哪些文件类型。它是原生 accept 属性,由浏览器来过滤。" },
     { "name": "disabled", "type": "boolean", "default": "false", "description": "Makes the upload inert. It uses the real disabled attribute, so it leaves the tab order.", "descriptionZh": "让上传不可用。它用的是原生 disabled 属性,因此会退出 Tab 顺序。" },
     { "name": "name", "type": "string", "description": "The name the chosen files are submitted under. It is the native name attribute.", "descriptionZh": "选中的文件提交时用的名字。它是原生 name 属性。" },
-    { "name": "layout", "type": "enum", "values": ["list", "text"], "default": "list", "description": "How the chosen files are shown. The list layout is the base class on its own; the text layout adds um-upload--text.", "descriptionZh": "已选文件怎么显示。列表是只写基础类;文字再加上 um-upload--text。" },
+    { "name": "layout", "type": "enum", "values": ["list", "text", "picture", "picture-card"], "default": "list", "description": "How the chosen files are shown. The list layout is the base class on its own; the text layout adds um-upload--text.", "descriptionZh": "已选文件怎么显示。列表是只写基础类;文字再加上 um-upload--text。" },
     { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "The size of the trigger and of the file names.", "descriptionZh": "触发器和文件名的尺寸。" },
     { "name": "status", "type": "enum", "values": ["default", "uploading", "done", "error"], "default": "default", "description": "Where one file has got to. It is a class on the item: no class is the waiting state, and the other three are um-upload__item--uploading, um-upload__item--done and um-upload__item--error.", "descriptionZh": "某一个文件走到哪一步了。它是条目上的一个类:不加类就是等待状态,另外三个分别是 um-upload__item--uploading、um-upload__item--done 和 um-upload__item--error。" },
     { "name": "show-file-list", "type": "boolean", "default": "true", "since": "1.1.0", "description": "Whether the chosen files are shown under the trigger. The list is there unless the host says otherwise.", "descriptionZh": "触发器下面是否列出已选的文件。宿主不说不要,列表就在那儿。" }
@@ -91,6 +94,14 @@
       "description": "A disabled upload. The input leaves the tab order and the trigger takes the derived disabled colour, so its text is still measurable.",
       "descriptionZh": "禁用的上传。input 退出 Tab 顺序,触发器换成派生出来的禁用色,文字依然可测量。",
       "markup": "<div class=\"um-upload\">\n  <label class=\"um-upload__trigger\" for=\"um-upload-disabled\">\n    <input class=\"um-upload__input\" type=\"file\" id=\"um-upload-disabled\" disabled />\n    <span class=\"um-upload__button\">Choose files</span>\n  </label>\n</div>"
+    },
+    {
+      "id": "pictures",
+      "title": "Pictures",
+      "titleZh": "图片",
+      "description": "The picture runs lay the files out as thumbnails rather than as rows. The library draws no picture, so the square is filled and the host may put its own image inside it.",
+      "descriptionZh": "图片布局把文件排成缩略图而不是行。库里不画图片,所以方块是空着的,使用方可以放自己的图进去。",
+      "markup": "<div class=\"um-upload um-upload--picture\">\n  <label class=\"um-upload__trigger\">\n    <input class=\"um-upload__input\" type=\"file\" multiple aria-label=\"Pictures\">\n    <span class=\"um-upload__button\">Choose pictures</span>\n  </label>\n  <ul class=\"um-upload__list\">\n    <li class=\"um-upload__item\">\n      <span class=\"um-upload__thumb\"></span>\n      <span class=\"um-upload__name\">cover.png</span>\n    </li>\n    <li class=\"um-upload__item\">\n      <span class=\"um-upload__thumb\"></span>\n      <span class=\"um-upload__name\">avatar.png</span>\n    </li>\n  </ul>\n</div>"
     }
   ],
   "notes": "The input is hidden rather than removed, so it stays in the tab order and stays a file chooser to a screen reader; the button beside it is what the pointer reaches and what the focus ring lands on. The list of chosen files is written into the markup, because a library with no JavaScript cannot read the input's own file list — the server that received the upload writes the names back. The status colour is a text role, not a fill colour, so it is measured to read on the row it sits in.",

@@ -162,12 +162,22 @@
   </div>
   <figcaption class="um-image__caption">Node A, before the upgrade</figcaption>
 </figure>
+<figure class="um-image um-image--scale-down">
+  <div class="um-image__frame">
+    <img class="um-image__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E" alt="A pale rectangle">
+  </div>
+</figure>
         </div>
         <pre class="example__code">&lt;figure class=&quot;um-image um-image--cover&quot;&gt;
   &lt;div class=&quot;um-image__frame&quot;&gt;
     &lt;img class=&quot;um-image__image&quot; src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E&quot; alt=&quot;A grey rectangle standing for a picture&quot; /&gt;
   &lt;/div&gt;
   &lt;figcaption class=&quot;um-image__caption&quot;&gt;Node A, before the upgrade&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure class=&quot;um-image um-image--scale-down&quot;&gt;
+  &lt;div class=&quot;um-image__frame&quot;&gt;
+    &lt;img class=&quot;um-image__image&quot; src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E&quot; alt=&quot;A pale rectangle&quot;&gt;
+  &lt;/div&gt;
 &lt;/figure&gt;</pre>
       </div>
 <div class="example">
@@ -213,6 +223,8 @@
       <tr><td><code>um-image</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-image--cover</code></td><td>Cover</td></tr>
       <tr><td><code>um-image--contain</code></td><td>Contain</td></tr>
+      <tr><td><code>um-image--none</code></td><td>No resize</td></tr>
+      <tr><td><code>um-image--scale-down</code></td><td>Scale down</td></tr>
       <tr><td><code>um-image--fill</code></td><td>Fill</td></tr>
       <tr><td><code>um-image--rounded</code></td><td>Rounded</td></tr>
       <tr><td><code>um-image--circle</code></td><td>Circle</td></tr>
@@ -235,7 +247,7 @@
       <tr><td><span class="api__name"><code>src</code></span></td><td><code>string</code></td><td>—</td><td>Where the picture is. An empty source leaves the placeholder standing in.</td></tr>
       <tr><td><span class="api__name"><code>alt</code></span></td><td><code>string</code></td><td>—</td><td>The text a reader gets instead of the picture. An empty alt is right for a picture that only decorates the page.</td></tr>
       <tr><td><span class="api__name"><code>caption</code></span></td><td><code>string</code></td><td>—</td><td>The line under the frame. A caption is a caption for the picture, so it belongs under it and not on top of it.</td></tr>
-      <tr><td><span class="api__name"><code>fit</code></span></td><td><code>enum = cover | contain | fill</code></td><td><code>cover</code></td><td>How the picture fills the frame. The cover run is the base class on its own; the other two add um-image--contain and um-image--fill.</td></tr>
+      <tr><td><span class="api__name"><code>fit</code></span></td><td><code>enum = cover | contain | fill | none | scale-down</code></td><td><code>cover</code></td><td>How the picture fills the frame. The cover run is the base class on its own; the other two add um-image--contain and um-image--fill.</td></tr>
       <tr><td><span class="api__name"><code>shape</code></span></td><td><code>enum = square | rounded | circle</code></td><td><code>square</code></td><td>The shape of the frame. The square run is the base class on its own; the other two add um-image--rounded and um-image--circle.</td></tr>
       <tr><td><span class="api__name"><code>bordered</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a rule around the frame. It is a class rather than an attribute, because the rule is a picture of the frame and not a state of it.</td></tr>
       <tr><td><span class="api__name"><code>error</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Says the picture failed to load, so the placeholder stands in for it.</td></tr>

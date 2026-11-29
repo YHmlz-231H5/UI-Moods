@@ -193,6 +193,7 @@
       <tr><td><code>um-divider--vertical</code></td><td>Vertical</td></tr>
       <tr><td><code>um-divider--dashed</code></td><td>Dashed</td></tr>
       <tr><td><code>um-divider--dotted</code></td><td>Dotted</td></tr>
+      <tr><td><code>um-divider--none</code></td><td>No rule</td></tr>
       <tr><td><code>.um-divider--content-start</code></td><td>Content at the start</td></tr>
       <tr><td><code>.um-divider--content-end</code></td><td>Content at the end</td></tr>
       </tbody>
@@ -201,8 +202,8 @@
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
-      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | vertical | dashed | dotted</code></td><td>—</td><td>Which form of the divider this is. The base class on its own is the horizontal rule with a label in the middle.</td></tr>
-      <tr><td><span class="api__name"><code>border-style</code></span></td><td><code>enum = solid | dashed | dotted</code></td><td><code>solid</code></td><td>How the rule is drawn. The solid rule is the base class on its own; the dashed and the dotted rule add um-divider--dashed and um-divider--dotted, the same classes the variant prop adds.</td></tr>
+      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | vertical | dashed | dotted | none</code></td><td>—</td><td>Which form of the divider this is. The base class on its own is the horizontal rule with a label in the middle.</td></tr>
+      <tr><td><span class="api__name"><code>border-style</code></span></td><td><code>enum = solid | dashed | dotted | none</code></td><td><code>solid</code></td><td>How the rule is drawn. The solid rule is the base class on its own; the dashed and the dotted rule add um-divider--dashed and um-divider--dotted, the same classes the variant prop adds.</td></tr>
       <tr><td><span class="api__name"><code>content-position</code></span></td><td><code>enum = start | center | end</code></td><td><code>center</code></td><td>Where the label sits on the rule. The middle is the base class on its own; the start and the end add um-divider--content-start and um-divider--content-end.</td></tr>
       </tbody>
     </table>

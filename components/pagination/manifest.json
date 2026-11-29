@@ -22,7 +22,13 @@
       "default": false,
       "note": "Shorter buttons and a smaller label, for a pager that sits in a table footer."
     }
-  ],
+  ,
+    {
+      "id": "lg",
+      "name": "Large",
+      "nameZh": "大",
+      "note": "Taller buttons and a larger label, for a pager that stands on its own."
+    }],
   "states": [
     {
       "id": "disabled",
@@ -135,9 +141,9 @@
     {
       "name": "size",
       "type": "enum",
-      "values": ["sm", "md"],
+      "values": ["sm", "md", "lg"],
       "default": "md",
-      "description": "How big the buttons are. The default size is the base class on its own; the small size adds um-pagination--sm.",
+      "description": "How big the buttons are. The default size is the base class on its own; the small size adds um-pagination--sm and the large one adds um-pagination--lg.",
       "descriptionZh": "按钮有多大。默认大小是只写基类;小号再加上 um-pagination--sm。"
     },
     {

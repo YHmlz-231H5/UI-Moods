@@ -140,6 +140,51 @@
   background: transparent;
 }
 
+/* The picture runs lay the files out as thumbnails rather than as rows: the
+   thumbnail is a square the file’s own picture would sit in, and the name runs
+   under it. The library draws no picture, so the square is the recessed fill
+   and the host may put its own image inside it. */
+.um-upload__thumb {
+  display: none;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--um-radius-small);
+  background: var(--um-fill-light);
+}
+
+.um-upload--picture .um-upload__list,
+.um-upload--picture-card .um-upload__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--um-space-xs);
+}
+
+.um-upload--picture .um-upload__item,
+.um-upload--picture-card .um-upload__item {
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--um-space-xs);
+  width: var(--um-height-lg);
+}
+
+.um-upload--picture .um-upload__thumb,
+.um-upload--picture-card .um-upload__thumb {
+  display: block;
+}
+
+.um-upload--picture .um-upload__name,
+.um-upload--picture-card .um-upload__name {
+  font-size: var(--um-font-size-caption);
+}
+
+/* The picture-card run puts each thumbnail in a card of its own. */
+.um-upload--picture-card .um-upload__item {
+  padding: var(--um-space-xs);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+}
+
 /* The tip is the line of help under the list. It is text, so it takes the
    muted role. */
 .um-upload__tip {

@@ -228,6 +228,36 @@
   &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; autocomplete=&quot;off&quot; aria-label=&quot;Digit 4&quot; disabled /&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Variants · 变体</div>
+        <div class="example__desc">The boxed run is the base class on its own. The underline run drops every edge but the bottom one, and the filled run puts the slots on a recessed surface.</div>
+        <div class="example__demo">
+<div class="um-input-otp">
+  <input class="um-input-otp__field" type="text" inputmode="numeric" maxlength="6" aria-label="Code">
+  <input class="um-input-otp__field" type="text" inputmode="numeric" maxlength="6" aria-label="Code">
+</div>
+<div class="um-input-otp um-input-otp--underline">
+  <input class="um-input-otp__field" type="text" inputmode="numeric" maxlength="6" aria-label="Code">
+  <input class="um-input-otp__field" type="text" inputmode="numeric" maxlength="6" aria-label="Code">
+</div>
+<div class="um-input-otp um-input-otp--filled">
+  <input class="um-input-otp__field" type="text" inputmode="numeric" maxlength="6" aria-label="Code">
+  <input class="um-input-otp__field" type="text" inputmode="numeric" maxlength="6" aria-label="Code">
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-input-otp&quot;&gt;
+  &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; aria-label=&quot;Code&quot;&gt;
+  &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; aria-label=&quot;Code&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;um-input-otp um-input-otp--underline&quot;&gt;
+  &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; aria-label=&quot;Code&quot;&gt;
+  &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; aria-label=&quot;Code&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;um-input-otp um-input-otp--filled&quot;&gt;
+  &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; aria-label=&quot;Code&quot;&gt;
+  &lt;input class=&quot;um-input-otp__field&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; aria-label=&quot;Code&quot;&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -235,6 +265,7 @@
       <tr><td><code>um-input-otp</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-input-otp--boxed</code></td><td>Boxed</td></tr>
       <tr><td><code>um-input-otp--underline</code></td><td>Underline</td></tr>
+      <tr><td><code>um-input-otp--filled</code></td><td>Filled</td></tr>
       <tr><td><code>um-input-otp--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-input-otp--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-input-otp--lg</code></td><td>Size: lg</td></tr>
@@ -253,7 +284,7 @@
       <tr><td><span class="api__name"><code>masked</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Hides what is typed, the way a password field does. It is the input's own type, so the password manager and the reader's own setting still apply.</td></tr>
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td><code>One-time code</code></td><td>The accessible name of the row. It becomes the group's aria-label, because the boxes are named by their position and the row itself needs a name of its own.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes every box inert. It uses the real disabled attribute, so they leave the tab order.</td></tr>
-      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = boxed | underline</code></td><td><code>boxed</code></td><td>The shape of the boxes. The boxed run is the base class on its own; the underline run adds um-input-otp--underline.</td></tr>
+      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = boxed | underline | filled</code></td><td><code>boxed</code></td><td>The shape of the boxes. The boxed run is the base class on its own; the underline run adds um-input-otp--underline.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of each box.</td></tr>
       <tr><td><span class="api__name"><code>readonly</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Keeps the code visible but stops it being edited. It is the native readonly attribute, so the browser refuses the edit. The library does not repaint a read-only box — it is not a state it measures.</td></tr>
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The bound code. It answers to `v-model` as well as to `value`, and the binding wins when it is there.</td></tr>

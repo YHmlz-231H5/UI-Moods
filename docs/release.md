@@ -39,10 +39,12 @@ npm run build:package        # the component layer: css, docs, types, vue, dist
 # 3. Validate the whole registry (moods + apps + registry coherence)
 npm install
 npm run validate             # expect 32/32 moods PASS, 14/14 apps PASS, registry PASS
+npm run audit-ep-api         # the prop names, against Element Plus
+npm run audit-ep-values      # the values each prop takes, against Element Plus
 
 # 4. Measure the rendered result
-node tools/audit-render.mjs contrast      # 56 768 measurements, 0 failures
-node tools/audit-render.mjs geometry      # 129 408 measurements, 0 failures
+node tools/audit-render.mjs contrast      # 57 216 measurements, 0 failures
+node tools/audit-render.mjs geometry      # 131 520 measurements, 0 failures
 node tools/audit-render.mjs package       # the split stylesheet, same numbers
 node tools/audit-render.mjs motion --reduced-motion   # the motion contract
 node tools/audit-render.mjs validity      # the rules the browser kept

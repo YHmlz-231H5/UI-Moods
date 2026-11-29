@@ -224,6 +224,16 @@
   &lt;span class=&quot;um-input__count&quot;&gt;0 / 40&lt;/span&gt;
 &lt;/span&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Effects · 效果</div>
+        <div class="example__desc">The filled run puts the control on a recessed surface and drops its frame. The dark run inverts it: the fill is the strong text colour and the ink is the plain surface.</div>
+        <div class="example__demo">
+<input class="um-input um-input--filled" type="text" placeholder="Filled" aria-label="Filled" />
+<input class="um-input um-input--dark" type="text" placeholder="Dark" aria-label="Dark" />
+        </div>
+        <pre class="example__code">&lt;input class=&quot;um-input um-input--filled&quot; type=&quot;text&quot; placeholder=&quot;Filled&quot; aria-label=&quot;Filled&quot; /&gt;
+&lt;input class=&quot;um-input um-input--dark&quot; type=&quot;text&quot; placeholder=&quot;Dark&quot; aria-label=&quot;Dark&quot; /&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -244,6 +254,7 @@
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-input--autosize</code></td><td>Autosize</td></tr>
       <tr><td><code>.um-input--filled</code></td><td>Filled</td></tr>
+      <tr><td><code>.um-input--dark</code></td><td>Dark effect</td></tr>
       <tr><td><code>.um-input--no-arrow</code></td><td>No arrow</td></tr>
       <tr><td><code>.um-input--clearable</code></td><td>Clearable</td></tr>
       <tr><td><code>.um-input--show-password</code></td><td>Show password</td></tr>
@@ -261,7 +272,7 @@
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The control's value, bound with v-model in Vue. Leave it out and the control holds whatever the reader typed; bind it and the control answers to the binding.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the control. The same modifier class reaches all three members of the family. The medium size is the base class on its own.</td></tr>
       <tr><td><span class="api__name"><code>autosize</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Lets the textarea grow with the text in it. It is the browser's own field-sizing, so no line of script measures the text; the field follows what the reader typed. The run is written on the textarea — um-textarea um-input--autosize — because a single-line field has no text to grow with.</td></tr>
-      <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | filled</code></td><td><code>light</code></td><td>The surface of the control. The light run is the base class on its own; the filled run adds um-input--filled, and the control sits on a recessed surface instead of in a frame.</td></tr>
+      <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | filled | dark</code></td><td><code>light</code></td><td>The surface of the control. The light run is the base class on its own; the filled run adds um-input--filled, and the control sits on a recessed surface instead of in a frame.</td></tr>
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>string</code></td><td><code>text</code></td><td>The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it. The textarea and the select are named by the `control` prop instead.</td></tr>
       <tr><td><span class="api__name"><code>form</code></span></td><td><code>string</code></td><td>—</td><td>The id of the form the control belongs to. It is the input's own form attribute, so a control may live outside its form and still be submitted with it.</td></tr>
       <tr><td><span class="api__name"><code>show-arrow</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the select draws its arrow. The arrow is part of the control and is drawn by default, because a select without one does not say it opens a list; turning it off adds um-input--no-arrow, which takes the drawn arrow away and gives the text the whole width of the field.</td></tr>

@@ -18,7 +18,7 @@ import { defineComponent, h } from "vue";
 import { modelValue, eventValue } from "../lib/model.mjs";
 
 /** The tones the stylesheet paints; the base class is the neutral tag. */
-const VARIANTS = ["primary", "success", "warning", "danger"];
+const VARIANTS = ["primary", "success", "warning", "danger", "info"];
 
 /** The surfaces a tag can sit on; the base class is the light one. */
 const TAG_EFFECTS = ["dark", "plain"];
@@ -52,7 +52,7 @@ export const UMInputTag = defineComponent({
             sizeClass(props.size),
             // The light surface is the base class on its own; the filled one
             // is the run that sits on a recessed surface.
-            props.effect === "filled" ? "um-input-tag--filled" : null,
+            props.effect === "filled" ? "um-input-tag--filled" : props.effect === "dark" ? "um-input-tag--dark" : null,
             // The light tag surface is the base class on its own; the other
             // two are the runs that change what the tag sits on.
             TAG_EFFECTS.includes(props.tagEffect)

@@ -317,7 +317,7 @@ export interface AutocompleteProps {
 }
 
 /** Button · 按钮 — An action the user takes. The one component every interface needs, and the one that has to look right in thirty-two different moods. */
-export type ButtonVariant = "primary" | "default" | "text" | "success" | "warning" | "danger";
+export type ButtonVariant = "primary" | "default" | "text" | "success" | "warning" | "danger" | "info";
 /** Button — the sizes it can be rendered at. */
 export type ButtonSize = "sm" | "md" | "lg";
 export interface ButtonProps {
@@ -572,7 +572,7 @@ export interface FieldProps {
   /** Puts the field in its error state. */
   error?: boolean;
   /** Which validation state the field is in. It is the class the state is painted with: um-field--error, um-field--success, um-field--warning or um-field--info. */
-  validateStatus?: "error" | "success" | "warning" | "info";
+  validateStatus?: "error" | "success" | "warning" | "info" | "validating";
   /** Says the field is out of use. The field's own text dims. The control inside is the host's to disable, because it is the element that can actually be switched off. */
   disabled?: boolean;
   /** Puts the label beside the control instead of above it. */
@@ -600,7 +600,7 @@ export interface InputProps {
   /** Lets the textarea grow with the text in it. It is the browser's own field-sizing, so no line of script measures the text; the field follows what the reader typed. The run is written on the textarea — um-textarea um-input--autosize — because a single-line field has no text to grow with. */
   autosize?: boolean;
   /** The surface of the control. The light run is the base class on its own; the filled run adds um-input--filled, and the control sits on a recessed surface instead of in a frame. */
-  effect?: "light" | "filled";
+  effect?: "light" | "filled" | "dark";
   /** The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it. The textarea and the select are named by the `control` prop instead. */
   type?: string;
   /** The id of the form the control belongs to. It is the input's own form attribute, so a control may live outside its form and still be submitted with it. */
@@ -647,7 +647,7 @@ export interface InputNumberProps {
 }
 
 /** Input OTP · 验证码输入 — A row of one-character fields for a code the reader has been sent. Each box is a real input that holds one character, so the browser's own keyboard, autofill and password manager all still apply to it. */
-export type InputOtpVariant = "boxed" | "underline";
+export type InputOtpVariant = "boxed" | "underline" | "filled";
 /** Input OTP — the sizes it can be rendered at. */
 export type InputOtpSize = "sm" | "md" | "lg";
 export interface InputOtpProps {
@@ -672,7 +672,7 @@ export interface InputOtpProps {
 }
 
 /** Input Tag · 标签输入 — A field that holds the tags already chosen, and an empty place to type the next one. Removing a tag needs a script; the shapes of the tag and of its remove button do not. */
-export type InputTagVariant = "primary" | "success" | "warning" | "danger";
+export type InputTagVariant = "primary" | "success" | "warning" | "danger" | "info";
 /** Input Tag — the sizes it can be rendered at. */
 export type InputTagSize = "sm" | "md" | "lg";
 export interface InputTagProps {
@@ -695,7 +695,7 @@ export interface InputTagProps {
   /** Puts a button at the end of the field that empties it. The text in the field goes with it; the tags are the host's to take away. */
   clearable?: boolean;
   /** The surface of the field. The light run is the base class on its own; the filled run adds um-input-tag--filled, and the field sits on a recessed surface instead of in a frame. */
-  effect?: "light" | "filled";
+  effect?: "light" | "filled" | "dark";
   /** The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline. */
   tagEffect?: "light" | "dark" | "plain";
   /** Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say. */
@@ -981,7 +981,7 @@ export interface TreeSelectProps {
 }
 
 /** Upload · 上传 — A file input and the list of the files that were chosen. The input is a real one, so the browser's own dialog opens and the files are chosen with the browser's own picker. */
-export type UploadVariant = "list" | "text";
+export type UploadVariant = "list" | "text" | "picture" | "picture-card";
 /** Upload — the sizes it can be rendered at. */
 export type UploadSize = "sm" | "md" | "lg";
 export interface UploadProps {
@@ -998,7 +998,7 @@ export interface UploadProps {
   /** The name the chosen files are submitted under. It is the native name attribute. */
   name?: string;
   /** How the chosen files are shown. The list layout is the base class on its own; the text layout adds um-upload--text. */
-  layout?: "list" | "text";
+  layout?: "list" | "text" | "picture" | "picture-card";
   /** Where one file has got to. It is a class on the item: no class is the waiting state, and the other three are um-upload__item--uploading, um-upload__item--done and um-upload__item--error. */
   status?: "default" | "uploading" | "done" | "error";
   /** Whether the chosen files are shown under the trigger. The list is there unless the host says otherwise. */
@@ -1060,7 +1060,7 @@ export interface AvatarProps {
   /** The alternative text of the photo. Leave it empty when the name is already written next to the avatar. */
   alt?: string;
   /** How the photo fills the avatar. The cover run is the base class on its own. */
-  fit?: "cover" | "contain" | "fill";
+  fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   /** Makes this avatar the one that stands in for the avatars that did not fit, so it carries their count instead of a face. */
   collapseAvatars?: boolean;
   /** How the avatar is filled when there is no photo in it. The light run is the base class on its own; the dark run fills the avatar with the mood's strong text colour and puts the initials on it in the plain surface. */
@@ -1234,7 +1234,7 @@ export interface EmptyProps {
 }
 
 /** Image · 图片 — A frame for a picture: it holds the space the picture will take, shows a placeholder while there is none, and decides how the picture fills that space. */
-export type ImageVariant = "cover" | "contain" | "fill" | "rounded" | "circle" | "bordered";
+export type ImageVariant = "cover" | "contain" | "none" | "scale-down" | "fill" | "rounded" | "circle" | "bordered";
 /** Image — the sizes it can be rendered at. */
 export type ImageSize = "sm" | "md" | "lg";
 export interface ImageProps {
@@ -1249,7 +1249,7 @@ export interface ImageProps {
   /** The line under the frame. A caption is a caption for the picture, so it belongs under it and not on top of it. */
   caption?: string;
   /** How the picture fills the frame. The cover run is the base class on its own; the other two add um-image--contain and um-image--fill. */
-  fit?: "cover" | "contain" | "fill";
+  fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   /** The shape of the frame. The square run is the base class on its own; the other two add um-image--rounded and um-image--circle. */
   shape?: "square" | "rounded" | "circle";
   /** Puts a rule around the frame. It is a class rather than an attribute, because the rule is a picture of the frame and not a state of it. */
@@ -1341,7 +1341,7 @@ export interface SegmentedProps {
 }
 
 /** Skeleton · 骨架屏 — The shape of content that has not arrived yet. Three placeholder shapes and, if the motion is welcome, a shimmer over them. */
-export type SkeletonVariant = "text" | "circle" | "block";
+export type SkeletonVariant = "text" | "circle" | "block" | "p" | "h1" | "h3" | "caption" | "button" | "image" | "rect";
 export interface SkeletonProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "skeleton";
@@ -1614,7 +1614,7 @@ export interface BreadcrumbProps {
 }
 
 /** Dropdown · 下拉菜单 — A row of actions that stays out of the way until it is wanted. The trigger is a <summary>, so the panel opens and closes with the browser's own disclosure behaviour. */
-export type DropdownVariant = "end" | "primary" | "text" | "success" | "warning" | "danger";
+export type DropdownVariant = "end" | "primary" | "text" | "success" | "warning" | "danger" | "info";
 /** Dropdown — the sizes it can be rendered at. */
 export type DropdownSize = "sm" | "md" | "lg";
 export interface DropdownProps {
@@ -1637,7 +1637,7 @@ export interface DropdownProps {
   /** Splits the trigger into two parts of one control: the words and the marker. Pressing either of them opens the menu. */
   splitButton?: boolean;
   /** The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame. */
-  type?: "default" | "primary" | "text" | "success" | "warning" | "danger";
+  type?: "default" | "primary" | "text" | "success" | "warning" | "danger" | "info";
 }
 
 /** Menu · 菜单 — A list of places to go, with groups that fold away. The groups are <details> elements, so the browser opens and closes them and keeps them open across a reload. */
@@ -1665,7 +1665,7 @@ export interface MenuProps {
 }
 
 /** Pagination — the sizes it can be rendered at. */
-export type PaginationSize = "sm";
+export type PaginationSize = "sm" | "lg";
 export interface PaginationProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "pagination";
@@ -1707,23 +1707,23 @@ export interface StepsProps {
 }
 
 /** Tabs · 标签页 — One row of tabs over several panels of content. The tabs are radio inputs, so the browser keeps the selection, the focus and the arrow keys without a line of script. */
-export type TabsVariant = "card";
+export type TabsVariant = "card" | "border-card";
 export interface TabsProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "tabs";
   variant?: TabsVariant;
   /** The name the radios share. Two tab groups with different names can be open at the same time. */
   name?: string;
-  /** The shape of the tab row. The line type is the base class on its own; the card type adds um-tabs--card. */
-  type?: "line" | "card";
+  /** The shape of the tab row. The line type is the base class on its own; the card type adds um-tabs--card and the border card um-tabs--border-card. */
+  type?: "line" | "card" | "border-card";
   /** Which tab starts open. It is the checked attribute on that radio. */
   selected?: number;
   /** Which tab is open, counted from one. The binding wins over `selected`. */
   modelValue?: number;
   /** Whether the tabs fill the width they are given. It adds um-tabs--stretch. */
   stretch?: boolean;
-  /** Where the bar of tabs sits. The bar on top is the base class on its own; the bar under the panel adds um-tabs--bottom. */
-  tabPosition?: "top" | "bottom";
+  /** Where the bar of tabs sits. The bar on top is the base class on its own; the bar under the panel adds um-tabs--bottom, and a bar down the side of the panel adds um-tabs--start or um-tabs--end. */
+  tabPosition?: "top" | "bottom" | "start" | "end";
   /** Whether the tabs can be picked. The radios carry the real disabled attribute, so the browser refuses to select them and the tab leaves the tab order; the class paints the disabled treatment. A single tab is disabled by putting the same attribute on its own radio in the markup. */
   disabled?: boolean;
   /** Whether every tab carries the mark that closes it. The mark is a real button beside its own tab, so the keyboard reaches it; what closing a tab does to the document is the host's script. It adds um-tabs--closable. */
@@ -1926,9 +1926,9 @@ export interface PopconfirmProps {
   /** Whether the mark beside the question is taken away. It adds um-popconfirm--hide-icon. The library draws no question mark of its own, so the mark is the host's and this class is what says it is not wanted. */
   hideIcon?: boolean;
   /** The type of the answer that goes ahead. The default type is the brand colour; the other five are a fill of their own. */
-  confirmButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info";
+  confirmButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info" | "text";
   /** The type of the answer that backs out. The default type is the neutral shape, so the eye goes to the answer that is being asked for; the other five are a fill of their own. */
-  cancelButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info";
+  cancelButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info" | "text";
 }
 
 /** Popover · 气泡卡片 — A card that floats next to a trigger and holds more than a note: a heading, a body and a row of actions. The trigger is a <summary>, so the card opens and closes with the browser's own disclosure behaviour. */
@@ -1981,13 +1981,13 @@ export interface TooltipProps {
 }
 
 /** Divider · 分割线 — A rule between two things. It can carry a label in the middle, drop the rules and keep the label, or stand up as a vertical rule. */
-export type DividerVariant = "plain" | "vertical" | "dashed" | "dotted";
+export type DividerVariant = "plain" | "vertical" | "dashed" | "dotted" | "none";
 export interface DividerProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "divider";
   variant?: DividerVariant;
   /** How the rule is drawn. The solid rule is the base class on its own; the dashed and the dotted rule add um-divider--dashed and um-divider--dotted, the same classes the variant prop adds. */
-  borderStyle?: "solid" | "dashed" | "dotted";
+  borderStyle?: "solid" | "dashed" | "dotted" | "none";
   /** Where the label sits on the rule. The middle is the base class on its own; the start and the end add um-divider--content-start and um-divider--content-end. */
   contentPosition?: "start" | "center" | "end";
 }

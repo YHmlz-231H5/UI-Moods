@@ -60,7 +60,7 @@ export const UMPagination = defineComponent({
         {
           class: [
             "um-pagination",
-            props.size === "sm" ? "um-pagination--sm" : null,
+            props.size === "sm" ? "um-pagination--sm" : props.size === "lg" ? "um-pagination--lg" : null,
             props.hideOnSinglePage && pages <= 1 ? "um-pagination--hidden" : null,
             props.layout === "pager" ? "um-pagination--layout-pager" : null,
             props.layout === "total" ? "um-pagination--layout-total" : null,

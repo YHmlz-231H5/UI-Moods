@@ -93,7 +93,7 @@ export interface UMAvatarProps {
   /** The alternative text of the photo. Leave it empty when the name is already written next to the avatar. */
   alt?: string;
   /** How the photo fills the avatar. The cover run is the base class on its own. */
-  fit?: "cover" | "contain" | "fill";
+  fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   /** Makes this avatar the one that stands in for the avatars that did not fit, so it carries their count instead of a face. */
   collapseAvatars?: boolean;
   /** How the avatar is filled when there is no photo in it. The light run is the base class on its own; the dark run fills the avatar with the mood's strong text colour and puts the initials on it in the plain surface. */
@@ -159,7 +159,7 @@ export declare const UMBreadcrumb: DefineComponent<UMBreadcrumbProps>;
 /** Button · 按钮 — An action the user takes. The one component every interface needs, and the one that has to look right in thirty-two different moods. */
 export interface UMButtonProps {
   /** Which action this is. */
-  variant?: "primary" | "default" | "text" | "success" | "warning" | "danger";
+  variant?: "primary" | "default" | "text" | "success" | "warning" | "danger" | "info";
   /** The control height. */
   size?: "sm" | "md" | "lg";
   /** Makes the button inert. */
@@ -575,9 +575,9 @@ export declare const UMDialog: DefineComponent<UMDialogProps, {}, {}, {}, {}, {}
 /** Divider · 分割线 — A rule between two things. It can carry a label in the middle, drop the rules and keep the label, or stand up as a vertical rule. */
 export interface UMDividerProps {
   /** Which form of the divider this is. The base class on its own is the horizontal rule with a label in the middle. */
-  variant?: "plain" | "vertical" | "dashed" | "dotted";
+  variant?: "plain" | "vertical" | "dashed" | "dotted" | "none";
   /** How the rule is drawn. The solid rule is the base class on its own; the dashed and the dotted rule add um-divider--dashed and um-divider--dotted, the same classes the variant prop adds. */
-  borderStyle?: "solid" | "dashed" | "dotted";
+  borderStyle?: "solid" | "dashed" | "dotted" | "none";
   /** Where the label sits on the rule. The middle is the base class on its own; the start and the end add um-divider--content-start and um-divider--content-end. */
   contentPosition?: "start" | "center" | "end";
 }
@@ -623,7 +623,7 @@ export interface UMDropdownProps {
   /** Splits the trigger into two parts of one control: the words and the marker. Pressing either of them opens the menu. */
   splitButton?: boolean;
   /** The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame. */
-  type?: "default" | "primary" | "text" | "success" | "warning" | "danger";
+  type?: "default" | "primary" | "text" | "success" | "warning" | "danger" | "info";
 }
 
 export declare const UMDropdown: DefineComponent<UMDropdownProps>;
@@ -639,7 +639,7 @@ export interface UMFieldProps {
   /** Puts the field in its error state. */
   error?: boolean;
   /** Which validation state the field is in. It is the class the state is painted with: um-field--error, um-field--success, um-field--warning or um-field--info. */
-  validateStatus?: "error" | "success" | "warning" | "info";
+  validateStatus?: "error" | "success" | "warning" | "info" | "validating";
   /** Says the field is out of use. The field's own text dims. The control inside is the host's to disable, because it is the element that can actually be switched off. */
   disabled?: boolean;
   /** Puts the label beside the control instead of above it. */
@@ -673,7 +673,7 @@ export interface UMImageProps {
   /** The line under the frame. A caption is a caption for the picture, so it belongs under it and not on top of it. */
   caption?: string;
   /** How the picture fills the frame. The cover run is the base class on its own; the other two add um-image--contain and um-image--fill. */
-  fit?: "cover" | "contain" | "fill";
+  fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   /** The shape of the frame. The square run is the base class on its own; the other two add um-image--rounded and um-image--circle. */
   shape?: "square" | "rounded" | "circle";
   /** Puts a rule around the frame. It is a class rather than an attribute, because the rule is a picture of the frame and not a state of it. */
@@ -723,7 +723,7 @@ export interface UMInputProps {
   /** Lets the textarea grow with the text in it. It is the browser's own field-sizing, so no line of script measures the text; the field follows what the reader typed. The run is written on the textarea — um-textarea um-input--autosize — because a single-line field has no text to grow with. */
   autosize?: boolean;
   /** The surface of the control. The light run is the base class on its own; the filled run adds um-input--filled, and the control sits on a recessed surface instead of in a frame. */
-  effect?: "light" | "filled";
+  effect?: "light" | "filled" | "dark";
   /** The kind of field the input is. It is the input's own type attribute, so the browser brings its own keyboard and its own validation with it. The textarea and the select are named by the `control` prop instead. */
   type?: string;
   /** The id of the form the control belongs to. It is the input's own form attribute, so a control may live outside its form and still be submitted with it. */
@@ -781,7 +781,7 @@ export interface UMInputOtpProps {
   /** Makes every box inert. It uses the real disabled attribute, so they leave the tab order. */
   disabled?: boolean;
   /** The shape of the boxes. The boxed run is the base class on its own; the underline run adds um-input-otp--underline. */
-  variant?: "boxed" | "underline";
+  variant?: "boxed" | "underline" | "filled";
   /** The size of each box. */
   size?: "sm" | "md" | "lg";
   /** Keeps the code visible but stops it being edited. It is the native readonly attribute, so the browser refuses the edit. The library does not repaint a read-only box — it is not a state it measures. */
@@ -795,7 +795,7 @@ export declare const UMInputOtp: DefineComponent<UMInputOtpProps, {}, {}, {}, {}
 /** Input Tag · 标签输入 — A field that holds the tags already chosen, and an empty place to type the next one. Removing a tag needs a script; the shapes of the tag and of its remove button do not. */
 export interface UMInputTagProps {
   /** Which colour the tags carry. The base class on its own is the neutral tag. */
-  variant?: "primary" | "success" | "warning" | "danger";
+  variant?: "primary" | "success" | "warning" | "danger" | "info";
   /** The height of the field and the size of its tags. */
   size?: "sm" | "md" | "lg";
   /** The text in the empty part of the field. */
@@ -813,7 +813,7 @@ export interface UMInputTagProps {
   /** Puts a button at the end of the field that empties it. The text in the field goes with it; the tags are the host's to take away. */
   clearable?: boolean;
   /** The surface of the field. The light run is the base class on its own; the filled run adds um-input-tag--filled, and the field sits on a recessed surface instead of in a frame. */
-  effect?: "light" | "filled";
+  effect?: "light" | "filled" | "dark";
   /** The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline. */
   tagEffect?: "light" | "dark" | "plain";
   /** Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say. */
@@ -1028,8 +1028,8 @@ export interface UMPaginationProps {
   currentPage?: number;
   /** How many records one page holds. */
   pageSize?: "10" | "20" | "50" | "100";
-  /** How big the buttons are. The default size is the base class on its own; the small size adds um-pagination--sm. */
-  size?: "sm" | "md";
+  /** How big the buttons are. The default size is the base class on its own; the small size adds um-pagination--sm and the large one adds um-pagination--lg. */
+  size?: "sm" | "md" | "lg";
   /** Whether the whole pager is inert. The arrows become real disabled buttons and the page numbers say so the way a disabled button does. */
   disabled?: boolean;
   /** Whether the pager disappears when there is only one page to be on. It adds um-pagination--hidden. */
@@ -1065,9 +1065,9 @@ export interface UMPopconfirmProps {
   /** Whether the mark beside the question is taken away. It adds um-popconfirm--hide-icon. The library draws no question mark of its own, so the mark is the host's and this class is what says it is not wanted. */
   hideIcon?: boolean;
   /** The type of the answer that goes ahead. The default type is the brand colour; the other five are a fill of their own. */
-  confirmButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info";
+  confirmButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info" | "text";
   /** The type of the answer that backs out. The default type is the neutral shape, so the eye goes to the answer that is being asked for; the other five are a fill of their own. */
-  cancelButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info";
+  cancelButtonType?: "default" | "primary" | "success" | "warning" | "danger" | "info" | "text";
 }
 
 export declare const UMPopconfirm: DefineComponent<UMPopconfirmProps>;
@@ -1241,7 +1241,7 @@ export interface UMSkeletonProps {
   /** Which placeholder shape to draw. */
   shape?: "text" | "circle" | "block";
   /** Which placeholder shape to draw, under the name Element Plus gives it. It falls back to the shape prop when it is left out. */
-  variant?: "text" | "circle" | "block";
+  variant?: "text" | "circle" | "block" | "p" | "h1" | "h3" | "caption" | "button" | "image" | "rect";
   /** Shimmers the placeholder while the content loads. The animation is wrapped in a prefers-reduced-motion query, so a user who asked for less motion gets a still placeholder. */
   animated?: boolean;
   /** Shows the placeholder. Turn it off and the default slot — the real content — takes its place. */
@@ -1396,16 +1396,16 @@ export declare const UMTable: DefineComponent<UMTableProps>;
 export interface UMTabsProps {
   /** The name the radios share. Two tab groups with different names can be open at the same time. */
   name?: string;
-  /** The shape of the tab row. The line type is the base class on its own; the card type adds um-tabs--card. */
-  type?: "line" | "card";
+  /** The shape of the tab row. The line type is the base class on its own; the card type adds um-tabs--card and the border card um-tabs--border-card. */
+  type?: "line" | "card" | "border-card";
   /** Which tab starts open. It is the checked attribute on that radio. */
   selected?: number;
   /** Which tab is open, counted from one. The binding wins over `selected`. */
   modelValue?: number;
   /** Whether the tabs fill the width they are given. It adds um-tabs--stretch. */
   stretch?: boolean;
-  /** Where the bar of tabs sits. The bar on top is the base class on its own; the bar under the panel adds um-tabs--bottom. */
-  tabPosition?: "top" | "bottom";
+  /** Where the bar of tabs sits. The bar on top is the base class on its own; the bar under the panel adds um-tabs--bottom, and a bar down the side of the panel adds um-tabs--start or um-tabs--end. */
+  tabPosition?: "top" | "bottom" | "start" | "end";
   /** Whether the tabs can be picked. The radios carry the real disabled attribute, so the browser refuses to select them and the tab leaves the tab order; the class paints the disabled treatment. A single tab is disabled by putting the same attribute on its own radio in the markup. */
   disabled?: boolean;
   /** Whether every tab carries the mark that closes it. The mark is a real button beside its own tab, so the keyboard reaches it; what closing a tab does to the document is the host's script. It adds um-tabs--closable. */
@@ -1701,7 +1701,7 @@ export interface UMUploadProps {
   /** The name the chosen files are submitted under. It is the native name attribute. */
   name?: string;
   /** How the chosen files are shown. The list layout is the base class on its own; the text layout adds um-upload--text. */
-  layout?: "list" | "text";
+  layout?: "list" | "text" | "picture" | "picture-card";
   /** The size of the trigger and of the file names. */
   size?: "sm" | "md" | "lg";
   /** Where one file has got to. It is a class on the item: no class is the waiting state, and the other three are um-upload__item--uploading, um-upload__item--done and um-upload__item--error. */

@@ -47,7 +47,7 @@ export const UMUpload = defineComponent({
         {
           class: [
             "um-upload",
-            props.layout === "text" ? "um-upload--text" : null,
+            props.layout === "list" ? null : `um-upload--${props.layout}`,
             props.size === "sm"
               ? "um-upload--sm"
               : props.size === "lg"
@@ -84,6 +84,7 @@ export const UMUpload = defineComponent({
               ? rows
               : [
                   h("li", { class: ["um-upload__item", state ? state.class : null] }, [
+          h("span", { class: "um-upload__thumb" }),
                     // The content of the row is the caller's: the default row
                     // says the name, the size and the status, and the file
                     // slot says whatever the caller wants instead.

@@ -177,6 +177,13 @@
   border-color: var(--um-color-danger);
   color: var(--um-color-danger-on);
 }
+
+.um-dropdown--info .um-dropdown__trigger {
+  background: var(--um-color-info);
+  border-color: var(--um-color-info);
+  color: var(--um-color-info-on);
+}
+.um-dropdown--info .um-dropdown__trigger::after { border-color: currentColor; }
 .um-dropdown--danger .um-dropdown__trigger::after { border-color: currentColor; }
 
 /* The effect says how the menu itself is painted. The dark effect fills it

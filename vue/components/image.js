@@ -19,6 +19,16 @@
 
 import { defineComponent, cloneVNode, h } from "vue";
 
+// The ways a picture can fill the frame. Each one is a modifier of its own, so
+// the host can write the class directly.
+const FIT_CLASS = {
+  cover: "um-image--cover",
+  contain: "um-image--contain",
+  fill: "um-image--fill",
+  none: "um-image--none",
+  "scale-down": "um-image--scale-down",
+};
+
 export const UMImage = defineComponent({
   name: "UMImage",
   example: "picture",
@@ -44,13 +54,7 @@ export const UMImage = defineComponent({
         {
           class: [
             "um-image",
-            props.fit === "contain"
-              ? "um-image--contain"
-              : props.fit === "fill"
-                ? "um-image--fill"
-                : props.fit === "cover"
-                  ? "um-image--cover"
-                  : null,
+            FIT_CLASS[props.fit] ?? null,
             props.shape === "rounded"
               ? "um-image--rounded"
               : props.shape === "circle"

@@ -8,6 +8,16 @@
 
 import { defineComponent, cloneVNode, h } from "vue";
 
+// The ways a photo can fill the avatar. Each one is a modifier of its own, so
+// the host can write the class directly.
+const FIT_CLASS = {
+  cover: "um-avatar--cover",
+  contain: "um-avatar--contain",
+  fill: "um-avatar--fill",
+  none: "um-avatar--none",
+  "scale-down": "um-avatar--scale-down",
+};
+
 export const UMAvatar = defineComponent({
   name: "UMAvatar",
   example: "image",
@@ -33,13 +43,7 @@ export const UMAvatar = defineComponent({
             // The medium avatar is the base class; the modifier would only
             // repeat it.
             props.size !== "md" ? `um-avatar--${props.size}` : null,
-            props.fit === "contain"
-              ? "um-avatar--contain"
-              : props.fit === "fill"
-                ? "um-avatar--fill"
-                : props.fit === "cover"
-                  ? "um-avatar--cover"
-                  : null,
+            FIT_CLASS[props.fit] ?? null,
             props.collapseAvatars ? "um-avatar--collapsed" : null,
             // The light run is the base class on its own.
             props.effect === "dark" ? "um-avatar--dark" : null,

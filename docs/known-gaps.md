@@ -145,6 +145,15 @@ from the specimen's:
 
 The component library is new, and the honest limits are these:
 
+- **The values a prop accepts are compared too** — the prop *names* are compared
+  against Element Plus's own metadata in `docs/ep-api-parity.md`, and the values
+  each prop *takes* are compared in `docs/ep-value-parity.md`: Element Plus
+  writes them in the prop's own type (`'primary' | 'success'`) and this library
+  writes them in the manifest's `values`, and both are published. Every value
+  has a verdict: covered, renamed (the same value under this library's
+  spelling — `large` is `lg`, `left` is `start`), equivalent (the same thing
+  expressed somewhere else), skipped with a stated reason, or a gap. The run
+  today: **166 covered, 114 renamed, 8 equivalent, 40 skipped, 0 gaps**.
 - **83 components so far, covering all 82 Element Plus components** — the
   library started with fifteen (button, input, textarea, select, field, switch,
   checkbox, radio, slider, badge, tag, alert, card, progress, empty, divider,
@@ -175,11 +184,11 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 56 768 measurements, zero failures. A host that puts the library
+  32 moods: 57 216 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
-  each other: 4 116 boxes, zero failures. What is outside it: the mood
+  each other: 4 177 boxes, zero failures. What is outside it: the mood
   specimens and the 60 app-pack screens are still written left-to-right, and
   the library cannot tell a host that a *placement* should follow the reading
   direction. The modifiers that name a side — `.um-drawer--left`,

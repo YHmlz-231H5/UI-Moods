@@ -25,7 +25,7 @@ export const UMDropdown = defineComponent({
   setup(props, { slots, emit }) {
     // The tones the trigger can take. The default one is the trigger on its
     // own, so it needs no class.
-    const TONES = ["primary", "text", "success", "warning", "danger"];
+    const TONES = ["primary", "text", "success", "warning", "danger", "info"];
 
     return () =>
       h(

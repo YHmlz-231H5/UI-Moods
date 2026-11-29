@@ -24,6 +24,7 @@
     { "id": "success", "name": "Success", "nameZh": "成功", "selector": ".um-field--success", "note": "The message takes the success text colour." },
     { "id": "warning", "name": "Warning", "nameZh": "警告", "selector": ".um-field--warning", "note": "The message takes the warning text colour." },
     { "id": "info", "name": "Info", "nameZh": "提示", "selector": ".um-field--info", "note": "The message takes the info text colour." },
+    { "id": "validating", "name": "Validating", "nameZh": "校验中", "selector": ".um-field--validating", "note": "The field is being checked. The message takes the brand colour as a word, because nothing has gone wrong yet — it is the one state that is neither a success nor a failure." },
     { "id": "disabled", "name": "Disabled", "nameZh": "禁用", "selector": ".um-field--disabled", "note": "The field's own text dims. The control inside is the host's to disable, because it is the element that can be switched off." },
     { "id": "inline", "name": "Inline", "nameZh": "行内", "selector": ".um-field--inline", "note": "The label sits beside the control instead of above it." },
     { "id": "hide-required-asterisk", "name": "Hide required asterisk", "nameZh": "隐藏必填星号", "selector": ".um-field--hide-required-asterisk", "note": "The asterisk after the label is taken away, for the forms where it is noise. The asterisk itself follows the control: a control that says it is required gets one." }
@@ -34,7 +35,7 @@
   ],
   "props": [
     { "name": "error", "type": "boolean", "default": "false", "description": "Puts the field in its error state.", "descriptionZh": "让表单项进入错误态。" },
-    { "name": "validate-status", "type": "enum", "values": ["error", "success", "warning", "info"], "default": "", "since": "1.1.0", "description": "Which validation state the field is in. It is the class the state is painted with: um-field--error, um-field--success, um-field--warning or um-field--info.", "descriptionZh": "表单项处于哪个校验状态。它就是那个状态对应的类:um-field--error、um-field--success、um-field--warning 或 um-field--info。" },
+    { "name": "validate-status", "type": "enum", "values": ["error", "success", "warning", "info", "validating"], "default": "", "since": "1.1.0", "description": "Which validation state the field is in. It is the class the state is painted with: um-field--error, um-field--success, um-field--warning or um-field--info.", "descriptionZh": "表单项处于哪个校验状态。它就是那个状态对应的类:um-field--error、um-field--success、um-field--warning 或 um-field--info。" },
     { "name": "disabled", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Says the field is out of use. The field's own text dims. The control inside is the host's to disable, because it is the element that can actually be switched off.", "descriptionZh": "表示这个表单项不再使用。表单项自己的文字会变暗。里面的控件由宿主来禁用,因为它才是真正能被关掉的元素。" },
     { "name": "inline", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the label beside the control instead of above it.", "descriptionZh": "把标签放在控件旁边,而不是上面。" },
     { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "since": "1.1.0", "description": "The size of the control the field holds. The field does not redraw the control — it only tells it how tall it is. The medium size is the control's own size already.", "descriptionZh": "表单项里那个控件的尺寸。表单项不重画控件,只告诉它有多高。中号就是控件本来的高度。" },
@@ -68,6 +69,14 @@
       "description": "The error modifier reaches into the control: the border of the input, textarea or select inside the field turns to the danger colour, and the message stops being muted. The message is text, so it takes the derived danger text colour rather than the raw danger fill.",
       "descriptionZh": "错误修饰类会作用到控件:里面输入框、文本域或选择器的描边变成危险色,说明文字也不再是灰的。说明文字是文字,所以用的是派生出来的危险色文字,而不是危险的填充色。",
       "markup": "<div class=\"um-field um-field--error\">\n  <label class=\"um-field__label\" for=\"um-field-email\">Email</label>\n  <input class=\"um-input\" id=\"um-field-email\" type=\"text\" value=\"not-an-email\" />\n  <span class=\"um-field__message\">Enter a valid email address.</span>\n</div>"
+    },
+    {
+      "id": "validating",
+      "title": "Validating",
+      "titleZh": "校验中",
+      "description": "The field is being checked. The message takes the brand colour as a word, because nothing has gone wrong yet.",
+      "descriptionZh": "字段正在校验。提示文字用品牌色,��因为还没有出错。",
+      "markup": "<div class=\"um-field um-field--validating\">\n  <label class=\"um-field__label\" for=\"um-field-checking\">Username</label>\n  <input class=\"um-input\" id=\"um-field-checking\" type=\"text\" value=\"checking\" />\n  <span class=\"um-field__message\">Checking that name is free.</span>\n</div>"
     }
   ],
   "notes": "The field is a wrapper rather than a class you put on the control, because the control has to stay the element the platform knows about — a real input, a real select. The error modifier is the only state the field owns; the label and the message are muted roles, not a second theming system. The required asterisk is the one thing the field draws on the label, and it follows the control: a control that says it is required gets one, unless the form has asked for it to be left off.",

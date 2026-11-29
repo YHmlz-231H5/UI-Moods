@@ -120,9 +120,9 @@ export const UMTabs = defineComponent({
         {
           class: [
             "um-tabs",
-            props.type === "card" ? "um-tabs--card" : null,
+            props.type === "line" ? null : `um-tabs--${props.type}`,
             props.stretch ? "um-tabs--stretch" : null,
-            props.tabPosition === "bottom" ? "um-tabs--bottom" : null,
+            props.tabPosition === "top" ? null : `um-tabs--${props.tabPosition}`,
             props.disabled ? "um-tabs--disabled" : null,
             props.closable ? "um-tabs--closable" : null,
             props.addable ? "um-tabs--addable" : null,

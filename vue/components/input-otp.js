@@ -30,7 +30,7 @@ export const UMInputOtp = defineComponent({
   emits: ["input", "change", "update:modelValue"],
   setup(props, { slots, emit }) {
     return () => {
-      const variant = props.variant === "underline" ? "underline" : "boxed";
+      const variant = props.variant === "underline" || props.variant === "filled" ? props.variant : "boxed";
       const code = modelValue(props, props.value) ?? "";
       const boxes = [];
 

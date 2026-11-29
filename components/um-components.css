@@ -1752,6 +1752,13 @@
 }
 .um-button--danger:hover:not(:disabled) { background: var(--um-color-danger-strong); border-color: var(--um-color-danger-strong); }
 
+.um-button--info {
+  --um-button-label: var(--um-color-info-on);
+  background: var(--um-color-info);
+  border-color: var(--um-color-info);
+}
+.um-button--info:hover:not(:disabled) { background: var(--um-color-info-strong); border-color: var(--um-color-info-strong); }
+
 /* A loading button keeps its label so the width does not jump. The label is
    hidden with a transparent colour, which is why the ring cannot simply
    inherit `currentColor` — it takes the label's own colour from the variable
@@ -3255,6 +3262,10 @@
 .um-field--warning .um-field__message { color: var(--um-color-warning-text); }
 .um-field--info .um-field__message { color: var(--um-color-info-text); }
 
+/* The validating run is the one state that is neither a success nor a failure:
+   the field is being checked. The message takes the brand colour as a word. */
+.um-field--validating .um-field__message { color: var(--um-color-primary-text); }
+
 /* The inline run puts the label beside the control instead of above it. */
 .um-field--inline {
   flex-direction: row;
@@ -3373,6 +3384,28 @@
   background: var(--um-fill-light);
 }
 .um-input--filled:hover:not(:disabled) { border-color: transparent; }
+
+/* The dark run fills the control with the brand colour and puts the brand’s own
+   foreground on it — the pair the contract measures for a solid brand fill, and
+   the same surface the button’s dark run uses. A component cannot own a second
+   palette, so the brand colour is the one surface the library can offer that
+   reads on a dark page.
+
+   The ring is the one shape that has to be seen on every surface it lands on,
+   and the ring on this one takes the foreground the brand puts on the fill —
+   the same repair the checked chips make. */
+.um-input--dark {
+  border-color: transparent;
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-input--dark:hover:not(:disabled) { border-color: transparent; }
+.um-input--dark::placeholder { color: var(--um-text-placeholder); }
+
+.um-input--dark:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-color-primary-on);
+  outline-offset: var(--um-focus-ring-offset);
+}
 
 /* The autosize run lets the textarea grow with the text in it. It is the
    browser's own field-sizing: the browser measures the text and the field
@@ -3817,6 +3850,13 @@
   background: transparent;
 }
 
+/* The filled run puts the slots on a recessed surface and drops their frames,
+   the same run the input field carries. */
+.um-input-otp--filled .um-input-otp__field {
+  border-color: transparent;
+  background: var(--um-fill-light);
+}
+
 .um-input-otp--sm .um-input-otp__field {
   width: var(--um-height-sm);
   height: var(--um-height-sm);
@@ -3882,6 +3922,42 @@
 .um-input-tag--filled {
   border-color: transparent;
   background: var(--um-fill-light);
+}
+
+/* The dark run fills the field with the brand colour and puts the brand’s own
+   foreground on it — the pair the contract measures for a solid brand fill, and
+   the same surface the button’s dark run uses.
+
+   The tags take the brand’s pale tint with the foreground derived for that
+   tint, because the ring has to be seen on the tag as well as on the field, and
+   the ring is derived against the pale tints. The variant rules come later in
+   this file, so a coloured tag still carries its own colour. */
+.um-input-tag--dark {
+  --um-input-tag-fill: var(--um-color-primary-soft-8);
+  --um-input-tag-edge: var(--um-color-primary-text);
+  --um-input-tag-ink: var(--um-color-primary-on-soft);
+
+  border-color: transparent;
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-input-tag--dark .um-input-tag__input { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__input::placeholder { color: var(--um-text-placeholder); }
+.um-input-tag--dark .um-input-tag__remove { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__remove:hover { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__clear { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__clear:hover { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__prefix,
+.um-input-tag--dark .um-input-tag__suffix { color: var(--um-color-primary-on); }
+
+/* The ring on a solid brand fill takes the foreground the brand puts on that
+   fill — the same repair the checked chips make. */
+.um-input-tag--dark:has(.um-input-tag__input:focus-visible) {
+  outline-color: var(--um-color-primary-on);
+}
+
+.um-input-tag--dark .um-input-tag__clear:focus-visible {
+  outline-color: var(--um-color-primary-on);
 }
 
 /* The tag is the outlined member of the soft-chip family, the same shape the
@@ -4014,6 +4090,15 @@
   --um-input-tag-solid-fill: var(--um-color-danger);
   --um-input-tag-solid-edge: var(--um-color-danger);
   --um-input-tag-solid-ink: var(--um-color-danger-on);
+}
+
+.um-input-tag--info {
+  --um-input-tag-fill: var(--um-color-info-soft-8);
+  --um-input-tag-edge: var(--um-color-info-text);
+  --um-input-tag-ink: var(--um-color-info-on-soft);
+  --um-input-tag-solid-fill: var(--um-color-info);
+  --um-input-tag-solid-edge: var(--um-color-info);
+  --um-input-tag-solid-ink: var(--um-color-info-on);
 }
 
 /* The tag effect says which surface the tag sits on. The dark one puts it on
@@ -5788,6 +5873,51 @@
   background: transparent;
 }
 
+/* The picture runs lay the files out as thumbnails rather than as rows: the
+   thumbnail is a square the file’s own picture would sit in, and the name runs
+   under it. The library draws no picture, so the square is the recessed fill
+   and the host may put its own image inside it. */
+.um-upload__thumb {
+  display: none;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--um-radius-small);
+  background: var(--um-fill-light);
+}
+
+.um-upload--picture .um-upload__list,
+.um-upload--picture-card .um-upload__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--um-space-xs);
+}
+
+.um-upload--picture .um-upload__item,
+.um-upload--picture-card .um-upload__item {
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--um-space-xs);
+  width: var(--um-height-lg);
+}
+
+.um-upload--picture .um-upload__thumb,
+.um-upload--picture-card .um-upload__thumb {
+  display: block;
+}
+
+.um-upload--picture .um-upload__name,
+.um-upload--picture-card .um-upload__name {
+  font-size: var(--um-font-size-caption);
+}
+
+/* The picture-card run puts each thumbnail in a card of its own. */
+.um-upload--picture-card .um-upload__item {
+  padding: var(--um-space-xs);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+}
+
 /* The tip is the line of help under the list. It is text, so it takes the
    muted role. */
 .um-upload__tip {
@@ -6289,6 +6419,11 @@
 .um-avatar--cover .um-avatar__image { object-fit: cover; }
 .um-avatar--contain .um-avatar__image { object-fit: contain; }
 .um-avatar--fill .um-avatar__image { object-fit: fill; }
+
+/* The none run leaves the photo at its own size and the scale-down run never
+   enlarges it. Both are the ways a picture can be too big for its box. */
+.um-avatar--none .um-avatar__image { object-fit: none; }
+.um-avatar--scale-down .um-avatar__image { object-fit: scale-down; }
 
 /* The collapsed avatar stands in for the ones that did not fit, so it carries
    a count rather than a face, and the count is set smaller than a face's
@@ -7466,6 +7601,11 @@
 .um-image--contain .um-image__image { object-fit: contain; }
 .um-image--fill .um-image__image { object-fit: fill; }
 
+/* The none run leaves the picture at its own size and the scale-down run never
+   enlarges it. Both are the ways a picture can be too big for its frame. */
+.um-image--none .um-image__image { object-fit: none; }
+.um-image--scale-down .um-image__image { object-fit: scale-down; }
+
 .um-image--rounded .um-image__frame { border-radius: var(--um-radius-base); }
 .um-image--circle .um-image__frame { border-radius: var(--um-radius-circle); }
 
@@ -7990,6 +8130,17 @@
 .um-skeleton--text { height: var(--um-font-size-body); border-radius: var(--um-radius-small); }
 .um-skeleton--circle { width: var(--um-height-lg); height: var(--um-height-lg); border-radius: var(--um-radius-circle); }
 .um-skeleton--block { height: var(--um-space-lg); }
+
+/* The named shapes stand in for the thing they are the size of, so the page
+   keeps its rhythm while the content loads: a paragraph line, a heading, a
+   caption, a button, a picture, a rectangle. */
+.um-skeleton--p { width: 100%; height: var(--um-font-size-body); }
+.um-skeleton--h1 { width: 55%; height: var(--um-font-size-display); }
+.um-skeleton--h3 { width: 40%; height: var(--um-font-size-title); }
+.um-skeleton--caption { width: 30%; height: var(--um-font-size-caption); }
+.um-skeleton--button { width: var(--um-height-md); height: var(--um-height-md); }
+.um-skeleton--image { width: 100%; aspect-ratio: 4 / 3; }
+.um-skeleton--rect { width: 100%; height: var(--um-space-lg); }
 
 /* The real content sits beside the placeholder and takes its place once there
    is nothing left to load. It is a plain block: the placeholder's fill and
@@ -10054,6 +10205,13 @@
   border-color: var(--um-color-danger);
   color: var(--um-color-danger-on);
 }
+
+.um-dropdown--info .um-dropdown__trigger {
+  background: var(--um-color-info);
+  border-color: var(--um-color-info);
+  color: var(--um-color-info-on);
+}
+.um-dropdown--info .um-dropdown__trigger::after { border-color: currentColor; }
 .um-dropdown--danger .um-dropdown__trigger::after { border-color: currentColor; }
 
 /* The effect says how the menu itself is painted. The dark effect fills it
@@ -10430,6 +10588,13 @@
   font-size: var(--um-font-size-caption);
 }
 
+.um-pagination--lg .um-pagination__link,
+.um-pagination--lg .um-pagination__input {
+  min-width: var(--um-height-lg);
+  height: var(--um-height-lg);
+  font-size: var(--um-font-size-title);
+}
+
 /* A link that cannot be pressed says so the way a disabled button does: the
    flat control surface and the derived disabled colour, and the pointer is
    taken away so the link cannot be followed either. */
@@ -10802,6 +10967,96 @@
 }
 
 .um-tabs--card .um-tabs__indicator { display: none; }
+
+/* The border-card run frames the strip and frames each tab in it, so the picked
+   tab reads as the one that is out of the row. */
+.um-tabs--border-card {
+  --um-tabs-active-color: var(--um-color-primary-text);
+  --um-tabs-active-fill: var(--um-fill-blank);
+}
+
+.um-tabs--border-card .um-tabs__header {
+  --um-tabs-gap: var(--um-space-xs);
+  gap: var(--um-space-xs);
+  padding: var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+}
+
+.um-tabs--border-card .um-tabs__header::after { display: none; }
+
+.um-tabs--border-card .um-tabs__item {
+  padding: var(--um-space-xs) var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) transparent;
+  border-radius: var(--um-radius-small);
+}
+
+.um-tabs--border-card .um-tabs__indicator { display: none; }
+
+.um-tabs--border-card .um-tabs__item:has(.um-tabs__radio:checked) {
+  border-color: var(--um-border-base);
+}
+
+/* A vertical bar of tabs: the header stands beside the panel instead of above
+   it, and the rule that runs under the bar runs beside it instead. */
+.um-tabs.um-tabs--start,
+.um-tabs.um-tabs--end {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.um-tabs.um-tabs--end {
+  flex-direction: row-reverse;
+}
+
+.um-tabs.um-tabs--start .um-tabs__header,
+.um-tabs.um-tabs--end .um-tabs__header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--um-space-xs);
+}
+
+.um-tabs.um-tabs--start .um-tabs__panel,
+.um-tabs.um-tabs--end .um-tabs__panel {
+  flex: 1;
+}
+
+/* The rule stands on the side the panel is on. */
+.um-tabs.um-tabs--start .um-tabs__header::after,
+.um-tabs.um-tabs--end .um-tabs__header::after {
+  inset-block: 0;
+  width: var(--um-border-width);
+  height: auto;
+}
+
+.um-tabs.um-tabs--start .um-tabs__header::after {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.um-tabs.um-tabs--end .um-tabs__header::after {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+/* The mark of the picked tab stands beside it rather than under it, on the same
+   side as the rule it replaces. */
+.um-tabs.um-tabs--start .um-tabs__indicator,
+.um-tabs.um-tabs--end .um-tabs__indicator {
+  inset-block: 0;
+  width: 2px;
+  height: auto;
+}
+
+.um-tabs.um-tabs--start .um-tabs__indicator {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.um-tabs.um-tabs--end .um-tabs__indicator {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
 
 /* A bar of tabs that fills the width it is given: every tab takes a share of
    it, so the row ends where the row's box ends. */
@@ -12503,6 +12758,22 @@ body:has(.um-loading--lock) {
   --um-popconfirm-answer-hover: var(--um-color-info-strong);
 }
 
+/* The text run has no fill of its own: the word is the brand colour and the
+   hover puts the brand’s pale tint under it, which is the only tint that
+   carries a word. The ink changes with the fill, the way it does on the
+   text button. */
+.um-popconfirm__confirm[data-um-type="text"],
+.um-popconfirm__cancel[data-um-type="text"] {
+  --um-popconfirm-answer-fill: transparent;
+  --um-popconfirm-answer-ink: var(--um-color-primary-text);
+  --um-popconfirm-answer-hover: var(--um-color-primary-soft-8);
+}
+
+.um-popconfirm__confirm[data-um-type="text"]:hover,
+.um-popconfirm__cancel[data-um-type="text"]:hover {
+  --um-popconfirm-answer-ink: var(--um-color-primary-on-soft);
+}
+
 .um-popconfirm__confirm:focus-visible,
 .um-popconfirm__cancel:focus-visible {
   outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
@@ -12984,6 +13255,14 @@ body:has(.um-loading--lock) {
 .um-divider--dashed.um-divider--vertical { border-inline-start-style: dashed; }
 
 .um-divider--dotted.um-divider--vertical { border-inline-start-style: dotted; }
+
+/* The none rule is the border style that says there is no border. The label
+   stays and the space the rule would have taken stays with it, so the words
+   sit in the middle of an empty band. */
+.um-divider--none::before,
+.um-divider--none::after { border-top-style: none; }
+
+.um-divider--none.um-divider--vertical { border-inline-start-style: none; }
 
 /* The label sits in the middle by default. At the start or at the end, the
    rule that is not needed goes away and the other one takes the rest of the

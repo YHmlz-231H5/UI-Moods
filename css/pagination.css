@@ -122,6 +122,13 @@
   font-size: var(--um-font-size-caption);
 }
 
+.um-pagination--lg .um-pagination__link,
+.um-pagination--lg .um-pagination__input {
+  min-width: var(--um-height-lg);
+  height: var(--um-height-lg);
+  font-size: var(--um-font-size-title);
+}
+
 /* A link that cannot be pressed says so the way a disabled button does: the
    flat control surface and the derived disabled colour, and the pointer is
    taken away so the link cannot be followed either. */

@@ -222,6 +222,12 @@
     <button type="button" class="um-input-tag__remove" aria-label="Remove Blocking"></button>
   </span>
 </div>
+<div class="um-input-tag um-input-tag--info">
+  <span class="um-input-tag__tag">
+    <span class="um-input-tag__text">Heads up</span>
+    <button type="button" class="um-input-tag__remove" aria-label="Remove Heads up"></button>
+  </span>
+</div>
         </div>
         <pre class="example__code">&lt;div class=&quot;um-input-tag&quot;&gt;
   &lt;span class=&quot;um-input-tag__tag&quot;&gt;
@@ -251,6 +257,12 @@
   &lt;span class=&quot;um-input-tag__tag&quot;&gt;
     &lt;span class=&quot;um-input-tag__text&quot;&gt;Blocking&lt;/span&gt;
     &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Blocking&quot;&gt;&lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;um-input-tag um-input-tag--info&quot;&gt;
+  &lt;span class=&quot;um-input-tag__tag&quot;&gt;
+    &lt;span class=&quot;um-input-tag__text&quot;&gt;Heads up&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Heads up&quot;&gt;&lt;/button&gt;
   &lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
@@ -338,6 +350,40 @@
   &lt;input class=&quot;um-input-tag__input&quot; type=&quot;text&quot; placeholder=&quot;Add a tag&quot; aria-label=&quot;Add a tag&quot;&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Effects · 效果</div>
+        <div class="example__desc">The filled run puts the field on a recessed surface. The dark run inverts it: the fill is the strong text colour and the ink is the plain surface.</div>
+        <div class="example__demo">
+<div class="um-input-tag um-input-tag--filled">
+  <span class="um-input-tag__tag">
+    <span class="um-input-tag__text">Filled</span>
+    <button type="button" class="um-input-tag__remove" aria-label="Remove Filled"></button>
+  </span>
+  <input class="um-input-tag__input" type="text" placeholder="Add a tag" aria-label="Add a tag">
+</div>
+<div class="um-input-tag um-input-tag--dark">
+  <span class="um-input-tag__tag">
+    <span class="um-input-tag__text">Dark</span>
+    <button type="button" class="um-input-tag__remove" aria-label="Remove Dark"></button>
+  </span>
+  <input class="um-input-tag__input" type="text" placeholder="Add a tag" aria-label="Add a tag">
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-input-tag um-input-tag--filled&quot;&gt;
+  &lt;span class=&quot;um-input-tag__tag&quot;&gt;
+    &lt;span class=&quot;um-input-tag__text&quot;&gt;Filled&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Filled&quot;&gt;&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;input class=&quot;um-input-tag__input&quot; type=&quot;text&quot; placeholder=&quot;Add a tag&quot; aria-label=&quot;Add a tag&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;um-input-tag um-input-tag--dark&quot;&gt;
+  &lt;span class=&quot;um-input-tag__tag&quot;&gt;
+    &lt;span class=&quot;um-input-tag__text&quot;&gt;Dark&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;um-input-tag__remove&quot; aria-label=&quot;Remove Dark&quot;&gt;&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;input class=&quot;um-input-tag__input&quot; type=&quot;text&quot; placeholder=&quot;Add a tag&quot; aria-label=&quot;Add a tag&quot;&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -347,6 +393,7 @@
       <tr><td><code>um-input-tag--success</code></td><td>Success</td></tr>
       <tr><td><code>um-input-tag--warning</code></td><td>Warning</td></tr>
       <tr><td><code>um-input-tag--danger</code></td><td>Danger</td></tr>
+      <tr><td><code>um-input-tag--info</code></td><td>Info</td></tr>
       <tr><td><code>um-input-tag--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-input-tag--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-input-tag--lg</code></td><td>Size: lg</td></tr>
@@ -361,6 +408,7 @@
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-input-tag--clearable</code></td><td>Clearable</td></tr>
       <tr><td><code>.um-input-tag--filled</code></td><td>Filled</td></tr>
+      <tr><td><code>.um-input-tag--dark</code></td><td>Dark effect</td></tr>
       <tr><td><code>.um-input-tag--tag-effect-dark</code></td><td>Tag effect dark</td></tr>
       <tr><td><code>.um-input-tag--tag-effect-plain</code></td><td>Tag effect plain</td></tr>
       <tr><td><code>.um-input-tag--collapse-tags</code></td><td>Collapse tags</td></tr>
@@ -370,7 +418,7 @@
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
-      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = primary | success | warning | danger</code></td><td>—</td><td>Which colour the tags carry. The base class on its own is the neutral tag.</td></tr>
+      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = primary | success | warning | danger | info</code></td><td>—</td><td>Which colour the tags carry. The base class on its own is the neutral tag.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The height of the field and the size of its tags.</td></tr>
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The text in the empty part of the field.</td></tr>
       <tr><td><span class="api__name"><code>placeholder</code></span></td><td><code>string</code></td><td><code>Add a tag</code></td><td>The hint in the empty part of the field.</td></tr>
@@ -379,7 +427,7 @@
       <tr><td><span class="api__name"><code>readonly</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Keeps the text visible but stops it being edited. It is the native readonly attribute, so the browser refuses the edit. The library does not repaint a read-only field — it is not a state it measures.</td></tr>
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The bound value. It answers to `v-model` as well as to `value`, and the binding wins when it is there.</td></tr>
       <tr><td><span class="api__name"><code>clearable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a button at the end of the field that empties it. The text in the field goes with it; the tags are the host's to take away.</td></tr>
-      <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | filled</code></td><td><code>light</code></td><td>The surface of the field. The light run is the base class on its own; the filled run adds um-input-tag--filled, and the field sits on a recessed surface instead of in a frame.</td></tr>
+      <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | filled | dark</code></td><td><code>light</code></td><td>The surface of the field. The light run is the base class on its own; the filled run adds um-input-tag--filled, and the field sits on a recessed surface instead of in a frame.</td></tr>
       <tr><td><span class="api__name"><code>tag-effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>The surface the tags sit on. The light run is the base class on its own; the dark run puts the tags on the solid colour, and the plain run takes their fill away and leaves the outline.</td></tr>
       <tr><td><span class="api__name"><code>collapse-tags</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.</td></tr>
       </tbody>

@@ -9,6 +9,17 @@
 .um-skeleton--circle { width: var(--um-height-lg); height: var(--um-height-lg); border-radius: var(--um-radius-circle); }
 .um-skeleton--block { height: var(--um-space-lg); }
 
+/* The named shapes stand in for the thing they are the size of, so the page
+   keeps its rhythm while the content loads: a paragraph line, a heading, a
+   caption, a button, a picture, a rectangle. */
+.um-skeleton--p { width: 100%; height: var(--um-font-size-body); }
+.um-skeleton--h1 { width: 55%; height: var(--um-font-size-display); }
+.um-skeleton--h3 { width: 40%; height: var(--um-font-size-title); }
+.um-skeleton--caption { width: 30%; height: var(--um-font-size-caption); }
+.um-skeleton--button { width: var(--um-height-md); height: var(--um-height-md); }
+.um-skeleton--image { width: 100%; aspect-ratio: 4 / 3; }
+.um-skeleton--rect { width: 100%; height: var(--um-space-lg); }
+
 /* The real content sits beside the placeholder and takes its place once there
    is nothing left to load. It is a plain block: the placeholder's fill and
    shape are not carried over, because the content is not a placeholder. */

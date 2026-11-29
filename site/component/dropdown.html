@@ -165,6 +165,12 @@
     <button class="um-dropdown__item" type="button">Delete</button>
   </div>
 </details>
+<details class="um-dropdown um-dropdown--info">
+  <summary class="um-dropdown__trigger">Info</summary>
+  <div class="um-dropdown__menu">
+    <button class="um-dropdown__item" type="button">Details</button>
+  </div>
+</details>
         </div>
         <pre class="example__code">&lt;details class=&quot;um-dropdown&quot;&gt;
   &lt;summary class=&quot;um-dropdown__trigger&quot;&gt;Actions&lt;/summary&gt;
@@ -173,6 +179,12 @@
     &lt;button class=&quot;um-dropdown__item&quot; type=&quot;button&quot;&gt;Duplicate&lt;/button&gt;
     &lt;hr class=&quot;um-dropdown__divider&quot; /&gt;
     &lt;button class=&quot;um-dropdown__item&quot; type=&quot;button&quot;&gt;Delete&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/details&gt;
+&lt;details class=&quot;um-dropdown um-dropdown--info&quot;&gt;
+  &lt;summary class=&quot;um-dropdown__trigger&quot;&gt;Info&lt;/summary&gt;
+  &lt;div class=&quot;um-dropdown__menu&quot;&gt;
+    &lt;button class=&quot;um-dropdown__item&quot; type=&quot;button&quot;&gt;Details&lt;/button&gt;
   &lt;/div&gt;
 &lt;/details&gt;</pre>
       </div>
@@ -211,6 +223,7 @@
       <tr><td><code>um-dropdown--success</code></td><td>Success</td></tr>
       <tr><td><code>um-dropdown--warning</code></td><td>Warning</td></tr>
       <tr><td><code>um-dropdown--danger</code></td><td>Danger</td></tr>
+      <tr><td><code>um-dropdown--info</code></td><td>Info</td></tr>
       <tr><td><code>um-dropdown--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-dropdown--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-dropdown--lg</code></td><td>Size: lg</td></tr>
@@ -241,7 +254,7 @@
       <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the menu itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the brand colour, so the words in it take the foreground derived for that fill. The plain run drops the fill altogether.</td></tr>
       <tr><td><span class="api__name"><code>show-arrow</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the triangle on the menu that points back at the trigger it belongs to. The triangle is the menu's own surface reaching past its edge, so it is one colour and not two.</td></tr>
       <tr><td><span class="api__name"><code>split-button</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Splits the trigger into two parts of one control: the words and the marker. Pressing either of them opens the menu.</td></tr>
-      <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = default | primary | text | success | warning | danger</code></td><td><code>default</code></td><td>The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame.</td></tr>
+      <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = default | primary | text | success | warning | danger | info</code></td><td><code>default</code></td><td>The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>

@@ -195,6 +195,22 @@
   --um-popconfirm-answer-hover: var(--um-color-info-strong);
 }
 
+/* The text run has no fill of its own: the word is the brand colour and the
+   hover puts the brand’s pale tint under it, which is the only tint that
+   carries a word. The ink changes with the fill, the way it does on the
+   text button. */
+.um-popconfirm__confirm[data-um-type="text"],
+.um-popconfirm__cancel[data-um-type="text"] {
+  --um-popconfirm-answer-fill: transparent;
+  --um-popconfirm-answer-ink: var(--um-color-primary-text);
+  --um-popconfirm-answer-hover: var(--um-color-primary-soft-8);
+}
+
+.um-popconfirm__confirm[data-um-type="text"]:hover,
+.um-popconfirm__cancel[data-um-type="text"]:hover {
+  --um-popconfirm-answer-ink: var(--um-color-primary-on-soft);
+}
+
 .um-popconfirm__confirm:focus-visible,
 .um-popconfirm__cancel:focus-visible {
   outline: var(--um-focus-ring-width) solid var(--um-focus-ring);

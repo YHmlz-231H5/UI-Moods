@@ -16,6 +16,8 @@
   "variants": [
     { "id": "cover", "name": "Cover", "nameZh": "裁剪填满", "note": "The picture fills the frame and the edges that do not fit are cut off. The base class on its own is this, and the modifier paints the same thing so the class list can name it." },
     { "id": "contain", "name": "Contain", "nameZh": "完整显示", "note": "The whole picture fits inside the frame, and the frame keeps whatever is left over." },
+    { "id": "none", "name": "No resize", "nameZh": "不缩放", "state": "ghost", "note": "The picture is not resized at all: it keeps its own size and sits in the middle of the frame." },
+    { "id": "scale-down", "name": "Scale down", "nameZh": "仅缩小", "state": "ghost", "note": "The picture is scaled down to fit the frame, but never scaled up." },
     { "id": "fill", "name": "Fill", "nameZh": "拉伸填满", "note": "The picture is stretched to the frame, so it takes the frame's shape and loses its own." },
     { "id": "rounded", "name": "Rounded", "nameZh": "圆角", "state": "outline", "note": "The frame takes the mood's default corner radius." },
     { "id": "circle", "name": "Circle", "nameZh": "圆形", "state": "outline", "note": "The frame becomes a circle, so the picture is cropped to it." },
@@ -40,7 +42,7 @@
     { "name": "src", "type": "string", "description": "Where the picture is. An empty source leaves the placeholder standing in.", "descriptionZh": "图片在哪里。地址为空时就由占位图顶上。" },
     { "name": "alt", "type": "string", "description": "The text a reader gets instead of the picture. An empty alt is right for a picture that only decorates the page.", "descriptionZh": "读屏代替图片读到的文字。如果这张图只是装饰,空 alt 是对的。" },
     { "name": "caption", "type": "string", "description": "The line under the frame. A caption is a caption for the picture, so it belongs under it and not on top of it.", "descriptionZh": "画框下面那一行文字。说明就是图片的说明,所以它该在下面,而不是盖在图片上。" },
-    { "name": "fit", "type": "enum", "values": ["cover", "contain", "fill"], "default": "cover", "description": "How the picture fills the frame. The cover run is the base class on its own; the other two add um-image--contain and um-image--fill.", "descriptionZh": "图片怎么填满画框。裁剪填满就是只写基类;另外两种加上 um-image--contain 和 um-image--fill。" },
+    { "name": "fit", "type": "enum", "values": ["cover", "contain", "fill", "none", "scale-down"], "default": "cover", "description": "How the picture fills the frame. The cover run is the base class on its own; the other two add um-image--contain and um-image--fill.", "descriptionZh": "图片怎么填满画框。裁剪填满就是只写基类;另外两种加上 um-image--contain 和 um-image--fill。" },
     { "name": "shape", "type": "enum", "values": ["square", "rounded", "circle"], "default": "square", "description": "The shape of the frame. The square run is the base class on its own; the other two add um-image--rounded and um-image--circle.", "descriptionZh": "画框的形状。方形就是只写基类;另外两种加上 um-image--rounded 和 um-image--circle。" },
     { "name": "bordered", "type": "boolean", "default": "false", "description": "Puts a rule around the frame. It is a class rather than an attribute, because the rule is a picture of the frame and not a state of it.", "descriptionZh": "给画框加一道边。它是一个类而不是属性,因为这道边是画框的样子,不是画框的状态。" },
     { "name": "error", "type": "boolean", "default": "false", "description": "Says the picture failed to load, so the placeholder stands in for it.", "descriptionZh": "说明这张图没加载出来,于是由占位图顶上。" },
@@ -66,7 +68,7 @@
       "titleZh": "一张图片",
       "description": "The picture is cropped to the frame, and the caption sits under the frame rather than on top of it: a caption band over a picture would be a colour no role names. The frame is the medium size.",
       "descriptionZh": "图片被裁进画框里,说明写在画框下面而不是盖在图片上 —— 盖在图片上的说明条是谁都没命名的颜色。画框是中等尺寸。",
-      "markup": "<figure class=\"um-image um-image--cover\">\n  <div class=\"um-image__frame\">\n    <img class=\"um-image__image\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E\" alt=\"A grey rectangle standing for a picture\" />\n  </div>\n  <figcaption class=\"um-image__caption\">Node A, before the upgrade</figcaption>\n</figure>"
+      "markup": "<figure class=\"um-image um-image--cover\">\n  <div class=\"um-image__frame\">\n    <img class=\"um-image__image\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E\" alt=\"A grey rectangle standing for a picture\" />\n  </div>\n  <figcaption class=\"um-image__caption\">Node A, before the upgrade</figcaption>\n</figure>\n<figure class=\"um-image um-image--scale-down\">\n  <div class=\"um-image__frame\">\n    <img class=\"um-image__image\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E\" alt=\"A pale rectangle\">\n  </div>\n</figure>"
     },
     {
       "id": "placeholder",

@@ -19,6 +19,7 @@ import { checkVueComponents } from "./lib/vue-check.mjs";
 import { checkPackage } from "./lib/package-check.mjs";
 import { checkVModel } from "./lib/v-model-check.mjs";
 import { checkEpApi } from "./lib/ep-api-check.mjs";
+import { checkEpValues } from "./lib/ep-value-parity.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ajv = new Ajv({ strict: false, allErrors: true });
@@ -711,6 +712,23 @@ if (epResult.skipped.length) {
   console.log(
     `element-plus: PASS (${epResult.stats.version} compared, ` +
       `${epResult.stats.gaps} gaps left — docs/ep-api-parity.md)`,
+  );
+}
+
+// element-plus: the values a prop accepts have to match too
+const epValueResult = checkEpValues(root);
+if (epValueResult.skipped.length) {
+  for (const s of epValueResult.skipped) console.log(`element-plus values: skip — ${s}`);
+} else if (epValueResult.errors.length > 0) {
+  failed++;
+  console.log(`element-plus values: FAIL (${epValueResult.errors.length} errors)`);
+  for (const e of epValueResult.errors) console.log(`  - ${e}`);
+} else {
+  const v = epValueResult.stats.values;
+  console.log(
+    `element-plus values: PASS (${epValueResult.stats.version} compared, ` +
+      `${v.covered} covered, ${v.renamed} renamed, ${v.equivalent} equivalent, ` +
+      `${v.skipped} skipped, ${epValueResult.stats.gaps} gaps left — docs/ep-value-parity.md)`,
   );
 }
 

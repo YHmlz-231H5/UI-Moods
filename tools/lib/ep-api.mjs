@@ -101,9 +101,17 @@ function propsOfDeclaration(text) {
         description = desc[1].trim();
         continue;
       }
-      const key = /^\s{2}([A-Za-z_$][\w$]*)\s*\??\s*:/.exec(line);
+      const key = /^\s{2}([A-Za-z_$][\w$]*)\s*\??\s*:\s*(.*)$/.exec(line);
       if (!key) continue;
-      props.set(kebab(key[1]), { name: kebab(key[1]), description });
+      // The type expression is kept, because a union of string literals is
+      // the list of values the prop accepts, and that list is what a
+      // reader coming from Element Plus is looking for.
+      props.set(kebab(key[1]), {
+        name: kebab(key[1]),
+        description,
+        type: key[2].replace(/\s*;?\s*$/, "").trim(),
+        values: valuesOfType(key[2]),
+      });
       description = "";
     }
   }
@@ -120,6 +128,38 @@ function emitsOfDeclaration(text) {
     for (const name of keysOf(blockAt(text, open))) emits.add(name);
   }
   return emits;
+}
+
+/**
+ * The values a prop accepts, read out of its type.
+ *
+ * Element Plus writes a prop's type in three shapes, and all three are read
+ * here:
+ *
+ * - a union of string literals — `'primary' | 'success'`;
+ * - an array of such unions — one entry per overload;
+ * - an array of named objects — `{name: 'always', source: {symbol: 'always'}}`,
+ *   which is how the editor metadata writes an enumeration it has a source
+ *   for.
+ *
+ * A prop typed `boolean`, `string` or `number` has no list of values, so it
+ * yields nothing: there is nothing to compare.
+ */
+export function valuesOfType(type) {
+  const values = new Set();
+  const entries = Array.isArray(type) ? type : type === undefined ? [] : [type];
+  for (const entry of entries) {
+    if (entry && typeof entry === "object") {
+      if (typeof entry.name === "string" && entry.name) values.add(entry.name);
+      continue;
+    }
+    if (typeof entry !== "string") continue;
+    for (const m of entry.matchAll(/'([^']*)'|"([^"]*)"/g)) {
+      const v = m[1] ?? m[2];
+      if (v) values.add(v);
+    }
+  }
+  return [...values];
 }
 
 /**
@@ -185,7 +225,11 @@ export function readEpApi(packageRoot) {
           tables.push({ name: String(p.name), description: p.description ?? "" });
           continue;
         }
-        props.push({ name: kebab(p.name), description: p.description ?? "" });
+        props.push({
+          name: kebab(p.name),
+          description: p.description ?? "",
+          values: valuesOfType(p.type),
+        });
       }
       const slots = (tag.slots ?? [])
         .map((s) => kebab(s.name))

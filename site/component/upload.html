@@ -260,6 +260,44 @@
   &lt;/label&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Pictures · 图片</div>
+        <div class="example__desc">The picture runs lay the files out as thumbnails rather than as rows. The library draws no picture, so the square is filled and the host may put its own image inside it.</div>
+        <div class="example__demo">
+<div class="um-upload um-upload--picture">
+  <label class="um-upload__trigger">
+    <input class="um-upload__input" type="file" multiple aria-label="Pictures">
+    <span class="um-upload__button">Choose pictures</span>
+  </label>
+  <ul class="um-upload__list">
+    <li class="um-upload__item">
+      <span class="um-upload__thumb"></span>
+      <span class="um-upload__name">cover.png</span>
+    </li>
+    <li class="um-upload__item">
+      <span class="um-upload__thumb"></span>
+      <span class="um-upload__name">avatar.png</span>
+    </li>
+  </ul>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-upload um-upload--picture&quot;&gt;
+  &lt;label class=&quot;um-upload__trigger&quot;&gt;
+    &lt;input class=&quot;um-upload__input&quot; type=&quot;file&quot; multiple aria-label=&quot;Pictures&quot;&gt;
+    &lt;span class=&quot;um-upload__button&quot;&gt;Choose pictures&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;ul class=&quot;um-upload__list&quot;&gt;
+    &lt;li class=&quot;um-upload__item&quot;&gt;
+      &lt;span class=&quot;um-upload__thumb&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-upload__name&quot;&gt;cover.png&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;um-upload__item&quot;&gt;
+      &lt;span class=&quot;um-upload__thumb&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;um-upload__name&quot;&gt;avatar.png&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -267,6 +305,8 @@
       <tr><td><code>um-upload</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-upload--list</code></td><td>List</td></tr>
       <tr><td><code>um-upload--text</code></td><td>Text</td></tr>
+      <tr><td><code>um-upload--picture</code></td><td>Picture</td></tr>
+      <tr><td><code>um-upload--picture-card</code></td><td>Picture card</td></tr>
       <tr><td><code>um-upload--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-upload--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-upload--lg</code></td><td>Size: lg</td></tr>
@@ -278,6 +318,7 @@
       <tr><td><code>um-upload__name</code></td><td>Name</td></tr>
       <tr><td><code>um-upload__size</code></td><td>Size</td></tr>
       <tr><td><code>um-upload__status</code></td><td>Status</td></tr>
+      <tr><td><code>um-upload__thumb</code></td><td>Thumbnail</td></tr>
       <tr><td><code>um-upload__tip</code></td><td>Tip</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-upload__item--uploading</code></td><td>Uploading</td></tr>
@@ -295,7 +336,7 @@
       <tr><td><span class="api__name"><code>accept</code></span></td><td><code>string</code></td><td>—</td><td>Which file types the picker offers. It is the native accept attribute, so the browser filters the list.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the upload inert. It uses the real disabled attribute, so it leaves the tab order.</td></tr>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name the chosen files are submitted under. It is the native name attribute.</td></tr>
-      <tr><td><span class="api__name"><code>layout</code></span></td><td><code>enum = list | text</code></td><td><code>list</code></td><td>How the chosen files are shown. The list layout is the base class on its own; the text layout adds um-upload--text.</td></tr>
+      <tr><td><span class="api__name"><code>layout</code></span></td><td><code>enum = list | text | picture | picture-card</code></td><td><code>list</code></td><td>How the chosen files are shown. The list layout is the base class on its own; the text layout adds um-upload--text.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the trigger and of the file names.</td></tr>
       <tr><td><span class="api__name"><code>status</code></span></td><td><code>enum = default | uploading | done | error</code></td><td><code>default</code></td><td>Where one file has got to. It is a class on the item: no class is the waiting state, and the other three are um-upload__item--uploading, um-upload__item--done and um-upload__item--error.</td></tr>
       <tr><td><span class="api__name"><code>show-file-list</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the chosen files are shown under the trigger. The list is there unless the host says otherwise.</td></tr>

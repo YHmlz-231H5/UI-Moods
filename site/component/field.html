@@ -184,6 +184,22 @@
   &lt;span class=&quot;um-field__message&quot;&gt;Enter a valid email address.&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Validating · 校验中</div>
+        <div class="example__desc">The field is being checked. The message takes the brand colour as a word, because nothing has gone wrong yet.</div>
+        <div class="example__demo">
+<div class="um-field um-field--validating">
+  <label class="um-field__label" for="um-field-checking">Username</label>
+  <input class="um-input" id="um-field-checking" type="text" value="checking" />
+  <span class="um-field__message">Checking that name is free.</span>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-field um-field--validating&quot;&gt;
+  &lt;label class=&quot;um-field__label&quot; for=&quot;um-field-checking&quot;&gt;Username&lt;/label&gt;
+  &lt;input class=&quot;um-input&quot; id=&quot;um-field-checking&quot; type=&quot;text&quot; value=&quot;checking&quot; /&gt;
+  &lt;span class=&quot;um-field__message&quot;&gt;Checking that name is free.&lt;/span&gt;
+&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -198,6 +214,7 @@
       <tr><td><code>.um-field--success</code></td><td>Success</td></tr>
       <tr><td><code>.um-field--warning</code></td><td>Warning</td></tr>
       <tr><td><code>.um-field--info</code></td><td>Info</td></tr>
+      <tr><td><code>.um-field--validating</code></td><td>Validating</td></tr>
       <tr><td><code>.um-field--disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-field--inline</code></td><td>Inline</td></tr>
       <tr><td><code>.um-field--hide-required-asterisk</code></td><td>Hide required asterisk</td></tr>
@@ -208,7 +225,7 @@
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>error</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the field in its error state.</td></tr>
-      <tr><td><span class="api__name"><code>validate-status</code></span></td><td><code>enum = error | success | warning | info</code></td><td>—</td><td>Which validation state the field is in. It is the class the state is painted with: um-field--error, um-field--success, um-field--warning or um-field--info.</td></tr>
+      <tr><td><span class="api__name"><code>validate-status</code></span></td><td><code>enum = error | success | warning | info | validating</code></td><td>—</td><td>Which validation state the field is in. It is the class the state is painted with: um-field--error, um-field--success, um-field--warning or um-field--info.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Says the field is out of use. The field's own text dims. The control inside is the host's to disable, because it is the element that can actually be switched off.</td></tr>
       <tr><td><span class="api__name"><code>inline</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the label beside the control instead of above it.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the control the field holds. The field does not redraw the control — it only tells it how tall it is. The medium size is the control's own size already.</td></tr>

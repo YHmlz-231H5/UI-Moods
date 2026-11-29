@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **56 768 measurements with zero failures**, and a change that
+   current run is **57 216 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — and the word `apps`
@@ -158,7 +158,7 @@ language in every mood, and it is the only path whose contrast is measured.
     fires. The rule is generated from the manifests (`tools/lib/motion.mjs`),
     so it covers every component without anyone remembering to add it. The
     rendered audit measures both states: `node tools/audit-render.mjs motion`
-    is the baseline (360 elements move) and
+    is the baseline (366 elements move) and
     `node tools/audit-render.mjs motion --reduced-motion` is the contract
     (none of them do).
 
@@ -237,7 +237,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 116 boxes read in two directions, zero failures**.
+    current run is **4 177 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -261,6 +261,18 @@ language in every mood, and it is the only path whose contrast is measured.
 
     `node tools/ep-api-parity.mjs --dump` prints the gaps; they are the work
     list, and they are counted in the report.
+
+    A prop name is only half of a prop. The same comparison is made again for
+    the **values** a prop accepts: Element Plus writes them in the prop's own
+    type — `'primary' | 'success'` — and this library writes them in the
+    manifest's `values`. Both are published, so both are compared, and every
+    value gets a verdict too: **covered**, **renamed** (the same value under
+    this library's spelling — `large` is `lg`, `left` is `start`),
+    **equivalent** (the same thing expressed somewhere else — another component,
+    or another prop's value), **skipped** with a stated reason, or a **gap**.
+
+    `docs/ep-value-parity.md` is generated and checked the same way, and
+    `node tools/ep-value-parity.mjs --dump` prints the gaps.
 
 19. If you change a **focus ring**, a **control's name** or a **control's
     reachability**, measure the keyboard. The other instruments look at the

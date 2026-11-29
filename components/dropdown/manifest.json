@@ -24,7 +24,8 @@
     { "id": "text", "name": "Text", "nameZh": "文字", "state": "ghost", "note": "The trigger has no fill and no frame; it reads as a word that opens a menu." },
     { "id": "success", "name": "Success", "nameZh": "成功", "state": "solid", "note": "The trigger is filled with the success colour and its words take the foreground derived for that fill." },
     { "id": "warning", "name": "Warning", "nameZh": "警告", "state": "solid", "note": "The trigger is filled with the warning colour and its words take the foreground derived for that fill." },
-    { "id": "danger", "name": "Danger", "nameZh": "危险", "state": "solid", "note": "The trigger is filled with the danger colour and its words take the foreground derived for that fill." }
+    { "id": "danger", "name": "Danger", "nameZh": "危险", "state": "solid", "note": "The trigger is filled with the danger colour and its words take the foreground derived for that fill." },
+    { "id": "info", "name": "Info", "nameZh": "信息", "state": "solid", "note": "The trigger is filled with the information colour and its words take the foreground derived for that fill." }
   ],
   "sizes": [
     { "id": "sm", "name": "Small", "nameZh": "小" },
@@ -126,7 +127,7 @@
     { "name": "effect", "type": "enum", "values": ["light", "dark", "plain"], "default": "light", "since": "1.1.0", "description": "How the menu itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the brand colour, so the words in it take the foreground derived for that fill. The plain run drops the fill altogether.", "descriptionZh": "菜单本身是怎么画的。light 就是只写基类:一个有底色的面板。dark 把它填成品牌色,于是里面的字取为那个填充色配出来的前景色。plain 则把填充整个去掉。" },
     { "name": "show-arrow", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Puts the triangle on the menu that points back at the trigger it belongs to. The triangle is the menu's own surface reaching past its edge, so it is one colour and not two.", "descriptionZh": "在菜单上放那个指回触发器的小三角。这个三角是菜单自己的表面伸出去的一角,所以它是一个颜色,不是两个。" },
     { "name": "split-button", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Splits the trigger into two parts of one control: the words and the marker. Pressing either of them opens the menu.", "descriptionZh": "把触发器拆成一个控件的两半:文字和那个记号。按其中任何一个都会打开菜单。" },
-    { "name": "type", "type": "enum", "values": ["default", "primary", "text", "success", "warning", "danger"], "default": "default", "since": "1.1.0", "description": "The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame.", "descriptionZh": "触发器的色调。实心的那几个用它自己的颜色填满,并取为那个填充色配出来的前景色;文字那个既没有填充也没有边框。" }
+    { "name": "type", "type": "enum", "values": ["default", "primary", "text", "success", "warning", "danger", "info"], "default": "default", "since": "1.1.0", "description": "The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame.", "descriptionZh": "触发器的色调。实心的那几个用它自己的颜色填满,并取为那个填充色配出来的前景色;文字那个既没有填充也没有边框。" }
   ],
   "slots": [
     {
@@ -165,7 +166,7 @@
       "titleZh": "基础用法",
       "description": "A trigger with three actions and a divider. The panel lines up with the left edge of the trigger.",
       "descriptionZh": "一个触发器,三个操作,中间一条分隔线。面板和触发器的左边对齐。",
-      "markup": "<details class=\"um-dropdown\">\n  <summary class=\"um-dropdown__trigger\">Actions</summary>\n  <div class=\"um-dropdown__menu\">\n    <button class=\"um-dropdown__item\" type=\"button\">Rename</button>\n    <button class=\"um-dropdown__item\" type=\"button\">Duplicate</button>\n    <hr class=\"um-dropdown__divider\" />\n    <button class=\"um-dropdown__item\" type=\"button\">Delete</button>\n  </div>\n</details>"
+      "markup": "<details class=\"um-dropdown\">\n  <summary class=\"um-dropdown__trigger\">Actions</summary>\n  <div class=\"um-dropdown__menu\">\n    <button class=\"um-dropdown__item\" type=\"button\">Rename</button>\n    <button class=\"um-dropdown__item\" type=\"button\">Duplicate</button>\n    <hr class=\"um-dropdown__divider\" />\n    <button class=\"um-dropdown__item\" type=\"button\">Delete</button>\n  </div>\n</details>\n<details class=\"um-dropdown um-dropdown--info\">\n  <summary class=\"um-dropdown__trigger\">Info</summary>\n  <div class=\"um-dropdown__menu\">\n    <button class=\"um-dropdown__item\" type=\"button\">Details</button>\n  </div>\n</details>"
     },
     {
       "id": "end",

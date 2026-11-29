@@ -176,6 +176,26 @@
         <pre class="example__code">&lt;div class=&quot;um-skeleton um-skeleton--text um-skeleton--animated&quot; style=&quot;width:80%&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;um-skeleton um-skeleton--block um-skeleton--animated&quot;&gt;&lt;/div&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Named shapes · 具名形状</div>
+        <div class="example__desc">Each named shape is the size of the thing it stands in for, so the page keeps its rhythm while the content loads.</div>
+        <div class="example__demo">
+<div class="um-skeleton um-skeleton--h1"></div>
+<div class="um-skeleton um-skeleton--h3"></div>
+<div class="um-skeleton um-skeleton--p"></div>
+<div class="um-skeleton um-skeleton--caption"></div>
+<div class="um-skeleton um-skeleton--button"></div>
+<div class="um-skeleton um-skeleton--image"></div>
+<div class="um-skeleton um-skeleton--rect"></div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-skeleton um-skeleton--h1&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;um-skeleton um-skeleton--h3&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;um-skeleton um-skeleton--p&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;um-skeleton um-skeleton--caption&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;um-skeleton um-skeleton--button&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;um-skeleton um-skeleton--image&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;um-skeleton um-skeleton--rect&quot;&gt;&lt;/div&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -184,6 +204,13 @@
       <tr><td><code>um-skeleton--text</code></td><td>Text</td></tr>
       <tr><td><code>um-skeleton--circle</code></td><td>Circle</td></tr>
       <tr><td><code>um-skeleton--block</code></td><td>Block</td></tr>
+      <tr><td><code>um-skeleton--p</code></td><td>Paragraph</td></tr>
+      <tr><td><code>um-skeleton--h1</code></td><td>Heading one</td></tr>
+      <tr><td><code>um-skeleton--h3</code></td><td>Heading three</td></tr>
+      <tr><td><code>um-skeleton--caption</code></td><td>Caption</td></tr>
+      <tr><td><code>um-skeleton--button</code></td><td>Button</td></tr>
+      <tr><td><code>um-skeleton--image</code></td><td>Image</td></tr>
+      <tr><td><code>um-skeleton--rect</code></td><td>Rectangle</td></tr>
       <tr><td><code>um-skeleton__content</code></td><td>Content</td></tr>
       <tr><td><code>.um-skeleton--animated</code></td><td>Animated</td></tr>
       </tbody>
@@ -193,7 +220,7 @@
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>shape</code></span></td><td><code>enum = text | circle | block</code></td><td><code>text</code></td><td>Which placeholder shape to draw.</td></tr>
-      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = text | circle | block</code></td><td>—</td><td>Which placeholder shape to draw, under the name Element Plus gives it. It falls back to the shape prop when it is left out.</td></tr>
+      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = text | circle | block | p | h1 | h3 | caption | button | image | rect</code></td><td>—</td><td>Which placeholder shape to draw, under the name Element Plus gives it. It falls back to the shape prop when it is left out.</td></tr>
       <tr><td><span class="api__name"><code>animated</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Shimmers the placeholder while the content loads. The animation is wrapped in a prefers-reduced-motion query, so a user who asked for less motion gets a still placeholder.</td></tr>
       <tr><td><span class="api__name"><code>loading</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Shows the placeholder. Turn it off and the default slot — the real content — takes its place.</td></tr>
       <tr><td><span class="api__name"><code>width</code></span></td><td><code>number</code></td><td><code>100</code></td><td>How wide the placeholder is, as a percentage of its container. A line of text usually wants a width under 100.</td></tr>

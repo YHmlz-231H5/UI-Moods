@@ -59,6 +59,42 @@
   background: var(--um-fill-light);
 }
 
+/* The dark run fills the field with the brand colour and puts the brand’s own
+   foreground on it — the pair the contract measures for a solid brand fill, and
+   the same surface the button’s dark run uses.
+
+   The tags take the brand’s pale tint with the foreground derived for that
+   tint, because the ring has to be seen on the tag as well as on the field, and
+   the ring is derived against the pale tints. The variant rules come later in
+   this file, so a coloured tag still carries its own colour. */
+.um-input-tag--dark {
+  --um-input-tag-fill: var(--um-color-primary-soft-8);
+  --um-input-tag-edge: var(--um-color-primary-text);
+  --um-input-tag-ink: var(--um-color-primary-on-soft);
+
+  border-color: transparent;
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-input-tag--dark .um-input-tag__input { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__input::placeholder { color: var(--um-text-placeholder); }
+.um-input-tag--dark .um-input-tag__remove { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__remove:hover { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__clear { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__clear:hover { color: var(--um-color-primary-on); }
+.um-input-tag--dark .um-input-tag__prefix,
+.um-input-tag--dark .um-input-tag__suffix { color: var(--um-color-primary-on); }
+
+/* The ring on a solid brand fill takes the foreground the brand puts on that
+   fill — the same repair the checked chips make. */
+.um-input-tag--dark:has(.um-input-tag__input:focus-visible) {
+  outline-color: var(--um-color-primary-on);
+}
+
+.um-input-tag--dark .um-input-tag__clear:focus-visible {
+  outline-color: var(--um-color-primary-on);
+}
+
 /* The tag is the outlined member of the soft-chip family, the same shape the
    tag component uses: a tint for the fill and the derived colour for the
    outline, because a tint of the fill would sit at about 1.2:1 against it and
@@ -189,6 +225,15 @@
   --um-input-tag-solid-fill: var(--um-color-danger);
   --um-input-tag-solid-edge: var(--um-color-danger);
   --um-input-tag-solid-ink: var(--um-color-danger-on);
+}
+
+.um-input-tag--info {
+  --um-input-tag-fill: var(--um-color-info-soft-8);
+  --um-input-tag-edge: var(--um-color-info-text);
+  --um-input-tag-ink: var(--um-color-info-on-soft);
+  --um-input-tag-solid-fill: var(--um-color-info);
+  --um-input-tag-solid-edge: var(--um-color-info);
+  --um-input-tag-solid-ink: var(--um-color-info-on);
 }
 
 /* The tag effect says which surface the tag sits on. The dark one puts it on

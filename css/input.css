@@ -93,6 +93,28 @@
 }
 .um-input--filled:hover:not(:disabled) { border-color: transparent; }
 
+/* The dark run fills the control with the brand colour and puts the brand’s own
+   foreground on it — the pair the contract measures for a solid brand fill, and
+   the same surface the button’s dark run uses. A component cannot own a second
+   palette, so the brand colour is the one surface the library can offer that
+   reads on a dark page.
+
+   The ring is the one shape that has to be seen on every surface it lands on,
+   and the ring on this one takes the foreground the brand puts on the fill —
+   the same repair the checked chips make. */
+.um-input--dark {
+  border-color: transparent;
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-input--dark:hover:not(:disabled) { border-color: transparent; }
+.um-input--dark::placeholder { color: var(--um-text-placeholder); }
+
+.um-input--dark:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-color-primary-on);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 /* The autosize run lets the textarea grow with the text in it. It is the
    browser's own field-sizing: the browser measures the text and the field
    follows, so nothing in the library has to. The field keeps its three rows

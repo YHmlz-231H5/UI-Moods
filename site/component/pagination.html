@@ -270,6 +270,7 @@
       <tbody>
       <tr><td><code>um-pagination</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-pagination--sm</code></td><td>Size: sm</td></tr>
+      <tr><td><code>um-pagination--lg</code></td><td>Size: lg</td></tr>
       <tr><td><code>um-pagination__list</code></td><td>List</td></tr>
       <tr><td><code>um-pagination__item</code></td><td>Item</td></tr>
       <tr><td><code>um-pagination__link</code></td><td>Link</td></tr>
@@ -292,7 +293,7 @@
       <tr><td><span class="api__name"><code>total</code></span></td><td><code>number</code></td><td>—</td><td>How many records there are. It is what the total line and the last page number are counted from.</td></tr>
       <tr><td><span class="api__name"><code>currentPage</code></span></td><td><code>number</code></td><td><code>1</code></td><td>Which page is open. It is the aria-current=&quot;page&quot; on that page's item.</td></tr>
       <tr><td><span class="api__name"><code>pageSize</code></span></td><td><code>enum = 10 | 20 | 50 | 100</code></td><td><code>10</code></td><td>How many records one page holds.</td></tr>
-      <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md</code></td><td><code>md</code></td><td>How big the buttons are. The default size is the base class on its own; the small size adds um-pagination--sm.</td></tr>
+      <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the buttons are. The default size is the base class on its own; the small size adds um-pagination--sm and the large one adds um-pagination--lg.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the whole pager is inert. The arrows become real disabled buttons and the page numbers say so the way a disabled button does.</td></tr>
       <tr><td><span class="api__name"><code>hide-on-single-page</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the pager disappears when there is only one page to be on. It adds um-pagination--hidden.</td></tr>
       <tr><td><span class="api__name"><code>layout</code></span></td><td><code>enum = full | pager | total</code></td><td><code>full</code></td><td>Which parts of the pager are drawn and in what order. The full layout is the base class on its own; the pager-only layout adds um-pagination--layout-pager and the total layout adds um-pagination--layout-total.</td></tr>

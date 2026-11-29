@@ -160,11 +160,17 @@
 <span class="um-avatar">ZM</span>
 <span class="um-avatar um-avatar--lg">ZM</span>
 <span class="um-avatar um-avatar--xl">ZM</span>
+<span class="um-avatar um-avatar--lg um-avatar--scale-down">
+  <img class="um-avatar__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3C/svg%3E" alt="Zhao Ming">
+</span>
         </div>
         <pre class="example__code">&lt;span class=&quot;um-avatar um-avatar--sm&quot;&gt;ZM&lt;/span&gt;
 &lt;span class=&quot;um-avatar&quot;&gt;ZM&lt;/span&gt;
 &lt;span class=&quot;um-avatar um-avatar--lg&quot;&gt;ZM&lt;/span&gt;
-&lt;span class=&quot;um-avatar um-avatar--xl&quot;&gt;ZM&lt;/span&gt;</pre>
+&lt;span class=&quot;um-avatar um-avatar--xl&quot;&gt;ZM&lt;/span&gt;
+&lt;span class=&quot;um-avatar um-avatar--lg um-avatar--scale-down&quot;&gt;
+  &lt;img class=&quot;um-avatar__image&quot; src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3C/svg%3E&quot; alt=&quot;Zhao Ming&quot;&gt;
+&lt;/span&gt;</pre>
       </div>
 <div class="example">
         <div class="example__title">Shapes · 形状</div>
@@ -216,6 +222,8 @@
       <tr><td><code>.um-avatar--cover</code></td><td>Fit cover</td></tr>
       <tr><td><code>.um-avatar--contain</code></td><td>Fit contain</td></tr>
       <tr><td><code>.um-avatar--fill</code></td><td>Fit fill</td></tr>
+      <tr><td><code>.um-avatar--none</code></td><td>Fit none</td></tr>
+      <tr><td><code>.um-avatar--scale-down</code></td><td>Fit scale down</td></tr>
       <tr><td><code>.um-avatar--collapsed</code></td><td>Collapsed</td></tr>
       <tr><td><code>.um-avatar--dark</code></td><td>Dark effect</td></tr>
       </tbody>
@@ -227,7 +235,7 @@
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = circle | square</code></td><td><code>circle</code></td><td>The shape of the avatar. The base class is already the round one.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg | xl</code></td><td><code>md</code></td><td>The width and height of the box, and the size of the initials in it.</td></tr>
       <tr><td><span class="api__name"><code>alt</code></span></td><td><code>string</code></td><td>—</td><td>The alternative text of the photo. Leave it empty when the name is already written next to the avatar.</td></tr>
-      <tr><td><span class="api__name"><code>fit</code></span></td><td><code>enum = cover | contain | fill</code></td><td><code>cover</code></td><td>How the photo fills the avatar. The cover run is the base class on its own.</td></tr>
+      <tr><td><span class="api__name"><code>fit</code></span></td><td><code>enum = cover | contain | fill | none | scale-down</code></td><td><code>cover</code></td><td>How the photo fills the avatar. The cover run is the base class on its own.</td></tr>
       <tr><td><span class="api__name"><code>collapse-avatars</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes this avatar the one that stands in for the avatars that did not fit, so it carries their count instead of a face.</td></tr>
       <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark</code></td><td><code>light</code></td><td>How the avatar is filled when there is no photo in it. The light run is the base class on its own; the dark run fills the avatar with the mood's strong text colour and puts the initials on it in the plain surface.</td></tr>
       </tbody>

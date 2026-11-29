@@ -53,6 +53,11 @@
 .um-image--contain .um-image__image { object-fit: contain; }
 .um-image--fill .um-image__image { object-fit: fill; }
 
+/* The none run leaves the picture at its own size and the scale-down run never
+   enlarges it. Both are the ways a picture can be too big for its frame. */
+.um-image--none .um-image__image { object-fit: none; }
+.um-image--scale-down .um-image__image { object-fit: scale-down; }
+
 .um-image--rounded .um-image__frame { border-radius: var(--um-radius-base); }
 .um-image--circle .um-image__frame { border-radius: var(--um-radius-circle); }
 

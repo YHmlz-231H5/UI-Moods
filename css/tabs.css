@@ -151,6 +151,96 @@
 
 .um-tabs--card .um-tabs__indicator { display: none; }
 
+/* The border-card run frames the strip and frames each tab in it, so the picked
+   tab reads as the one that is out of the row. */
+.um-tabs--border-card {
+  --um-tabs-active-color: var(--um-color-primary-text);
+  --um-tabs-active-fill: var(--um-fill-blank);
+}
+
+.um-tabs--border-card .um-tabs__header {
+  --um-tabs-gap: var(--um-space-xs);
+  gap: var(--um-space-xs);
+  padding: var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+}
+
+.um-tabs--border-card .um-tabs__header::after { display: none; }
+
+.um-tabs--border-card .um-tabs__item {
+  padding: var(--um-space-xs) var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) transparent;
+  border-radius: var(--um-radius-small);
+}
+
+.um-tabs--border-card .um-tabs__indicator { display: none; }
+
+.um-tabs--border-card .um-tabs__item:has(.um-tabs__radio:checked) {
+  border-color: var(--um-border-base);
+}
+
+/* A vertical bar of tabs: the header stands beside the panel instead of above
+   it, and the rule that runs under the bar runs beside it instead. */
+.um-tabs.um-tabs--start,
+.um-tabs.um-tabs--end {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.um-tabs.um-tabs--end {
+  flex-direction: row-reverse;
+}
+
+.um-tabs.um-tabs--start .um-tabs__header,
+.um-tabs.um-tabs--end .um-tabs__header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--um-space-xs);
+}
+
+.um-tabs.um-tabs--start .um-tabs__panel,
+.um-tabs.um-tabs--end .um-tabs__panel {
+  flex: 1;
+}
+
+/* The rule stands on the side the panel is on. */
+.um-tabs.um-tabs--start .um-tabs__header::after,
+.um-tabs.um-tabs--end .um-tabs__header::after {
+  inset-block: 0;
+  width: var(--um-border-width);
+  height: auto;
+}
+
+.um-tabs.um-tabs--start .um-tabs__header::after {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.um-tabs.um-tabs--end .um-tabs__header::after {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+/* The mark of the picked tab stands beside it rather than under it, on the same
+   side as the rule it replaces. */
+.um-tabs.um-tabs--start .um-tabs__indicator,
+.um-tabs.um-tabs--end .um-tabs__indicator {
+  inset-block: 0;
+  width: 2px;
+  height: auto;
+}
+
+.um-tabs.um-tabs--start .um-tabs__indicator {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.um-tabs.um-tabs--end .um-tabs__indicator {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
 /* A bar of tabs that fills the width it is given: every tab takes a share of
    it, so the row ends where the row's box ends. */
 .um-tabs.um-tabs--stretch .um-tabs__item {
