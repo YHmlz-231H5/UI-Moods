@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **8** |
-| 待迁移(组件层有对应件) | 20 |
+| **已是组件层的块类型** | **11** |
+| 待迁移(组件层有对应件) | 17 |
 | 应用包自己的块类型 | 20 |
-| **已迁移的块实例** | **240 / 596** |
-| 待迁移的块实例 | 126 |
-| 应用包自己画的类 | 163 |
-| 组件层的类(应用包已经用上的) | 55 |
+| **已迁移的块实例** | **264 / 596** |
+| 待迁移的块实例 | 102 |
+| 应用包自己画的类 | 159 |
+| 组件层的类(应用包已经用上的) | 68 |
 
 ## 已迁移
 
@@ -25,10 +25,13 @@
 - `list` → `list`(67 次)—— the frame, the row and the three parts of a row. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
+- `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
 - `prices` → `card`(8 次)—— the frame is the library's card; the rows inside are still the pack's own — they are the prices, and the library's description list carries them next 还差 `descriptions`。
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
+- `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
+- `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 
 ## 待迁移
 
@@ -38,16 +41,13 @@
 | --- | --- | --- | --- |
 | `statGrid` | 18 | `statistic` | each figure is the library's statistic; the grid around the figures is a layout, and the layout is the app's |
 | `kv` | 14 | `descriptions` | a label and a value is the library's description list; the app's pairs sit in a plain column |
-| `search` | 13 | `input` | the field is the library's input; the glyph and the placeholder inside it are the app's |
 | `header` | 10 | `page-header` | a large title with a subtitle and a row of badges. The library's page header carries a title and what acts on it; the subtitle and the badges are the app's |
 | `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
 | `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
 | `timeline` | 9 | `timeline` | the library's timeline is an ordered list with a rail and a dot; the app's draws the same picture from its own classes |
 | `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
-| `tabs` | 6 | `tabs` | the library's tabs are real tab buttons; the app's is a strip of spans that only looks like one — migrating it makes the app's strip work |
 | `profile` | 5 | `avatar` | the face and the badges are the library's; the arrangement of them is the app's |
 | `rating` | 5 | `rate` | the library's rate draws its stars in CSS; the app's draws them as SVG glyphs |
-| `segmented` | 5 | `segmented` | the library's segmented is a row of radio buttons the reader can move between, and the app's is a row of spans that only looks like one — migrating it makes the app's row work |
 | `steps` | 4 | `steps` | the library's steps are a numbered run; the app's draws its own number in a round slot |
 | `fab` | 3 | `button` | the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one |
 | `order` | 3 | `card` | the frame is the library's card and the rows are its description list; the order's own head and foot are the app's |

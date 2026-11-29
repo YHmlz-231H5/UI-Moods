@@ -424,23 +424,66 @@ const BLOCKS = {
     );
   },
 
-  search: (b) =>
-    `<div class="search">${icon("search")}<span>${esc(b.placeholder ?? "搜索")}</span></div>`,
+  // The search bar is the library's input field with the pack's glyph in
+  // front of it: a real field the reader can type into, where the pack's was
+  // a row of words that only looked like one.
+  search: (b, ctx) => {
+    const id = uid("um-s", ctx);
+    return (
+      `<div class="um-input__field search">` +
+      `<span class="um-input__prefix">${icon("search")}</span>` +
+      `<input class="um-input" id="${id}" type="search" placeholder="${escapeAttr(b.placeholder ?? "搜索")}">` +
+      `</div>`
+    );
+  },
 
   chips: (b) =>
     `<div class="chips">${(b.items ?? [])
       .map((it) => `<span class="chip${it.active ? " active" : ""}">${esc(it.label ?? "")}</span>`)
       .join("")}</div>`,
 
-  segmented: (b) =>
-    `<div class="segmented">${(b.items ?? [])
-      .map((it) => `<span class="seg${it.active ? " active" : ""}">${esc(it.label ?? "")}</span>`)
-      .join("")}</div>`,
+  // The row of segments is the library's segmented: a group of radios, so the
+  // browser keeps exactly one of them picked and the arrow keys move along the
+  // row. The pack's was a row of spans that only looked like one.
+  segmented: (b, ctx) => {
+    const name = uid("um-seg", ctx);
+    return (
+      `<div class="um-segmented um-segmented--block" role="radiogroup">` +
+      (b.items ?? [])
+        .map(
+          (it) =>
+            `<label class="um-segmented__option">` +
+            `<input class="um-segmented__input" type="radio" name="${name}"${it.active ? " checked" : ""}>` +
+            `<span class="um-segmented__label">${esc(it.label ?? "")}</span>` +
+            `</label>`,
+        )
+        .join("") +
+      `</div>`
+    );
+  },
 
-  tabs: (b) =>
-    `<div class="tabs">${(b.items ?? [])
-      .map((it) => `<span class="tab${it.active ? " active" : ""}">${esc(it.label ?? "")}</span>`)
-      .join("")}</div>`,
+  // The strip of tabs is the library's tabs: the header is a group of radios
+  // and the indicator under the picked one is drawn by the stylesheet.
+  tabs: (b, ctx) => {
+    const name = uid("um-tabs", ctx);
+    return (
+      `<div class="um-tabs">` +
+      `<div class="um-tabs__header" role="radiogroup">` +
+      (b.items ?? [])
+        .map((it, i) => {
+          const id = `${name}-${i + 1}`;
+          return (
+            `<label class="um-tabs__item" for="${id}">` +
+            `<input class="um-tabs__radio" type="radio" name="${name}" id="${id}"${it.active ? " checked" : ""}>` +
+            `<span class="um-tabs__label">${esc(it.label ?? "")}</span>` +
+            `<span class="um-tabs__indicator" aria-hidden="true"></span>` +
+            `</label>`
+          );
+        })
+        .join("") +
+      `</div></div>`
+    );
+  },
 
   filterbar: (b) =>
     `<div class="filterbar">${icon(b.icon ?? "filter")}<span>${esc(b.label ?? "")}</span>` +

@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **8 of 48 block types on the component layer** — 240 of the 596 block
-instances — with 20 planned and 20 the app pack's own.
+today: **11 of 48 block types on the component layer** — 264 of the 596 block
+instances — with 17 planned and 20 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -857,8 +857,16 @@ the control at the end of the row is a real switch, radio, checkbox or number
 field — **48 controls that only looked like controls are the browser's own
 now**, so the keyboard reaches every one of them and the browser draws them.
 
+The fifth, sixth and seventh are the three rows of choices: the search bar is
+the library's input field — a real field the reader can type into, where the
+pack's was a row of words that only looked like one — the row of segments is
+the library's segmented, a group of radios the browser keeps one of, and the
+strip of tabs is the library's tabs, with the indicator under the picked tab
+drawn by the stylesheet. **24 more rows of spans that only looked like
+controls.**
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **5 971 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **6 955 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 
