@@ -16,21 +16,21 @@
 | 应用包自己的块类型 | 19 |
 | **已迁移的块实例** | **480 / 596** |
 | 待迁移的块实例 | 6 |
-| 应用包自己画的类 | 121 |
-| 组件层的类(应用包已经用上的) | 129 |
+| 应用包自己画的类 | 119 |
+| 组件层的类(应用包已经用上的) | 134 |
 
 ## 已迁移
 
 - `sectionHead` → `page-header`(120 次)—— the row, the title and the place the trailing word stands are the library's page header at its small size. The title is a real heading at the level the page asks for — the pack's was a span, so the document had no outline at all — and the trailing word is a real link, so a reader can reach it with the keyboard
-- `card` → `card`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The badge, the price and the tag over the picture stay the pack's own — the library ships no images and no numbers — and the buttons are the library's now: they were spans that only looked like buttons
-- `list` → `list`(67 次)—— the frame, the row and the three parts of a row. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
+- `card` → `card` + `badge`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The chip on it is the library's badge. The price and the tag over the picture stay the pack's own — the library ships no images and no numbers — and the buttons are the library's now: they were spans that only looked like buttons
+- `list` → `list` + `badge`(67 次)—— the frame, the row and the three parts of a row. The chip at the end of a row is the library's badge. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 - `statGrid` → `statistic`(18 次)—— the name of the figure and the figure itself are the library's statistic, at its small size. The tile around it is the app's own — a card that fits three across a phone is not the library's card — and so is the delta under it, because it is a figure with a tone
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
 - `kv` → `descriptions`(14 次)—— the label and the value are the library's description list, in its rows form: the label names the row, the value states it and stands at the end of the row, and a rule runs between two rows
 - `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
-- `header` → `page-header`(10 次)—— the title, the line under it and the place the chips stand are the library's page header at its large size. The chips are the pack's own — the library ships no chips — and so is the row they stand in, because the library's actions area stands beside the title and these belong under it
+- `header` → `page-header` + `badge`(10 次)—— the title, the line under it and the place the chips stand are the library's page header at its large size. The chips are the library's badge — the filled chip that carries a state — and the row they stand in is the pack's own, because the library's actions area stands beside the title and these belong under it
 - `promo` → `alert`(10 次)—— the panel, the disc in front of it and the two lines of text are the library's alert. The disc is the alert's glyph slot and the mark inside it is the app's own, because the library ships no glyph
 - `filterbar` → `button`(9 次)—— the row is the library's button: the frame, the height and the row that stands in it, and the button is a real one the keyboard reaches. The mark in front of the row and the value at the end of it are the app's own, because the library ships no glyph and no values
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
@@ -39,11 +39,11 @@
 - `avatars` → `avatar`(6 次)—— each face is the library's avatar, in the brand fill and in the grouped form that tells a row from a crowd. The row they stand in is the app's own
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
 - `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
-- `profile` → `avatar`(5 次)—— the face is the library's avatar; the name, the line under it and the badges are the app's own. The badges are the library's tag, and the tag is the next thing to move
+- `profile` → `avatar` + `badge`(5 次)—— the face is the library's avatar and the badges under the name are the library's badge; the name and the line under it are the app's own
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
 - `fab` → `button`(3 次)—— the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own
-- `order` → `card` + `descriptions`(3 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The head and the foot are the pack's own
+- `order` → `card` + `descriptions` + `badge`(3 次)—— the frame is the library's card, the status chip in the head is the library's badge, and the rows inside it are the library's description list in its rows form. The head's own text and the foot are the pack's own
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
 - `toast` → `message`(2 次)—— the bar, the mark in front of it and the shadow under it are the library's message. The mark is the message's own — drawn in CSS, one for each kind of message — and the words are the app's
 - `empty` → `empty`(1 次)—— the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs

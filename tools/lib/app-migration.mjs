@@ -98,11 +98,10 @@ function ownMarkup(sample) {
   // What a block paints itself is what is measured: the blocks a container
   // holds are counted on their own rows, not against the container.
   //
-  // The sample is a real block from the app packs rather than an empty one:
-  // a block that paints the component's class only when it has content — the
-  // slides of a carousel, the rows of a list — would look like it paints
-  // nothing at all if it were rendered empty, and the table would be judged
-  // against a block that does not exist.
+  // The samples are the real blocks of that type, all of them — not just the
+  // first. A block that carries a chip only in some of its instances (a card
+  // with a badge and a card without one) is still a card that carries a chip,
+  // and the table's claim is about the type, not about one instance.
   const samples = new Map();
   for (const dir of readdirSync(join(root, "apps")).sort()) {
     const path = join(root, "apps", dir, "app.json");
@@ -110,37 +109,47 @@ function ownMarkup(sample) {
     const app = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
     for (const screen of app.screens ?? []) {
       for (const b of screen.blocks ?? []) {
-        if (!samples.has(b.type)) samples.set(b.type, b);
+        if (!samples.has(b.type)) samples.set(b.type, []);
+        samples.get(b.type).push(b);
       }
     }
   }
 
-  const rendered = new Map();
   for (const type of BLOCK_TYPES) {
+    const list = samples.get(type) ?? [];
+    // The sample is a real block from the app packs rather than an empty one:
+    // a block that paints the component's class only when it has content — the
+    // slides of a carousel, the rows of a list — would look like it paints
+    // nothing at all if it were rendered empty, and the table would be judged
+    // against a block that does not exist.
+    const toRender = list.length ? list.map(ownMarkup) : [{ type }];
     let html = "";
+    const painted = new Set();
     try {
-      html = renderBlocks([ownMarkup(samples.get(type) ?? { type })]);
+      for (const sample of toRender) {
+        const one = renderBlocks([sample]);
+        html += one;
+        for (const m of one.matchAll(/\bum-[a-z0-9-]+/g)) painted.add(m[0]);
+      }
     } catch (e) {
       errors.push(`${type}: does not render — ${e.message}`);
       continue;
     }
-    rendered.set(type, html);
 
     const entry = entries[type] ?? {};
-    const painted = [...new Set([...html.matchAll(/\bum-[a-z0-9-]+/g)].map((m) => m[0]))];
 
     if (entry.state === "migrated") {
       // Every component the block names has to be painted: the one that
       // carries its frame, and the ones it stands on.
       for (const name of [entry.component, ...(entry.also ?? [])].filter(Boolean)) {
         const base = byId.get(name)?.class.base;
-        if (base && !html.includes(base)) {
+        if (base && !painted.has(base)) {
           errors.push(`${type}: marked migrated, but it does not paint "${base}"`);
         }
       }
-    } else if (painted.length) {
+    } else if (painted.size) {
       errors.push(
-        `${type}: marked ${entry.state}, but it paints ${painted.join(", ")} — ` +
+        `${type}: marked ${entry.state}, but it paints ${[...painted].join(", ")} — ` +
           "a block is either the component's or the app's",
       );
     }

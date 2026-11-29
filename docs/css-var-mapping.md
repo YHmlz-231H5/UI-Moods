@@ -156,6 +156,16 @@ The values stay **references**, not literals: `components.badge.ok.bg` is
 the app layer. `.badge.live` is kept as an alias of `.badge.accent` so markup
 copied from an earlier specimen still paints the same chip.
 
+**The app packs do not paint it any more.** Their chips are the component
+layer's `um-badge` — the filled member of the chip family — and that badge
+reads `--um-color-primary`, `--um-color-success`, `--um-color-warning` and
+`--um-color-danger`, which the theme files derive from the very same mood
+colours (`colors.accent`, `colors.ok`, `colors.warn`, `colors.danger`) and
+their solid on-colours. The two layers therefore agree on every mood: the
+audit in `tools/` compares them role by role and finds them equal in 32 of 32.
+What is left of `--mood-components-badge-*` is the specimens' own layer, and
+the app packs keep declaring it because the mood declares it.
+
 **Foreground derivation.** A solid state fill needs a foreground that is
 readable on it, and a mood's own palette may not contain one — a light amber
 `warn` with a white `onAccent` is unreadable. `tools/lib/state-colors.mjs`

@@ -56,10 +56,6 @@ function toneClass(tone) {
   return tone && TONES.includes(tone) ? ` ${tone}` : "";
 }
 
-function toneAttr(tone) {
-  return tone && TONES.includes(tone) ? ` ${tone}` : "";
-}
-
 // The pack's tone names are its own; the library's alert says the same four
 // things under other names. "info" and "accent" both meant the brand-coloured
 // panel in the pack, and the brand colour is the library's primary.
@@ -79,6 +75,32 @@ const PROGRESS_TONES = {
   warn: "warning",
   danger: "danger",
 };
+
+// The chip is the library's badge: the filled member of the chip family, the
+// one that carries a state. The pack's tone names are its own — "accent" was
+// the brand fill and "ok" the green one — and the library says the same things
+// as primary, success, warning and danger. "up" and "down" are the pack's
+// delta tones: the pack already paints them green and red everywhere else, so
+// a chip that says "up" says it in the library's green.
+const BADGE_TONES = {
+  accent: "primary",
+  ok: "success",
+  warn: "warning",
+  danger: "danger",
+  up: "success",
+  down: "danger",
+};
+
+/**
+ * One state chip, in the library's badge.
+ *
+ * @param {string} tone the pack's tone name
+ * @param {string} label the words on the chip
+ */
+function badgeChip(tone, label) {
+  const variant = BADGE_TONES[tone];
+  return `<span class="um-badge${variant ? ` um-badge--${variant}` : ""}">${esc(label)}</span>`;
+}
 
 // The field's states are the library's too: a field that is wrong says so, and
 // a field that is right says so. The pack wrote them as "err" and "ok".
@@ -198,12 +220,12 @@ const BLOCKS = {
 
   // The page's own heading is the library's page header at its large size:
   // the title on the theme's display type, the line under it, and the chips
-  // under that line. The chips are the pack's own — the library ships no
-  // chips — and so is the row they stand in, because the library's actions
-  // area stands beside the title and these belong under it.
+  // under that line. The chips are the library's badge — the filled chip that
+  // carries a state — and the row they stand in is the pack's own, because the
+  // library's actions area stands beside the title and these belong under it.
   header: (b) => {
     const meta = (b.meta ?? [])
-      .map((m) => `<span class="badge${toneAttr(m.tone)}">${esc(m.label)}</span>`)
+      .map((m) => badgeChip(m.tone, m.label))
       .join("");
     return (
       `<div class="um-page-header um-page-header--lg">` +
@@ -239,10 +261,10 @@ const BLOCKS = {
 
   // The card is the component layer's `card`: the frame, the picture at the
   // top of it, the title and the line under it, and the row of actions at
-  // the end. What is *inside* the parts stays the app pack's own — the
-  // badge, the price, the tag over the picture — because the library ships
-  // no images and no numbers. The buttons are the library's own: they were
-  // spans that only looked like buttons.
+  // the end. The chip on it is the library's badge. What is *inside* the parts
+  // stays the app pack's own — the price, the tag over the picture — because
+  // the library ships no images and no numbers. The buttons are the library's
+  // own: they were spans that only looked like buttons.
   card: (b) => {
     const cover = b.media
       ? `<div class="um-card__cover">` +
@@ -250,9 +272,7 @@ const BLOCKS = {
         (b.mediaTag ? `<span class="cm-tag">${esc(b.mediaTag)}</span>` : "") +
         `</div>`
       : "";
-    const badge = b.badge
-      ? `<span class="badge${toneAttr(b.badgeTone)}">${esc(b.badge)}</span>`
-      : "";
+    const badge = b.badge ? badgeChip(b.badgeTone, b.badge) : "";
     const title = b.title ? `<span class="um-card__title">${esc(b.title)}</span>` : "";
     const description = b.sub ? `<span class="um-card__description">${esc(b.sub)}</span>` : "";
     const body = b.body ? `<span class="um-card__description">${esc(b.body)}</span>` : "";
@@ -280,9 +300,10 @@ const BLOCKS = {
 
   // The row layout is the component layer's `list`: the frame, the row, and
   // the three parts of a row — the leading mark, the body, the trailing
-  // block. What is *inside* the parts stays the host's: the picture, the
-  // glyph, the value and its tone are the app pack's own, because the library
-  // ships no images and no numbers.
+  // block. The chip at the end of a row is the library's badge. What is
+  // *inside* the parts stays the host's: the picture, the glyph, the value
+  // and its tone are the app pack's own, because the library ships no images
+  // and no numbers.
   list: (b) => {
     const items = (b.items ?? [])
       .map((it) => {
@@ -301,7 +322,7 @@ const BLOCKS = {
         const trail =
           it.value || it.chev || it.badge
             ? `<span class="um-list__meta">` +
-              (it.badge ? `<span class="badge${toneAttr(it.badgeTone)}">${esc(it.badge)}</span>` : "") +
+              (it.badge ? badgeChip(it.badgeTone, it.badge) : "") +
               (it.value ? `<span class="li-value${toneClass(it.valueTone)}">${esc(it.value)}</span>` : "") +
               (it.chev ? `<span class="li-chev">${icon("chevronRight")}</span>` : "") +
               `</span>`
@@ -703,9 +724,7 @@ const BLOCKS = {
     `<span class="pf-name">${esc(b.name ?? "")}</span>` +
     `<span class="pf-meta">${esc(b.meta ?? "")}</span>` +
     (b.tags
-      ? `<span class="pf-tags">${b.tags
-          .map((t) => `<span class="badge">${esc(t)}</span>`)
-          .join("")}</span>`
+      ? `<span class="pf-tags">${b.tags.map((t) => badgeChip(null, t)).join("")}</span>`
       : "") +
     `</span></div>`,
 
@@ -789,13 +808,13 @@ const BLOCKS = {
       })
       .join("")}</div>`,
 
-  // The frame is the library's card. The rows in it are the library's
-  // description list in its rows form. The head and the foot are the pack's
-  // own.
+  // The frame is the library's card, the status chip in the head is the
+  // library's badge, and the rows in it are the library's description list in
+  // its rows form. The head's own text and the foot are the pack's own.
   order: (b) =>
     `<div class="um-card">` +
     `<div class="order-head"><span class="oh-title">${esc(b.title ?? "")}</span>` +
-    (b.status ? `<span class="badge${toneAttr(b.statusTone)}">${esc(b.status)}</span>` : "") +
+    (b.status ? badgeChip(b.statusTone, b.status) : "") +
     `</div><div class="order-body">` +
     descriptionRows(b.body ?? []) +
     `</div>` +

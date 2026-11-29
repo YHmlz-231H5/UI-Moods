@@ -308,7 +308,9 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/app-migration.mjs` writes the report and `validate` checks it
     against the code: a block marked `migrated` has to paint that component's
     class, a block marked anything else has to paint no `um-` class at all, and
-    a component named in the table has to be a manifest that exists.
+    a component named in the table has to be a manifest that exists. The claim
+    is about the *type*, so the check looks at every real block of that type:
+    a card that carries a chip in some of its instances still carries it.
 
     Two rules hold the migration honest:
 

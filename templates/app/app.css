@@ -171,9 +171,10 @@
 /* --------------------------------------------------------- page heading */
 
 /* The page heading is the library's page header now: the title, the line
-   under it and the chips under that line. The chips are the pack's own —
-   the library ships no chips — and so is the row they stand in, because the
-   library's actions area stands beside the title and these belong under it. */
+   under it and the chips under that line. The chips are the library's badge —
+   the filled chip that carries a state — and the row they stand in is the
+   pack's own, because the library's actions area stands beside the title and
+   these belong under it. */
 .hdr-meta {
   display: flex;
   align-items: center;
@@ -192,10 +193,10 @@
 
 /* The card is the component layer's `card`: the frame, the picture at the
    top of it, the title and the line under it, and the row of actions at the
-   end. What is left here is the content the library does not ship — the
-   price, the tag over the picture — because the library ships no numbers
-   and no images. The buttons are the library's own now: they were spans
-   that only looked like buttons. */
+   end. The chip on it is the library's badge. What is left here is the content
+   the library does not ship — the price, the tag over the picture — because
+   the library ships no numbers and no images. The buttons are the library's
+   own now: they were spans that only looked like buttons. */
 
 /* The tag over the picture: it stands at the bottom of the cover, on the
    picture. */
@@ -696,27 +697,6 @@
   border-top: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
   font-size: var(--mood-typography-label-size);
 }
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: var(--mood-components-badge-neutral-radius);
-  background: var(--mood-components-badge-neutral-bg);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-components-badge-neutral-border);
-  color: var(--mood-components-badge-neutral-fg);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-}
-
-/* A solid state chip: the fill and its foreground both come from the
-   semantic layer, so the pair is guaranteed to be readable. */
-.badge.accent { background: var(--mood-components-badge-accent-bg); border-color: var(--mood-components-badge-accent-border); color: var(--mood-components-badge-accent-fg); }
-.badge.ok { background: var(--mood-components-badge-ok-bg); border-color: var(--mood-components-badge-ok-border); color: var(--mood-components-badge-ok-fg); }
-.badge.warn { background: var(--mood-components-badge-warn-bg); border-color: var(--mood-components-badge-warn-border); color: var(--mood-components-badge-warn-fg); }
-.badge.danger { background: var(--mood-components-badge-danger-bg); border-color: var(--mood-components-badge-danger-border); color: var(--mood-components-badge-danger-fg); }
-.badge .live-dot { width: 6px; height: 6px; border-radius: var(--mood-radii-badge); background: currentColor; }
 
 /* ------------------------------------------------------------- feedback */
 

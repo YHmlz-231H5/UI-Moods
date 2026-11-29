@@ -121,6 +121,13 @@ state from the mood's own palette and measures it: across the 32 moods, all
 they keep a margin. `validate` enforces the same bar, so a mood that breaks the
 rule cannot be published.
 
+The component layer carries the same five states as `um-badge` — the filled
+chip of the family — and reads the very same mood colours through
+`--um-color-primary`, `--um-color-success`, `--um-color-warning` and
+`--um-color-danger`. The two layers agree in every one of the 32 moods, so a
+chip painted by the library and a chip painted by the mood layer are the same
+colour, the same radius and the same size. The app packs use the library's.
+
 The full mapping is documented in [`docs/css-var-mapping.md`](docs/css-var-mapping.md)
 §3.1.
 
@@ -918,13 +925,26 @@ hand. The tone of a row — the muted lines of a price panel and the line that
 carries the total — is the app's own, because which row matters is the host's
 decision.
 
+The thirteenth is the chip. The pack's own `.badge` was a filled pill painted
+from the mood's state layer; the library's `badge` is the same chip — the
+filled member of the chip family, the one that carries a state — and it reads
+the same mood colours, the same radius and the same caption size. Measured
+over the seventy-five chips in the sixty screens: the radius and the type size
+are the same in seventy-five of seventy-five, and the colour in seventy-four
+of seventy-five. The one that changed is a delta chip the pack had never given
+a rule, so it wore the neutral fill; it now says what the pack's own deltas
+say. What did change is the box: the library's chip is as tall as a small
+control, and its label takes the medium weight instead of the semibold.
+
 The table grew a field with it: a block may be built from more than one
 component. `component` is the one that carries the block's frame and `also`
 names the ones it stands on — a card with a description list in it, say — and
-the check now holds a migrated block to every component it names.
+the check now holds a migrated block to every component it names. The claim is
+about the type, so it is checked against every real block of that type: a card
+that carries a chip in some of its instances still carries it.
 
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **9 787 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **12 372 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 
