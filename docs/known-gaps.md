@@ -201,16 +201,17 @@ The component library is new, and the honest limits are these:
 - **The app packs are being moved onto the components, and the move is
   partial** — the table in `schemas/app-migration.json` says where each of the
   48 block types stands, and `node tools/app-migration.mjs` writes the report
-  that `validate` checks against the code. The run today: **19 block types on
+  that `validate` checks against the code. The run today: **21 block types on
   the component layer** (the row layout, the notice, the card, the progress
   bar, the price panel, the carousel's slides, the field, the settings row, the
   search bar, the segmented row, the tab strip, the run of steps, the slider,
   the timeline, the empty state, the skeleton, the page's heading, the section
-  heading and the figure on a tile — 428 of the 596 block instances), **10
-  planned** — the library has the counterpart and the block is on the list —
-  and **19 the app pack's own**, each with the reason written down (the phone's
-  own status bar, the charts, the generated pictures, the map). The shared
-  screen stylesheet is 9 256 bytes shorter than it was. The two
+  heading, the figure on a tile, the label and the value, and the order card —
+  445 of the 596 block instances), **8 planned** — the library has the
+  counterpart and the block is on the list — and **19 the app pack's own**,
+  each with the reason written down (the phone's own status bar, the charts,
+  the generated pictures, the map). The shared screen stylesheet is 9 787 bytes
+  shorter than it was. The two
   layers can still drift: a block that is the app pack's own is painted by
   `templates/app/app.css`, and the component layer knows nothing about it.
 - **The guarantees assume a known surface** — the contract measures text
@@ -225,11 +226,11 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 58 336 measurements, zero failures. A host that puts the library
+  32 moods: 58 528 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
-  each other: 4 245 boxes, zero failures. What is outside it: the mood
+  each other: 4 255 boxes, zero failures. What is outside it: the mood
   specimens and the 60 app-pack screens are still written left-to-right, and
   the library cannot tell a host that a *placement* should follow the reading
   direction. The modifiers that name a side — `.um-drawer--left`,
@@ -238,7 +239,7 @@ The component library is new, and the honest limits are these:
 - **The package is checked, but it is not published** — the tarball is
   correct: 208 public names resolve through the `exports` map, the Vue package
   imports through those names and renders, and the split stylesheet in `css/`
-  measures the same 58 336 times with the same zero failures as the whole
+  measures the same 58 528 times with the same zero failures as the whole
   sheet. What has not happened is `npm publish`; until it does, the library is
   consumed from the repository or from a local `npm install ./path`.
 - **Motion is reduced, not removed** — when a reader has asked for reduced

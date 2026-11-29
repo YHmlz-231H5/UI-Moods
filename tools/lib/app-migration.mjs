@@ -67,6 +67,14 @@ function ownMarkup(sample) {
     if (entry.component && !byId.has(entry.component)) {
       errors.push(`${type}: there is no "${entry.component}" manifest`);
     }
+    // A block may be built from more than one component: the one that carries
+    // its frame, and the ones it stands on. Every one of them has to exist.
+    for (const name of entry.also ?? []) {
+      if (!byId.has(name)) errors.push(`${type}: there is no "${name}" manifest`);
+    }
+    if (entry.also && entry.state !== "migrated") {
+      errors.push(`${type}: names other components, but is not marked migrated`);
+    }
     if (entry.next && !byId.has(entry.next)) {
       errors.push(`${type}: there is no "${entry.next}" manifest`);
     }
@@ -122,9 +130,13 @@ function ownMarkup(sample) {
     const painted = [...new Set([...html.matchAll(/\bum-[a-z0-9-]+/g)].map((m) => m[0]))];
 
     if (entry.state === "migrated") {
-      const base = byId.get(entry.component)?.class.base;
-      if (base && !html.includes(base)) {
-        errors.push(`${type}: marked migrated, but it does not paint "${base}"`);
+      // Every component the block names has to be painted: the one that
+      // carries its frame, and the ones it stands on.
+      for (const name of [entry.component, ...(entry.also ?? [])].filter(Boolean)) {
+        const base = byId.get(name)?.class.base;
+        if (base && !html.includes(base)) {
+          errors.push(`${type}: marked migrated, but it does not paint "${base}"`);
+        }
       }
     } else if (painted.length) {
       errors.push(
@@ -170,6 +182,7 @@ function ownMarkup(sample) {
     byState[entry.state]?.push({
       type,
       component: entry.component ?? null,
+      also: entry.also ?? [],
       next: entry.next ?? null,
       why: entry.why,
       uses: usage.get(type) ?? 0,
@@ -269,8 +282,9 @@ export function renderReport(c) {
     lines.push("");
   }
   for (const r of c.byState.migrated) {
+    const parts = [r.component, ...r.also].filter(Boolean).map((n) => `\`${n}\``);
     lines.push(
-      `- \`${r.type}\` → \`${r.component}\`(${r.uses} 次)—— ${r.why}` +
+      `- \`${r.type}\` → ${parts.join(" + ")}(${r.uses} 次)—— ${r.why}` +
         (r.next ? ` 还差 \`${r.next}\`。` : ""),
     );
   }

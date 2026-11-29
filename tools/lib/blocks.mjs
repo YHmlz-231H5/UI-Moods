@@ -103,6 +103,54 @@ const TIMELINE_STATES = {
   danger: " um-timeline__item--danger",
 };
 
+/**
+ * The rows of a description list.
+ *
+ * The library's rows form: the label names the row, the value states it and
+ * stands at the end of the row, and a rule runs between two rows.
+ */
+function descriptionRows(items) {
+  return (
+    `<dl class="um-descriptions um-descriptions--rows">` +
+    (items ?? [])
+      .map(
+        (it) =>
+          `<div class="um-descriptions__item">` +
+          `<dt class="um-descriptions__label">${esc(it.label ?? "")}</dt>` +
+          `<dd class="um-descriptions__content">${esc(it.value ?? "")}</dd>` +
+          `</div>`,
+      )
+      .join("") +
+    `</dl>`
+  );
+}
+
+/**
+ * The same rows, with the tone of a row written on its label.
+ *
+ * A price panel says some of its lines in the muted colour and the line that
+ * carries the total in the strong one. Which row matters is the host's
+ * decision, so the tone is the pack's own — the library paints the label and
+ * the value, and the pack says which of them the reader came for.
+ */
+function tonedDescriptionRows(items) {
+  return (
+    `<dl class="um-descriptions um-descriptions--rows">` +
+    (items ?? [])
+      .map((it) => {
+        const tone = it.total ? " pr-total" : it.muted ? "" : " pr-label";
+        return (
+          `<div class="um-descriptions__item">` +
+          `<dt class="um-descriptions__label${tone}">${esc(it.label ?? "")}</dt>` +
+          `<dd class="um-descriptions__content">${esc(it.value ?? "")}</dd>` +
+          `</div>`
+        );
+      })
+      .join("") +
+    `</dl>`
+  );
+}
+
 /* -------------------------------------------------------------- blocks */
 
 const BLOCKS = {
@@ -718,12 +766,15 @@ const BLOCKS = {
       })
       .join("")}</div>`,
 
+  // The frame is the library's card. The rows in it are the library's
+  // description list in its rows form. The head and the foot are the pack's
+  // own.
   order: (b) =>
-    `<div class="order-card">` +
+    `<div class="um-card">` +
     `<div class="order-head"><span class="oh-title">${esc(b.title ?? "")}</span>` +
     (b.status ? `<span class="badge${toneAttr(b.statusTone)}">${esc(b.status)}</span>` : "") +
     `</div><div class="order-body">` +
-    (b.body ?? []).map((line) => `<div class="kv"><span class="k-label">${esc(line.label ?? "")}</span><span class="k-value">${esc(line.value ?? "")}</span></div>`).join("") +
+    descriptionRows(b.body ?? []) +
     `</div>` +
     (b.foot
       ? `<div class="order-foot"><span>${esc(b.foot.text ?? "")}</span>` +
@@ -731,24 +782,17 @@ const BLOCKS = {
       : "") +
     `</div>`,
 
-  // The frame is the library's card. The rows inside are still the pack's
-  // own — they are the prices, and the library ships no numbers.
+  // The frame is the library's card; the rows inside are the library's
+  // description list in its rows form.
   prices: (b) =>
-    `<div class="um-card um-card--container um-card--shadow-never"><div class="um-card__body">${(b.items ?? [])
-      .map(
-        (it) =>
-          `<div class="price-row${it.total ? " total" : ""}"><span${it.muted ? " class=\"pr-muted\"" : ""}>${esc(it.label ?? "")}</span>` +
-          `<span class="pr-value">${esc(it.value ?? "")}</span></div>`,
-      )
-      .join("")}</div></div>`,
+    `<div class="um-card um-card--container um-card--shadow-never"><div class="um-card__body">` +
+    tonedDescriptionRows(b.items ?? []) +
+    `</div></div>`,
 
-  kv: (b) =>
-    (b.items ?? [])
-      .map(
-        (it) =>
-          `<div class="kv"><span class="k-label">${esc(it.label ?? "")}</span><span class="k-value">${esc(it.value ?? "")}</span></div>`,
-      )
-      .join(""),
+  // The label and the value are the library's description list, in its rows
+  // form: the label names the row, the value states it and stands at the end
+  // of the row, and a rule runs between two rows.
+  kv: (b) => descriptionRows(b.items ?? []),
 
   /* --- feedback --- */
 

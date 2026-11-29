@@ -15,7 +15,8 @@
   },
   "variants": [
     { "id": "plain", "name": "Plain", "nameZh": "无边框", "note": "The plain form: the pairs sit straight on the page with no frame around them. The base class on its own is already this, so the modifier is only needed to name the state." },
-    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "Every pair gets a cell, and the whole list gets a frame." }
+    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "Every pair gets a cell, and the whole list gets a frame." },
+    { "id": "rows", "name": "Rows", "nameZh": "分组行", "note": "The grouped list: the label takes the width its own words need, the value stands at the end of the row in the strong weight, and a rule runs between two rows. It is the form a phone's own summary lists take." }
   ],
   "sizes": [
     { "id": "sm", "name": "Small", "nameZh": "小", "note": "The value takes the caption size." },
@@ -79,8 +80,16 @@
       "description": "Three pairs per row. The column count is a custom property rather than a class, because it is a number and a class cannot carry one.",
       "descriptionZh": "一行三对。栏数是自定义属性而不是类,因为它是个数字,类带不了数字。",
       "markup": "<dl class=\"um-descriptions um-descriptions--bordered\" style=\"--um-descriptions-columns: 3\">\n  <div class=\"um-descriptions__item\">\n    <dt class=\"um-descriptions__label\">Owner</dt>\n    <dd class=\"um-descriptions__content\">Flight operations</dd>\n  </div>\n  <div class=\"um-descriptions__item\">\n    <dt class=\"um-descriptions__label\">Region</dt>\n    <dd class=\"um-descriptions__content\">North Europe</dd>\n  </div>\n  <div class=\"um-descriptions__item\">\n    <dt class=\"um-descriptions__label\">Updated</dt>\n    <dd class=\"um-descriptions__content\">28 November 2026</dd>\n  </div>\n</dl>"
+    },
+    {
+      "id": "rows",
+      "title": "Rows",
+      "titleZh": "分组行",
+      "description": "The grouped list: the label takes the width its own words need, the value stands at the end of the row in the strong weight, and a rule runs between two rows. The last row has no rule — the list ends there.",
+      "descriptionZh": "分组清单:标签按自己的字取宽,值站在这一行的末尾,用重字重说;两行之间有一条线。最后一行没有线 —— 清单到这里就结束了。",
+      "markup": "<dl class=\"um-descriptions um-descriptions--rows\">\n  <div class=\"um-descriptions__item\">\n    <dt class=\"um-descriptions__label\">Goods</dt>\n    <dd class=\"um-descriptions__content\">¥ 1,736.00</dd>\n  </div>\n  <div class=\"um-descriptions__item\">\n    <dt class=\"um-descriptions__label\">Shipping</dt>\n    <dd class=\"um-descriptions__content\">¥ 0.00</dd>\n  </div>\n  <div class=\"um-descriptions__item\">\n    <dt class=\"um-descriptions__label\">Total</dt>\n    <dd class=\"um-descriptions__content\">¥ 1,646.00</dd>\n  </div>\n</dl>"
     }
   ],
-  "notes": "Two things a class name cannot carry are carried by custom properties instead: `--um-descriptions-columns`, the number of pairs per row, and `--um-descriptions-label-width`, the width of the label column. Both are measurements, and a class is a name rather than a number.",
+  "notes": "Two things a class name cannot carry are carried by custom properties instead: `--um-descriptions-columns`, the number of pairs per row, and `--um-descriptions-label-width`, the width of the label column. Both are measurements, and a class is a name rather than a number. The rows form sets the label width to `auto` itself, because in a grouped list the label takes the width its own words need and the value stands at the end of the row.",
   "notesZh": "有两样东西类名带不了,只能交给自定义属性:`--um-descriptions-columns`(一行放几对)和 `--um-descriptions-label-width`(标签列的宽度)。这两个都是尺寸 —— 类是一个名字,不是一个数字。"
 }

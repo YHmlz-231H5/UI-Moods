@@ -150,7 +150,7 @@
         <span class="tag">data</span>
         <span class="tag">since 1.1.0</span>
       </p>
-      <div class="note">Two things a class name cannot carry are carried by custom properties instead: `--um-descriptions-columns`, the number of pairs per row, and `--um-descriptions-label-width`, the width of the label column. Both are measurements, and a class is a name rather than a number.</div>
+      <div class="note">Two things a class name cannot carry are carried by custom properties instead: `--um-descriptions-columns`, the number of pairs per row, and `--um-descriptions-label-width`, the width of the label column. Both are measurements, and a class is a name rather than a number. The rows form sets the label width to `auto` itself, because in a grouped list the label takes the width its own words need and the value stands at the end of the row.</div>
 
       <h2>Examples</h2>
 <div class="example">
@@ -255,6 +255,40 @@
   &lt;/div&gt;
 &lt;/dl&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Rows · 分组行</div>
+        <div class="example__desc">The grouped list: the label takes the width its own words need, the value stands at the end of the row in the strong weight, and a rule runs between two rows. The last row has no rule — the list ends there.</div>
+        <div class="example__demo">
+<dl class="um-descriptions um-descriptions--rows">
+  <div class="um-descriptions__item">
+    <dt class="um-descriptions__label">Goods</dt>
+    <dd class="um-descriptions__content">¥ 1,736.00</dd>
+  </div>
+  <div class="um-descriptions__item">
+    <dt class="um-descriptions__label">Shipping</dt>
+    <dd class="um-descriptions__content">¥ 0.00</dd>
+  </div>
+  <div class="um-descriptions__item">
+    <dt class="um-descriptions__label">Total</dt>
+    <dd class="um-descriptions__content">¥ 1,646.00</dd>
+  </div>
+</dl>
+        </div>
+        <pre class="example__code">&lt;dl class=&quot;um-descriptions um-descriptions--rows&quot;&gt;
+  &lt;div class=&quot;um-descriptions__item&quot;&gt;
+    &lt;dt class=&quot;um-descriptions__label&quot;&gt;Goods&lt;/dt&gt;
+    &lt;dd class=&quot;um-descriptions__content&quot;&gt;¥ 1,736.00&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;um-descriptions__item&quot;&gt;
+    &lt;dt class=&quot;um-descriptions__label&quot;&gt;Shipping&lt;/dt&gt;
+    &lt;dd class=&quot;um-descriptions__content&quot;&gt;¥ 0.00&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;um-descriptions__item&quot;&gt;
+    &lt;dt class=&quot;um-descriptions__label&quot;&gt;Total&lt;/dt&gt;
+    &lt;dd class=&quot;um-descriptions__content&quot;&gt;¥ 1,646.00&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -262,6 +296,7 @@
       <tr><td><code>um-descriptions</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-descriptions--plain</code></td><td>Plain</td></tr>
       <tr><td><code>um-descriptions--bordered</code></td><td>Bordered</td></tr>
+      <tr><td><code>um-descriptions--rows</code></td><td>Rows</td></tr>
       <tr><td><code>um-descriptions--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-descriptions--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-descriptions--lg</code></td><td>Size: lg</td></tr>

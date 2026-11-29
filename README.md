@@ -211,7 +211,7 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **4 245 boxes
+example twice and holds the two readings against each other: **4 255 boxes
 read in two directions, zero failures**.
 
 ### The CSS is the product; Vue is a thin layer on top
@@ -355,10 +355,10 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **58 336 measurements, zero failures**. A second
+  browser actually painted: **58 528 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
-  fourth measures the *published* package: the same 58 336 measurements against
+  fourth measures the *published* package: the same 58 528 measurements against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
 - **Motion is a reader's choice.** 366 of the library's elements move when the
@@ -376,7 +376,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 4 245 boxes are read in two
+  along the reading direction turns with it. 4 255 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -678,13 +678,13 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 58 336 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 133 920 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 58 336 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 557 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 1 972 rules, 0 failures |
+| `contrast` | do the colours read? | 58 528 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 134 272 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 58 528 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 567 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 1 977 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 43 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 245 boxes, 0 failures |
+| `rtl` | does the library still read from the right? | 4 255 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 480 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **19 of 48 block types on the component layer** — 428 of the 596 block
-instances — with 10 planned and 19 the app pack's own.
+today: **21 of 48 block types on the component layer** — 445 of the 596 block
+instances — with 8 planned and 19 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -908,8 +908,23 @@ stays the app's own: a card that fits three across a phone is not the
 library's card, and the delta under it is the app's too, because it is a
 figure with a tone.
 
+The twelfth is a label and a value — the row that says what a thing is and
+what it came to. It is the library's description list, in a form the library
+did not have: the **rows** form, a grouped list. The label takes the width
+its own words need, the value stands at the end of the row in the strong
+weight, and a rule runs between two rows. It is the form a phone's own
+summary lists take, and twenty-five rows in the app packs were drawing it by
+hand. The tone of a row — the muted lines of a price panel and the line that
+carries the total — is the app's own, because which row matters is the host's
+decision.
+
+The table grew a field with it: a block may be built from more than one
+component. `component` is the one that carries the block's frame and `also`
+names the ones it stands on — a card with a description list in it, say — and
+the check now holds a migrated block to every component it names.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **9 256 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **9 787 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 

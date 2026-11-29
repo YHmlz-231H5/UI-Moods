@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **19** |
-| 待迁移(组件层有对应件) | 10 |
+| **已是组件层的块类型** | **21** |
+| 待迁移(组件层有对应件) | 8 |
 | 应用包自己的块类型 | 19 |
-| **已迁移的块实例** | **428 / 596** |
-| 待迁移的块实例 | 58 |
-| 应用包自己画的类 | 135 |
-| 组件层的类(应用包已经用上的) | 105 |
+| **已迁移的块实例** | **445 / 596** |
+| 待迁移的块实例 | 41 |
+| 应用包自己画的类 | 129 |
+| 组件层的类(应用包已经用上的) | 110 |
 
 ## 已迁移
 
@@ -27,16 +27,18 @@
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 - `statGrid` → `statistic`(18 次)—— the name of the figure and the figure itself are the library's statistic, at its small size. The tile around it is the app's own — a card that fits three across a phone is not the library's card — and so is the delta under it, because it is a figure with a tone
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
+- `kv` → `descriptions`(14 次)—— the label and the value are the library's description list, in its rows form: the label names the row, the value states it and stands at the end of the row, and a rule runs between two rows
 - `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
 - `header` → `page-header`(10 次)—— the title, the line under it and the place the chips stand are the library's page header at its large size. The chips are the pack's own — the library ships no chips — and so is the row they stand in, because the library's actions area stands beside the title and these belong under it
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
-- `prices` → `card`(8 次)—— the frame is the library's card; the rows inside are still the pack's own — they are the prices, and the library's description list carries them next 还差 `descriptions`。
+- `prices` → `card` + `descriptions`(8 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The tone of a row — the muted lines and the line that carries the total — is the pack's own, because which row matters is the host's decision
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
 - `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
+- `order` → `card` + `descriptions`(3 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The head and the foot are the pack's own
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
 - `empty` → `empty`(1 次)—— the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs
 - `skeleton` → `skeleton`(0 次)—— the bars are the library's skeleton; how wide each line is, is the pack's own — it is the shape of the content that is still on its way
@@ -47,14 +49,12 @@
 
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
-| `kv` | 14 | `descriptions` | a label and a value is the library's description list; the app's pairs sit in a plain column |
 | `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
 | `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
 | `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
 | `profile` | 5 | `avatar` | the face and the badges are the library's; the arrangement of them is the app's |
 | `rating` | 5 | `rate` | the library's rate is a group of radios the reader rates with, and a rate that is only read has to be dimmed to say so. The app's is the product's score — a figure the reader reads, not a control they work — so it stays the pack's own |
 | `fab` | 3 | `button` | the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one |
-| `order` | 3 | `card` | the frame is the library's card and the rows are its description list; the order's own head and foot are the app's |
 | `toast` | 2 | `message` | the library's message carries a mark and a body; the app's toast is one line with a glyph in front of it |
 | `tree` | 1 | `tree` | the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree |
 

@@ -704,29 +704,13 @@
 
 /* -------------------------------------------------------- price / order */
 
-.price-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  font-size: var(--mood-typography-body-size);
-  color: var(--mood-colors-text);
-  border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-}
-
-.price-row:last-child { border-bottom: none; }
-.price-row.total { font-weight: 700; color: var(--mood-colors-text-strong); }
-.price-row .pr-value { font-weight: 600; color: var(--mood-colors-text-strong); }
-.price-row .pr-muted { color: var(--mood-colors-text-secondary); }
-
-.order-card {
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-card);
-  box-shadow: var(--mood-shadows-card);
-  overflow: hidden;
-}
+/* The rows of a price panel are the library's description list now, in its
+   rows form. The tone of a row is the pack's own: a muted line says itself
+   in the list's own muted colour — which is what the library's label says
+   already — and the line that carries the total says itself in the strong
+   one. Which row matters is the host's decision, so the tone is the pack's. */
+.pr-label { color: var(--mood-colors-text); }
+.pr-total { font-weight: 700; color: var(--mood-colors-text-strong); }
 
 .order-head {
   display: flex;
@@ -854,19 +838,9 @@
 
 /* ------------------------------------------------------------ key value */
 
-.kv {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  font-size: var(--mood-typography-body-size);
-}
-
-.kv:last-child { border-bottom: none; }
-.kv .k-label { color: var(--mood-colors-text-secondary); }
-.kv .k-value { font-weight: 600; color: var(--mood-colors-text-strong); }
+/* The label and the value of a pair are the library's description list now,
+   in its rows form: the label names the row, the value states it and stands
+   at the end of the row, and a rule runs between two rows. */
 
 /* ------------------------------------------------------------- calendar */
 

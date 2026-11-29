@@ -1213,7 +1213,7 @@ export interface CollapseProps {
 }
 
 /** Descriptions · 描述列表 — The facts about one thing, as label and value pairs. It is a definition list, so a screen reader announces each label before the value it belongs to. */
-export type DescriptionsVariant = "plain" | "bordered";
+export type DescriptionsVariant = "plain" | "bordered" | "rows";
 /** Descriptions — the sizes it can be rendered at. */
 export type DescriptionsSize = "sm" | "md" | "lg";
 export interface DescriptionsProps {

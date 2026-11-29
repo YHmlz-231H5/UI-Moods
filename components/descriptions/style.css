@@ -73,6 +73,31 @@
 .um-descriptions--align-center { text-align: center; }
 .um-descriptions--align-end { text-align: end; }
 
+/* The rows form: a grouped list. The label takes the width its own words
+   need, and the value stands at the end of the row — in a grouped list the
+   value is what the reader came for, and it is the one thing on the row that
+   is said in the strong weight.
+
+   A rule runs between two rows. The rule is the item's own bottom border and
+   the room above and below it is the item's padding, so the rule sits in the
+   middle of the space between two rows rather than under one of them. The
+   last row has no rule: the list ends there, and there is nothing under it
+   to divide from. */
+.um-descriptions--rows {
+  --um-descriptions-label-width: auto;
+  gap: 0;
+}
+.um-descriptions--rows .um-descriptions__item {
+  padding: var(--um-space-xs) 0;
+  border-bottom: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+}
+.um-descriptions--rows .um-descriptions__item:last-child { border-bottom: none; }
+.um-descriptions--rows .um-descriptions__label { font-size: var(--um-font-size-body); }
+.um-descriptions--rows .um-descriptions__content {
+  font-weight: var(--um-font-weight-bold);
+  text-align: end;
+}
+
 /* The size run. The medium list is the base class on its own: the label takes
    the caption size and the value takes the body size. */
 .um-descriptions--sm .um-descriptions__content { font-size: var(--um-font-size-caption); }

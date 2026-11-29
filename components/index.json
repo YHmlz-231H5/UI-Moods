@@ -826,7 +826,7 @@
       "file": "components/descriptions/manifest.json",
       "style": "components/descriptions/style.css",
       "doc": "site/component/descriptions.html",
-      "variants": 2,
+      "variants": 3,
       "sizes": 3,
       "states": 2,
       "parts": 6,

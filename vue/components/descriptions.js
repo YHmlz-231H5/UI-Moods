@@ -12,8 +12,8 @@
 
 import { defineComponent, cloneVNode, Fragment, h } from "vue";
 
-/** The two forms the list can take; the plain one is the base class. */
-const VARIANTS = ["plain", "bordered"];
+/** The three forms the list can take; the plain one is the base class. */
+const VARIANTS = ["plain", "bordered", "rows"];
 
 /** The sizes the list can take; the medium one is the base class. */
 const SIZES = ["sm", "md", "lg"];
@@ -39,13 +39,25 @@ export const UMDescriptions = defineComponent({
       // variant is the fallback when it is left out.
       const bordered =
         props.border !== undefined ? props.border : props.variant === "bordered";
+      const variant = bordered
+        ? "bordered"
+        : VARIANTS.includes(props.variant)
+          ? props.variant
+          : "plain";
+
+      // The label column's width is the stylesheet's own: six ems for the
+      // plain list, and the width the label's own words need for the rows
+      // list. Writing the default inline would take that choice away from
+      // the stylesheet, so the width is written only when the host asks for
+      // another one.
+      const labelWidth = props.labelWidth === "6em" ? undefined : props.labelWidth;
 
       const list = h(
         "dl",
         {
           class: [
             "um-descriptions",
-            bordered ? "um-descriptions--bordered" : "um-descriptions--plain",
+            variant === "plain" ? "um-descriptions--plain" : `um-descriptions--${variant}`,
             SIZES.includes(props.size) && props.size !== "md"
               ? `um-descriptions--${props.size}`
               : null,
@@ -55,7 +67,7 @@ export const UMDescriptions = defineComponent({
           ],
           style: {
             "--um-descriptions-columns": String(props.columns),
-            "--um-descriptions-label-width": props.labelWidth,
+            ...(labelWidth ? { "--um-descriptions-label-width": labelWidth } : {}),
           },
         },
         pairs.length ? pairs.map((vnode) => paint(vnode)) : [fallbackPair(slots)],
