@@ -1024,20 +1024,20 @@
 
 /* --------------------------------------------------------------- filter */
 
-.filterbar {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 12px;
-  background: var(--mood-colors-panel);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-block);
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-colors-text);
+/* The filter row is the component layer's `button` now: the frame, the height
+   and the row are the library's, and the button is a real one the keyboard
+   reaches. The mark in front of the row and the value at the end of it are
+   the pack's own — the library ships no glyph and no values. */
+.fb-icon {
+  display: inline-flex;
+  color: var(--mood-colors-text-secondary);
 }
-
-.filterbar svg { width: 15px; height: 15px; color: var(--mood-colors-text-secondary); }
-.filterbar .fb-val { margin-left: auto; color: var(--mood-colors-accent-text); font-weight: 600; }
+.fb-icon svg { width: 15px; height: 15px; }
+.fb-val {
+  margin-inline-start: auto;
+  color: var(--mood-colors-accent-text);
+  font-weight: 600;
+}
 
 /* --------------------------------------------------- generated artwork */
 /* Every "picture" in a screen is drawn from the mood's tokens by

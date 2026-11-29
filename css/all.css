@@ -1826,6 +1826,20 @@
   border-color: var(--um-color-primary-strong);
 }
 
+/* A block button fills the width of the row it stands in: a filter row, a
+   form's row of one, a bar that holds a single button. It is a width and not
+   a shape, so it composes with the other modifiers — a block round button is
+   a round button that fills the row.
+
+   The content keeps the alignment the button always had, so a block button
+   with one label in it reads like the button it has always been, only wider.
+   A host that wants the content at the start pushes it there with the
+   content beside it — a value at the end of the row, say. */
+.um-button--block {
+  display: flex;
+  width: 100%;
+}
+
 /* A round button keeps the pill shape whatever height it is: the ends are as
    round as the control is tall, so the radius is the height itself. */
 .um-button--round {

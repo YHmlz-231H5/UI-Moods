@@ -8,7 +8,8 @@
 //
 // The four shapes — the pill, the disc, the dashed outline and the link — are
 // modifiers of their own, so a button can be a round link if the host asks
-// for one.
+// for one. The block modifier is a width and not a shape: it fills the row the
+// button stands in, and it composes with the shapes.
 
 import { defineComponent, h } from "vue";
 
@@ -23,6 +24,7 @@ export const UMButton = defineComponent({
     glow: { type: Boolean, default: false },
     round: { type: Boolean, default: false },
     circle: { type: Boolean, default: false },
+    block: { type: Boolean, default: false },
     dashed: { type: Boolean, default: false },
     link: { type: Boolean, default: false },
     bg: { type: Boolean, default: false },
@@ -42,6 +44,7 @@ export const UMButton = defineComponent({
             props.glow ? "um-button--glow" : null,
             props.round ? "um-button--round" : null,
             props.circle ? "um-button--circle" : null,
+            props.block ? "um-button--block" : null,
             props.dashed ? "um-button--dashed" : null,
             props.link ? "um-button--link" : null,
             props.bg ? "um-button--bg" : null,

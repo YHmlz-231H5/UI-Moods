@@ -338,6 +338,8 @@ export interface ButtonProps {
   round?: boolean;
   /** Makes the button a disc: as wide as it is tall. */
   circle?: boolean;
+  /** Makes the button fill the width of the row it stands in — the filter row of a list of results, the row of one in a form. */
+  block?: boolean;
   /** Draws the outline as a dashed line. */
   dashed?: boolean;
   /** Makes the button read as a link: no fill, no border, and an underlined label. */

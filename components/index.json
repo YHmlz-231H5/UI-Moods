@@ -301,9 +301,9 @@
       "doc": "site/component/button.html",
       "variants": 7,
       "sizes": 3,
-      "states": 10,
+      "states": 11,
       "parts": 1,
-      "props": 11
+      "props": 12
     },
     {
       "id": "checkbox",

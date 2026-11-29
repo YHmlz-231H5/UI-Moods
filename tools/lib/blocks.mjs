@@ -580,9 +580,16 @@ const BLOCKS = {
     );
   },
 
+  // The filter row is the component layer's `button`: the frame, the height and
+  // the row that stands in it are the library's, and the button is a real one —
+  // so the keyboard reaches it and the browser draws its focus ring. The mark
+  // in front of the row and the value at the end of it are the pack's own: the
+  // library ships no glyph and no values.
   filterbar: (b) =>
-    `<div class="filterbar">${icon(b.icon ?? "filter")}<span>${esc(b.label ?? "")}</span>` +
-    (b.value ? `<span class="fb-val">${esc(b.value)}</span>` : "") + `</div>`,
+    `<button type="button" class="um-button um-button--default um-button--sm um-button--block">` +
+    `<span class="fb-icon">${icon(b.icon ?? "filter")}</span>` +
+    `<span>${esc(b.label ?? "")}</span>` +
+    (b.value ? `<span class="fb-val">${esc(b.value)}</span>` : "") + `</button>`,
 
   /* --- promotion --- */
 

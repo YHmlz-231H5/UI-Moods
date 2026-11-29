@@ -682,7 +682,7 @@ The rendered library is measured in a headless browser by
 | `geometry` | are the boxes where the markup asked for them? | 134 528 measurements, 0 failures |
 | `package` | does the published split stylesheet measure the same? | 58 592 measurements, 0 failures |
 | `motion` | does the library stop moving when the reader asks? | 4 572 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 1 986 rules, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 1 987 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 43 states, 0 failures |
 | `rtl` | does the library still read from the right? | 4 260 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 480 measurements, 0 failures |
@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **22 of 48 block types on the component layer** — 455 of the 596 block
-instances — with 7 planned and 19 the app pack's own.
+today: **23 of 48 block types on the component layer** — 464 of the 596 block
+instances — with 6 planned and 19 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
