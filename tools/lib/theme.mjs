@@ -9,7 +9,7 @@
 // nobody defines renders wrong on that theme and nowhere else.
 
 import { readFileSync } from "node:fs";
-import { mix, weakenShadow, foregroundOn, mixUntil, fadeUntil, flattenStack, parseColor, toHex } from "./ramp.mjs";
+import { mix, weakenShadow, foregroundOn, mixUntil, fadeUntil, flattenStack, parseColor, toHex, veil } from "./ramp.mjs";
 
 /** Read the role contract. */
 export function loadContract(path) {
@@ -109,6 +109,14 @@ export function resolveTheme(tokens, contract) {
     } else if (spec.op === "weaken") {
       const base = valueOf(spec.base);
       out = base ? weakenShadow(base, spec.factor) : undefined;
+    } else if (spec.op === "veil") {
+      // The curtain behind a floating layer. It is the one role that has to
+      // carry an alpha, because it is painted over the page rather than
+      // replacing it — and the only way to get an alpha out of the colour
+      // engine is to write the value out with one.
+      const base = valueOf(spec.base);
+      const backdrop = backdropOf();
+      out = base ? veil(base, spec.factor, spec.alpha, backdrop) : undefined;
     } else if (spec.op === "flatten") {
       // The effective colour of a stack of translucent layers. Nothing in the
       // mood names it, so it is computed here once and used everywhere a

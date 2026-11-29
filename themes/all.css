@@ -101,6 +101,8 @@
   --um-border-light: #ffd8e7;
   --um-border-lighter: #ffe3ee;
   --um-border-extra-light: #ffebf3;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 5px 6px 0 #f36ba8;
   --um-shadow-lighter: 5px 6px 0 #f36ba8;
   --um-color-primary-text: #bf347a;
@@ -209,6 +211,8 @@
   --um-border-light: #ded2c1;
   --um-border-lighter: #e2d8c8;
   --um-border-extra-light: #e5dcce;
+  --um-bg-modal: #fffaf3;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 1px 0 #efe6d8, 0 8px 20px rgba(80, 60, 30, 0.025);
   --um-shadow-lighter: 0 1px 0 #efe6d8, 0 8px 20px rgba(80, 60, 30, 0.013);
   --um-color-primary-text: #305070;
@@ -318,6 +322,8 @@
   --um-border-light: #1d2731;
   --um-border-lighter: #141e29;
   --um-border-extra-light: #0d1822;
+  --um-bg-modal: #112533;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 14px 44px rgba(0, 20, 40, 0.300);
   --um-shadow-lighter: 0 14px 44px rgba(0, 20, 40, 0.150);
   --um-color-primary-text: #5eead4;
@@ -426,6 +432,8 @@
   --um-border-light: #676562;
   --um-border-lighter: #9c9994;
   --um-border-extra-light: #c7c3bc;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 4px 4px 0 0 #1c1c1c;
   --um-shadow-lighter: 4px 4px 0 0 #1c1c1c;
   --um-color-primary-text: #ce243b;
@@ -533,6 +541,8 @@
   --um-border-light: #2d5d8f;
   --um-border-lighter: #205082;
   --um-border-extra-light: #154778;
+  --um-bg-modal: #0c447a;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 0 0 1px rgba(160, 200, 255, 0.090);
   --um-shadow-lighter: 0 0 0 1px rgba(160, 200, 255, 0.045);
   --um-color-primary-text: #ffffff;
@@ -642,6 +652,8 @@
   --um-border-light: #555555;
   --um-border-lighter: #919191;
   --um-border-extra-light: #c2c2c2;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 6px 6px 0 0 #000000;
   --um-shadow-lighter: 6px 6px 0 0 #000000;
   --um-color-primary-text: #826c00;
@@ -749,6 +761,8 @@
   --um-border-light: transparent;
   --um-border-lighter: transparent;
   --um-border-extra-light: transparent;
+  --um-bg-modal: #efe7dc;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 28px rgba(70, 50, 30, 0.050), 0 1px 0 rgba(255, 255, 255, 0.175) inset;
   --um-shadow-lighter: 0 10px 28px rgba(70, 50, 30, 0.025), 0 1px 0 rgba(255, 255, 255, 0.087) inset;
   --um-color-primary-text: #6b4f3a;
@@ -858,6 +872,8 @@
   --um-border-light: #eaecf1;
   --um-border-lighter: #eef0f4;
   --um-border-extra-light: #f1f3f7;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 1px 3px rgba(16, 24, 40, 0.050);
   --um-shadow-lighter: 0 1px 3px rgba(16, 24, 40, 0.025);
   --um-color-primary-text: #175cd3;
@@ -966,6 +982,8 @@
   --um-border-light: #1a1f27;
   --um-border-lighter: #14181f;
   --um-border-extra-light: #101318;
+  --um-bg-modal: #171c24;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 4px 18px rgba(0, 0, 0, 0.250);
   --um-shadow-lighter: 0 4px 18px rgba(0, 0, 0, 0.125);
   --um-color-primary-text: #b6f000;
@@ -1074,6 +1092,8 @@
   --um-border-light: #e4eee4;
   --um-border-lighter: #eaf2e9;
   --um-border-extra-light: #eef5ee;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 24px rgba(47, 125, 79, 0.060);
   --um-shadow-lighter: 0 8px 24px rgba(47, 125, 79, 0.030);
   --um-color-primary-text: #2f7d4f;
@@ -1182,6 +1202,8 @@
   --um-border-light: #eeeeee;
   --um-border-lighter: #f5f5f5;
   --um-border-extra-light: #fafafa;
+  --um-bg-modal: #f6f6f6;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: none;
   --um-shadow-lighter: none;
   --um-color-primary-text: #1a1a1a;
@@ -1290,6 +1312,8 @@
   --um-border-light: #1e2025;
   --um-border-lighter: #181b1f;
   --um-border-extra-light: #13161b;
+  --um-bg-modal: #1a2029;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 28px rgba(0, 0, 0, 0.225);
   --um-shadow-lighter: 0 8px 28px rgba(0, 0, 0, 0.113);
   --um-color-primary-text: #d4af37;
@@ -1398,6 +1422,8 @@
   --um-border-light: #f5e8da;
   --um-border-lighter: #f9eee3;
   --um-border-extra-light: #fcf3eb;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 30px rgba(232, 89, 12, 0.070);
   --um-shadow-lighter: 0 10px 30px rgba(232, 89, 12, 0.035);
   --um-color-primary-text: #c24d0d;
@@ -1505,6 +1531,8 @@
   --um-border-light: #d9e2c9;
   --um-border-lighter: #e1e8d4;
   --um-border-extra-light: #e7eddc;
+  --um-bg-modal: #fbfdf5;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 22px rgba(60, 80, 45, 0.045);
   --um-shadow-lighter: 0 8px 22px rgba(60, 80, 45, 0.022);
   --um-color-primary-text: #3f6b34;
@@ -1614,6 +1642,8 @@
   --um-border-light: #20202f;
   --um-border-lighter: #191924;
   --um-border-extra-light: #13131b;
+  --um-bg-modal: #1c1c2a;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 6px 24px rgba(0, 0, 0, 0.300);
   --um-shadow-lighter: 0 6px 24px rgba(0, 0, 0, 0.150);
   --um-color-primary-text: #00e5ff;
@@ -1722,6 +1752,8 @@
   --um-border-light: #2b2c3d;
   --um-border-lighter: #202133;
   --um-border-extra-light: #18192b;
+  --um-bg-modal: #313142;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 12px 36px rgba(5, 5, 20, 0.200);
   --um-shadow-lighter: 0 12px 36px rgba(5, 5, 20, 0.100);
   --um-color-primary-text: #998bff;
@@ -1829,6 +1861,8 @@
   --um-border-light: #1c252b;
   --um-border-lighter: #171d22;
   --um-border-extra-light: #12171b;
+  --um-bg-modal: #0f1317;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: none;
   --um-shadow-lighter: none;
   --um-color-primary-text: #7eb8ff;
@@ -1937,6 +1971,8 @@
   --um-border-light: #e4e4e9;
   --um-border-lighter: #e9e9ee;
   --um-border-extra-light: #eeeef3;
+  --um-bg-modal: #fbfbfd;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 30px rgba(28, 28, 30, 0.040);
   --um-shadow-lighter: 0 10px 30px rgba(28, 28, 30, 0.020);
   --um-color-primary-text: #0666d0;
@@ -2045,6 +2081,8 @@
   --um-border-light: #e6e2da;
   --um-border-lighter: #ece9e2;
   --um-border-extra-light: #f1eee9;
+  --um-bg-modal: #f6f4f0;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 18px 50px rgba(20, 20, 15, 0.030);
   --um-shadow-lighter: 0 18px 50px rgba(20, 20, 15, 0.015);
   --um-color-primary-text: #1a1a18;
@@ -2154,6 +2192,8 @@
   --um-border-light: #ddebed;
   --um-border-lighter: #e4f0f1;
   --um-border-extra-light: #eaf3f5;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 4px 16px rgba(20, 52, 58, 0.040);
   --um-shadow-lighter: 0 4px 16px rgba(20, 52, 58, 0.020);
   --um-color-primary-text: #0e7c86;
@@ -2262,6 +2302,8 @@
   --um-border-light: #ededed;
   --um-border-lighter: #f4f4f4;
   --um-border-extra-light: #fafafa;
+  --um-bg-modal: #f5f5f5;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: none;
   --um-shadow-lighter: none;
   --um-color-primary-text: #000000;
@@ -2370,6 +2412,8 @@
   --um-border-light: #23232b;
   --um-border-lighter: #1a1a21;
   --um-border-extra-light: #12121a;
+  --um-bg-modal: #1b1b23;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 12px 40px rgba(0, 0, 0, 0.300);
   --um-shadow-lighter: 0 12px 40px rgba(0, 0, 0, 0.150);
   --um-color-primary-text: #ff2d95;
@@ -2478,6 +2522,8 @@
   --um-border-light: #121d2d;
   --um-border-lighter: #0d1520;
   --um-border-extra-light: #090e16;
+  --um-bg-modal: #0a101d;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: inset 0 1px 0 rgba(120, 180, 255, 0.040);
   --um-shadow-lighter: inset 0 1px 0 rgba(120, 180, 255, 0.020);
   --um-color-primary-text: #5ec8ff;
@@ -2586,6 +2632,8 @@
   --um-border-light: #e9e9e5;
   --um-border-lighter: #efefeb;
   --um-border-extra-light: #f3f3f0;
+  --um-bg-modal: #f1f1ee;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 2px 8px rgba(22, 22, 20, 0.030);
   --um-shadow-lighter: 0 2px 8px rgba(22, 22, 20, 0.015);
   --um-color-primary-text: #2f5d50;
@@ -2694,6 +2742,8 @@
   --um-border-light: #efe7ec;
   --um-border-lighter: #f5edf1;
   --um-border-extra-light: #f9f1f4;
+  --um-bg-modal: #f7eef5;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 30px rgba(120, 100, 140, 0.050);
   --um-shadow-lighter: 0 10px 30px rgba(120, 100, 140, 0.025);
   --um-color-primary-text: #756792;
@@ -2802,6 +2852,8 @@
   --um-border-light: #cab593;
   --um-border-lighter: #dac7a5;
   --um-border-extra-light: #e7d5b3;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 4px 4px 0 0 #3d3128;
   --um-shadow-lighter: 4px 4px 0 0 #3d3128;
   --um-color-primary-text: #9e531d;
@@ -2910,6 +2962,8 @@
   --um-border-light: #f5e2e8;
   --um-border-lighter: #f8e9ee;
   --um-border-extra-light: #faeff2;
+  --um-bg-modal: #fbe9ee;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 28px rgba(224, 96, 126, 0.070);
   --um-shadow-lighter: 0 8px 28px rgba(224, 96, 126, 0.035);
   --um-color-primary-text: #aa4d64;
@@ -3018,6 +3072,8 @@
   --um-border-light: #e6e6e6;
   --um-border-lighter: #f0f0f0;
   --um-border-extra-light: #f7f7f7;
+  --um-bg-modal: #f4f4f4;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: none;
   --um-shadow-lighter: none;
   --um-color-primary-text: #e10613;
@@ -3126,6 +3182,8 @@
   --um-border-light: #deecf5;
   --um-border-lighter: #e4f0f7;
   --um-border-extra-light: #e9f3f9;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 26px rgba(11, 127, 171, 0.070);
   --um-shadow-lighter: 0 8px 26px rgba(11, 127, 171, 0.035);
   --um-color-primary-text: #0b78a2;
@@ -3234,6 +3292,8 @@
   --um-border-light: #44365d;
   --um-border-lighter: #3a2b54;
   --um-border-extra-light: #33234e;
+  --um-bg-modal: #402456;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 36px rgba(20, 5, 50, 0.300);
   --um-shadow-lighter: 0 10px 36px rgba(20, 5, 50, 0.150);
   --um-color-primary-text: #ff71ce;
@@ -3342,6 +3402,8 @@
   --um-border-light: #132f1b;
   --um-border-lighter: #0d2013;
   --um-border-extra-light: #09140c;
+  --um-bg-modal: #0b120e;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: inset 0 0 0 1px rgba(57, 255, 138, 0.020);
   --um-shadow-lighter: inset 0 0 0 1px rgba(57, 255, 138, 0.010);
   --um-color-primary-text: #39ff8a;
@@ -3450,6 +3512,8 @@
   --um-border-light: #c9d5ff;
   --um-border-lighter: #d5e0ff;
   --um-border-extra-light: #dfe9ff;
+  --um-bg-modal: #ffffff;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 24px rgba(123, 47, 247, 0.090);
   --um-shadow-lighter: 0 8px 24px rgba(123, 47, 247, 0.045);
   --um-color-primary-text: #7b2ff7;
@@ -3558,6 +3622,8 @@
   --um-border-light: #1d2731;
   --um-border-lighter: #141e29;
   --um-border-extra-light: #0d1822;
+  --um-bg-modal: #112533;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 14px 44px rgba(0, 20, 40, 0.300);
   --um-shadow-lighter: 0 14px 44px rgba(0, 20, 40, 0.150);
   --um-color-primary-text: #5eead4;

@@ -27,11 +27,19 @@
   padding: 0;
   border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
   border-radius: var(--um-radius-large);
-  background: var(--um-bg-overlay);
+  background: var(--um-bg-modal);
   color: var(--um-text-regular);
   box-shadow: var(--um-shadow-base);
   font-family: var(--um-font-family);
   font-size: var(--um-font-size-body);
+}
+
+/* The curtain. A dialog opened with showModal() sits in the top layer, and
+   the browser paints a backdrop behind it. The library paints no mask of its
+   own — the curtain is that backdrop, dressed in the scrim role, so the dim
+   behind the panel belongs to the mood instead of to the browser. */
+.um-dialog::backdrop {
+  background: var(--um-bg-scrim);
 }
 
 /* A static dialog is in the flow, not in the top layer: the browser gives

@@ -96,6 +96,8 @@
   --um-border-light: transparent;
   --um-border-lighter: transparent;
   --um-border-extra-light: transparent;
+  --um-bg-modal: #efe7dc;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 28px rgba(70, 50, 30, 0.050), 0 1px 0 rgba(255, 255, 255, 0.175) inset;
   --um-shadow-lighter: 0 10px 28px rgba(70, 50, 30, 0.025), 0 1px 0 rgba(255, 255, 255, 0.087) inset;
   --um-color-primary-text: #6b4f3a;

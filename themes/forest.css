@@ -96,6 +96,8 @@
   --um-border-light: #d9e2c9;
   --um-border-lighter: #e1e8d4;
   --um-border-extra-light: #e7eddc;
+  --um-bg-modal: #fbfdf5;
+  --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 8px 22px rgba(60, 80, 45, 0.045);
   --um-shadow-lighter: 0 8px 22px rgba(60, 80, 45, 0.022);
   --um-color-primary-text: #3f6b34;

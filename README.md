@@ -323,7 +323,7 @@ byte-for-byte the stylesheet the whole sheet is cut from.
 ### The contract
 
 `tokens/roles.json` is the single source of the variable vocabulary. It
-declares **95 roles** (`--um-*`) and **68 contrast guarantees**, and every
+declares **101 roles** (`--um-*`) and **77 contrast guarantees**, and every
 theme file is generated from it.
 
 The rules the component layer obeys, and `validate` enforces:
@@ -334,7 +334,7 @@ The rules the component layer obeys, and `validate` enforces:
   state is `:checked` and `:disabled`.
 - **Every theme defines every role.** A missing role is invisible in a
   screenshot of one theme and breaks the component in every other one.
-- **Every guarantee holds in every theme.** 75 pairs × 32 themes = **2 400
+- **Every guarantee holds in every theme.** 77 pairs × 32 themes = **2 464
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
@@ -642,8 +642,8 @@ And for the component library:
   `schemas/component-allowlist.json`, with a stated reason;
 - **every theme defines every role** in the contract, and defines nothing
   that is not in it;
-- every contrast guarantee in the contract holds in every theme — 75 pairs ×
-  32 themes = 2 400 measurements;
+- every contrast guarantee in the contract holds in every theme — 77 pairs ×
+  32 themes = 2 464 measurements;
 - every Vue wrapper agrees with the manifest it was written from — the props
   are the manifest's props, and every class it paints is a class the
   stylesheet declares;

@@ -283,5 +283,44 @@ export function foregroundOn(fillRaw, seedRaws, backdropRaw) {
   return got ? got.hex : null;
 }
 
+/**
+ * The curtain behind a floating layer.
+ *
+ * `factor` decides how much of the base colour the curtain keeps: 0 is a
+ * neutral black veil, and anything above 0 keeps the base's own hue by
+ * scaling its channels down. `alpha` is how much of the curtain shows
+ * through to the page below it.
+ *
+ * The curtain is the one layer where a fixed colour would be a hole in the
+ * promise this library makes. A skin that never changes is the largest patch
+ * of the interface that does not belong to the mood, and the curtain is the
+ * largest single area on screen when a modal is open. So the colour comes
+ * from the mood, and the factor is the knob that decides how much of it is
+ * left: 0 for a neutral veil, higher for a curtain that still wears the
+ * mood's hue.
+ *
+ * @param {string} baseRaw  the colour the curtain is derived from
+ * @param {number} factor   0 = neutral black, 1 = the base colour itself
+ * @param {number} alpha    how much of the curtain shows through
+ * @param {object} backdrop opaque colour a translucent base is composited over
+ */
+export function veil(baseRaw, factor, alpha, backdrop) {
+  const base = parseColor(baseRaw);
+  if (!base) return null;
+  const flat =
+    base.a >= 1
+      ? base
+      : {
+          r: base.r * base.a + backdrop.r * (1 - base.a),
+          g: base.g * base.a + backdrop.g * (1 - base.a),
+          b: base.b * base.a + backdrop.b * (1 - base.a),
+          a: 1,
+        };
+  const k = Math.max(0, Math.min(1, factor ?? 0));
+  const a = Math.max(0, Math.min(1, alpha ?? 0));
+  const c = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  return `rgba(${c(flat.r * k)}, ${c(flat.g * k)}, ${c(flat.b * k)}, ${a})`;
+}
+
 /** The contrast ratio between two colour strings, compositing over a backdrop. */
 export { contrastRatio, parseColor };

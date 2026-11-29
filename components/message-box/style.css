@@ -27,12 +27,18 @@
   padding: var(--um-space-md);
   border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
   border-radius: var(--um-radius-large);
-  background: var(--um-bg-overlay);
+  background: var(--um-bg-modal);
   color: var(--um-text-regular);
   font-family: var(--um-font-family);
   font-size: var(--um-font-size-body);
   line-height: 1.5;
   box-shadow: var(--um-shadow-base);
+}
+
+/* The curtain, the same one the dialog wears: the browser's own backdrop
+   behind a box opened with showModal(), dressed in the scrim role. */
+.um-message-box::backdrop {
+  background: var(--um-bg-scrim);
 }
 
 /* A static dialog is in the flow, not in the top layer: the browser gives

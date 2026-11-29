@@ -198,8 +198,8 @@ The contract lives in **`tokens/roles.json`**:
 
 | Key | What it holds |
 | --- | --- |
-| `roles` | 95 roles: how to read them from the mood (`from`), how to derive them (`derive`), and what each one is for (`doc`) |
-| `pairs` | 68 contrast guarantees, each a foreground role, a background role and a minimum ratio |
+| `roles` | 101 roles: how to read them from the mood (`from`), how to derive them (`derive`), what operation produces them (`op`), and what each one is for (`doc`) |
+| `pairs` | 77 contrast guarantees, each a foreground role, a background role and a minimum ratio |
 | `componentConstants` | the 12 shape and layout constants the component layer declares itself |
 | `optional` | roles a mood may leave out (`glow`, `backdrop`) |
 
@@ -214,6 +214,7 @@ The contract lives in **`tokens/roles.json`**:
 | `flatten` | composite a stack of translucent layers into the one opaque colour they actually paint |
 | `on` | a foreground that reads on a fill, derived from the theme's own text colours |
 | `weaken` | reduce a shadow's alpha, leaving its geometry alone |
+| `veil` | the curtain behind a floating layer: the base colour scaled down by `factor` and written out with an `alpha`, so it can be painted *over* the page instead of replacing it |
 
 Two details are worth stating outright, because both were found by measuring
 rather than by reading:
@@ -226,6 +227,76 @@ rather than by reading:
   floating point can come out as 4.496 once rounded to an 8-bit hex — and the
   hex is what the browser paints. Nine roles sat exactly on that knife edge
   before the check was moved.
+
+### The curtain, and the modal that stands on it
+
+A modal wants a curtain between it and the page. The library paints no mask
+of its own — a `<dialog>` opened with `showModal()` is in the top layer, and the
+browser paints a backdrop behind it — so the curtain is that backdrop, dressed
+in the `bg-scrim` role.
+
+The curtain is the one role that has to carry an **alpha**, because it is
+painted over the page rather than replacing it, and the only way to get an
+alpha out of the colour engine is to write the value out with one. That is
+what the `veil` op is for:
+
+```json
+"bg-scrim": { "op": "veil", "base": "bg-page", "factor": 0, "alpha": 0.55 }
+```
+
+`factor` is how much of the base colour the curtain keeps: 0 is a neutral
+black veil, and a factor above 0 keeps the mood’s own hue by scaling the
+page colour down. **The shipped value is 0**, and that is a decision rather
+than an omission:
+
+- A curtain that never changes is the largest patch of the interface that does
+  not belong to the mood — it is the biggest area on screen when a modal is
+  open.
+- But a *tinted* curtain either needs a value per mood (32 hand-picked ones:
+  brutal wants pure black, clay wants a warm brown, aurora wants a deep
+  teal, and no single rule produces all three) or it needs a formula — and
+  the formula’s hue shift lands at 4–9 of 255. **Invisible.** A mechanism
+  nobody can see is not worth its price.
+- Measured at equal dimming, a neutral veil separates the modal *better* than
+  a tinted one: the tinted veil is lighter at the same alpha, so the modal
+  against it lands at 3.39:1 where the neutral one reaches 3.56:1.
+
+Element Plus ships the same three neutral weights (0.5, 0.7 and 0.8 of
+black) for the same reason. The weight here is 0.55: at 0.45 several light
+moods leave the modal under 3:1, and at 0.65 the page is dimmed harder than
+it has to be.
+
+### A modal stands on the curtain, so its surface is opaque
+
+The curtain changed what a floating surface sits on, and the instrument found
+the collision: **luxury’s floating surface is `transparent`** — on purpose,
+and everywhere: its cards, its nav and its table rows all paint nothing and
+let the border do the work. A transparent panel over a dimmed page is a panel
+whose copy sits on the dim, and luxury’s body copy fell from 12.1:1 to
+**2.7:1**.
+
+The fix is not to change the mood — its transparent surface reaches through the
+whole specimen, and that is its character. The fix is that a modal’s
+surface is not a floating surface: it is the floating surface **flattened onto
+the page**, which is opaque by construction.
+
+```json
+"bg-modal": { "op": "flatten", "stack": ["bg-overlay", "bg-page"] }
+```
+
+On the page the two are the same colour, so nothing moves. Over the curtain
+only the flat one holds, and luxury’s copy is back at 13.1:1. Element Plus
+and Arco do the same thing — their overlay surfaces are opaque.
+
+### The tenth instrument: the curtain
+
+`tools/audit-scrim.mjs` measures all of this: the modal against the dim, the
+copy on the modal, and how much the page was dimmed at all. The gate is
+narrow on purpose — a light mood’s modal has to separate from the dim, and
+every mood’s copy has to stay readable. A dark mood’s modal is a glass panel
+on a page that is already black: the curtain cannot help there, and
+pretending otherwise would be a gate failing for a reason the curtain is not
+responsible for. `validate` runs the same check.
 
 ### The effective surface
 

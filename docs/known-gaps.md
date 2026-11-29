@@ -206,15 +206,14 @@ The component library is new, and the honest limits are these:
   A host that *requires* the event to fire will see it; a host that requires
   the transition to be absent from the computed style will not. The probe
   measures the visible duration, which is the thing the reader sees.
-- **There is no scrim role, so an overlay has nothing to dim with** — a dialog,
-  a drawer and a tour all want a curtain between them and the page. The library
-  has no role for it: `bg-overlay` is the *panel's* own surface, not a curtain,
-  and painting one with it would put two layers of the same colour on top of
-  each other — a colour no role names. Adding a mood-level scrim means adding
-  a token to all 32 moods, which is a change to the moods' look and not the
-  library's to make on its own. Until then the overlays are the library's
-  "floating panels carry no curtain" convention, and the modal form of a
-  dialog leans on the browser's own `::backdrop`.
+- **Only a modal has a curtain** — the library dresses the browser's own
+  `::backdrop` in the scrim role, so a dialog or a message box opened with
+  `showModal()` dims the page behind it, and the modal's own surface is
+  flattened onto the page so the copy inside it survives the dim. A drawer, a
+  tour and a popover have no backdrop to dress: they are not native dialogs,
+  and the library paints no mask of its own, so a host that wants a curtain
+  behind one has to put it in the markup. The role is there for it:
+  `--um-bg-scrim`.
 - **A scrollbar's thumb cannot be measured everywhere** — in WebKit the thumb
   is a pseudo-element, and the probe walks real elements, so it never sees it.
   Firefox has `scrollbar-width` but no way to theme the thumb's colour. The

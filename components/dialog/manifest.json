@@ -40,7 +40,7 @@
       "nameZh": "模态",
       "selector": ":modal",
       "native": true,
-      "note": "The browser's own modal state. A dialog opened with showModal() is in the top layer and carries the backdrop the browser paints for it — the library paints no mask of its own."
+      "note": "The browser's own modal state. A dialog opened with showModal() is in the top layer and carries the backdrop the browser paints for it — the library paints no mask of its own, and dresses that backdrop in the scrim role instead, so the curtain behind a modal belongs to the mood."
     },
     {
       "id": "align-center",

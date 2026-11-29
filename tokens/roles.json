@@ -1,11 +1,12 @@
 {
   "version": "2.0.0",
   "prefix": "--um",
-  "note": "The component library's role vocabulary. This file is the contract between the component layer (components/um-components.css, which may only read these variables) and the skin layer (themes/<id>.css, which must define every role). A role is either copied from a mood token (`from`) or computed from other roles (`derive`).",
+  "note": "The component library's role vocabulary. This file is the contract between the component layer (components/um-components.css, which may only read these variables) and the skin layer (themes/<id>.css, which must define every role). A role is either copied from a mood token (`from`), computed from other roles (`derive`), or produced by an operation on them (`op`) — contrast, fade, weaken, flatten, on, veil.",
   "derivation": {
     "soft": "mix(base, bg-page, w) — the brand colour blended toward the page background, so it recedes instead of competing. On a light theme this is a pale tint; on a dark theme it is a deep, desaturated version of the same hue. One formula, 32 themes.",
     "strong": "mix(base, text-primary, 0.2) — the brand colour moved toward the text colour. On a light theme that darkens it (a hover state); on a dark theme it brightens it. Element Plus writes `light-N`/`dark-N` because it only has one light theme plus a hand-written dark file; mixing toward white is wrong on a dark page, so this vocabulary names the direction instead.",
-    "why-not-element-names": "`--el-color-primary-light-3` means \"mixed with white\", which is only correct on a light page. Naming by direction keeps one formula correct across all 32 moods. See docs/component-library.md for the correspondence table."
+    "why-not-element-names": "`--el-color-primary-light-3` means \"mixed with white\", which is only correct on a light page. Naming by direction keeps one formula correct across all 32 moods. See docs/component-library.md for the correspondence table.",
+    "veil": "veil(base, factor, alpha) — the curtain behind a floating layer. factor 0 is a neutral black veil; a factor above 0 keeps the base colour's own hue by scaling its channels down. The curtain is the one role that must carry an alpha, because it is painted over the page rather than replacing it — and only a role written out with an alpha can do that."
   },
   "roles": {
     "color-primary": {
@@ -468,6 +469,21 @@
       "from": "colors.surface",
       "doc": "A floating overlay: dropdown, dialog, drawer."
     },
+    "bg-modal": {
+      "op": "flatten",
+      "stack": [
+        "bg-overlay",
+        "bg-page"
+      ],
+      "doc": "The surface of a modal panel. It is the floating surface flattened onto the page, so it is opaque: a modal stands on the curtain, and a translucent surface sinks with whatever is behind it — taking its own copy down with it. On the page the two are the same colour; over the curtain only the flat one holds."
+    },
+    "bg-scrim": {
+      "op": "veil",
+      "base": "bg-page",
+      "factor": 0,
+      "alpha": 0.55,
+      "doc": "The curtain behind a floating layer: the dimmed page a modal sits on. Neutral near-black by default, at the weight Element Plus uses for its own lightest overlay. A factor above zero keeps the mood's own hue by scaling the page colour down instead of dropping it."
+    },
     "radius-base": {
       "from": "radii.card",
       "doc": "Default corner radius."
@@ -821,6 +837,20 @@
       "bg": "bg-overlay",
       "min": 4.5,
       "doc": "Body copy inside a card."
+    },
+    {
+      "name": "body on modal",
+      "fg": "text-regular",
+      "bg": "bg-modal",
+      "min": 4.5,
+      "doc": "Body copy inside a modal. The modal surface is the floating surface flattened onto the page, so it is opaque: a modal stands on the curtain, and a translucent panel would sink with the page behind it — taking its own copy down with it."
+    },
+    {
+      "name": "heading on modal",
+      "fg": "text-primary",
+      "bg": "bg-modal",
+      "min": 4.5,
+      "doc": "A modal title."
     },
     {
       "name": "heading on surface",

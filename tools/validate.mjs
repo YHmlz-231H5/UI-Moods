@@ -20,6 +20,7 @@ import { checkPackage } from "./lib/package-check.mjs";
 import { checkVModel } from "./lib/v-model-check.mjs";
 import { checkEpApi } from "./lib/ep-api-check.mjs";
 import { checkEpValues } from "./lib/ep-value-parity.mjs";
+import { checkScrim } from "./lib/scrim-audit.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ajv = new Ajv({ strict: false, allErrors: true });
@@ -729,6 +730,22 @@ if (epValueResult.skipped.length) {
     `element-plus values: PASS (${epValueResult.stats.version} compared, ` +
       `${v.covered} covered, ${v.renamed} renamed, ${v.equivalent} equivalent, ` +
       `${v.skipped} skipped, ${epValueResult.stats.gaps} gaps left — docs/ep-value-parity.md)`,
+  );
+}
+
+// the curtain: a modal has to stand out from the dim behind it, and the copy
+// inside it has to stay readable
+const scrimResult = checkScrim(root);
+if (scrimResult.errors.length > 0) {
+  failed++;
+  console.log(`scrim: FAIL (${scrimResult.errors.length} errors)`);
+  for (const e of scrimResult.errors) console.log(`  - ${e}`);
+} else {
+  const light = scrimResult.rows.filter((r) => r.appearance !== "dark");
+  console.log(
+    `scrim: PASS (${scrimResult.rows.length} moods, ` +
+      `${Math.min(...light.map((r) => r.edge)).toFixed(2)}:1 worst modal against the dim — ` +
+      `tools/audit-scrim.mjs)`,
   );
 }
 

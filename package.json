@@ -106,6 +106,7 @@
     "audit-ep-api": "node tools/ep-api-parity.mjs",
     "audit-ep-values": "node tools/ep-value-parity.mjs",
     "audit-contrast": "node tools/audit-contrast.mjs",
+    "audit-scrim": "node tools/audit-scrim.mjs",
     "audit-render": "node tools/audit-render.mjs",
     "audit-render:apps": "node tools/audit-render.mjs apps",
     "verify-themes": "node tools/verify-themes.mjs",
