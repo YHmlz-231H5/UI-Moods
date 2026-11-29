@@ -180,6 +180,28 @@
 &lt;/header&gt;</pre>
       </div>
 <div class="example">
+        <div class="example__title">Sections · 分节</div>
+        <div class="example__desc">The small form is a heading inside a page: no band, a tight gap, and a title that is a heading at the level the page asks for. It is a &lt;div&gt; rather than a &lt;header&gt;, because a page has one banner and a section is not one — a page with three of these would tell a reader &quot;banner&quot; three times and mean it once.</div>
+        <div class="example__demo">
+<div class="um-page-header um-page-header--sm">
+  <div class="um-page-header__content">
+    <h2 class="um-page-header__title">Recent runs</h2>
+  </div>
+  <div class="um-page-header__actions">
+    <a class="um-link um-link--primary um-link--sm" href="#">See all</a>
+  </div>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-page-header um-page-header--sm&quot;&gt;
+  &lt;div class=&quot;um-page-header__content&quot;&gt;
+    &lt;h2 class=&quot;um-page-header__title&quot;&gt;Recent runs&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;um-page-header__actions&quot;&gt;
+    &lt;a class=&quot;um-link um-link--primary um-link--sm&quot; href=&quot;#&quot;&gt;See all&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
+<div class="example">
         <div class="example__title">Bordered · 带下边线</div>
         <div class="example__desc">The bordered variant runs a rule under the header, so the header reads as a band above the page rather than as the first paragraph of it.</div>
         <div class="example__demo">
@@ -209,6 +231,9 @@
       <tbody>
       <tr><td><code>um-page-header</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-page-header--bordered</code></td><td>Bordered</td></tr>
+      <tr><td><code>um-page-header--sm</code></td><td>Size: sm</td></tr>
+      <tr><td><code>um-page-header--md</code></td><td>Size: md</td></tr>
+      <tr><td><code>um-page-header--lg</code></td><td>Size: lg</td></tr>
       <tr><td><code>um-page-header__content</code></td><td>Content</td></tr>
       <tr><td><code>um-page-header__title</code></td><td>Title</td></tr>
       <tr><td><code>um-page-header__subtitle</code></td><td>Subtitle</td></tr>
@@ -225,6 +250,7 @@
       <tr><td><span class="api__name"><code>subtitle</code></span></td><td><code>string</code></td><td>—</td><td>The line under the title that says what the page is about.</td></tr>
       <tr><td><span class="api__name"><code>level</code></span></td><td><code>enum = 1 | 2 | 3</code></td><td><code>1</code></td><td>Which heading level the title is. The class sets the size, so the level is free to follow the document outline instead of following the size.</td></tr>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | bordered</code></td><td><code>plain</code></td><td>Whether a rule runs under the header. The plain header is the base class on its own; the bordered header adds um-page-header--bordered.</td></tr>
+      <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the header is. The middle size is the band — the base class on its own — and the two ends of the ladder are a heading inside a page and the title a page opens with.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -243,7 +269,7 @@
 
       <h2>Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code></p>
-        <p>The header is a &lt;header&gt; element, so it is the banner landmark of the section it sits in, and the reader hears it as such. The title is a real heading at the level the page asks for — the class sets the size, the element sets the level — so the reader can jump to it and the outline of the document stays true. The actions come after the title in the source, which is the order they are read in: what the page is, then what can be done to it.</p>
+        <p>The header is a &lt;header&gt; element, so it is the banner landmark of the section it sits in, and the reader hears it as such. A page that carries several of these — the small form, one per section — should use a &lt;div&gt; instead: a page has one banner, not one per section, and a reader who is told 'banner' three times is told nothing. The title is a real heading at the level the page asks for — the class sets the size, the element sets the level — so the reader can jump to it and the outline of the document stays true. The actions come after the title in the source, which is the order they are read in: what the page is, then what can be done to it.</p>
 
     </main>
   </div>

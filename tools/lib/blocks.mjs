@@ -148,21 +148,43 @@ const BLOCKS = {
 
   /* --- headings --- */
 
+  // The page's own heading is the library's page header at its large size:
+  // the title on the theme's display type, the line under it, and the chips
+  // under that line. The chips are the pack's own — the library ships no
+  // chips — and so is the row they stand in, because the library's actions
+  // area stands beside the title and these belong under it.
   header: (b) => {
     const meta = (b.meta ?? [])
       .map((m) => `<span class="badge${toneAttr(m.tone)}">${esc(m.label)}</span>`)
       .join("");
     return (
-      `<div class="hdr-large"><span class="hdr-title">${esc(b.title ?? "")}</span>` +
-      (b.subtitle ? `<span class="hdr-sub">${esc(b.subtitle)}</span>` : "") +
-      (meta ? `<span class="hdr-meta">${meta}</span>` : "") +
-      `</div>`
+      `<div class="um-page-header um-page-header--lg">` +
+      `<div class="um-page-header__content">` +
+      `<h1 class="um-page-header__title">${esc(b.title ?? "")}</h1>` +
+      (b.subtitle ? `<p class="um-page-header__subtitle">${esc(b.subtitle)}</p>` : "") +
+      (meta ? `<div class="um-page-header__main"><span class="hdr-meta">${meta}</span></div>` : "") +
+      `</div></div>`
     );
   },
 
+  // The section heading is the library's page header at its small size: the
+  // row, the title, and the place the trailing action stands. The title is a
+  // real heading at the level the page asks for — the pack's was a span, so
+  // the document had no outline at all — and the action is a real link, so a
+  // reader can reach it with the keyboard. An action that is not an action
+  // (a countdown, a note) says so in the data and stays plain text.
   sectionHead: (b) =>
-    `<div class="section-head"><span class="sh-title">${esc(b.title ?? "")}</span>` +
-    (b.action ? `<span class="sh-action">${esc(b.action)}</span>` : "") +
+    `<div class="um-page-header um-page-header--sm">` +
+    `<div class="um-page-header__content">` +
+    `<h2 class="um-page-header__title">${esc(b.title ?? "")}</h2>` +
+    `</div>` +
+    (b.action
+      ? `<div class="um-page-header__actions">` +
+        (b.actionStatic
+          ? `<span class="sh-action">${esc(b.action)}</span>`
+          : `<a class="um-link um-link--primary um-link--sm" href="#">${esc(b.action)}</a>`) +
+        `</div>`
+      : "") +
     `</div>`,
 
   /* --- content --- */

@@ -5,6 +5,12 @@
 // level is a prop rather than a constant, because the class sets the size
 // and the page — not the component — knows where in the outline it sits.
 //
+// The size is a prop as well. The small form is a heading inside a page, and
+// the middle one is the page's own band. The element follows the size: the
+// small form is a <div>, because a page has one banner and a section is not
+// one — a page with three small headers would tell a reader "banner" three
+// times and mean it once. The two larger forms are a <header>.
+//
 // The breadcrumb and the main content are parts of their own, and they are
 // always rendered: a part that is documented but never drawn is a part
 // nobody can use. A part that carries nothing is hidden rather than left as
@@ -20,6 +26,7 @@ export const UMPageHeader = defineComponent({
     subtitle: { type: String, default: "" },
     level: { type: String, default: "1" },
     variant: { type: String, default: "plain" },
+    size: { type: String, default: "md" },
   },
   setup(props, { slots }) {
     return () => {
@@ -27,11 +34,12 @@ export const UMPageHeader = defineComponent({
       const main = slots.default ? slots.default() : [];
 
       return h(
-        "header",
+        props.size === "sm" ? "div" : "header",
         {
           class: [
             "um-page-header",
             props.variant === "bordered" ? "um-page-header--bordered" : null,
+            props.size !== "md" ? `um-page-header--${props.size}` : null,
           ],
         },
         [

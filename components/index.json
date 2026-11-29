@@ -181,10 +181,10 @@
       "style": "components/page-header/style.css",
       "doc": "site/component/page-header.html",
       "variants": 1,
-      "sizes": 0,
+      "sizes": 3,
       "states": 0,
       "parts": 6,
-      "props": 4
+      "props": 5
     },
     {
       "id": "scrollbar",

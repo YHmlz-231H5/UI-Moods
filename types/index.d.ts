@@ -176,10 +176,13 @@ export interface LinkProps {
 
 /** PageHeader · 页头 — The title of a page, the line that says what the page is about, and the actions that belong to it. The title is a real heading at the level the page asks for, so the document outline stays right however the header is styled. */
 export type PageHeaderVariant = "bordered";
+/** PageHeader — the sizes it can be rendered at. */
+export type PageHeaderSize = "sm" | "md" | "lg";
 export interface PageHeaderProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "page-header";
   variant?: PageHeaderVariant;
+  size?: PageHeaderSize;
   /** The heading of the page. */
   title?: string;
   /** The line under the title that says what the page is about. */

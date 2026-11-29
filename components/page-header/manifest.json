@@ -21,7 +21,11 @@
       "note": "A rule under the header, for a page whose header reads as a band rather than as the first paragraph of the page. It is the modifier um-page-header--bordered."
     }
   ],
-  "sizes": [],
+  "sizes": [
+    { "id": "sm", "name": "Small", "nameZh": "小", "note": "A heading inside a page: no band, a tight gap, and the title on the theme's title size. It is the section heading of a page that already has a heading of its own." },
+    { "id": "md", "name": "Medium", "nameZh": "中", "default": true, "note": "The band: the header of a page, with the space above and below it. The base class is already this size, so it needs no modifier." },
+    { "id": "lg", "name": "Large", "nameZh": "大", "note": "The title a page opens with: the theme's display size, and no band." }
+  ],
   "states": [],
   "parts": [
     {
@@ -89,6 +93,14 @@
       "default": "plain",
       "description": "Whether a rule runs under the header. The plain header is the base class on its own; the bordered header adds um-page-header--bordered.",
       "descriptionZh": "页头下面有没有那条线。plain 就是只写基类;bordered 再加上 um-page-header--bordered。"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "How big the header is. The middle size is the band — the base class on its own — and the two ends of the ladder are a heading inside a page and the title a page opens with.",
+      "descriptionZh": "页头有多大。中号是那条带子 —— 只写基类就是它 —— 梯子的两端,一个是页面里的一个小标题,一个是页面开头的那个大标题。"
     }
   ],
   "slots": [
@@ -131,8 +143,8 @@
   "events": [],
   "a11y": {
     "keyboard": ["Tab"],
-    "notes": "The header is a <header> element, so it is the banner landmark of the section it sits in, and the reader hears it as such. The title is a real heading at the level the page asks for — the class sets the size, the element sets the level — so the reader can jump to it and the outline of the document stays true. The actions come after the title in the source, which is the order they are read in: what the page is, then what can be done to it.",
-    "notesZh": "页头是 <header> 元素,所以它是所在那一节的 banner 地标,读屏会这么播报。标题是真正的标题元素,层级由页面自己定 —— 类管字号,元素管层级 —— 所以读者能跳到它,文档的大纲也还是真的。操作在源码里排在标题之后,播报的顺序也是这个顺序:这一页是什么,然后这一页能做什么。"
+    "notes": "The header is a <header> element, so it is the banner landmark of the section it sits in, and the reader hears it as such. A page that carries several of these — the small form, one per section — should use a <div> instead: a page has one banner, not one per section, and a reader who is told 'banner' three times is told nothing. The title is a real heading at the level the page asks for — the class sets the size, the element sets the level — so the reader can jump to it and the outline of the document stays true. The actions come after the title in the source, which is the order they are read in: what the page is, then what can be done to it.",
+    "notesZh": "页头是 <header> 元素,所以它是所在那一节的 banner 地标,读屏会这么播报。一个页面上有好几个页头 —— 小号那种,一节一个 —— 就该改用 <div>:一个页面只有一个 banner,不是一节一个;被念了三遍「banner」的读者,一句也没得到。标题是真正的标题元素,层级由页面自己定 —— 类管字号,元素管层级 —— 所以读者能跳到它,文档的大纲也还是真的。操作在源码里排在标题之后,播报的顺序也是这个顺序:这一页是什么,然后这一页能做什么。"
   },
   "examples": [
     {
@@ -142,6 +154,14 @@
       "description": "A title, a subtitle and the actions that belong to the page. The buttons arrive without a class of their own, and the actions area gives them a shape; a button that brings its own class keeps it.",
       "descriptionZh": "一个标题、一行副标题,以及属于这一页的操作。这些按钮没有自己的类,操作区给它们一个样子;自带类的按钮还是它自己的样子。",
       "markup": "<header class=\"um-page-header\">\n  <div class=\"um-page-header__content\">\n    <h1 class=\"um-page-header__title\">Deployment</h1>\n    <p class=\"um-page-header__subtitle\">Six replicas are moved to the new build, one at a time.</p>\n  </div>\n  <div class=\"um-page-header__actions\">\n    <button type=\"button\">Roll back</button>\n    <button type=\"button\">Redeploy</button>\n  </div>\n</header>"
+    },
+    {
+      "id": "sections",
+      "title": "Sections",
+      "titleZh": "分节",
+      "description": "The small form is a heading inside a page: no band, a tight gap, and a title that is a heading at the level the page asks for. It is a <div> rather than a <header>, because a page has one banner and a section is not one — a page with three of these would tell a reader \"banner\" three times and mean it once.",
+      "descriptionZh": "小号是页面里的一个标题:没有带子,间隙更紧,标题是页面自己定的那个级别的标题。它是 <div> 而不是 <header>:一个页面只有一个 banner,一节不是 —— 一页有三个这样的标题,读者就被念了三遍「banner」,而那件事只发生了一次。",
+      "markup": "<div class=\"um-page-header um-page-header--sm\">\n  <div class=\"um-page-header__content\">\n    <h2 class=\"um-page-header__title\">Recent runs</h2>\n  </div>\n  <div class=\"um-page-header__actions\">\n    <a class=\"um-link um-link--primary um-link--sm\" href=\"#\">See all</a>\n  </div>\n</div>"
     },
     {
       "id": "bordered",

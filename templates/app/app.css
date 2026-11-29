@@ -170,47 +170,19 @@
 
 /* --------------------------------------------------------- page heading */
 
-.hdr-large {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.hdr-large .hdr-title {
-  display: block;
-  font-size: var(--mood-typography-display-size);
-  font-weight: 700;
-  color: var(--mood-colors-text-strong);
-  line-height: 1.15;
-}
-
-.hdr-large .hdr-sub {
-  display: block;
-  font-size: var(--mood-typography-body-size);
-  color: var(--mood-colors-text-secondary);
-}
-
-.hdr-large .hdr-meta {
+/* The page heading is the library's page header now: the title, the line
+   under it and the chips under that line. The chips are the pack's own —
+   the library ships no chips — and so is the row they stand in, because the
+   library's actions area stands beside the title and these belong under it. */
+.hdr-meta {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 6px;
 }
 
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.section-head .sh-title {
-  font-size: var(--mood-typography-title-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
-}
-
-.section-head .sh-action {
+/* A trailing word that is not an action — a countdown, a note — is the
+   pack's own text. Every other trailing word is a real link. */
+.sh-action {
   font-size: var(--mood-typography-label-size);
   font-weight: 600;
   color: var(--mood-colors-accent-text);

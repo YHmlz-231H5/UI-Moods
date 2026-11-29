@@ -1030,6 +1030,8 @@ export interface UMPageHeaderProps {
   level?: "1" | "2" | "3";
   /** Whether a rule runs under the header. The plain header is the base class on its own; the bordered header adds um-page-header--bordered. */
   variant?: "plain" | "bordered";
+  /** How big the header is. The middle size is the band — the base class on its own — and the two ends of the ladder are a heading inside a page and the title a page opens with. */
+  size?: "sm" | "md" | "lg";
 }
 
 export declare const UMPageHeader: DefineComponent<UMPageHeaderProps>;

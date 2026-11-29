@@ -73,6 +73,30 @@
   cursor: pointer;
 }
 
+/* The size ladder. The band is the middle size: the small form is a heading
+   inside a page, with no band of its own, and the large form is the title a
+   page opens with. The band belongs to the middle form, so the two ends of
+   the ladder take their padding off and let the page's own spacing speak. */
+.um-page-header--sm {
+  align-items: center;
+  gap: var(--um-space-sm);
+  padding: 0;
+}
+
+.um-page-header--lg {
+  align-items: flex-start;
+  gap: var(--um-space-lg);
+  padding: 0;
+}
+
+/* The large form's title is the largest type the theme has. It is the one
+   thing on the page that has to win, so it is set on the display size and on
+   a tight leading — a title with roomy leading reads as a paragraph. */
+.um-page-header--lg .um-page-header__title {
+  font-size: var(--um-font-size-display);
+  line-height: 1.15;
+}
+
 /* A rule under the header, for a page whose header reads as a band above the
    page rather than as the first paragraph of it. */
 .um-page-header--bordered {

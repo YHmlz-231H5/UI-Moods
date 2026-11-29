@@ -119,7 +119,7 @@
           { "label": "连续打卡", "value": "46 天", "delta": "最佳 62 天", "deltaTone": "ok" },
           { "label": "获得学分", "value": "1,260", "delta": "+180", "deltaTone": "up" }
         ] },
-        { "type": "sectionHead", "title": "本周学习时长", "action": "目标 60 分钟/天" },
+        { "type": "sectionHead", "title": "本周学习时长", "action": "目标 60 分钟/天", "actionStatic": true },
         { "type": "bars", "title": "每日分钟数", "sub": "11 月 4 日 - 11 月 10 日", "items": [
           { "label": "周一", "value": 42 },
           { "label": "周二", "value": 68 },
@@ -163,9 +163,9 @@
           { "n": 2, "label": "上传附件", "state": "active" },
           { "n": 3, "label": "提交确认" }
         ] },
-        { "type": "sectionHead", "title": "解题思路", "action": "选填" },
+        { "type": "sectionHead", "title": "解题思路", "action": "选填", "actionStatic": true },
         { "type": "field", "label": "思路说明", "input": "textarea", "value": "使用字典统计每个标签出现的次数，再用列表推导式排序输出前 10 条。", "placeholder": "简要说明你的思路" },
-        { "type": "sectionHead", "title": "代码提交", "action": "已提交" },
+        { "type": "sectionHead", "title": "代码提交", "action": "已提交", "actionStatic": true },
         { "type": "code", "lines": [
           { "text": "from collections import Counter", "kind": "key" },
           { "text": "" },
@@ -174,7 +174,7 @@
           { "text": "    return counter.most_common(n)", "kind": "str" },
           { "text": "# 5 个测试用例全部通过", "kind": "cmt" }
         ] },
-        { "type": "sectionHead", "title": "上传附件", "action": "最多 3 个" },
+        { "type": "sectionHead", "title": "上传附件", "action": "最多 3 个", "actionStatic": true },
         { "type": "mediaGrid", "cols": 3, "items": [
           { "art": "edu-file-py", "artVariant": "mesh", "icon": "file", "title": "solution.py", "sub": "4 KB · 已上传" },
           { "art": "edu-file-shot", "artVariant": "strata", "icon": "image", "title": "运行结果截图", "sub": "312 KB · 已上传" },

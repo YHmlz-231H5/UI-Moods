@@ -91,7 +91,7 @@
       "chrome": { "navbar": { "back": true, "title": "签收确认", "action": "帮助" } },
       "blocks": [
         { "type": "card", "media": true, "artSeed": "lg-parcel-cold", "artVariant": "tiles", "mediaTag": "冷链", "tint": true, "title": "待签收包裹", "sub": "运单 SF7283910456", "body": "1 件 · 保温箱 12.4 kg · 温区 2-8℃" },
-        { "type": "sectionHead", "title": "签收方式", "action": "需本人验货" },
+        { "type": "sectionHead", "title": "签收方式", "action": "需本人验货", "actionStatic": true },
         { "type": "formGroup", "label": "选择签收方式", "rows": [
           { "label": "本人签收", "hint": "需当面验货", "type": "radio", "checked": true },
           { "label": "代收点自提", "hint": "虹桥代收点 · 步行 6 分钟", "type": "radio" },

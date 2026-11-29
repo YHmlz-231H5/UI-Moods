@@ -44,7 +44,7 @@
           { "art": "commerce-cat-book", "artVariant": "strata", "icon": "book", "title": "图书文娱", "sub": "2,700 件" },
           { "art": "commerce-cat-sport", "artVariant": "waves", "icon": "dumbbell", "title": "运动户外", "sub": "4,500 件" }
         ] },
-        { "type": "sectionHead", "title": "限时秒杀", "action": "距结束 02:14:38" },
+        { "type": "sectionHead", "title": "限时秒杀", "action": "距结束 02:14:38", "actionStatic": true },
         { "type": "carousel", "items": [
           { "art": "commerce-slide-apparel", "artVariant": "arch", "tag": "限时", "title": "秋冬新品季 满 300 减 80", "sub": "服饰专场 · 2,400 件新品" },
           { "art": "commerce-slide-beauty", "artVariant": "petal", "tag": "直降", "title": "大牌美妆 满赠正装", "sub": "精选 120 款 · 官方直营" },

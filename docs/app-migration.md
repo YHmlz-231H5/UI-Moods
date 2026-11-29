@@ -11,22 +11,24 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **16** |
-| 待迁移(组件层有对应件) | 12 |
-| 应用包自己的块类型 | 20 |
-| **已迁移的块实例** | **280 / 596** |
-| 待迁移的块实例 | 86 |
-| 应用包自己画的类 | 141 |
-| 组件层的类(应用包已经用上的) | 89 |
+| **已是组件层的块类型** | **18** |
+| 待迁移(组件层有对应件) | 11 |
+| 应用包自己的块类型 | 19 |
+| **已迁移的块实例** | **410 / 596** |
+| 待迁移的块实例 | 76 |
+| 应用包自己画的类 | 137 |
+| 组件层的类(应用包已经用上的) | 100 |
 
 ## 已迁移
 
+- `sectionHead` → `page-header`(120 次)—— the row, the title and the place the trailing word stands are the library's page header at its small size. The title is a real heading at the level the page asks for — the pack's was a span, so the document had no outline at all — and the trailing word is a real link, so a reader can reach it with the keyboard
 - `card` → `card`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The badge, the price and the tag over the picture stay the pack's own — the library ships no images and no numbers — and the buttons are the library's now: they were spans that only looked like buttons
 - `list` → `list`(67 次)—— the frame, the row and the three parts of a row. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
 - `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
+- `header` → `page-header`(10 次)—— the title, the line under it and the place the chips stand are the library's page header at its large size. The chips are the pack's own — the library ships no chips — and so is the row they stand in, because the library's actions area stands beside the title and these belong under it
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
 - `prices` → `card`(8 次)—— the frame is the library's card; the rows inside are still the pack's own — they are the prices, and the library's description list carries them next 还差 `descriptions`。
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
@@ -46,7 +48,6 @@
 | --- | --- | --- | --- |
 | `statGrid` | 18 | `statistic` | each figure is the library's statistic; the grid around the figures is a layout, and the layout is the app's |
 | `kv` | 14 | `descriptions` | a label and a value is the library's description list; the app's pairs sit in a plain column |
-| `header` | 10 | `page-header` | a large title with a subtitle and a row of badges. The library's page header carries a title and what acts on it; the subtitle and the badges are the app's |
 | `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
 | `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
 | `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
@@ -63,7 +64,6 @@
 
 | 块 | 次数 | 理由 |
 | --- | --- | --- |
-| `sectionHead` | 120 | a section's title and a link at the end of it — a heading and a text button. The library has no component for the heading, and it does not make one out of two |
 | `mediaGrid` | 30 | a grid of pictures with a caption. The grid is a layout and the pictures are the app's |
 | `banner` | 13 | a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner |
 | `chips` | 13 | a row of filter chips, each of which can be on or off. The library's segmented is one row of one choice, and there is no multi-select chip row |

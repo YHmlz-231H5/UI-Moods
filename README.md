@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **16 of 48 block types on the component layer** — 280 of the 596 block
-instances — with 12 planned and 20 the app pack's own.
+today: **18 of 48 block types on the component layer** — 410 of the 596 block
+instances — with 11 planned and 19 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -884,8 +884,24 @@ and the skeleton bars are the library's skeleton. The tree stays the pack's
 own: the library's tree is a disclosure, and a flat list of files is not a
 tree.
 
+The tenth is the heading, and it is the largest of them: the page's own title
+is the library's page header at its large size, and a section's title is the
+same header at its small size — the row, the title, and the place the
+trailing word stands. The title is a real heading now, an `<h1>` for the page
+and an `<h2>` for the section, so the document has an outline at all: every
+title in the sixty screens used to be a `<span>`. And the trailing word is a
+real link, so a reader can reach it with the keyboard. **130 rows of spans
+that only looked like headings and links are the browser's own now.**
+
+The library's page header had no sizes of its own, so it grew a ladder: the
+small form is a heading inside a page, with no band of its own; the middle one
+is the band; and the large one is the title a page opens with. The small form
+is a `<div>` and not a `<header>`, because a page has one banner and a
+section is not one — a screen with three section heads would tell a reader
+"banner" three times and mean it once.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **9 216 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **9 438 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 
