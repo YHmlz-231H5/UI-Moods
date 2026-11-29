@@ -55,10 +55,11 @@ export const UMSegmented = defineComponent({
           // The change event bubbles out of the radio, so the handler sits on
           // the row: it fires for the caller's options and for the wrapper's
           // alike. The picked radio is the event's own target, so the value it
-          // carries is the value the row now holds.
+          // carries is the value the row now holds. The binding comes first,
+          // so a host that listens to both sees them in the order it expects.
           onChange: (e) => {
-            emit("change", e);
             emit("update:modelValue", e.target?.value);
+            emit("change", e);
           },
         },
         painted,

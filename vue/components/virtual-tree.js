@@ -35,7 +35,13 @@ function buildLevel(slots, level, depth, branches, path, options) {
       level < depth ? buildLevel(slots, level + 1, depth, branches, name, options) : [];
     return h(
       "details",
-      { class: "um-virtual-tree__node", open: level < depth },
+      {
+        class: "um-virtual-tree__node",
+        open: level < depth,
+        // The browser owns the open state, and it says so with the toggle
+        // event on the branch itself — the same event the tree publishes.
+        onToggle: (e) => options.emit("toggle", e),
+      },
       [
         h("summary", { class: "um-virtual-tree__label" }, [
           options.showCheckbox

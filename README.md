@@ -262,6 +262,16 @@ a switch, `value` on an input — and the binding wins when it is there. A
 radio group owns the selection and its options follow it, through Vue's own
 `provide`/`inject`.
 
+A binding that cannot be written back is not a binding, so two instruments
+hold it to that. `node tools/check-vue.mjs` compares each wrapper with its
+manifest three ways: the events the wrapper declares are the events the
+manifest declares, the events the manifest declares are the events the
+wrapper emits, and every event a wrapper declares is somewhere in its source —
+so a wrapper cannot promise an event it never fires. `node
+tools/check-v-model.mjs` then uses the binding rather than looking at it: it
+mounts a control, presses it, and asks what was published, in what order, and
+with what value.
+
 ### Using it in your own project
 
 Three ways, from the simplest to the smallest.

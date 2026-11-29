@@ -83,6 +83,19 @@ const propName = (name) =>
     : name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 
 /**
+ * Whether a wrapper's source fires an event.
+ *
+ * The name has to be inside the call, and it may be one arm of a conditional:
+ * `emit(state ? "open" : "close", e)` fires both. One level of parentheses is
+ * allowed inside the argument list, which is as deep as the wrappers go.
+ */
+function firesEvent(source, name) {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const call = new RegExp(`emit\\((?:[^()]|\\([^()]*\\))*["']${escaped}["']`);
+  return call.test(source);
+}
+
+/**
  * @param {string} root the repository root
  * @param {{ only?: string[] }} [options] `only` narrows the check to the
  *   named components, so an author can check their own wrappers while the rest
@@ -194,6 +207,25 @@ export async function checkVueComponents(root, options = {}) {
     for (const name of actualEvents) {
       if (!declaredEvents.includes(name)) {
         errors.push(`vue: ${expected} emits "${name}", which the manifest does not declare`);
+      }
+    }
+
+    // ...and it emits what it declares.
+    //
+    // The two checks above agree on names, and names are not enough: a
+    // wrapper can declare an event, the manifest can declare the same one,
+    // and the wrapper can never fire it. The documentation would then promise
+    // an event that never happens. So the source is read as well, and every
+    // event the wrapper declares has to be somewhere in it.
+    //
+    // The name may be written as a plain literal or as one arm of a
+    // conditional — the menu publishes `open` or `close` from one call — so
+    // the search is for the name inside the call, not for a call that is
+    // nothing but the name.
+    const source = readFileSync(file, "utf8");
+    for (const name of actualEvents) {
+      if (!firesEvent(source, name)) {
+        errors.push(`vue: ${expected} declares the "${name}" event but never emits it`);
       }
     }
 

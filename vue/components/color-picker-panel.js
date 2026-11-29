@@ -99,10 +99,12 @@ export const UMColorPickerPanel = defineComponent({
                       disabled: props.disabled,
                       "aria-label": entry.name,
                       onChange: (e) => {
-                        emit("change", e);
                         // The swatch is a radio, so the colour it carries is
-                        // the value the radio now holds.
+                        // the value the radio now holds. The binding comes
+                        // first, so a host that listens to both sees them in
+                        // the order it expects.
                         emit("update:modelValue", e.target?.value);
+                        emit("change", e);
                       },
                     }),
                   ],

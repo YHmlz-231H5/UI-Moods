@@ -523,5 +523,124 @@ export async function checkVModel(root) {
     }
   }
 
+  // --- 8. the bindings a component added later ------------------------------
+  //
+  // A wrapper that publishes a value is only useful if it publishes it when
+  // the reader does the thing that changes it. The five below are the ones
+  // the API comparison asked for: a page that is picked, a segment, a
+  // colour, a step of the walkthrough, and the action that clears a date.
+
+  {
+    // The segmented row is a group of radios, and the change bubbles out of
+    // the radio to the row, so the row carries the handler.
+    const emitted = [];
+    const { root } = mount(UM.UMSegmented, {
+      modelValue: "one",
+      "onUpdate:modelValue": (v) => emitted.push(["update:modelValue", v]),
+      onChange: (e) => emitted.push(["change", e]),
+    });
+    const row = find(root, (el) => String(el.props?.class ?? "").includes("um-segmented"));
+    if (!row) {
+      note("segmented: the row was not rendered");
+    } else {
+      row.props.onChange({ target: { value: "two" } });
+      if (emitted[0]?.[0] !== "update:modelValue" || emitted[0]?.[1] !== "two") {
+        note(`segmented: picking a segment did not publish its value — ${JSON.stringify(emitted)}`);
+      }
+      if (emitted[1]?.[0] !== "change") {
+        note(`segmented: update:modelValue did not come before change — ${JSON.stringify(emitted)}`);
+      }
+    }
+  }
+
+  {
+    // The swatches are real radios, so the one that was picked is the input
+    // the handler sits on.
+    const emitted = press(UM.UMColorPickerPanel, {}, { target: { value: "#2f6feb" } });
+    if (emitted[0]?.[0] !== "update:modelValue" || emitted[0]?.[1] !== "#2f6feb") {
+      note(`color-picker-panel: picking a colour did not publish it — ${JSON.stringify(emitted)}`);
+    }
+    if (emitted[1]?.[0] !== "change") {
+      note(`color-picker-panel: update:modelValue did not come before change — ${JSON.stringify(emitted)}`);
+    }
+  }
+
+  {
+    const emitted = [];
+    const { root } = mount(UM.UMPagination, {
+      total: 50,
+      currentPage: 1,
+      "onUpdate:currentPage": (v) => emitted.push(["update:currentPage", v]),
+    });
+    const next = find(
+      root,
+      (el) => el.type === "button" && el.props?.["aria-label"] === "Next page",
+    );
+    if (!next) {
+      note("pagination: the next-page button was not rendered");
+    } else {
+      next.props.onClick();
+      if (emitted[0]?.[0] !== "update:currentPage" || emitted[0]?.[1] !== 2) {
+        note(`pagination: the next page did not publish its number — ${JSON.stringify(emitted)}`);
+      }
+    }
+  }
+
+  {
+    const emitted = [];
+    const { root } = mount(UM.UMTour, {
+      step: 1,
+      total: 3,
+      "onUpdate:step": (v) => emitted.push(["update:step", v]),
+    });
+    const action = find(root, (el) => String(el.props?.class ?? "").includes("um-tour__action"));
+    if (!action) {
+      note("tour: the action button was not rendered");
+    } else {
+      action.props.onClick();
+      if (emitted[0]?.[0] !== "update:step" || emitted[0]?.[1] !== 2) {
+        note(`tour: moving on did not publish the step — ${JSON.stringify(emitted)}`);
+      }
+    }
+  }
+
+  {
+    // The last step stays where it is: there is no step after it to move to.
+    const emitted = [];
+    const { root } = mount(UM.UMTour, {
+      step: 3,
+      total: 3,
+      "onUpdate:step": (v) => emitted.push(["update:step", v]),
+    });
+    const action = find(root, (el) => String(el.props?.class ?? "").includes("um-tour__action"));
+    action?.props.onClick();
+    if (emitted[0]?.[1] !== 3) {
+      note(`tour: the last step moved on — ${JSON.stringify(emitted)}`);
+    }
+  }
+
+  {
+    const emitted = [];
+    const { root } = mount(UM.UMDatePickerPanel, {
+      onClear: (e) => emitted.push(["clear", e]),
+      onClick: (e) => emitted.push(["click", e]),
+    });
+    const clear = find(
+      root,
+      (el) => String(el.props?.class ?? "").includes("um-date-picker-panel__clear"),
+    );
+    if (!clear) {
+      note("date-picker-panel: the clear action was not rendered");
+    } else {
+      clear.props.onClick({});
+      if (!emitted.some((e) => e[0] === "clear")) {
+        note(`date-picker-panel: clearing did not publish the clear event — ${JSON.stringify(emitted)}`);
+      }
+      if (!emitted.some((e) => e[0] === "click")) {
+        note(`date-picker-panel: clearing did not publish the click event — ${JSON.stringify(emitted)}`);
+      }
+    }
+  }
+
   return { errors };
 }

@@ -144,6 +144,12 @@ remembers everything, presses the controls, and checks that a change publishes
 the new value — and that the group's value reaches an option written
 somewhere else entirely.
 
+**And an event has to be fired.** An event is a name the host listens for, so
+three things have to agree: the manifest declares it, the wrapper declares it,
+and the wrapper fires it. `check-vue.mjs` holds the first two, and it holds
+the third by reading the wrapper's source — a wrapper that declares an event
+it never emits would be documenting something that never happens.
+
 | Check | What it proves |
 | --- | --- |
 | `check-vue.mjs` | the wrapper and the manifest agree |
