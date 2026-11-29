@@ -147,33 +147,38 @@ const BLOCKS = {
     );
   },
 
+  // The row layout is the component layer's `list`: the frame, the row, and
+  // the three parts of a row — the leading mark, the body, the trailing
+  // block. What is *inside* the parts stays the host's: the picture, the
+  // glyph, the value and its tone are the app pack's own, because the library
+  // ships no images and no numbers.
   list: (b) => {
     const items = (b.items ?? [])
       .map((it) => {
         const lead = it.art
-          ? `<span class="li-thumb">${art(it.art, it.artVariant, 44, 44)}</span>`
+          ? `<span class="um-list__leading"><span class="li-thumb">${art(it.art, it.artVariant, 44, 44)}</span></span>`
           : it.icon
-            ? `<span class="li-icon">${icon(it.icon)}</span>`
+            ? `<span class="um-list__leading li-icon">${icon(it.icon)}</span>`
             : it.avatar
-              ? `<span class="avatar sm">${esc(it.avatar)}</span>`
+              ? `<span class="um-list__leading"><span class="avatar sm">${esc(it.avatar)}</span></span>`
               : "";
         const body =
-          `<span class="li-body">` +
-          `<span class="li-title">${esc(it.title ?? "")}</span>` +
-          (it.sub ? `<span class="li-sub">${esc(it.sub)}</span>` : "") +
+          `<span class="um-list__body">` +
+          `<span class="um-list__title">${esc(it.title ?? "")}</span>` +
+          (it.sub ? `<span class="um-list__description">${esc(it.sub)}</span>` : "") +
           `</span>`;
         const trail =
           it.value || it.chev || it.badge
-            ? `<span class="li-trail">` +
+            ? `<span class="um-list__meta">` +
               (it.badge ? `<span class="badge${toneAttr(it.badgeTone)}">${esc(it.badge)}</span>` : "") +
               (it.value ? `<span class="li-value${toneClass(it.valueTone)}">${esc(it.value)}</span>` : "") +
               (it.chev ? `<span class="li-chev">${icon("chevronRight")}</span>` : "") +
               `</span>`
             : "";
-        return `<div class="li">${lead}${body}${trail}</div>`;
+        return `<li class="um-list__item">${lead}${body}${trail}</li>`;
       })
       .join("");
-    return `<div class="list">${items}</div>`;
+    return `<ul class="um-list um-list--bordered">${items}</ul>`;
   },
 
   statGrid: (b) => {

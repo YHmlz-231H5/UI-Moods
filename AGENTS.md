@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **57 216 measurements with zero failures**, and a change that
+   current run is **58 080 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — and the word `apps`
@@ -237,7 +237,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 177 boxes read in two directions, zero failures**.
+    current run is **4 228 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -298,6 +298,30 @@ language in every mood, and it is the only path whose contrast is measured.
       focusable control in every example: is it named, is it reachable, is it
       visible. The ring has to read against what it sits on at 3:1, which is
       what WCAG 2.2 asks of a non-text indicator.
+
+20. If you change **an app pack's blocks**, the block table has to change with
+    it. The app packs are the reference library, and they are being moved onto
+    the component layer: `schemas/app-migration.json` says where each block
+    type stands — `migrated` (the block is the component's own markup),
+    `planned` (the library has the counterpart and the block is on the list)
+    or `own` (there is no counterpart, and the reason is written down).
+    `node tools/app-migration.mjs` writes the report and `validate` checks it
+    against the code: a block marked `migrated` has to paint that component's
+    class, a block marked anything else has to paint no `um-` class at all, and
+    a component named in the table has to be a manifest that exists.
+
+    Two rules hold the migration honest:
+
+    - **The container and the row are the library's; what is inside them is
+      the host's.** The library ships no images and no numbers, so a picture,
+      a glyph, a value and the tone it carries stay the app pack's. The
+      parts the library declares carry the layout, the colour and the type.
+    - **A migrated block is measured, not eyeballed.** The app packs' own
+      hand-tuned values — a `12px 14px` padding, a `600` weight, a hairline
+      of the mood's own border — give way to the library's scale: the mood's
+      spacing steps, its type scale and its line colour. That is the point of
+      the migration, and it is a visible change, so it is measured (the row
+      boxes, the colours the browser resolved) before it is committed.
 
 `site/index.html` is the documentation: an overview plus one page per
 component, with the examples, the API tables and the class list, and a live

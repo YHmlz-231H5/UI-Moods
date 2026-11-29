@@ -12,7 +12,7 @@
 // Output: apps/<id>/screens/<screen-id>.html  (generated — never hand-edit)
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderBlocks } from "./lib/blocks.mjs";
 import { renderAppThumb, renderArtwork, tokenPalette } from "./lib/artwork.mjs";
@@ -35,8 +35,11 @@ function loadJson(path) {
  * Assemble one screen.
  * `chrome` provides the persistent app furniture (status bar / app bar / tab
  * bar); a screen may override any of it or supply its own body blocks.
+ *
+ * `prefix` is the path from the output folder back to the repository root, so
+ * the screen can link the component layer.
  */
-function renderScreen(app, screen, tokens, appCss) {
+function renderScreen(app, screen, tokens, appCss, prefix, moodId) {
   const chrome = app.chrome ?? {};
   const scr = screen.chrome ?? {};
 
@@ -65,6 +68,14 @@ function renderScreen(app, screen, tokens, appCss) {
     Mood: ${tokens.id}@${tokens.version} (${tokens.meta?.name} / ${tokens.meta?.nameZh})
     All visual parameters come from var(--mood-*); see the token block below.
   -->
+  <!--
+    The component layer. The screens are built out of the library's own
+    components, and the library's roles are derived from the same mood this
+    screen's own tokens come from — so the two layers cannot disagree about
+    what a mood looks like.
+  -->
+  <link rel="stylesheet" href="${prefix}themes/${moodId}.css" />
+  <link rel="stylesheet" href="${prefix}components/um-components.css" />
   <style id="mood-tokens">
     :root {
 ${buildCssVars(tokens)}
@@ -128,9 +139,16 @@ function buildApp(appId, opts = {}) {
   const outDir = opts.out ? join(root, opts.out) : join(appDir, "screens");
   mkdirSync(outDir, { recursive: true });
 
+  // The path from the output folder back to the repository root, so a screen
+  // can link the component layer and the mood's theme file. A screen that
+  // cannot find them would paint the library's components with no variables
+  // at all, so the link is part of the screen rather than an extra step for
+  // whoever opens it.
+  const prefix = `${relative(outDir, root).replace(/\\/g, "/")}/`;
+
   const files = [];
   for (const screen of app.screens ?? []) {
-    const html = renderScreen(app, screen, tokens, appCss);
+    const html = renderScreen(app, screen, tokens, appCss, prefix, moodId);
     const outPath = join(outDir, `${screen.id}.html`);
     writeFileSync(outPath, html, "utf8");
     files.push(outPath);

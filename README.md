@@ -816,6 +816,33 @@ is `start`), **equivalent** (the same thing expressed somewhere else — the
 stated reason, or a **gap**. The report lives in
 [`docs/ep-value-parity.md`](./docs/ep-value-parity.md).
 
+### The app packs are being moved onto the component layer
+
+The app packs are the reference library: real product screens, described as
+data and rendered against a mood. They are also the sharpest test the
+component layer has — a screen the library cannot carry is a component the
+library is missing.
+
+So they are being moved onto it, block by block. The table in
+`schemas/app-migration.json` says where each of the 48 block types stands:
+
+- **migrated** — the block is the component's own markup;
+- **planned** — the library has the counterpart and the block is on the list;
+- **own** — there is no counterpart, and the reason is written down.
+
+`node tools/app-migration.mjs` writes the report, and `validate` checks it
+against the code: a block marked *migrated* has to paint that component's
+class, a block marked anything else has to paint no `um-` class at all, and
+a component named in the table has to be a manifest that exists. The run
+today: **1 of 48 block types on the component layer** — 67 of the 596 block
+instances — with 27 planned and 20 the app pack's own.
+
+The first one is the row layout: the frame, the row, and the three parts of a
+row. The app packs' own classes for it are gone, and the shared screen
+stylesheet is **2 092 bytes shorter**. What is *inside* a row stays the app
+pack's own — the picture, the glyph, the value and the tone it carries —
+because the library ships no images and no numbers.
+
 ## Current moods
 
 32 style specimens, from quiet editorial to loud arcade:

@@ -1,0 +1,86 @@
+# 应用包 → 组件层 · 迁移对照
+
+应用包是**参考库**:真实的产品屏,用数据描述、按某个 mood 渲染出来。组件层是这个仓库希望它们**长成**的样子 —— 和那 32 套 mood 是同一个标准。
+
+表在 `schemas/app-migration.json`,仪器在 `tools/app-migration.mjs`。两边对着代码互相校验:标成 `migrated` 的块必须真的画出那个组件的类,标成别的的块必须一个 `um-` 类都不画;点名的组件必须是存在的清单。
+
+## 总数
+
+| | 数量 |
+| --- | --- |
+| 屏 | 60 |
+| 块类型 | 48 |
+| 块实例(全部屏) | 596 |
+| **已是组件层的块类型** | **1** |
+| 待迁移(组件层有对应件) | 27 |
+| 应用包自己的块类型 | 20 |
+| **已迁移的块实例** | **67 / 596** |
+| 待迁移的块实例 | 299 |
+| 应用包自己画的类 | 184 |
+| 组件层的类(应用包已经用上的) | 8 |
+
+## 已迁移
+
+- `list` → `list`(67 次)—— the frame, the row and the three parts of a row. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
+
+## 待迁移
+
+组件层里已经有对应件、但块还没搬过去的。每一行写着还差什么。
+
+| 块 | 次数 | 对应组件 | 还差什么 |
+| --- | --- | --- | --- |
+| `card` | 73 | `card` | the frame is the library's and the body is its `card__body`, but the app's card carries a picture above them and a muted line under the title, and the library's card has no part for either — the component has to grow first |
+| `notice` | 51 | `alert` | the library's alert is a mark and a body; the app's notice is one line with a word in a chip in front of it, and the word is the app's |
+| `statGrid` | 18 | `statistic` | each figure is the library's statistic; the grid around the figures is a layout, and the layout is the app's |
+| `formGroup` | 17 | `field` | each row is the library's field; the group and the row that carries the control at the end are the app's |
+| `kv` | 14 | `descriptions` | a label and a value is the library's description list; the app's pairs sit in a plain column |
+| `search` | 13 | `input` | the field is the library's input; the glyph and the placeholder inside it are the app's |
+| `carousel` | 11 | `carousel` | the frame that holds the slides and moves them is the library's; the slides are the app's own cards, so this one waits for the card block |
+| `header` | 10 | `page-header` | a large title with a subtitle and a row of badges. The library's page header carries a title and what acts on it; the subtitle and the badges are the app's |
+| `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
+| `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
+| `timeline` | 9 | `timeline` | the library's timeline is an ordered list with a rail and a dot; the app's draws the same picture from its own classes |
+| `prices` | 8 | `descriptions` | the rows are the library's description list; the price row and its total are the app's |
+| `progress` | 7 | `progress` | the bar is the library's; the label and the value over it are the app's figure |
+| `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
+| `field` | 6 | `field` | the label, the control and the help text. The app's control carries its states as classes, and the library's field answers to the browser's own |
+| `tabs` | 6 | `tabs` | the library's tabs are real tab buttons; the app's is a strip of spans that only looks like one — migrating it makes the app's strip work |
+| `profile` | 5 | `avatar` | the face and the badges are the library's; the arrangement of them is the app's |
+| `rating` | 5 | `rate` | the library's rate draws its stars in CSS; the app's draws them as SVG glyphs |
+| `segmented` | 5 | `segmented` | the library's segmented is a row of radio buttons the reader can move between, and the app's is a row of spans that only looks like one — migrating it makes the app's row work |
+| `steps` | 4 | `steps` | the library's steps are a numbered run; the app's draws its own number in a round slot |
+| `fab` | 3 | `button` | the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one |
+| `order` | 3 | `card` | the frame is the library's card and the rows are its description list; the order's own head and foot are the app's |
+| `slider` | 2 | `slider` | the library's slider is a real input the reader can move; the app's is a picture of one |
+| `toast` | 2 | `message` | the library's message carries a mark and a body; the app's toast is one line with a glyph in front of it |
+| `empty` | 1 | `empty` | the library's empty state carries the same three things — a mark, a title and a line — and its mark is drawn in CSS |
+| `tree` | 1 | `tree` | the library's tree is a real disclosure; the app's draws its own rows with a glyph in front of them |
+| `skeleton` | 0 | `skeleton` | the library's skeleton draws its bars in CSS; the app's draws its own |
+
+## 应用包自己的
+
+组件层里没有对应件的,每一条都写着为什么。
+
+| 块 | 次数 | 理由 |
+| --- | --- | --- |
+| `sectionHead` | 120 | a section's title and a link at the end of it — a heading and a text button. The library has no component for the heading, and it does not make one out of two |
+| `mediaGrid` | 30 | a grid of pictures with a caption. The grid is a layout and the pictures are the app's |
+| `banner` | 13 | a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner |
+| `chips` | 13 | a row of filter chips, each of which can be on or off. The library's segmented is one row of one choice, and there is no multi-select chip row |
+| `bars` | 10 | a bar chart. The library ships no charts: a chart is data, and drawing it is the host's |
+| `calendar` | 7 | a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's |
+| `map` | 7 | a picture of a place with a pin on it. The library ships no maps |
+| `sheet` | 7 | a panel that rises from the bottom with a handle on it. It is the phone's own drawer, and the library's drawer is a page's |
+| `donut` | 6 | a ring chart, drawn from an SVG arc. The library ships no charts |
+| `scoreRing` | 5 | a ring with a number in the middle, drawn from an SVG arc. The library ships no charts, and a score ring is one |
+| `artwork` | 3 | a generated picture. The library ships no images: every picture is drawn from the mood's own tokens, by the app pack's own artwork generator |
+| `chat` | 3 | a column of bubbles. It is a conversation, and there is no conversation in the library |
+| `form` | 3 | a column of fields with a gap between them. The library has the fields; a form is an element, and a stylesheet cannot make one |
+| `code` | 2 | a block of code with its keywords coloured. The library has no code block |
+| `kanban` | 1 | a board of columns of cards. It is a layout of the app's own, and there is no board in the library |
+| `footer` | 0 | the app's own footer: a brand, a row of links and a line of small print. It belongs to the app, not to the library |
+| `navbar` | 0 | the app's top bar: a back mark, a title with a subtitle and one action. The library's page header is a page's heading, and it has no back mark |
+| `spacer` | 0 | a gap of a given height. There is nothing to draw |
+| `statusbar` | 0 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
+| `tabbar` | 0 | the strip along the bottom. The library's menu runs down the side and its tabs run across the top; the bottom strip is the phone's |
+

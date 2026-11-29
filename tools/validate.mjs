@@ -21,6 +21,7 @@ import { checkVModel } from "./lib/v-model-check.mjs";
 import { checkEpApi } from "./lib/ep-api-check.mjs";
 import { checkEpValues } from "./lib/ep-value-parity.mjs";
 import { checkArco } from "./lib/arco-coverage.mjs";
+import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -749,6 +750,25 @@ if (arcoResult.skipped.length) {
       `${arcoResult.stats.covered} of ${arcoResult.stats.arcoTags} tags covered, ` +
       `${arcoResult.stats.notCarried} not carried, ${arcoResult.stats.gaps} gaps left — ` +
       `docs/arco-coverage.md)`,
+  );
+}
+
+// the app packs: the reference library, and how much of it the component
+// layer already carries
+const appMigrationResult = checkAppMigration(root);
+if (appMigrationResult.skipped.length) {
+  for (const s of appMigrationResult.skipped) console.log(`app-migration: skip — ${s}`);
+} else if (appMigrationResult.errors.length > 0) {
+  failed++;
+  console.log(`app-migration: FAIL (${appMigrationResult.errors.length} errors)`);
+  for (const e of appMigrationResult.errors) console.log(`  - ${e}`);
+} else {
+  const s = appMigrationResult.stats;
+  console.log(
+    `app-migration: PASS (${s.screens} screens, ${s.blockTypes} block types, ` +
+      `${s.instances} instances — ${s.migrated} block types on the component layer ` +
+      `(${s.migratedUses} instances), ${s.planned} planned, ${s.own} the app pack's own — ` +
+      `docs/app-migration.md)`,
   );
 }
 

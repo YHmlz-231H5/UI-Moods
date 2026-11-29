@@ -32,7 +32,7 @@
     { "id": "body", "name": "Body", "nameZh": "正文", "note": "The text column: the title and the description. It takes the room that is left over, and it is the part that gives way when the row is too narrow." },
     { "id": "title", "name": "Title", "nameZh": "标题", "note": "The headline of the row." },
     { "id": "description", "name": "Description", "nameZh": "描述", "note": "The line under the title." },
-    { "id": "meta", "name": "Meta", "nameZh": "元信息", "note": "The trailing part: the time, the count, the actions. It stands at the end of the row." }
+    { "id": "meta", "name": "Meta", "nameZh": "元信息", "note": "The trailing part: the time, the count, the actions. It stands at the end of the row, and it is a row of its own — so it can hold more than one thing, a value and a mark, a count and a chevron." }
   ],
   "props": [
     { "name": "variant", "type": "enum", "values": ["plain", "bordered"], "default": "plain", "description": "Whether the list is framed. The plain run is the base class on its own; the bordered run adds um-list--bordered.", "descriptionZh": "这份列表要不要加框。无边框就是只写基类;带边框再加上 um-list--bordered。" },

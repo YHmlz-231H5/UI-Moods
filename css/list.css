@@ -74,9 +74,18 @@
 }
 
 /* The trailing part stands at the end of the row: the time, the count, the
-   actions. It does not grow, so a long body cannot push it off the edge. */
+   actions. It does not grow, so a long body cannot push it off the edge.
+
+   It is a row of its own, because a trailing part is often more than one
+   thing — a value and a mark, a count and a chevron, a badge and a price.
+   The row runs to the end of the line, so the things in it are read from
+   the edge inwards, and it turns over with the reading direction. */
 .um-list__meta {
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--um-space-xs);
   color: var(--um-text-secondary);
   font-size: var(--um-font-size-caption);
   text-align: end;

@@ -313,22 +313,10 @@
 
 /* ------------------------------------------------------------ list rows */
 
-.list {
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-card);
-  overflow: hidden;
-}
-
-.list .li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-}
-
-.list .li:last-child { border-bottom: none; }
+/* The row layout itself is the component layer's `list`: the frame, the row,
+   the leading part, the body and the trailing block. What is inside the
+   parts is still the app pack's own — the picture, the glyph, the value and
+   the tone it carries — because the library ships no images and no numbers. */
 
 .li-icon {
   width: 36px;
@@ -343,28 +331,6 @@
 }
 
 .li-icon svg { width: 18px; height: 18px; }
-
-.li-body { flex: 1; min-width: 0; }
-
-.li-title {
-  display: block;
-  font-size: var(--mood-typography-body-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
-}
-
-.li-sub {
-  display: block;
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-colors-text-secondary);
-}
-
-.li-trail {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
 
 .li-value {
   font-size: var(--mood-typography-body-size);

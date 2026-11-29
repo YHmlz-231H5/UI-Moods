@@ -198,10 +198,17 @@ The component library is new, and the honest limits are these:
   tooltip need behaviour that `:checked` and `:focus-within` can only partly
   provide. The library ships the parts that can be expressed in CSS and leaves
   the rest to the host.
-- **The app packs are not built from the components** — `apps/` still renders
-  through `templates/app/app.css`. Migrating them is mechanical (the classes
-  exist) but it is a separate piece of work, and until it happens the two
-  layers can drift.
+- **The app packs are being moved onto the components, and the move is
+  partial** — the table in `schemas/app-migration.json` says where each of the
+  48 block types stands, and `node tools/app-migration.mjs` writes the report
+  that `validate` checks against the code. The run today: **1 block type on
+  the component layer** (the row layout, 67 of the 596 block instances),
+  **27 planned** — the library has the counterpart and the block is on the
+  list — and **20 the app pack's own**, each with the reason written down
+  (the phone's own status bar, the charts, the generated pictures, the map).
+  The shared screen stylesheet is 2 092 bytes shorter than it was. The two
+  layers can still drift: a block that is the app pack's own is painted by
+  `templates/app/app.css`, and the component layer knows nothing about it.
 - **The guarantees assume a known surface** — the contract measures text
   against the page, an overlay, a container and the library's own control
   fills. A host that stacks a component inside a surface the library does not
