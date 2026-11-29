@@ -226,11 +226,11 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 58 592 measurements, zero failures. A host that puts the library
+  32 moods: 58 688 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
-  each other: 4 260 boxes, zero failures. What is outside it: the mood
+  each other: 4 263 boxes, zero failures. What is outside it: the mood
   specimens and the 60 app-pack screens are still written left-to-right, and
   the library cannot tell a host that a *placement* should follow the reading
   direction. The modifiers that name a side — `.um-drawer--left`,
@@ -239,7 +239,7 @@ The component library is new, and the honest limits are these:
 - **The package is checked, but it is not published** — the tarball is
   correct: 208 public names resolve through the `exports` map, the Vue package
   imports through those names and renders, and the split stylesheet in `css/`
-  measures the same 58 592 times with the same zero failures as the whole
+  measures the same 58 688 times with the same zero failures as the whole
   sheet. What has not happened is `npm publish`; until it does, the library is
   consumed from the repository or from a local `npm install ./path`.
 - **Motion is reduced, not removed** — when a reader has asked for reduced

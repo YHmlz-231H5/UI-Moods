@@ -96,8 +96,10 @@ export interface UMAvatarProps {
   fit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   /** Makes this avatar the one that stands in for the avatars that did not fit, so it carries their count instead of a face. */
   collapseAvatars?: boolean;
-  /** How the avatar is filled when there is no photo in it. The light run is the base class on its own; the dark run fills the avatar with the mood's strong text colour and puts the initials on it in the plain surface. */
-  effect?: "light" | "dark";
+  /** How the avatar is filled when there is no photo in it. The light run is the base class on its own; the dark run fills the avatar with the mood's strong text colour and puts the initials on it in the plain surface; the brand run fills it with the brand colour and puts them on it in the foreground that was derived for that fill. */
+  effect?: "light" | "dark" | "brand";
+  /** Puts the avatar in a row of them: it wears a ring of the surface behind it and steps back over the one before it. */
+  grouped?: boolean;
 }
 
 export declare const UMAvatar: DefineComponent<UMAvatarProps>;

@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **23** |
-| 待迁移(组件层有对应件) | 6 |
+| **已是组件层的块类型** | **25** |
+| 待迁移(组件层有对应件) | 4 |
 | 应用包自己的块类型 | 19 |
-| **已迁移的块实例** | **464 / 596** |
-| 待迁移的块实例 | 22 |
-| 应用包自己画的类 | 124 |
-| 组件层的类(应用包已经用上的) | 115 |
+| **已迁移的块实例** | **475 / 596** |
+| 待迁移的块实例 | 11 |
+| 应用包自己画的类 | 122 |
+| 组件层的类(应用包已经用上的) | 120 |
 
 ## 已迁移
 
@@ -36,8 +36,10 @@
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
 - `prices` → `card` + `descriptions`(8 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The tone of a row — the muted lines and the line that carries the total — is the pack's own, because which row matters is the host's decision
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
+- `avatars` → `avatar`(6 次)—— each face is the library's avatar, in the brand fill and in the grouped form that tells a row from a crowd. The row they stand in is the app's own
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
 - `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
+- `profile` → `avatar`(5 次)—— the face is the library's avatar; the name, the line under it and the badges are the app's own. The badges are the library's tag, and the tag is the next thing to move
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
 - `order` → `card` + `descriptions`(3 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The head and the foot are the pack's own
@@ -51,8 +53,6 @@
 
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
-| `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
-| `profile` | 5 | `avatar` | the face and the badges are the library's; the arrangement of them is the app's |
 | `rating` | 5 | `rate` | the library's rate is a group of radios the reader rates with, and a rate that is only read has to be dimmed to say so. The app's is the product's score — a figure the reader reads, not a control they work — so it stays the pack's own |
 | `fab` | 3 | `button` | the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one |
 | `toast` | 2 | `message` | the library's message carries a mark and a body; the app's toast is one line with a glyph in front of it |

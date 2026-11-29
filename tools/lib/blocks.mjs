@@ -291,7 +291,7 @@ const BLOCKS = {
           : it.icon
             ? `<span class="um-list__leading li-icon">${icon(it.icon)}</span>`
             : it.avatar
-              ? `<span class="um-list__leading"><span class="avatar sm">${esc(it.avatar)}</span></span>`
+              ? `<span class="um-list__leading"><span class="um-avatar um-avatar--sm um-avatar--brand">${esc(it.avatar)}</span></span>`
               : "";
         const body =
           `<span class="um-list__body">` +
@@ -674,9 +674,16 @@ const BLOCKS = {
 
   /* --- people --- */
 
+  // The faces are the library's avatar: the box, the fill and the initials in
+  // it. The row they stand in is the pack's own — a row of faces is the app's
+  // arrangement — and the ring and the overlap that tell the row from a crowd
+  // are the library's grouped form.
   avatars: (b) =>
     `<div class="avatar-group">${(b.items ?? [])
-      .map((it) => `<span class="avatar sm">${esc(it.initials ?? it.label ?? "")}</span>`)
+      .map(
+        (it) =>
+          `<span class="um-avatar um-avatar--sm um-avatar--brand um-avatar--grouped">${esc(it.initials ?? it.label ?? "")}</span>`,
+      )
       .join("")}</div>`,
 
   rating: (b) => {
@@ -691,7 +698,7 @@ const BLOCKS = {
   },
 
   profile: (b) =>
-    `<div class="profile-head"><span class="avatar lg">${esc(b.initials ?? "")}</span>` +
+    `<div class="profile-head"><span class="um-avatar um-avatar--xl um-avatar--brand">${esc(b.initials ?? "")}</span>` +
     `<span class="pf-body">` +
     `<span class="pf-name">${esc(b.name ?? "")}</span>` +
     `<span class="pf-meta">${esc(b.meta ?? "")}</span>` +

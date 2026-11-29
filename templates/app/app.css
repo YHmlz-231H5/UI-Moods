@@ -643,26 +643,10 @@
 
 /* --------------------------------------------------------------- avatar */
 
-.avatar {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--mood-typography-label-size);
-  font-weight: 700;
-}
-
-.avatar.sm { width: 30px; height: 30px; }
-.avatar.lg { width: 62px; height: 62px; font-size: var(--mood-typography-title-size); }
-
+/* The faces are the component layer's avatar: the box, the fill and the
+   initials in it. The row they stand in is the pack's own — the ring and the
+   overlap that tell the row from a crowd are the library's grouped form. */
 .avatar-group { display: flex; }
-.avatar-group .avatar { border: 2px solid var(--mood-colors-surface); margin-left: -10px; }
-.avatar-group .avatar:first-child { margin-left: 0; }
 
 /* --------------------------------------------------------------- rating */
 

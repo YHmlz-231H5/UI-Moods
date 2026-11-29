@@ -211,7 +211,21 @@ function checkOverflow(el, parent, rows) {
  * sees two things where there should be one. The comparison is generous —
  * a real overlap has to cover a fifth of the smaller box — because a hair
  * of rounding and a hair of a shadow should not be reported.
+ *
+ * Some pairs overlap on purpose, and the class that says so is the contract:
+ * a face in a row of faces steps over the one before it, so that the row
+ * reads as a row and not as a crowd. A pair that both declare that class is
+ * not measured, because the overlap is what the class asks for.
  */
+const OVERLAP_IS_THE_CONTRACT = ["um-avatar--grouped"];
+
+function mayOverlap(el) {
+  for (const cls of OVERLAP_IS_THE_CONTRACT) {
+    if (el.classList?.contains(cls)) return true;
+  }
+  return false;
+}
+
 function checkOverlap(parent, rows) {
   const kids = [];
   for (const child of parent.children) {
@@ -224,6 +238,7 @@ function checkOverlap(parent, rows) {
   }
   for (let i = 0; i < kids.length; i++) {
     for (let j = i + 1; j < kids.length; j++) {
+      if (mayOverlap(parent.children[i]) && mayOverlap(parent.children[j])) continue;
       const a = kids[i];
       const b = kids[j];
       const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);

@@ -6414,11 +6414,17 @@
    Avatar
    ========================================================================== */
 .um-avatar {
+  /* The size of the box is kept in a variable of its own, because a row of
+     avatars has to know how big a face is to know how far the next one steps
+     over it. */
+  --um-avatar-size: var(--um-height-md);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--um-height-md);
-  height: var(--um-height-md);
+  flex-shrink: 0;
+  width: var(--um-avatar-size);
+  height: var(--um-avatar-size);
   overflow: hidden;
   border-radius: var(--um-radius-circle);
   background: var(--um-fill-light);
@@ -6452,10 +6458,25 @@
   height: 100%;
 }
 
-.um-avatar--sm { width: var(--um-height-sm); height: var(--um-height-sm); font-size: var(--um-font-size-caption); }
-.um-avatar--md { width: var(--um-height-md); height: var(--um-height-md); font-size: var(--um-font-size-body); }
-.um-avatar--lg { width: var(--um-height-lg); height: var(--um-height-lg); font-size: var(--um-font-size-title); }
-.um-avatar--xl { width: calc(var(--um-height-lg) * 1.5); height: calc(var(--um-height-lg) * 1.5); font-size: var(--um-font-size-display); }
+.um-avatar--sm { --um-avatar-size: var(--um-height-sm); font-size: var(--um-font-size-caption); }
+.um-avatar--md { --um-avatar-size: var(--um-height-md); font-size: var(--um-font-size-body); }
+.um-avatar--lg { --um-avatar-size: var(--um-height-lg); font-size: var(--um-font-size-title); }
+.um-avatar--xl { --um-avatar-size: calc(var(--um-height-lg) * 1.5); font-size: var(--um-font-size-display); }
+
+/* An avatar in a row of them wears a ring of the surface behind it, so that
+   two faces do not run into each other, and it steps back over the one before
+   it, so that the row reads as a row and not as a crowd. The ring is the
+   page's own colour: it is the line between two faces that the reader sees,
+   not a border of the face itself.
+
+   The overlap follows the size of the face — a third of it — so a row of
+   small faces overlaps by as much as a row of large ones does, and the row
+   reads the same at every size. */
+.um-avatar--grouped {
+  margin-inline-start: calc(var(--um-avatar-size) * -0.33);
+  border: 2px var(--um-border-style) var(--um-bg-page);
+}
+.um-avatar--grouped:first-child { margin-inline-start: 0; }
 
 .um-avatar--circle { border-radius: var(--um-radius-circle); }
 .um-avatar--square { border-radius: var(--um-radius-base); }
@@ -6486,6 +6507,19 @@
 .um-avatar--dark {
   background: var(--um-text-primary);
   color: var(--um-fill-blank);
+}
+
+/* The brand run fills the avatar with the brand colour and puts the initials
+   on it in the foreground that was derived for that fill — the same pair the
+   brand's own solid fill carries, so a face in the brand colour reads like
+   every other thing in the brand colour.
+
+   The initials on it are the foreground of a *fill*, so the brand colour
+   itself would not do: it is contracted against the page, and the fill it
+   stands for is a picture, not a word. */
+.um-avatar--brand {
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
 }
 
 /* ============================================================================

@@ -709,9 +709,9 @@
       "doc": "site/component/avatar.html",
       "variants": 2,
       "sizes": 4,
-      "states": 7,
+      "states": 9,
       "parts": 2,
-      "props": 6
+      "props": 7
     },
     {
       "id": "badge",

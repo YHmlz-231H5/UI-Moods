@@ -28,6 +28,7 @@ export const UMAvatar = defineComponent({
     fit: { type: String, default: "cover" },
     collapseAvatars: { type: Boolean, default: false },
     effect: { type: String, default: "light" },
+    grouped: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
     return () => {
@@ -45,8 +46,10 @@ export const UMAvatar = defineComponent({
             props.size !== "md" ? `um-avatar--${props.size}` : null,
             FIT_CLASS[props.fit] ?? null,
             props.collapseAvatars ? "um-avatar--collapsed" : null,
-            // The light run is the base class on its own.
+            props.grouped ? "um-avatar--grouped" : null,
+            // The light surface is the base class on its own.
             props.effect === "dark" ? "um-avatar--dark" : null,
+            props.effect === "brand" ? "um-avatar--brand" : null,
           ],
         },
         [
