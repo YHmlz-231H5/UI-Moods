@@ -731,33 +731,13 @@
    own. The column they stand in is the pack's too. */
 .skeleton-row { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
 
-.toast {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--mood-radii-block);
-  background: var(--mood-colors-text-strong);
-  color: var(--mood-colors-bg);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-}
+/* The toast is the component layer's message now: the bar, the mark in front
+   of it and the shadow under it are the library's. */
 
-.toast svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-.fab {
-  align-self: flex-end;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--mood-shadows-card);
-}
-
+/* The floating button is the component layer's too: the disc, the brand fill
+   and the elevation are the library's. The place it stands in and the mark
+   inside it are the pack's own. */
+.fab { align-self: flex-end; }
 .fab svg { width: 22px; height: 22px; }
 
 .sheet {

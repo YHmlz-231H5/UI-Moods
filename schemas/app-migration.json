@@ -13,7 +13,7 @@
     "code": { "state": "own", "why": "a block of code with its keywords coloured. The library has no code block" },
     "donut": { "state": "own", "why": "a ring chart, drawn from an SVG arc. The library ships no charts" },
     "empty": { "state": "migrated", "component": "empty", "why": "the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs" },
-    "fab": { "state": "planned", "component": "button", "why": "the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one" },
+    "fab": { "state": "migrated", "component": "button", "why": "the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own" },
     "field": { "state": "migrated", "component": "field", "why": "the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names" },
     "filterbar": { "state": "migrated", "component": "button", "why": "the row is the library's button: the frame, the height and the row that stands in it, and the button is a real one the keyboard reaches. The mark in front of the row and the value at the end of it are the app's own, because the library ships no glyph and no values" },
     "footer": { "state": "own", "why": "the app's own footer: a brand, a row of links and a line of small print. It belongs to the app, not to the library" },
@@ -47,7 +47,7 @@
     "tabbar": { "state": "own", "why": "the strip along the bottom. The library's menu runs down the side and its tabs run across the top; the bottom strip is the phone's" },
     "tabs": { "state": "migrated", "component": "tabs", "why": "the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one" },
     "timeline": { "state": "migrated", "component": "timeline", "why": "the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words" },
-    "toast": { "state": "planned", "component": "message", "why": "the library's message carries a mark and a body; the app's toast is one line with a glyph in front of it" },
+    "toast": { "state": "migrated", "component": "message", "why": "the bar, the mark in front of it and the shadow under it are the library's message. The mark is the message's own — drawn in CSS, one for each kind of message — and the words are the app's" },
     "tree": { "state": "planned", "component": "tree", "why": "the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree" }
   }
 }

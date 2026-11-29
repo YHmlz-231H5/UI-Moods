@@ -841,10 +841,25 @@ const BLOCKS = {
     );
   },
 
-  toast: (b) =>
-    `<div class="toast">${icon(b.icon ?? "check")}<span>${esc(b.text ?? "")}</span></div>`,
+  // The toast is the component layer's message: the bar, the mark in front of
+  // it and the shadow under it. The mark is the message's own — drawn in CSS,
+  // one for each kind of message — and the words are the pack's.
+  toast: (b) => {
+    const variant = b.icon === "check" ? "success" : "info";
+    return (
+      `<div class="um-message um-message--${variant} um-message--sm">` +
+      `<span class="um-message__icon" aria-hidden="true"></span>` +
+      `<div class="um-message__content">${esc(b.text ?? "")}</div>` +
+      `</div>`
+    );
+  },
 
-  fab: (b) => `<div class="fab">${icon(b.icon ?? "plus")}</div>`,
+  // The floating button is the component layer's now: a real button the
+  // keyboard reaches, in the library's disc, the library's brand fill and the
+  // library's elevation. The place it stands in and the mark inside it are the
+  // pack's own.
+  fab: (b) =>
+    `<button type="button" class="um-button um-button--primary um-button--circle um-button--lg um-button--floating fab">${icon(b.icon ?? "plus")}</button>`,
 
   sheet: (b) =>
     `<div class="sheet"><div class="sh-handle"></div>` +

@@ -176,6 +176,14 @@
   width: 100%;
 }
 
+/* A floating button stands above the page: it takes the elevation a card
+   takes, because that is the elevation the mood gives to a thing that is
+   above the page rather than in the flow of it. A button in the page's own
+   flow does not need one. */
+.um-button--floating {
+  box-shadow: var(--um-shadow-base);
+}
+
 /* A round button keeps the pill shape whatever height it is: the ends are as
    round as the control is tall, so the radius is the height itself. */
 .um-button--round {

@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **25** |
-| 待迁移(组件层有对应件) | 4 |
+| **已是组件层的块类型** | **27** |
+| 待迁移(组件层有对应件) | 2 |
 | 应用包自己的块类型 | 19 |
-| **已迁移的块实例** | **475 / 596** |
-| 待迁移的块实例 | 11 |
-| 应用包自己画的类 | 122 |
-| 组件层的类(应用包已经用上的) | 120 |
+| **已迁移的块实例** | **480 / 596** |
+| 待迁移的块实例 | 6 |
+| 应用包自己画的类 | 121 |
+| 组件层的类(应用包已经用上的) | 129 |
 
 ## 已迁移
 
@@ -42,8 +42,10 @@
 - `profile` → `avatar`(5 次)—— the face is the library's avatar; the name, the line under it and the badges are the app's own. The badges are the library's tag, and the tag is the next thing to move
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
+- `fab` → `button`(3 次)—— the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own
 - `order` → `card` + `descriptions`(3 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The head and the foot are the pack's own
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
+- `toast` → `message`(2 次)—— the bar, the mark in front of it and the shadow under it are the library's message. The mark is the message's own — drawn in CSS, one for each kind of message — and the words are the app's
 - `empty` → `empty`(1 次)—— the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs
 - `skeleton` → `skeleton`(0 次)—— the bars are the library's skeleton; how wide each line is, is the pack's own — it is the shape of the content that is still on its way
 
@@ -54,8 +56,6 @@
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
 | `rating` | 5 | `rate` | the library's rate is a group of radios the reader rates with, and a rate that is only read has to be dimmed to say so. The app's is the product's score — a figure the reader reads, not a control they work — so it stays the pack's own |
-| `fab` | 3 | `button` | the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one |
-| `toast` | 2 | `message` | the library's message carries a mark and a body; the app's toast is one line with a glyph in front of it |
 | `tree` | 1 | `tree` | the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree |
 
 ## 应用包自己的

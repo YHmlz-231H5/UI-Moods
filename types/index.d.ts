@@ -338,6 +338,8 @@ export interface ButtonProps {
   round?: boolean;
   /** Makes the button a disc: as wide as it is tall. */
   circle?: boolean;
+  /** Makes the button stand above the page: it takes the elevation a card takes. */
+  floating?: boolean;
   /** Makes the button fill the width of the row it stands in — the filter row of a list of results, the row of one in a form. */
   block?: boolean;
   /** Draws the outline as a dashed line. */
