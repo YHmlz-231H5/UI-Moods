@@ -94,6 +94,15 @@ const STEP_STATES = {
   active: " um-steps__item--active",
 };
 
+// The pack's timeline states are the library's too: a thing that has happened,
+// a thing that has not, and a thing that went wrong. A thing that has not
+// happened yet is the hollow run — the ring rather than the dot.
+const TIMELINE_STATES = {
+  done: " um-timeline__item--success",
+  pending: " um-timeline__item--hollow",
+  danger: " um-timeline__item--danger",
+};
+
 /* -------------------------------------------------------------- blocks */
 
 const BLOCKS = {
@@ -600,19 +609,23 @@ const BLOCKS = {
 
   /* --- flows --- */
 
+  // The timeline is the library's: the node, the rail under it and the column
+  // the text stands in. The pack's drew the same picture from its own classes.
+  // The text beside it is the pack's own — the library ships no words.
   timeline: (b) =>
-    `<div class="timeline">${(b.items ?? [])
+    `<ol class="um-timeline">${(b.items ?? [])
       .map(
-        (it, i) =>
-          `<div class="tl-item"><span class="tl-rail">` +
-          `<span class="tl-dot${it.state ? " " + it.state : ""}"></span>` +
-          (i < b.items.length - 1 ? `<span class="tl-line"></span>` : "") +
-          `</span><span class="tl-body"><span class="tl-title">${esc(it.title ?? "")}</span>` +
+        (it) =>
+          `<li class="um-timeline__item${TIMELINE_STATES[it.state] ?? ""}">` +
+          `<span class="um-timeline__node" aria-hidden="true"></span>` +
+          `<span class="um-timeline__tail" aria-hidden="true"></span>` +
+          `<div class="um-timeline__wrapper">` +
+          `<span class="tl-title">${esc(it.title ?? "")}</span>` +
           (it.sub ? `<span class="tl-sub">${esc(it.sub)}</span>` : "") +
           (it.time ? `<span class="tl-time">${esc(it.time)}</span>` : "") +
-          `</span></div>`,
+          `</div></li>`,
       )
-      .join("")}</div>`,
+      .join("")}</ol>`,
 
   // The run of steps is the library's: a number in a round slot above its
   // title, centred — the run Element Plus calls `align-center`. The pack's
@@ -708,17 +721,27 @@ const BLOCKS = {
 
   /* --- feedback --- */
 
+  // The empty state is the library's: the frame, the mark and the title. The
+  // mark inside it is the pack's own glyph — the library ships no glyphs.
   empty: (b) =>
-    `<div class="empty"><span class="e-icon">${icon(b.icon ?? "inbox")}</span>` +
-    `<span class="e-title">${esc(b.title ?? "")}</span>` +
-    (b.sub ? `<span class="e-sub">${esc(b.sub)}</span>` : "") + `</div>`,
-
-  skeleton: (b) =>
-    `<div class="skeleton-row">` +
-    Array.from({ length: b.rows ?? 3 }, (_, i) =>
-      `<div class="skeleton${i === b.rows - 1 ? " w60" : i % 2 ? " w80" : " w40"}"></div>`,
-    ).join("") +
+    `<div class="um-empty">` +
+    `<span class="um-empty__art e-art">${icon(b.icon ?? "inbox")}</span>` +
+    `<span class="um-empty__title">${esc(b.title ?? "")}</span>` +
+    (b.sub ? `<span>${esc(b.sub)}</span>` : "") +
     `</div>`,
+
+  // The bars are the library's skeleton; how wide each line is, is the pack's
+  // own — it is the shape of the content that is still on its way.
+  skeleton: (b) => {
+    const rows = b.rows ?? 3;
+    return (
+      `<div class="skeleton-row">` +
+      Array.from({ length: rows }, (_, i) =>
+        `<div class="um-skeleton um-skeleton--text" style="width:${i === rows - 1 ? 60 : i % 2 ? 80 : 40}%"></div>`,
+      ).join("") +
+      `</div>`
+    );
+  },
 
   toast: (b) =>
     `<div class="toast">${icon(b.icon ?? "check")}<span>${esc(b.text ?? "")}</span></div>`,

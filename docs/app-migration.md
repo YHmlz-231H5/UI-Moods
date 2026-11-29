@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **13** |
-| 待迁移(组件层有对应件) | 15 |
+| **已是组件层的块类型** | **16** |
+| 待迁移(组件层有对应件) | 12 |
 | 应用包自己的块类型 | 20 |
-| **已迁移的块实例** | **270 / 596** |
-| 待迁移的块实例 | 96 |
-| 应用包自己画的类 | 152 |
-| 组件层的类(应用包已经用上的) | 78 |
+| **已迁移的块实例** | **280 / 596** |
+| 待迁移的块实例 | 86 |
+| 应用包自己画的类 | 141 |
+| 组件层的类(应用包已经用上的) | 89 |
 
 ## 已迁移
 
@@ -27,6 +27,7 @@
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
 - `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
+- `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
 - `prices` → `card`(8 次)—— the frame is the library's card; the rows inside are still the pack's own — they are the prices, and the library's description list carries them next 还差 `descriptions`。
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
@@ -34,6 +35,8 @@
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
+- `empty` → `empty`(1 次)—— the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs
+- `skeleton` → `skeleton`(0 次)—— the bars are the library's skeleton; how wide each line is, is the pack's own — it is the shape of the content that is still on its way
 
 ## 待迁移
 
@@ -46,16 +49,13 @@
 | `header` | 10 | `page-header` | a large title with a subtitle and a row of badges. The library's page header carries a title and what acts on it; the subtitle and the badges are the app's |
 | `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
 | `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
-| `timeline` | 9 | `timeline` | the library's timeline is an ordered list with a rail and a dot; the app's draws the same picture from its own classes |
 | `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
 | `profile` | 5 | `avatar` | the face and the badges are the library's; the arrangement of them is the app's |
 | `rating` | 5 | `rate` | the library's rate is a group of radios the reader rates with, and a rate that is only read has to be dimmed to say so. The app's is the product's score — a figure the reader reads, not a control they work — so it stays the pack's own |
 | `fab` | 3 | `button` | the library's button is a real button the reader can press; the app's floating mark is a picture that looks like one |
 | `order` | 3 | `card` | the frame is the library's card and the rows are its description list; the order's own head and foot are the app's |
 | `toast` | 2 | `message` | the library's message carries a mark and a body; the app's toast is one line with a glyph in front of it |
-| `empty` | 1 | `empty` | the library's empty state carries the same three things — a mark, a title and a line — and its mark is drawn in CSS |
-| `tree` | 1 | `tree` | the library's tree is a real disclosure; the app's draws its own rows with a glyph in front of them |
-| `skeleton` | 0 | `skeleton` | the library's skeleton draws its bars in CSS; the app's draws its own |
+| `tree` | 1 | `tree` | the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree |
 
 ## 应用包自己的
 

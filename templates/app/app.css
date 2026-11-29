@@ -729,41 +729,8 @@
 
 /* ------------------------------------------------------------- timeline */
 
-.timeline { display: flex; flex-direction: column; }
-
-.tl-item {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 12px;
-}
-
-.tl-rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.tl-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-accent);
-  flex-shrink: 0;
-}
-
-.tl-dot.done { background: var(--mood-colors-ok); }
-.tl-dot.pending { background: var(--mood-colors-border); }
-.tl-dot.danger { background: var(--mood-colors-danger); }
-
-.tl-line {
-  width: 2px;
-  flex: 1;
-  min-height: 16px;
-  background: var(--mood-colors-border);
-}
-
-.tl-body { padding-bottom: 16px; display: flex; flex-direction: column; gap: 2px; }
+/* The node, the rail under it and the column the text stands in are the
+   library's timeline. What is left here is the pack's own text beside it. */
 .tl-title { font-size: var(--mood-typography-body-size); font-weight: 600; color: var(--mood-colors-text-strong); }
 .tl-sub { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
 .tl-time { font-size: var(--mood-typography-label-size); color: var(--mood-colors-accent-text); font-weight: 600; }
@@ -843,41 +810,13 @@
 
 .divider { height: 1px; background: var(--mood-colors-border); border: none; }
 
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 40px 20px;
-  text-align: center;
-}
+/* The empty state is the library's now: the frame, the mark and the title.
+   What is left here is the pack's own glyph inside the mark, and the size it
+   is drawn at — the library ships no glyphs. */
+.e-art svg { width: 26px; height: 26px; }
 
-.empty .e-icon {
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-panel);
-  color: var(--mood-colors-text-secondary);
-  margin-bottom: 6px;
-}
-
-.empty .e-icon svg { width: 26px; height: 26px; }
-.empty .e-title { font-size: var(--mood-typography-title-size); font-weight: 600; color: var(--mood-colors-text-strong); }
-.empty .e-sub { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
-
-.skeleton {
-  background: var(--mood-colors-panel);
-  border-radius: var(--mood-radii-input);
-  height: 12px;
-}
-
-.skeleton.w40 { width: 40%; }
-.skeleton.w60 { width: 60%; }
-.skeleton.w80 { width: 80%; }
-.skeleton.h20 { height: 20px; }
+/* The bars are the library's skeleton; how wide each line is, is the pack's
+   own. The column they stand in is the pack's too. */
 .skeleton-row { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
 
 .toast {

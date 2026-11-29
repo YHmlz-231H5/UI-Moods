@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **13 of 48 block types on the component layer** — 270 of the 596 block
-instances — with 15 planned and 20 the app pack's own.
+today: **16 of 48 block types on the component layer** — 280 of the 596 block
+instances — with 12 planned and 20 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -876,8 +876,16 @@ It stands the icon above the title now, and the line between two steps runs
 between their icons, so the run the app packs draw is the run the library
 draws.
 
+The last three are the ones that were pictures of things: the timeline is the
+library's timeline — the node, the rail under it and the column the text
+stands in, with a thing that has not happened yet drawn as the hollow run,
+the ring rather than the dot — the empty state is the library's empty state,
+and the skeleton bars are the library's skeleton. The tree stays the pack's
+own: the library's tree is a disclosure, and a flat list of files is not a
+tree.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **8 108 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **9 216 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 
