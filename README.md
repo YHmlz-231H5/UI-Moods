@@ -841,17 +841,24 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **6 of 48 block types on the component layer** — 217 of the 596 block
-instances — with 22 planned and 20 the app pack's own.
+today: **8 of 48 block types on the component layer** — 240 of the 596 block
+instances — with 20 planned and 20 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
 the message behind it are the library's `alert` now. The third is the card —
 the frame, the picture at the top of it, the title and the line under it, and
 the row of actions at the end — and with it the progress bar, the price panel
-and the carousel's slides, which had been borrowing the card's frame. The app
-packs' own classes for all of them are gone, and the shared screen
-stylesheet is **5 211 bytes shorter**. What is *inside* a row, a notice or a
+and the carousel's slides, which had been borrowing the card's frame. The
+fourth is the form: the label, the control and the line of help text are the
+library's `field`, and the control inside it is the library's own input,
+textarea or select. A settings row is that same field laid out inline, and
+the control at the end of the row is a real switch, radio, checkbox or number
+field — **48 controls that only looked like controls are the browser's own
+now**, so the keyboard reaches every one of them and the browser draws them.
+
+The app packs' own classes for all of them are gone, and the shared screen
+stylesheet is **5 971 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 

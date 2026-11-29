@@ -22,11 +22,25 @@ import { BLOCK_TYPES, renderBlocks } from "./blocks.mjs";
 import { loadManifests } from "./manifest.mjs";
 
 /**
+ * A block with the blocks it holds taken out.
+ *
+ * A container block — a form, a carousel — holds other blocks, and those other
+ * blocks have their own entries in the table. The question here is what the
+ * container paints itself, so the blocks it holds are taken out first: a form
+ * that holds three fields is not painting the field's classes, and the fields
+ * are counted on their own rows.
+ */
+function ownMarkup(sample) {
+  const own = { ...sample };
+  delete own.blocks;
+  return own;
+}
+
+/**
  * The comparison, as data.
  *
  * @param {string} root the repository
- */
-export function compareAppMigration(root) {
+ */export function compareAppMigration(root) {
   const table = JSON.parse(
     readFileSync(join(root, "schemas", "app-migration.json"), "utf8").replace(/^\uFEFF/, ""),
   );
@@ -73,6 +87,9 @@ export function compareAppMigration(root) {
   // `um-` class at all — otherwise the table is describing something the code
   // does not do.
   //
+  // What a block paints itself is what is measured: the blocks a container
+  // holds are counted on their own rows, not against the container.
+  //
   // The sample is a real block from the app packs rather than an empty one:
   // a block that paints the component's class only when it has content — the
   // slides of a carousel, the rows of a list — would look like it paints
@@ -94,7 +111,7 @@ export function compareAppMigration(root) {
   for (const type of BLOCK_TYPES) {
     let html = "";
     try {
-      html = renderBlocks([samples.get(type) ?? { type }]);
+      html = renderBlocks([ownMarkup(samples.get(type) ?? { type })]);
     } catch (e) {
       errors.push(`${type}: does not render — ${e.message}`);
       continue;

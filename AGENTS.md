@@ -316,6 +316,10 @@ language in every mood, and it is the only path whose contrast is measured.
       the host's.** The library ships no images and no numbers, so a picture,
       a glyph, a value and the tone it carries stay the app pack's. The
       parts the library declares carry the layout, the colour and the type.
+    - **A container block is judged on what it paints itself.** A form holds
+      three fields, and the fields are counted on their own rows: a container is
+      not on the component layer because of the blocks it holds. The instrument
+      measures a block with the blocks it holds taken out.
     - **A migrated block is measured, not eyeballed.** The app packs' own
       hand-tuned values — a `12px 14px` padding, a `600` weight, a hairline
       of the mood's own border — give way to the library's scale: the mood's

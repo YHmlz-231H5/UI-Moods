@@ -47,12 +47,17 @@ function renderScreen(app, screen, tokens, appCss, prefix, moodId) {
   const navbar = scr.navbar ?? chrome.navbar;
   const tabbar = scr.tabbar ?? chrome.tabbar;
 
-  const head = statusbar ? renderBlocks([{ type: "statusbar", ...statusbar }]) : "";
+  // One context for the whole screen: the counters the ids come from are in
+  // it, so a control in the body and a control in the tab bar never share an
+  // id, and the screen builds to the same file every time.
+  const ctx = { n: 0 };
+
+  const head = statusbar ? renderBlocks([{ type: "statusbar", ...statusbar }], ctx) : "";
   const bar = navbar
-    ? renderBlocks([{ type: "navbar", title: screen.title, ...navbar }])
+    ? renderBlocks([{ type: "navbar", title: screen.title, ...navbar }], ctx)
     : "";
-  const body = renderBlocks(screen.blocks ?? []);
-  const tabs = tabbar ? renderBlocks([{ type: "tabbar", ...tabbar }]) : "";
+  const body = renderBlocks(screen.blocks ?? [], ctx);
+  const tabs = tabbar ? renderBlocks([{ type: "tabbar", ...tabbar }], ctx) : "";
 
   const title = `${app.name} · ${screen.title} — UI Moods App Reference`;
 

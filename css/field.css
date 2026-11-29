@@ -33,6 +33,16 @@
 .um-field--warning .um-field__message { color: var(--um-color-warning-text); }
 .um-field--info .um-field__message { color: var(--um-color-info-text); }
 
+/* The success run reaches into the control the way the error run does: the
+   border of the input, textarea or select inside the field turns to the
+   success colour. The reader is looking at the control and not at the line of
+   text under it, and a field that is right is not a field that is untouched.
+   The colour is the raw success fill, the same one the error run uses for its
+   border. */
+.um-field--success .um-input,
+.um-field--success .um-textarea,
+.um-field--success .um-select { border-color: var(--um-color-success); }
+
 /* The validating run is the one state that is neither a success nor a failure:
    the field is being checked. The message takes the brand colour as a word. */
 .um-field--validating .um-field__message { color: var(--um-color-primary-text); }

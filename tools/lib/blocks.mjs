@@ -39,6 +39,15 @@ function art(seed, variant, width = 360, height = 180, extraClass = "") {
 
 /* ------------------------------------------------------------ helpers */
 
+// A screen's controls need ids that are unique inside it — the label points at
+// the control by its id, and the radios of one group share a name. The ids are
+// counted rather than made up, so the same screen builds to the same file every
+// time: a screen that changed its ids on every build would never be reviewable.
+function uid(prefix, ctx) {
+  ctx.n = (ctx.n ?? 0) + 1;
+  return `${prefix}-${ctx.n}`;
+}
+
 // Tones are semantic, never literal colors: the stylesheet maps each tone
 // name onto var(--mood-colors-*) so a screen keeps the mood's palette.
 const TONES = ["ok", "warn", "danger", "accent", "up", "down"];
@@ -69,6 +78,13 @@ const PROGRESS_TONES = {
   ok: "success",
   warn: "warning",
   danger: "danger",
+};
+
+// The field's states are the library's too: a field that is wrong says so, and
+// a field that is right says so. The pack wrote them as "err" and "ok".
+const FIELD_STATES = {
+  err: "error",
+  ok: "success",
 };
 
 /* -------------------------------------------------------------- blocks */
@@ -302,17 +318,23 @@ const BLOCKS = {
   /* --- forms --- */
 
   // Container block: groups nested blocks into a form flow.
-  form: (b) => `<div class="form">${renderBlocks(b.blocks ?? [])}</div>`,
+  form: (b, ctx) => `<div class="form">${renderBlocks(b.blocks ?? [], ctx)}</div>`,
 
+  // The label, the control and the line of help text are the library's field.
+  // The control inside it is the library's own input, textarea or select — a
+  // real element the reader can type into, not a span that looks like one.
+  //
   // `type` selects the block; `input` selects the HTML input kind.
-  field: (b) => {
-    const cls = b.state ? ` ${b.state}` : "";
+  field: (b, ctx) => {
+    const id = uid("um-f", ctx);
+    const state = FIELD_STATES[b.state] ? ` um-field--${FIELD_STATES[b.state]}` : "";
+    const label = `<label class="um-field__label" for="${id}">${esc(b.label ?? "")}</label>`;
+    const message = b.help ? `<span class="um-field__message">${esc(b.help)}</span>` : "";
     if (b.input === "textarea") {
       return (
-        `<div class="field"><label>${esc(b.label ?? "")}</label>` +
-        `<textarea class="input${cls}" rows="${b.rows ?? 4}" placeholder="${escapeAttr(b.placeholder ?? "")}">${esc(b.value ?? "")}</textarea>` +
-        (b.help ? `<span class="help${b.state === "err" ? " err" : ""}">${esc(b.help)}</span>` : "") +
-        `</div>`
+        `<div class="um-field${state}">${label}` +
+        `<textarea class="um-textarea" id="${id}" rows="${b.rows ?? 4}" placeholder="${escapeAttr(b.placeholder ?? "")}">${esc(b.value ?? "")}</textarea>` +
+        `${message}</div>`
       );
     }
     if (b.input === "select") {
@@ -320,41 +342,78 @@ const BLOCKS = {
         .map((o) => `<option${o === b.value ? " selected" : ""}>${esc(o)}</option>`)
         .join("");
       return (
-        `<div class="field"><label>${esc(b.label ?? "")}</label>` +
-        `<select class="input">${opts}</select>` +
-        (b.help ? `<span class="help">${esc(b.help)}</span>` : "") +
-        `</div>`
+        `<div class="um-field${state}">${label}` +
+        `<select class="um-select" id="${id}">${opts}</select>` +
+        `${message}</div>`
       );
     }
     return (
-      `<div class="field"><label>${esc(b.label ?? "")}</label>` +
-      `<input class="input${cls}" type="${esc(b.input ?? "text")}" placeholder="${escapeAttr(b.placeholder ?? "")}" value="${escapeAttr(b.value ?? "")}"${b.readonly ? " readonly" : ""}>` +
-      (b.help ? `<span class="help${b.state === "err" ? " err" : ""}">${esc(b.help)}</span>` : "") +
-      `</div>`
+      `<div class="um-field${state}">${label}` +
+      `<input class="um-input" id="${id}" type="${esc(b.input ?? "text")}" placeholder="${escapeAttr(b.placeholder ?? "")}" value="${escapeAttr(b.value ?? "")}"${b.readonly ? " readonly" : ""}>` +
+      `${message}</div>`
     );
   },
 
-  formGroup: (b) => {
+  // Each row of a group is the library's field, laid out inline: the label
+  // beside the control instead of above it. The control is the library's own —
+  // a switch, a radio, a checkbox, a number field — so the row is something the
+  // reader can press, and the radios of one group share a name so the browser
+  // keeps them to one choice.
+  //
+  // The group around the rows and the mark in front of a row are the pack's own.
+  formGroup: (b, ctx) => {
+    const group = uid("um-rg", ctx);
     const rows = (b.rows ?? [])
       .map((r) => {
         const lead = r.icon ? `<span class="li-icon">${icon(r.icon)}</span>` : "";
-        let trail = "";
+        const id = uid("um-c", ctx);
+        let control = "";
+        let points = "";
         if (r.type === "switch") {
-          trail = `<span class="switch${r.on ? " on" : ""}"><i></i></span>`;
+          control =
+            `<label class="um-switch">` +
+            `<input class="um-switch__input" type="checkbox" id="${id}"${r.on ? " checked" : ""}>` +
+            `<span class="um-switch__track"><span class="um-switch__thumb"></span></span>` +
+            `</label>`;
+          points = id;
         } else if (r.type === "checkbox") {
-          trail = `<span class="checkbox${r.checked ? " checked" : ""}">${r.checked ? icon("check") : ""}</span>`;
+          control =
+            `<label class="um-checkbox">` +
+            `<input class="um-checkbox__input" type="checkbox" id="${id}"${r.checked ? " checked" : ""}>` +
+            `<span class="um-checkbox__box"></span>` +
+            `</label>`;
+          points = id;
         } else if (r.type === "radio") {
-          trail = `<span class="radio${r.checked ? " checked" : ""}"><i></i></span>`;
+          control =
+            `<label class="um-radio">` +
+            `<input class="um-radio__input" type="radio" name="${group}" id="${id}"${r.checked ? " checked" : ""}>` +
+            `<span class="um-radio__dot"></span>` +
+            `</label>`;
+          points = id;
         } else if (r.type === "qty") {
-          trail = `<span class="qty"><button type="button">−</button><span>${esc(r.value ?? "1")}</span><button type="button">+</button></span>`;
+          control =
+            `<div class="um-input-number">` +
+            `<div class="um-input-number__wrapper">` +
+            `<input class="um-input-number__input" id="${id}" type="number" value="${escapeAttr(r.value ?? "1")}" min="1" step="1">` +
+            `<span class="um-input-number__controls">` +
+            `<button class="um-input-number__increase" type="button" aria-label="增加"></button>` +
+            `<button class="um-input-number__decrease" type="button" aria-label="减少"></button>` +
+            `</span></div></div>`;
+          points = id;
         } else if (r.value) {
-          trail = `<span class="fr-hint">${esc(r.value)}</span>`;
+          control = `<span class="fr-value">${esc(r.value)}</span>`;
         }
+        // A row with a control points its label at that control, so the reader
+        // can press the text to work the control. A row that only carries a
+        // value has no control to point at, so its label is a word and not a
+        // label.
+        const label = points
+          ? `<label class="um-field__label fr-label" for="${points}">${esc(r.label ?? "")}</label>`
+          : `<span class="um-field__label fr-label">${esc(r.label ?? "")}</span>`;
+        const hint = r.hint ? `<span class="um-field__message fr-hint">${esc(r.hint)}</span>` : "";
         return (
-          `<div class="form-row">${lead}` +
-          `<span class="fr-label">${esc(r.label ?? "")}</span>` +
-          (r.hint ? `<span class="fr-hint">${esc(r.hint)}</span>` : "") +
-          `${trail}</div>`
+          `<div class="um-field um-field--inline form-row">${lead}` +
+          `${label}${hint}${control}</div>`
         );
       })
       .join("");
@@ -669,16 +728,22 @@ const BLOCKS = {
 
 /**
  * Render a list of block descriptors to HTML.
+ *
+ * `ctx` is the screen being rendered: the counters the ids come from live in
+ * it, so two controls in one screen never share an id and the same screen
+ * builds to the same file every time.
+ *
  * @param {Array<object>} blocks
+ * @param {{n: number}} [ctx]
  */
-export function renderBlocks(blocks) {
+export function renderBlocks(blocks, ctx = { n: 0 }) {
   return (blocks ?? [])
     .map((b) => {
       const fn = BLOCKS[b.type];
       if (!fn) {
         throw new Error(`unknown block type "${b.type}"`);
       }
-      return fn(b);
+      return fn(b, ctx);
     })
     .join("\n");
 }

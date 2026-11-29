@@ -21,7 +21,7 @@
   ],
   "states": [
     { "id": "error", "name": "Error", "nameZh": "错误", "selector": ".um-field--error", "note": "The message takes the danger text colour, and a control inside the field gets a danger border." },
-    { "id": "success", "name": "Success", "nameZh": "成功", "selector": ".um-field--success", "note": "The message takes the success text colour." },
+    { "id": "success", "name": "Success", "nameZh": "成功", "selector": ".um-field--success", "note": "The message takes the success text colour, and the border of the control inside the field turns to the success colour." },
     { "id": "warning", "name": "Warning", "nameZh": "警告", "selector": ".um-field--warning", "note": "The message takes the warning text colour." },
     { "id": "info", "name": "Info", "nameZh": "提示", "selector": ".um-field--info", "note": "The message takes the info text colour." },
     { "id": "validating", "name": "Validating", "nameZh": "校验中", "selector": ".um-field--validating", "note": "The field is being checked. The message takes the brand colour as a word, because nothing has gone wrong yet — it is the one state that is neither a success nor a failure." },
@@ -75,7 +75,7 @@
       "title": "Validating",
       "titleZh": "校验中",
       "description": "The field is being checked. The message takes the brand colour as a word, because nothing has gone wrong yet.",
-      "descriptionZh": "字段正在校验。提示文字用品牌色,��因为还没有出错。",
+      "descriptionZh": "字段正在校验。提示文字用品牌色 —— 因为还没有出错。",
       "markup": "<div class=\"um-field um-field--validating\">\n  <label class=\"um-field__label\" for=\"um-field-checking\">Username</label>\n  <input class=\"um-input\" id=\"um-field-checking\" type=\"text\" value=\"checking\" />\n  <span class=\"um-field__message\">Checking that name is free.</span>\n</div>"
     }
   ],

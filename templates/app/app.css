@@ -447,6 +447,9 @@
 
 /* ---------------------------------------------------------------- forms */
 
+/* The form itself is the pack's: a column of fields with a gap between them.
+   A form is an element, and a stylesheet cannot make one — so the pack keeps
+   the element and the library keeps the fields inside it. */
 .form {
   display: flex;
   flex-direction: column;
@@ -466,152 +469,35 @@
   color: var(--mood-colors-text-secondary);
 }
 
+/* The row is the library's field, laid out inline: the library owns the line
+   of text, the control beside it and the gap between them. What is left here
+   is the pack's — the padding inside the group and the rule between two rows. */
 .form-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   padding: 11px 14px;
   border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
 }
 
 .form-row:last-child { border-bottom: none; }
 
+/* The label is the library's, so the pack only says how wide its column is. */
 .form-row .fr-label {
   flex-shrink: 0;
   width: 82px;
-  font-size: var(--mood-typography-body-size);
-  color: var(--mood-colors-text);
 }
 
+/* The hint is the library's message, so the pack only says where it sits. */
 .form-row .fr-hint {
   flex: 1;
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-colors-text-secondary);
   text-align: right;
 }
 
-.input {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: var(--mood-radii-input);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  background: var(--mood-colors-bg);
-  color: var(--mood-colors-text-strong);
-  font-family: var(--mood-typography-family);
-  font-size: var(--mood-typography-body-size);
-}
-
-.input.ph { color: var(--mood-colors-text-secondary); }
-.input.err { border-color: var(--mood-colors-danger-text); }
-.input.ok { border-color: var(--mood-colors-ok-text); }
-
-.field { display: flex; flex-direction: column; gap: 5px; }
-
-.field label {
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
-}
-
-.field .help {
+/* The value at the end of a row is the pack's own text: there is no control
+   there for a label to point at, so it keeps its own voice. */
+.fr-value {
+  flex: 1;
+  text-align: right;
   font-size: var(--mood-typography-label-size);
   color: var(--mood-colors-text-secondary);
-}
-
-.field .help.err { color: var(--mood-colors-danger-text); }
-
-.switch {
-  position: relative;
-  width: 44px;
-  height: 26px;
-  flex-shrink: 0;
-}
-
-.switch i {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-border);
-}
-
-.switch i::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-surface);
-}
-
-.switch.on i { background: var(--mood-colors-accent); }
-.switch.on i::after { left: 21px; }
-
-.checkbox {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  border-radius: var(--mood-radii-input);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-accent);
-  background: var(--mood-colors-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--mood-colors-on-accent-solid);
-}
-
-.checkbox.checked { background: var(--mood-colors-accent); }
-.checkbox svg { width: 13px; height: 13px; }
-
-.radio {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  border-radius: var(--mood-radii-badge);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-accent);
-  background: var(--mood-colors-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.radio.checked { background: var(--mood-colors-accent); }
-.radio i {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-on-accent-solid);
-}
-
-.radio.checked i { display: block; }
-.radio i { display: none; }
-
-.qty {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-input);
-  overflow: hidden;
-}
-
-.qty button {
-  width: 30px;
-  height: 30px;
-  border: none;
-  background: var(--mood-colors-panel);
-  color: var(--mood-colors-accent-text);
-  font-size: var(--mood-typography-title-size);
-  line-height: 1;
-}
-
-.qty span {
-  min-width: 30px;
-  text-align: center;
-  font-size: var(--mood-typography-body-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
 }
 
 /* ---------------------------------------------------------------- search */
