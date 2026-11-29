@@ -484,7 +484,7 @@ browser composites what is really on the page — so the pages are measured too.
 `tools/probe/contrast.html` loads every component's live examples, walks the
 whole document once per mood, and measures the colours the browser actually
 painted: the foreground it resolved, and the background composited through
-every layer between the element and the page. the current run is **58 176
+every layer between the element and the page. the current run is **58 336
 measurements across 84 components and 32 moods, with zero failures**.
 
 Four things the probe had to learn, each of them a false alarm in the first
@@ -534,7 +534,7 @@ finished is reported as a run that never finished; it is never read as a clean
 bill of health.
 
 The same command with the word `apps` measures the app packs instead, and
-reports the same 3 364 / 1 106 the in-browser run found — two independent
+reports the same 3 336 / 1 106 the in-browser run found — two independent
 paths to the same number.
 
 ### The other instrument: geometry
@@ -546,7 +546,7 @@ for a while, and the contrast probe reported zero failures on every one of
 its sixty examples in all thirty-two moods.
 
 `tools/probe/geometry.html` measures the boxes the browser laid out. The
-current run is **133 536 measurements across 84 components and 32 moods, with
+current run is **133 920 measurements across 84 components and 32 moods, with
 zero failures**, and it is a command in exactly the same way:
 
 ```
@@ -663,7 +663,7 @@ audit-render · the published package · package
   failures: 0
 ```
 
-The same 58 176 measurements and the same zero failures. A host that links one
+The same 58 336 measurements and the same zero failures. A host that links one
 file per component gets the library the whole sheet would have given it.
 
 ### The fifth instrument: the rules the browser kept
@@ -1010,7 +1010,7 @@ picture of a mood shows the mood's contrast.
 
 The mood layer now draws the same picture *legibly*: the derived variables of
 §3.0 carry the text, and a solid fill carries its own on-colour. The app
-packs measure **3 364 measurements, 0 failures**, and the specimen pages
+packs measure **3 336 measurements, 0 failures**, and the specimen pages
 **45 179 measurements, 0 failures**.
 
 ### The ninth instrument: the specimens
