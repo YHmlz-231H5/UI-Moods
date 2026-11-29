@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tag · UI Moods</title>
-  <meta name="description" content="A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning." />
+  <meta name="description" content="A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. In its checkable form it is a chip you can tick." />
 
   <!-- The two files that make the whole thing work.
        The first is the library; the second carries all thirty-two moods at
@@ -144,13 +144,13 @@
     </nav>
     <main class="site-main">
       <h1>Tag <span class="meta">标签</span></h1>
-      <p class="lede">A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning.</p>
+      <p class="lede">A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. In its checkable form it is a chip you can tick.</p>
       <p class="meta">
-        <span class="tag">span</span>
+        <span class="tag">span, label, input</span>
         <span class="tag">data</span>
         <span class="tag">since 1.1.0</span>
       </p>
-      <div class="note">The tag is the outlined member of the soft-chip family. Its border is a derived brand colour (`color-*-text`) rather than a tint of the fill: a tint would sit at about 1.2:1 against the fill, which reads as a smear rather than an edge. `color-*-text` is guaranteed to read on the page, the overlay and the container, so the outline survives every theme.</div>
+      <div class="note">The tag is the outlined member of the soft-chip family. Its border is a derived brand colour (`color-*-text`) rather than a tint of the fill: a tint would sit at about 1.2:1 against the fill, which reads as a smear rather than an edge. `color-*-text` is guaranteed to read on the page, the overlay and the container, so the outline survives every theme. The checkable run is the one form of the tag that is a control: it is a real label around a real checkbox, so the state is the browser's `:checked` and the value submits with the form.</div>
 
       <h2>Examples</h2>
 <div class="example">
@@ -177,6 +177,36 @@
         </div>
         <pre class="example__code">&lt;p&gt;Build 214 is &lt;span class=&quot;um-tag um-tag--success&quot;&gt;passing&lt;/span&gt; on all three nodes.&lt;/p&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">Checkable · 可勾选</div>
+        <div class="example__desc">A checkable tag is a chip you can tick. It is a real label around a real checkbox, so the keyboard reaches it and the browser keeps the state — and a ticked chip takes the brand's fill, the way the dark run does.</div>
+        <div class="example__demo">
+<label class="um-tag um-tag--checkable">
+  <input class="um-tag__input" type="checkbox" checked />
+  Recommended
+</label>
+<label class="um-tag um-tag--checkable">
+  <input class="um-tag__input" type="checkbox" />
+  Nearby
+</label>
+<label class="um-tag um-tag--checkable">
+  <input class="um-tag__input" type="checkbox" disabled />
+  Coming soon
+</label>
+        </div>
+        <pre class="example__code">&lt;label class=&quot;um-tag um-tag--checkable&quot;&gt;
+  &lt;input class=&quot;um-tag__input&quot; type=&quot;checkbox&quot; checked /&gt;
+  Recommended
+&lt;/label&gt;
+&lt;label class=&quot;um-tag um-tag--checkable&quot;&gt;
+  &lt;input class=&quot;um-tag__input&quot; type=&quot;checkbox&quot; /&gt;
+  Nearby
+&lt;/label&gt;
+&lt;label class=&quot;um-tag um-tag--checkable&quot;&gt;
+  &lt;input class=&quot;um-tag__input&quot; type=&quot;checkbox&quot; disabled /&gt;
+  Coming soon
+&lt;/label&gt;</pre>
+      </div>
       <h2>Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -190,12 +220,16 @@
       <tr><td><code>um-tag--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-tag--lg</code></td><td>Size: lg</td></tr>
       <tr><td><code>um-tag__close</code></td><td>Close</td></tr>
+      <tr><td><code>um-tag__input</code></td><td>Input</td></tr>
       <tr><td><code>.um-tag--closable</code></td><td>Closable</td></tr>
       <tr><td><code>.um-tag--disabled</code></td><td>Disabled</td></tr>
       <tr><td><code>.um-tag--hit</code></td><td>Hit</td></tr>
       <tr><td><code>.um-tag--round</code></td><td>Round</td></tr>
       <tr><td><code>.um-tag--plain</code></td><td>Plain effect</td></tr>
       <tr><td><code>.um-tag--dark</code></td><td>Dark effect</td></tr>
+      <tr><td><code>.um-tag--checkable</code></td><td>Checkable</td></tr>
+      <tr><td><code>:checked</code></td><td>Checked</td></tr>
+      <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
       <h2>Props</h2>
@@ -209,6 +243,10 @@
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the tag inert.</td></tr>
       <tr><td><span class="api__name"><code>hit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Gives the tag a heavier bottom edge, the way a struck-through row does.</td></tr>
       <tr><td><span class="api__name"><code>round</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Gives the tag the pill shape, whatever height it is.</td></tr>
+      <tr><td><span class="api__name"><code>checkable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the tag a chip you can tick. It becomes a real label with a real checkbox inside it, so the keyboard reaches it and the browser keeps the state.</td></tr>
+      <tr><td><span class="api__name"><code>checked</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Ticks a checkable tag. It is the native checked attribute, not a class.</td></tr>
+      <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name a checkable tag submits under. It is the native name attribute, so the form posts every ticked chip as one field.</td></tr>
+      <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The value a checkable tag submits while it is ticked.</td></tr>
       </tbody>
     </table>
       <h2>Slots</h2>
@@ -223,10 +261,12 @@
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>close</code></span></td><td>Fires when the close button is pressed. The wrapper installs the listener; the stylesheet paints the button.</td></tr>
+      <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when a checkable tag is ticked or unticked. It is the browser's own event on the input — the library installs no listener.</td></tr>
+      <tr><td><span class="api__name"><code>update:checked</code></span></td><td>Fires when a checkable tag is ticked or unticked, carrying the state it is in now. This is the event `v-model:checked` listens to.</td></tr>
       </tbody>
     </table>
       <h2>Accessibility</h2>
-      <p>The tag is text inside a plain &lt;span&gt;: it is read where it sits and it is never focusable. If the tag is meant to be clicked or removed, use a real &lt;button&gt; or &lt;a&gt; and keep the class on it — a clickable span is not focusable and is not announced as a control.</p>
+      <p>The tag is text inside a plain &lt;span&gt;: it is read where it sits and it is never focusable. If the tag is meant to be clicked or removed, use a real &lt;button&gt; or &lt;a&gt; and keep the class on it — a clickable span is not focusable and is not announced as a control. A checkable tag is the exception the library makes: it is a real &lt;label&gt; around a real &lt;input type=&quot;checkbox&quot;&gt;, so the browser keeps the state, the value submits with the form, the keyboard reaches it and the screen reader announces it as a checkbox. The input is hidden visually rather than removed from the accessibility tree.</p>
 
     </main>
   </div>

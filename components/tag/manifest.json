@@ -3,14 +3,15 @@
   "name": "Tag",
   "nameZh": "标签",
   "category": "data",
-  "element": "span",
-  "summary": "A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning.",
-  "summaryZh": "给一段数据贴的标签 —— 分类、状态、筛选项。这个家族里描边的是标签,所以它可以和实心徽标并排放,谁也不压过谁。",
+  "element": "span, label, input",
+  "summary": "A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. In its checkable form it is a chip you can tick.",
+  "summaryZh": "给一段数据贴的标签 —— 分类、状态、筛选项。这个家族里描边的是标签,所以它可以和实心徽标并排放,谁也不压过谁。可勾选的那一式,是能勾的小牌。",
   "since": "1.1.0",
   "style": "style.css",
   "class": {
     "base": "um-tag",
-    "modifier": "um-tag--"
+    "modifier": "um-tag--",
+    "part": "um-tag__"
   },
   "variants": [
     { "id": "primary", "name": "Primary", "nameZh": "主要", "state": "outline" },
@@ -29,10 +30,14 @@
     { "id": "hit", "name": "Hit", "nameZh": "划线", "selector": ".um-tag--hit", "note": "The tag carries a heavier bottom edge, the way a struck-through row does." },
     { "id": "round", "name": "Round", "nameZh": "圆角", "selector": ".um-tag--round", "note": "The tag is a pill: the ends are as round as the tag is tall." },
     { "id": "effect-plain", "name": "Plain effect", "nameZh": "无底色", "selector": ".um-tag--plain", "note": "The fill run that leaves the tag empty and keeps only the outline." },
-    { "id": "effect-dark", "name": "Dark effect", "nameZh": "实底色", "selector": ".um-tag--dark", "note": "The fill run that paints the tag solid, the way the badge does." }
+    { "id": "effect-dark", "name": "Dark effect", "nameZh": "实底色", "selector": ".um-tag--dark", "note": "The fill run that paints the tag solid, the way the badge does." },
+    { "id": "checkable", "name": "Checkable", "nameZh": "可勾选", "selector": ".um-tag--checkable", "note": "The tag is a chip you can tick: a real label with a real checkbox inside it. A ticked chip takes the brand's fill and the foreground written for that fill." },
+    { "id": "checked", "name": "Checked", "nameZh": "勾选", "selector": ":checked", "native": true, "note": "The state of a checkable tag is the browser's own `:checked`, so it needs no JavaScript." },
+    { "id": "focus-visible", "name": "Focus visible", "nameZh": "键盘聚焦", "selector": ":focus-visible", "native": true, "note": "The ring goes inside the chip, the way it goes inside the close button." }
   ],
   "parts": [
-    { "id": "close", "name": "Close", "nameZh": "关闭", "note": "The button that removes the tag. It is drawn from two borders, so the library ships no glyph of its own." }
+    { "id": "close", "name": "Close", "nameZh": "关闭", "note": "The button that removes the tag. It is drawn from two borders, so the library ships no glyph of its own." },
+    { "id": "input", "name": "Input", "nameZh": "勾选框", "note": "The checkbox inside a checkable tag. It is hidden rather than removed, so it keeps its place in the tab order and its label." }
   ],
   "props": [
     { "name": "variant", "type": "enum", "values": ["primary", "success", "warning", "danger"], "description": "Which state this tag carries. The base class on its own is the neutral tag.", "descriptionZh": "这个标签表示哪一种状态。只写基类就是中性标签。" },
@@ -41,17 +46,23 @@
     { "name": "closable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Shows the close button.", "descriptionZh": "显示关闭按钮。" },
     { "name": "disabled", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Makes the tag inert.", "descriptionZh": "标签不可用。" },
     { "name": "hit", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Gives the tag a heavier bottom edge, the way a struck-through row does.", "descriptionZh": "给标签的下边加一道更重的边,像被划掉的那一行。" },
-    { "name": "round", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Gives the tag the pill shape, whatever height it is.", "descriptionZh": "标签变成胶囊形,不论高度多少。" }
+    { "name": "round", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Gives the tag the pill shape, whatever height it is.", "descriptionZh": "标签变成胶囊形,不论高度多少。" },
+    { "name": "checkable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Makes the tag a chip you can tick. It becomes a real label with a real checkbox inside it, so the keyboard reaches it and the browser keeps the state.", "descriptionZh": "让标签变成一块可以勾的小牌。它是一个真正的 label,里面是一个真正的 checkbox,所以键盘能走到它,状态由浏览器记着。" },
+    { "name": "checked", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Ticks a checkable tag. It is the native checked attribute, not a class.", "descriptionZh": "勾上一个可勾选的标签。它是原生 checked 属性,不是某个类。" },
+    { "name": "name", "type": "string", "since": "1.1.0", "description": "The name a checkable tag submits under. It is the native name attribute, so the form posts every ticked chip as one field.", "descriptionZh": "可勾选标签提交时用的名字。它是原生 name 属性,所以表单会把每一个勾上的小牌作为同一个字段提交。" },
+    { "name": "value", "type": "string", "since": "1.1.0", "description": "The value a checkable tag submits while it is ticked.", "descriptionZh": "某个可勾选标签勾上时提交的值。" }
   ],
   "slots": [
     { "name": "default", "description": "The label of the tag.", "descriptionZh": "标签上的文字。" }
   ],
   "events": [
-    { "name": "close", "description": "Fires when the close button is pressed. The wrapper installs the listener; the stylesheet paints the button.", "descriptionZh": "按下关闭按钮时触发。监听器由包装组件安装,按钮由样式表绘制。" }
+    { "name": "close", "description": "Fires when the close button is pressed. The wrapper installs the listener; the stylesheet paints the button.", "descriptionZh": "按下关闭按钮时触发。监听器由包装组件安装,按钮由样式表绘制。" },
+    { "name": "change", "description": "Fires when a checkable tag is ticked or unticked. It is the browser's own event on the input — the library installs no listener.", "descriptionZh": "可勾选标签被勾上或取消勾选时触发。这是 input 上的浏览器原生事件 —— 库没有安装任何监听器。" },
+    { "name": "update:checked", "description": "Fires when a checkable tag is ticked or unticked, carrying the state it is in now. This is the event `v-model:checked` listens to.", "descriptionZh": "可勾选标签被勾上或取消勾选时触发,携带它现在的状态。v-model:checked 监听的就是这个事件。" }
   ],
   "a11y": {
-    "notes": "The tag is text inside a plain <span>: it is read where it sits and it is never focusable. If the tag is meant to be clicked or removed, use a real <button> or <a> and keep the class on it — a clickable span is not focusable and is not announced as a control.",
-    "notesZh": "标签就是 <span> 里的一段文字,在哪儿就读到哪儿,也永远不进 Tab 顺序。如果这个标签是可以点、可以删的,请用真正的 <button> 或 <a>,把类留在它身上就行 —— 可点的 span 不可聚焦,读屏也不会把它当成控件。"
+    "notes": "The tag is text inside a plain <span>: it is read where it sits and it is never focusable. If the tag is meant to be clicked or removed, use a real <button> or <a> and keep the class on it — a clickable span is not focusable and is not announced as a control. A checkable tag is the exception the library makes: it is a real <label> around a real <input type=\"checkbox\">, so the browser keeps the state, the value submits with the form, the keyboard reaches it and the screen reader announces it as a checkbox. The input is hidden visually rather than removed from the accessibility tree.",
+    "notesZh": "标签就是 <span> 里的一段文字,在哪儿就读到哪儿,也永远不进 Tab 顺序。如果这个标签是可以点、可以删的,请用真正的 <button> 或 <a>,把类留在它身上就行 —— 可点的 span 不可聚焦,读屏也不会把它当成控件。可勾选标签是库开的那个例外:它是一个真正的 <label>,里面包着一个真正的 <input type=\"checkbox\">,所以状态由浏览器记着,值会随表单提交,键盘能走到它,读屏也会把它当成复选框报出来。这个 input 只是视觉隐藏,没有被移出无障碍树。"
   },
   "examples": [
     {
@@ -69,8 +80,16 @@
       "description": "The tag is inline, so it drops into a sentence the way a word does. Its height comes from the mood, so the line grows a little around it.",
       "descriptionZh": "标签是行内的,像词一样直接落进句子里。它的高度来自 mood,所以行高会稍微给它让一点位置。",
       "markup": "<p>Build 214 is <span class=\"um-tag um-tag--success\">passing</span> on all three nodes.</p>"
+    },
+    {
+      "id": "checkable",
+      "title": "Checkable",
+      "titleZh": "可勾选",
+      "description": "A checkable tag is a chip you can tick. It is a real label around a real checkbox, so the keyboard reaches it and the browser keeps the state — and a ticked chip takes the brand's fill, the way the dark run does.",
+      "descriptionZh": "可勾选的标签是一块能勾的小牌。它是一个真正的 label,里面包着一个真正的 checkbox,所以键盘能走到它、状态由浏览器记着;勾上之后它就带上品牌的底色,和实底色那一式一样。",
+      "markup": "<label class=\"um-tag um-tag--checkable\">\n  <input class=\"um-tag__input\" type=\"checkbox\" checked />\n  Recommended\n</label>\n<label class=\"um-tag um-tag--checkable\">\n  <input class=\"um-tag__input\" type=\"checkbox\" />\n  Nearby\n</label>\n<label class=\"um-tag um-tag--checkable\">\n  <input class=\"um-tag__input\" type=\"checkbox\" disabled />\n  Coming soon\n</label>"
     }
   ],
-  "notes": "The tag is the outlined member of the soft-chip family. Its border is a derived brand colour (`color-*-text`) rather than a tint of the fill: a tint would sit at about 1.2:1 against the fill, which reads as a smear rather than an edge. `color-*-text` is guaranteed to read on the page, the overlay and the container, so the outline survives every theme.",
-  "notesZh": "标签是这个柔和小片家族里负责描边的那一个。它的描边取的是派生品牌色(`color-*-text`),而不是底色的淡化版 —— 淡化版压在底色上只有大约 1.2:1,看着是一道糊痕,不是一条边。`color-*-text` 保证在页面、浮层和容器上都读得清,所以这道描边换到哪套 mood 都还在。"
+  "notes": "The tag is the outlined member of the soft-chip family. Its border is a derived brand colour (`color-*-text`) rather than a tint of the fill: a tint would sit at about 1.2:1 against the fill, which reads as a smear rather than an edge. `color-*-text` is guaranteed to read on the page, the overlay and the container, so the outline survives every theme. The checkable run is the one form of the tag that is a control: it is a real label around a real checkbox, so the state is the browser's `:checked` and the value submits with the form.",
+  "notesZh": "标签是这个柔和小片家族里负责描边的那一个。它的描边取的是派生品牌色(`color-*-text`),而不是底色的淡化版 —— 淡化版压在底色上只有大约 1.2:1,看着是一道糊痕,不是一条边。`color-*-text` 保证在页面、浮层和容器上都读得清,所以这道描边换到哪套 mood 都还在。可勾选是标签唯一一种控件形态:它是一个真正的 label,里面包着一个真正的 checkbox,所以勾选状态就是浏览器的 `:checked`,值也会随表单提交。"
 }

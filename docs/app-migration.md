@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **27** |
+| **已是组件层的块类型** | **28** |
 | 待迁移(组件层有对应件) | 2 |
-| 应用包自己的块类型 | 19 |
-| **已迁移的块实例** | **480 / 596** |
+| 应用包自己的块类型 | 18 |
+| **已迁移的块实例** | **493 / 596** |
 | 待迁移的块实例 | 6 |
-| 应用包自己画的类 | 119 |
-| 组件层的类(应用包已经用上的) | 134 |
+| 应用包自己画的类 | 118 |
+| 组件层的类(应用包已经用上的) | 137 |
 
 ## 已迁移
 
@@ -28,6 +28,7 @@
 - `statGrid` → `statistic`(18 次)—— the name of the figure and the figure itself are the library's statistic, at its small size. The tile around it is the app's own — a card that fits three across a phone is not the library's card — and so is the delta under it, because it is a figure with a tone
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
 - `kv` → `descriptions`(14 次)—— the label and the value are the library's description list, in its rows form: the label names the row, the value states it and stands at the end of the row, and a rule runs between two rows
+- `chips` → `tag`(13 次)—— the chip is the library's tag in its checkable form: a real label with a real checkbox inside it, so the keyboard reaches it and the browser keeps the state. The row that holds them is the pack's own — a strip that scrolls sideways is a layout, and the library's group is a form field with a panel and a legend
 - `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
 - `header` → `page-header` + `badge`(10 次)—— the title, the line under it and the place the chips stand are the library's page header at its large size. The chips are the library's badge — the filled chip that carries a state — and the row they stand in is the pack's own, because the library's actions area stands beside the title and these belong under it
@@ -66,7 +67,6 @@
 | --- | --- | --- |
 | `mediaGrid` | 30 | a grid of pictures with a caption. The grid is a layout and the pictures are the app's |
 | `banner` | 13 | a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner |
-| `chips` | 13 | a row of filter chips, each of which can be on or off. The library's segmented is one row of one choice, and there is no multi-select chip row |
 | `bars` | 10 | a bar chart. The library ships no charts: a chart is data, and drawing it is the host's |
 | `calendar` | 7 | a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's |
 | `map` | 7 | a picture of a place with a pin on it. The library ships no maps |

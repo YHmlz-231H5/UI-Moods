@@ -1007,17 +1007,17 @@
       "name": "Tag",
       "nameZh": "标签",
       "category": "data",
-      "element": "span",
-      "summary": "A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning.",
+      "element": "span, label, input",
+      "summary": "A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. In its checkable form it is a chip you can tick.",
       "since": "1.1.0",
       "file": "components/tag/manifest.json",
       "style": "components/tag/style.css",
       "doc": "site/component/tag.html",
       "variants": 4,
       "sizes": 3,
-      "states": 6,
-      "parts": 1,
-      "props": 7
+      "states": 9,
+      "parts": 2,
+      "props": 11
     },
     {
       "id": "timeline",

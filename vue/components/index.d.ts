@@ -1440,7 +1440,7 @@ export interface UMTabsProps {
 
 export declare const UMTabs: DefineComponent<UMTabsProps, {}, {}, {}, {}, {}, {}, { "update:modelValue": (value: number) => void }>;
 
-/** Tag · 标签 — A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. */
+/** Tag · 标签 — A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. In its checkable form it is a chip you can tick. */
 export interface UMTagProps {
   /** Which state this tag carries. The base class on its own is the neutral tag. */
   variant?: "primary" | "success" | "warning" | "danger";
@@ -1456,6 +1456,14 @@ export interface UMTagProps {
   hit?: boolean;
   /** Gives the tag the pill shape, whatever height it is. */
   round?: boolean;
+  /** Makes the tag a chip you can tick. It becomes a real label with a real checkbox inside it, so the keyboard reaches it and the browser keeps the state. */
+  checkable?: boolean;
+  /** Ticks a checkable tag. It is the native checked attribute, not a class. */
+  checked?: boolean;
+  /** The name a checkable tag submits under. It is the native name attribute, so the form posts every ticked chip as one field. */
+  name?: string;
+  /** The value a checkable tag submits while it is ticked. */
+  value?: string;
 }
 
 export declare const UMTag: DefineComponent<UMTagProps>;

@@ -553,9 +553,19 @@ const BLOCKS = {
     );
   },
 
+  // The chip is the library's tag in its checkable form: a real label with a
+  // real checkbox inside it, so the keyboard reaches it, the browser keeps the
+  // state and the value submits with the form. The row that holds them is the
+  // pack's own — a strip that scrolls sideways is a layout, and the library's
+  // group is a form field with a panel and a legend.
   chips: (b) =>
     `<div class="chips">${(b.items ?? [])
-      .map((it) => `<span class="chip${it.active ? " active" : ""}">${esc(it.label ?? "")}</span>`)
+      .map(
+        (it) =>
+          `<label class="um-tag um-tag--checkable">` +
+          `<input class="um-tag__input" type="checkbox"${it.active ? " checked" : ""} />` +
+          `${esc(it.label ?? "")}</label>`,
+      )
       .join("")}</div>`,
 
   // The row of segments is the library's segmented: a group of radios, so the

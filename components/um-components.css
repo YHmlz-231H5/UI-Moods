@@ -8878,6 +8878,75 @@
   outline-offset: calc(-1 * var(--um-focus-ring-width));
 }
 
+/* --- the checkable run --------------------------------------------------
+   A tag you can tick. The tag becomes a real label with a real checkbox
+   inside it, so the keyboard reaches it, the browser keeps the state and the
+   value submits with the form — the same three things the checkbox component
+   gets from the same kind of element.
+
+   A chip is a pill: the ends are as round as the tag is tall, the way the
+   badge's are. The label takes the medium weight the library's other controls
+   use, because a chip is a control and not a piece of text. */
+.um-tag--checkable {
+  cursor: pointer;
+  border-radius: var(--um-radius-round);
+  font-weight: var(--um-font-weight-medium);
+  /* The chip has a fixed height, so its label has to stay on one line: a
+     second line would run out of the box. */
+  white-space: nowrap;
+  transition: background-color var(--um-motion), border-color var(--um-motion), color var(--um-motion);
+}
+
+/* The box is the browser's own: it is hidden rather than removed, so it keeps
+   its place in the tab order and its label. */
+.um-tag__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* A ticked chip takes the brand's fill and the foreground written for that
+   fill, the way the dark run does. The row knows it is ticked because it
+   holds the input: :has() is the only way CSS can ask. */
+.um-tag--checkable:has(.um-tag__input:checked) {
+  background: var(--um-color-primary);
+  border-color: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-tag--checkable.um-tag--success:has(.um-tag__input:checked) {
+  background: var(--um-color-success);
+  border-color: var(--um-color-success);
+  color: var(--um-color-success-on);
+}
+.um-tag--checkable.um-tag--warning:has(.um-tag__input:checked) {
+  background: var(--um-color-warning);
+  border-color: var(--um-color-warning);
+  color: var(--um-color-warning-on);
+}
+.um-tag--checkable.um-tag--danger:has(.um-tag__input:checked) {
+  background: var(--um-color-danger);
+  border-color: var(--um-color-danger);
+  color: var(--um-color-danger-on);
+}
+
+/* A chip that cannot be used gives up its fill, the way every other disabled
+   control in the library does: the shape keeps its opacity and the text takes
+   the derived disabled colour, which is still measurable. */
+.um-tag--checkable:has(.um-tag__input:disabled) { cursor: not-allowed; }
+.um-tag--checkable:has(.um-tag__input:checked):has(.um-tag__input:disabled) {
+  background: transparent;
+  border-color: var(--um-border-lighter);
+  color: var(--um-text-disabled);
+}
+
+/* The ring goes inside the chip, the way the ring on the close button goes
+   inside the tag. On a ticked chip the ring takes the foreground written for
+   that fill, because the ring's own role is drawn against the page and the
+   page is not what the ring sits on here. */
+.um-tag--checkable:has(.um-tag__input:focus-visible) {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: calc(-1 * var(--um-focus-ring-width));
+}
+.um-tag--checkable:has(.um-tag__input:checked):has(.um-tag__input:focus-visible) {
+  outline-color: var(--um-color-primary-on);
+}
+
 /* ============================================================================
    Timeline
    ========================================================================== */

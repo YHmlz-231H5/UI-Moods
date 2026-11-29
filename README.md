@@ -848,8 +848,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **27 of 48 block types on the component layer** — 480 of the 596 block
-instances — with 2 planned and 19 the app pack's own.
+today: **28 of 48 block types on the component layer** — 493 of the 596 block
+instances — with 2 planned and 18 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -936,6 +936,24 @@ a rule, so it wore the neutral fill; it now says what the pack's own deltas
 say. What did change is the box: the library's chip is as tall as a small
 control, and its label takes the medium weight instead of the semibold.
 
+The fourteenth is the filter chip, and the library had to learn something for
+it. The pack's chip was a span that only looked like a toggle: one filled with
+the brand colour, the rest outlined, and nothing about it was a control. A
+chip you can tick is Element Plus's `el-check-tag`, and the library's tag was
+not one — the parity table carried it as a difference. It is one now: the tag
+grew a **checkable** run, a real label around a real checkbox, so the keyboard
+reaches the chip and the browser keeps its state, and a ticked chip takes the
+brand's fill the way the dark run does.
+
+Measured over the sixty-eight chips in the sixty screens, the fill, the
+foreground, the radius and the type size are the same in sixty-eight of
+sixty-eight. What changed is that the chip is a control now: the cursor is a
+pointer, and the box it is drawn in is the library's — thirty pixels tall
+against the pack's thirty-two, the label at the medium weight, and the padding
+at the library's. The row that holds them is still the pack's own, because a
+strip that scrolls sideways is a layout and the library's group is a form field
+with a panel and a legend.
+
 The table grew a field with it: a block may be built from more than one
 component. `component` is the one that carries the block's frame and `also`
 names the ones it stands on — a card with a description list in it, say — and
@@ -944,7 +962,7 @@ about the type, so it is checked against every real block of that type: a card
 that carries a chip in some of its instances still carries it.
 
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **12 372 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **12 505 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 

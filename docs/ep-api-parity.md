@@ -39,9 +39,9 @@
 
 | | 覆盖 | 改名 | 等价 | 跳过 | 差口 | 合计 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 属性 | 453 | 6 | 22 | 1103 | 0 | 1584 |
+| 属性 | 454 | 6 | 22 | 1102 | 0 | 1584 |
 | 插槽 | 171 | 0 | 0 | 35 | 0 | 206 |
-| 事件 | 86 | 1 | 2 | 212 | 0 | 301 |
+| 事件 | 88 | 1 | 2 | 210 | 0 | 301 |
 
 ## 逐组件
 
@@ -115,7 +115,7 @@
 | `switch` | el-switch | web-types | 24 | 6 | 0 | 0 | 18 | 0 |
 | `table` | el-table, el-table-column | web-types | 72 | 13 | 0 | 1 | 58 | 0 |
 | `tabs` | el-tabs, el-tab-pane | web-types | 14 | 8 | 0 | 1 | 5 | 0 |
-| `tag` | el-tag, el-check-tag | web-types | 10 | 6 | 0 | 1 | 3 | 0 |
+| `tag` | el-tag, el-check-tag | web-types | 10 | 7 | 0 | 1 | 2 | 0 |
 | `text` | el-text | web-types | 5 | 5 | 0 | 0 | 0 | 0 |
 | `time-picker` | el-time-picker | web-types | 34 | 7 | 0 | 1 | 26 | 0 |
 | `time-select` | el-time-select | web-types | 21 | 9 | 0 | 0 | 12 | 0 |
@@ -1329,12 +1329,9 @@
 
 ### `tag`
 
-- prop · `checked` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `color` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `disable-transitions` —— a duration or a delay — a stylesheet cannot time anything
-- event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `click` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
-- event · `update:checked` —— the checkable tag is a radio with a label — Element Plus's own `el-check-tag`, which this library's tag is not
 
 ### `time-picker`
 

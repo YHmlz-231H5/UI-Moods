@@ -1024,12 +1024,7 @@
       }},
     "tag": {
       "ep": ["el-tag", "el-check-tag"],
-      "equiv": { "type": "variant" },
-      "skip": {
-        "events": {
-          "update:checked": "the checkable tag is a radio with a label — Element Plus's own `el-check-tag`, which this library's tag is not"
-        }
-      }
+      "equiv": { "type": "variant" }
     },
     "text": { "ep": ["el-text"] },
     "time-picker": {

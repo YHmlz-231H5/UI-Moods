@@ -477,6 +477,9 @@
 
 /* --------------------------------------------------- chips / segmented */
 
+/* The row of chips is the pack's own: a strip that scrolls sideways is a
+   layout, and the library's group is a form field with a panel and a legend.
+   The chips in it are the library's tag in its checkable form. */
 .chips {
   display: flex;
   gap: 8px;
@@ -484,23 +487,9 @@
   padding-bottom: 2px;
 }
 
-.chip {
-  flex-shrink: 0;
-  padding: 6px 13px;
-  border-radius: var(--mood-radii-badge);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  background: var(--mood-colors-surface);
-  color: var(--mood-colors-text);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.chip.active {
-  background: var(--mood-colors-accent);
-  border-color: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-}
+/* A chip in a scrolling strip does not squash: the strip scrolls, the chip
+   keeps the size it was given. */
+.chips > * { flex-shrink: 0; }
 
 /* The row of segments and the strip of tabs are the library's now: a group of
    radios the browser keeps one of, and a bar of tabs with the indicator under
