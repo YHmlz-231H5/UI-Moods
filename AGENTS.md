@@ -329,6 +329,16 @@ language in every mood, and it is the only path whose contrast is measured.
       the migration, and it is a visible change, so it is measured (the row
       boxes, the colours the browser resolved) before it is committed.
 
+    What is left is measured too, so the next migration is picked by weight
+    and not by taste. `node tools/own-audit.mjs` reads the migration table, the
+    app packs' own stylesheet and the sixty built screens, and writes
+    `docs/migration-backlog.md`: every block still the app pack's own, how
+    often it appears, which pack classes it paints, and how many bytes of
+    hand-written CSS those classes carry. `validate` checks that the report is
+    up to date, so the numbers cannot drift from the code. The chrome counts:
+    the app bar, the tab bar and the status bar are painted on every screen,
+    and they are declared as chrome rather than as blocks in a screen.
+
 `site/index.html` is the documentation: an overview plus one page per
 component, with the examples, the API tables and the class list, and a live
 switcher over all 32 themes.

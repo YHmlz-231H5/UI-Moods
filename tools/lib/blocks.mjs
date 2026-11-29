@@ -675,16 +675,23 @@ const BLOCKS = {
       `</div>`;
   },
 
+  // The cell is the library's card: the picture at the top of it, the caption
+  // and the line under it — the same three parts the card in a card block is
+  // made of, so a cell in a grid reads the same way as a card on a page. The
+  // grid that holds the cells is the pack's own: two columns across, or three,
+  // is a layout. The mark that stands on the picture is the pack's own too,
+  // because the library ships no glyph.
   mediaGrid: (b) =>
     `<div class="media-grid${b.cols === 3 ? " cols-3" : ""}">${(b.items ?? [])
       .map(
         (it) =>
-          `<div class="media-cell"><div class="media-thumb">` +
-          art(it.art ?? it.title ?? "media", it.artVariant, 168, 96) +
+          `<div class="um-card"><div class="um-card__cover">` +
+          art(it.art ?? it.title ?? "media", it.artVariant, 168, 96, "cover-art") +
           (it.icon ? `<span class="mt-icon">${icon(it.icon)}</span>` : "") +
-          `</div>` +
-          `<span class="media-cap">${esc(it.title ?? "")}</span>` +
-          (it.sub ? `<span class="media-sub">${esc(it.sub)}</span>` : "") + `</div>`,
+          `</div><div class="um-card__body">` +
+          `<span class="um-card__title">${esc(it.title ?? "")}</span>` +
+          (it.sub ? `<span class="um-card__description">${esc(it.sub)}</span>` : "") +
+          `</div></div>`,
       )
       .join("")}</div>`,
 

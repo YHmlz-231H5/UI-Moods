@@ -117,7 +117,8 @@
     "prepublishOnly": "npm run build:package",
     "build:all": "node tools/build-specimen.mjs anime archive aurora bauhaus blueprint brutal clay corporate crypto eco fashion finance food forest gaming glass instrument ios luxury medical monochrome neon night nordic pastel retro sakura swiss travel vaporwave verdant y2k && node tools/build-apps.mjs --all",
     "audit-arco": "node tools/arco-coverage.mjs",
-    "audit-app-migration": "node tools/app-migration.mjs"
+    "audit-app-migration": "node tools/app-migration.mjs",
+    "audit-own": "node tools/own-audit.mjs"
   },
   "keywords": [
     "ui",

@@ -848,8 +848,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **28 of 48 block types on the component layer** — 493 of the 596 block
-instances — with 2 planned and 18 the app pack's own.
+today: **29 of 48 block types on the component layer** — 523 of the 596 block
+instances — with 2 planned and 17 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -961,10 +961,45 @@ the check now holds a migrated block to every component it names. The claim is
 about the type, so it is checked against every real block of that type: a card
 that carries a chip in some of its instances still carries it.
 
+The fifteenth is the media cell, and it was a card the whole time. The pack's
+cell was a picture with a caption under it and a mark standing on the picture,
+which is the same three parts a card is made of — the picture at the top of it,
+the caption and the line under it. The cell is the library's card now, so a
+grid of media reads the same way as every other card in the packs. The grid
+that holds the cells is still the pack's own: two columns across, or three, is
+a layout. The mark on the picture is the pack's own too, because the library
+ships no glyph.
+
+What changed is the box: the cell takes the card's surface, the card's radius
+and the card's shadow, the caption takes the title size the card's title takes
+and the line under it the description size, and the picture decides how tall
+the cover is — the way every other card in the packs works. Measured over the
+hundred and seventeen cells in the thirty screens, the picture keeps its own
+proportions instead of being stretched into the thumb, and the cell is four
+pixels taller.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **12 505 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **13 029 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
+
+## What is left
+
+The migration is not finished, so the rest of it is measured rather than
+guessed. `node tools/own-audit.mjs` reads the migration table, the app packs'
+own stylesheet and the sixty built screens, and writes
+[`docs/migration-backlog.md`](docs/migration-backlog.md): every block that is
+still the app pack's own, how many times it appears, which pack classes it
+paints, and how many bytes of hand-written CSS those classes carry. The build
+checks that the report is up to date, so the numbers cannot drift.
+
+It says where the weight is. The chrome is the largest thing left: the app
+bar, the tab bar and the status bar are painted on all sixty screens and
+carry 2 942 bytes between them — and the app bar's back mark and the tab bar's
+items are spans that only look like controls. Under them sit the banner
+(thirteen, 1 415 bytes) and the charts — the bar chart, the donut and the
+score ring — which are the app pack's own on purpose: a chart is data, and
+drawing it is the host's.
 
 ## Current moods
 

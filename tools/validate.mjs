@@ -22,6 +22,7 @@ import { checkEpApi } from "./lib/ep-api-check.mjs";
 import { checkEpValues } from "./lib/ep-value-parity.mjs";
 import { checkArco } from "./lib/arco-coverage.mjs";
 import { checkAppMigration } from "./lib/app-migration.mjs";
+import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -769,6 +770,24 @@ if (appMigrationResult.skipped.length) {
       `${s.instances} instances — ${s.migrated} block types on the component layer ` +
       `(${s.migratedUses} instances), ${s.planned} planned, ${s.own} the app pack's own — ` +
       `docs/app-migration.md)`,
+  );
+}
+
+// what is left of the app packs' own CSS, and how much of it each remaining
+// block carries — the backlog the next migration is picked from
+const ownAuditResult = checkOwnAudit(root);
+if (ownAuditResult.skipped.length) {
+  for (const s of ownAuditResult.skipped) console.log(`own-audit: skip — ${s}`);
+} else if (ownAuditResult.errors.length > 0) {
+  failed++;
+  console.log(`own-audit: FAIL (${ownAuditResult.errors.length} errors)`);
+  for (const e of ownAuditResult.errors) console.log(`  - ${e}`);
+} else {
+  const s = ownAuditResult.stats;
+  console.log(
+    `own-audit: PASS (${s.remaining} block types still the app pack's own, ` +
+      `${s.carriedBytes} of ${s.packBytes} bytes of hand-written CSS still theirs, ` +
+      `${s.dead} rules nobody draws — docs/migration-backlog.md)`,
   );
 }
 

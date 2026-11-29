@@ -11,12 +11,12 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **28** |
+| **已是组件层的块类型** | **29** |
 | 待迁移(组件层有对应件) | 2 |
-| 应用包自己的块类型 | 18 |
-| **已迁移的块实例** | **493 / 596** |
+| 应用包自己的块类型 | 17 |
+| **已迁移的块实例** | **523 / 596** |
 | 待迁移的块实例 | 6 |
-| 应用包自己画的类 | 118 |
+| 应用包自己画的类 | 114 |
 | 组件层的类(应用包已经用上的) | 137 |
 
 ## 已迁移
@@ -25,6 +25,7 @@
 - `card` → `card` + `badge`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The chip on it is the library's badge. The price and the tag over the picture stay the pack's own — the library ships no images and no numbers — and the buttons are the library's now: they were spans that only looked like buttons
 - `list` → `list` + `badge`(67 次)—— the frame, the row and the three parts of a row. The chip at the end of a row is the library's badge. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
+- `mediaGrid` → `card`(30 次)—— the cell is the library's card — the picture at the top of it, the caption and the line under it, the same three parts a card on a page is made of. The grid that holds the cells is the pack's own: two columns across, or three, is a layout. The mark that stands on the picture is the pack's own too, because the library ships no glyph
 - `statGrid` → `statistic`(18 次)—— the name of the figure and the figure itself are the library's statistic, at its small size. The tile around it is the app's own — a card that fits three across a phone is not the library's card — and so is the delta under it, because it is a figure with a tone
 - `formGroup` → `field`(17 次)—— each row is the library's field laid out inline, and the control at the end of the row is the library's own — a switch, a radio, a checkbox, a number field, each of them a real control the reader can press instead of a span that only looked like one. The group around the rows, the mark in front of a row and the value at the end of a row are the pack's own
 - `kv` → `descriptions`(14 次)—— the label and the value are the library's description list, in its rows form: the label names the row, the value states it and stands at the end of the row, and a rule runs between two rows
@@ -65,7 +66,6 @@
 
 | 块 | 次数 | 理由 |
 | --- | --- | --- |
-| `mediaGrid` | 30 | a grid of pictures with a caption. The grid is a layout and the pictures are the app's |
 | `banner` | 13 | a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner |
 | `bars` | 10 | a bar chart. The library ships no charts: a chart is data, and drawing it is the host's |
 | `calendar` | 7 | a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's |
