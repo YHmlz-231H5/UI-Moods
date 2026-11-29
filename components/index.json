@@ -758,10 +758,10 @@
       "file": "components/card/manifest.json",
       "style": "components/card/style.css",
       "doc": "site/component/card.html",
-      "variants": 1,
+      "variants": 2,
       "sizes": 0,
       "states": 2,
-      "parts": 4,
+      "parts": 7,
       "props": 4
     },
     {

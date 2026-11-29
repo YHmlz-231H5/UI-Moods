@@ -53,6 +53,9 @@ export function compareAppMigration(root) {
     if (entry.component && !byId.has(entry.component)) {
       errors.push(`${type}: there is no "${entry.component}" manifest`);
     }
+    if (entry.next && !byId.has(entry.next)) {
+      errors.push(`${type}: there is no "${entry.next}" manifest`);
+    }
     if (entry.state === "migrated" && !entry.component) {
       errors.push(`${type}: marked migrated, but names no component`);
     }
@@ -63,16 +66,35 @@ export function compareAppMigration(root) {
 
   // --- the code agrees with the table ---------------------------------------
   //
-  // A block is rendered with no data, which is enough to see what classes it
-  // paints: the container is always painted, and the parts inside it are not.
-  // A block marked `migrated` has to paint its component's base class, and a
-  // block marked anything else has to paint no `um-` class at all — otherwise
-  // the table is describing something the code does not do.
+  // A block is rendered with the data a real screen gave it, which is enough
+  // to see what classes it paints: the container is always painted, and the
+  // parts inside it are not. A block marked `migrated` has to paint its
+  // component's base class, and a block marked anything else has to paint no
+  // `um-` class at all — otherwise the table is describing something the code
+  // does not do.
+  //
+  // The sample is a real block from the app packs rather than an empty one:
+  // a block that paints the component's class only when it has content — the
+  // slides of a carousel, the rows of a list — would look like it paints
+  // nothing at all if it were rendered empty, and the table would be judged
+  // against a block that does not exist.
+  const samples = new Map();
+  for (const dir of readdirSync(join(root, "apps")).sort()) {
+    const path = join(root, "apps", dir, "app.json");
+    if (!existsSync(path)) continue;
+    const app = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+    for (const screen of app.screens ?? []) {
+      for (const b of screen.blocks ?? []) {
+        if (!samples.has(b.type)) samples.set(b.type, b);
+      }
+    }
+  }
+
   const rendered = new Map();
   for (const type of BLOCK_TYPES) {
     let html = "";
     try {
-      html = renderBlocks([{ type }]);
+      html = renderBlocks([samples.get(type) ?? { type }]);
     } catch (e) {
       errors.push(`${type}: does not render — ${e.message}`);
       continue;
@@ -131,6 +153,7 @@ export function compareAppMigration(root) {
     byState[entry.state]?.push({
       type,
       component: entry.component ?? null,
+      next: entry.next ?? null,
       why: entry.why,
       uses: usage.get(type) ?? 0,
     });
@@ -229,7 +252,10 @@ export function renderReport(c) {
     lines.push("");
   }
   for (const r of c.byState.migrated) {
-    lines.push(`- \`${r.type}\` → \`${r.component}\`(${r.uses} 次)—— ${r.why}`);
+    lines.push(
+      `- \`${r.type}\` → \`${r.component}\`(${r.uses} 次)—— ${r.why}` +
+        (r.next ? ` 还差 \`${r.next}\`。` : ""),
+    );
   }
   lines.push("");
   lines.push("## 待迁移");

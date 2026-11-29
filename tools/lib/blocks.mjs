@@ -29,9 +29,9 @@ const ART_HEIGHTS = [120, 144, 160, 180, 200, 240];
  * A generated artwork layer. `seed` decides the composition, so the same
  * screen always renders the same picture.
  */
-function art(seed, variant, width = 360, height = 180) {
+function art(seed, variant, width = 360, height = 180, extraClass = "") {
   return (
-    `<div class="gen">` +
+    `<div class="gen${extraClass ? ` ${extraClass}` : ""}">` +
     renderArtwork(PALETTE, seed ?? "art", { width, height, variant }) +
     `</div>`
   );
@@ -60,6 +60,15 @@ const ALERT_TONES = {
   danger: "danger",
   accent: "primary",
   info: "primary",
+};
+
+// The progress bar's tones are the library's: a bar that says how much of
+// something is done is either on track or in trouble, and the brand colour
+// is what it is otherwise.
+const PROGRESS_TONES = {
+  ok: "success",
+  warn: "warning",
+  danger: "danger",
 };
 
 /* -------------------------------------------------------------- blocks */
@@ -126,36 +135,45 @@ const BLOCKS = {
 
   /* --- content --- */
 
+  // The card is the component layer's `card`: the frame, the picture at the
+  // top of it, the title and the line under it, and the row of actions at
+  // the end. What is *inside* the parts stays the app pack's own — the
+  // badge, the price, the tag over the picture — because the library ships
+  // no images and no numbers. The buttons are the library's own: they were
+  // spans that only looked like buttons.
   card: (b) => {
-    const media = b.media
-      ? `<div class="card-media">${art(b.artSeed ?? b.title ?? "card", b.artVariant, 360, 132)}` +
-        (b.mediaTag ? `<span class="cm-tag">${esc(b.mediaTag)}</span>` : "") + `</div>`
+    const cover = b.media
+      ? `<div class="um-card__cover">` +
+        art(b.artSeed ?? b.title ?? "card", b.artVariant, 360, 132, "cover-art") +
+        (b.mediaTag ? `<span class="cm-tag">${esc(b.mediaTag)}</span>` : "") +
+        `</div>`
       : "";
     const badge = b.badge
       ? `<span class="badge${toneAttr(b.badgeTone)}">${esc(b.badge)}</span>`
       : "";
-    const title = b.title ? `<span class="card-title">${esc(b.title)}</span>` : "";
-    const sub = b.sub ? `<span class="card-sub">${esc(b.sub)}</span>` : "";
-    const body = b.body ? `<span class="card-sub">${esc(b.body)}</span>` : "";
-    const inner = title || sub || badge || body
-      ? `<div class="card-body">${title}${sub}${body}${badge}</div>`
-      : "";
-    const foot = b.price || b.actions
-      ? `<div class="card-foot">` +
-        (b.price ? `<span class="card-price">${esc(b.price)}</span>` : "") +
-        (b.actions
-          ? `<span class="card-actions">${b.actions
-              .map(
-                (a) =>
-                  `<span class="btn${a.primary ? " primary" : ""}">${esc(a.label)}</span>`,
-              )
-              .join("")}</span>`
-          : "") +
+    const title = b.title ? `<span class="um-card__title">${esc(b.title)}</span>` : "";
+    const description = b.sub ? `<span class="um-card__description">${esc(b.sub)}</span>` : "";
+    const body = b.body ? `<span class="um-card__description">${esc(b.body)}</span>` : "";
+    const price = b.price ? `<span class="card-price">${esc(b.price)}</span>` : "";
+    const inner =
+      title || description || body || badge || price
+        ? `<div class="um-card__body">${title}${description}${body}${price}${badge}</div>`
+        : "";
+    const actions = b.actions
+      ? `<div class="um-card__actions">` +
+        b.actions
+          .map(
+            (a) =>
+              `<button type="button" class="um-button um-button--${a.primary ? "primary" : "default"}">${esc(a.label)}</button>`,
+          )
+          .join("") +
         `</div>`
       : "";
-    return (
-      `<div class="card${b.flat ? " flat" : ""}${b.tint ? " tint" : ""}">${media}${inner}${foot}</div>`
-    );
+    const cls =
+      `um-card` +
+      (b.tint ? " um-card--container" : "") +
+      (b.flat ? " um-card--shadow-never" : "");
+    return `<div class="${cls}">${cover}${inner}${actions}</div>`;
   },
 
   // The row layout is the component layer's `list`: the frame, the row, and
@@ -265,11 +283,21 @@ const BLOCKS = {
     );
   },
 
-  progress: (b) =>
-    `<div class="card flat tint" style="display:flex;flex-direction:column;gap:8px">` +
-    `<div class="progress-row"><span>${esc(b.label ?? "")}</span><b>${esc(b.value ?? "")}</b></div>` +
-    `<div class="progress${toneClass(b.tone)}"><i style="width:${Math.max(0, Math.min(100, Number(b.pct) || 0))}%"></i></div>` +
-    `</div>`,
+  // The frame is the library's card and the bar is the library's progress.
+  // The label and the figure over it are the pack's own — they are the
+  // numbers, and the library ships no numbers.
+  progress: (b) => {
+    const pct = Math.max(0, Math.min(100, Number(b.pct) || 0));
+    const variant = PROGRESS_TONES[b.tone];
+    return (
+      `<div class="um-card um-card--container um-card--shadow-never">` +
+      `<div class="um-card__body">` +
+      `<div class="progress-row"><span>${esc(b.label ?? "")}</span><b>${esc(b.value ?? "")}</b></div>` +
+      `<div class="um-progress${variant ? ` um-progress--${variant}` : ""}">` +
+      `<div class="um-progress__track"><div class="um-progress__bar" style="width:${pct}%"></div></div>` +
+      `</div></div></div>`
+    );
+  },
 
   /* --- forms --- */
 
@@ -416,15 +444,18 @@ const BLOCKS = {
       )
       .join("")}</div>`,
 
+  // The slides are the library's cards. The frame that holds them and moves
+  // them along is still the pack's own: it is a scroll strip, and the
+  // library's carousel moves its slides by anchor.
   carousel: (b) =>
     `<div class="carousel">${(b.items ?? [])
       .map(
         (it) =>
-          `<div class="slide"><div class="card"><div class="card-media">` +
-          art(it.art ?? it.title ?? "slide", it.artVariant, 264, 132) +
+          `<div class="slide"><div class="um-card"><div class="um-card__cover">` +
+          art(it.art ?? it.title ?? "slide", it.artVariant, 264, 132, "cover-art") +
           (it.tag ? `<span class="cm-tag">${esc(it.tag)}</span>` : "") +
-          `</div><div class="card-body"><span class="card-title">${esc(it.title ?? "")}</span>` +
-          `<span class="card-sub">${esc(it.sub ?? "")}</span></div></div></div>`,
+          `</div><div class="um-card__body"><span class="um-card__title">${esc(it.title ?? "")}</span>` +
+          `<span class="um-card__description">${esc(it.sub ?? "")}</span></div></div></div>`,
       )
       .join("")}</div>`,
 
@@ -541,14 +572,16 @@ const BLOCKS = {
       : "") +
     `</div>`,
 
+  // The frame is the library's card. The rows inside are still the pack's
+  // own — they are the prices, and the library ships no numbers.
   prices: (b) =>
-    `<div class="card flat tint">${(b.items ?? [])
+    `<div class="um-card um-card--container um-card--shadow-never"><div class="um-card__body">${(b.items ?? [])
       .map(
         (it) =>
           `<div class="price-row${it.total ? " total" : ""}"><span${it.muted ? " class=\"pr-muted\"" : ""}>${esc(it.label ?? "")}</span>` +
           `<span class="pr-value">${esc(it.value ?? "")}</span></div>`,
       )
-      .join("")}</div>`,
+      .join("")}</div></div>`,
 
   kv: (b) =>
     (b.items ?? [])

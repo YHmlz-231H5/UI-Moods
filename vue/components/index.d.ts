@@ -211,7 +211,7 @@ export declare const UMCalendar: DefineComponent<UMCalendarProps, {}, {}, {}, {}
 /** Card · 卡片 — A surface that groups one thing: a title, a body, a footer. Its border, radius, shadow and fill all come from the mood, so one card reads correctly in all thirty-two of them. */
 export interface UMCardProps {
   /** Which surface the card has. Without a variant the card is the mood's plain overlay surface. */
-  variant?: "frosted";
+  variant?: "frosted" | "container";
   /** The title of the card. It goes in the title part; the header slot fills the strip around it. */
   header?: string;
   /** The text of the footer. */

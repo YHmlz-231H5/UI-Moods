@@ -1,9 +1,10 @@
 // ui-moods · Card
 //
-// Header, body and footer are optional on their own but the order is fixed,
-// so the wrapper always renders all three and the caller fills them. The
-// title is a real heading: the class sets the size, the element keeps the
-// page's outline right.
+// The parts are the cover, the header, the body, the actions and the footer.
+// Each one is optional on its own, so the wrapper writes them all out and
+// lets the stylesheet hide the ones that carry nothing — a cover with no
+// picture in it takes no space, and neither does a row of actions with
+// nothing in it.
 //
 // The header prop is the title, the header slot is what stands in the strip
 // beside it, and the footer prop is the footer's text while the footer slot
@@ -39,11 +40,16 @@ export const UMCard = defineComponent({
           ],
         },
         [
+          h("div", { class: "um-card__cover" }, slots.cover ? slots.cover() : []),
           h("div", { class: "um-card__header" }, [
             h("h3", { class: "um-card__title" }, slots.title ? slots.title() : props.header),
             ...(slots.header ? slots.header() : []),
           ]),
-          h("div", { class: "um-card__body" }, slots.default ? slots.default() : []),
+          h("div", { class: "um-card__body" }, [
+            h("span", { class: "um-card__description" }, slots.description ? slots.description() : []),
+            ...(slots.default ? slots.default() : []),
+          ]),
+          h("div", { class: "um-card__actions" }, slots.actions ? slots.actions() : []),
           h("div", { class: "um-card__footer" }, slots.footer ? slots.footer() : props.footer),
         ],
       );

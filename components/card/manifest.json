@@ -14,14 +14,18 @@
     "part": "um-card__"
   },
   "variants": [
-    { "id": "frosted", "name": "Frosted", "nameZh": "磨砂", "note": "Adds `.um-card--frosted`: the mood's backdrop filter. A mood without one declares none, so the class changes nothing there." }
+    { "id": "frosted", "name": "Frosted", "nameZh": "磨砂", "note": "Adds `.um-card--frosted`: the mood's backdrop filter. A mood without one declares none, so the class changes nothing there." },
+    { "id": "container", "name": "Container", "nameZh": "容器面", "note": "The card sits on the mood's container surface rather than its overlay surface — for a card that is part of the page rather than floating over it." }
   ],
   "sizes": [],
   "states": [],
   "parts": [
+    { "id": "cover", "name": "Cover", "nameZh": "封面", "note": "The picture at the top of the card. It carries no surface of its own — the picture is the host's and it fills the cover — so it is only the frame that holds the picture and the box that clips it." },
     { "id": "header", "name": "Header", "nameZh": "头部", "note": "The top strip. It carries the title and whatever acts on the card." },
     { "id": "title", "name": "Title", "nameZh": "标题" },
+    { "id": "description", "name": "Description", "nameZh": "描述", "note": "The muted line under the title: what the card is about, in one line." },
     { "id": "body", "name": "Body", "nameZh": "正文" },
+    { "id": "actions", "name": "Actions", "nameZh": "操作", "note": "The row at the end of the card: what can be done with it, and what it costs. They stand at the end of the row, so the card is read from its picture down to the thing the reader can act on." },
     { "id": "footer", "name": "Footer", "nameZh": "页脚", "note": "The bottom strip. It carries the actions." }
   ],
   "states": [
@@ -29,15 +33,18 @@
     { "id": "shadow-hover", "name": "Shadow on hover", "nameZh": "悬停有影子", "selector": ".um-card--shadow-hover", "note": "The card takes its shadow when the pointer is on it." }
   ],
   "props": [
-    { "name": "variant", "type": "enum", "values": ["frosted"], "description": "Which surface the card has. Without a variant the card is the mood's plain overlay surface.", "descriptionZh": "卡片用哪种表面。不带变体就是 mood 的普通浮层表面。" },
+    { "name": "variant", "type": "enum", "values": ["frosted", "container"], "description": "Which surface the card has. Without a variant the card is the mood's plain overlay surface.", "descriptionZh": "卡片用哪种表面。不带变体就是 mood 的普通浮层表面。" },
     { "name": "header", "type": "string", "since": "1.1.0", "description": "The title of the card. It goes in the title part; the header slot fills the strip around it.", "descriptionZh": "卡片的标题。它放在标题那一块里;header 插槽填的是它周围那条标题栏。" },
     { "name": "footer", "type": "string", "since": "1.1.0", "description": "The text of the footer.", "descriptionZh": "页脚上的文字。" },
     { "name": "shadow", "type": "enum", "values": ["always", "hover", "never"], "default": "always", "since": "1.1.0", "description": "When the card shows its shadow. The always run is the base class on its own.", "descriptionZh": "卡片什么时候显示影子。一直显示就是只写基类。" }
   ],
   "slots": [
     { "name": "default", "description": "The body of the card.", "descriptionZh": "卡片的内容。" },
+    { "name": "cover", "description": "The picture at the top of the card. It fills the cover, and the library ships no pictures: what goes in it is the host's.", "descriptionZh": "卡片顶上的图片。它铺满封面;库里没有图片,放什么由宿主决定。" },
+    { "name": "description", "description": "The muted line under the title.", "descriptionZh": "标题下面那一行淡淡的说明。" },
     { "name": "title", "description": "The title of the card. It fills the same part as the header prop.", "descriptionZh": "卡片的标题。它和 header 属性填的是同一块。" },
     { "name": "header", "description": "What acts on the card. It sits in the header strip, beside the title.", "descriptionZh": "卡片上的操作。它放在标题栏里,和标题并排。" },
+    { "name": "actions", "description": "The row at the end of the card. It holds what can be done with the card, and what it costs.", "descriptionZh": "卡片末尾那一行。放着对这张卡能做的事,以及它的价钱。" },
     { "name": "footer", "description": "The footer's own content. It sits in the footer strip.", "descriptionZh": "页脚里的内容。它放在页脚那一块里。" }
   ],
   "events": [],
@@ -53,6 +60,14 @@
       "description": "Header, body and footer are optional on their own, but the order is fixed: header, then body, then footer. The title is a heading, so the page keeps its outline.",
       "descriptionZh": "头部、正文、页脚各自都可以不写,但顺序是定的:头部,然后正文,然后页脚。标题用真正的标题元素,页面的大纲才不会乱。",
       "markup": "<div class=\"um-card\">\n  <div class=\"um-card__header\">\n    <h3 class=\"um-card__title\">Deployment</h3>\n  </div>\n  <div class=\"um-card__body\">\n    <p>Three nodes were updated in the last hour. Nothing is waiting for approval.</p>\n  </div>\n  <div class=\"um-card__footer\">\n    <p>Updated 14:20</p>\n  </div>\n</div>"
+    },
+    {
+      "id": "cover-and-actions",
+      "title": "Cover and actions",
+      "titleZh": "封面与操作",
+      "description": "The cover is the picture at the top of the card and the actions are the row at the end of it. The picture decides how tall the cover is, and the actions stand at the end of the row, so the card is read from its picture down to the thing the reader can act on.",
+      "descriptionZh": "封面是卡片顶上的图片,操作是卡片末尾那一行。图片决定封面有多高,操作站在这一行的末尾,于是卡片是从图片读到读者能动手的那一处。",
+      "markup": "<div class=\"um-card\">\n  <div class=\"um-card__cover\">\n    <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Crect width='160' height='120' fill='%23c8ccd4'/%3E%3C/svg%3E\" alt=\"A grey rectangle standing for a picture\" />\n  </div>\n  <div class=\"um-card__body\">\n    <h3 class=\"um-card__title\">Node A</h3>\n    <span class=\"um-card__description\">Upgraded 14:20 · nothing is waiting for approval</span>\n  </div>\n  <div class=\"um-card__actions\">\n    <button class=\"um-button um-button--primary\">Reboot</button>\n  </div>\n</div>"
     },
     {
       "id": "frosted",

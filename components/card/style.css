@@ -20,18 +20,68 @@
   border-bottom: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
 }
 .um-card__title { color: var(--um-text-primary); font-size: var(--um-font-size-title); font-weight: var(--um-font-weight-bold); }
-.um-card__body { padding: var(--um-space-sm); }
+
+/* The body is a column: the title, the line under it and whatever else the
+   card holds stack on top of each other with the card's own gap between
+   them. */
+.um-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--um-space-xs);
+  padding: var(--um-space-sm);
+}
+
+/* The description is the muted line under the title: what the card is
+   about, in one line. */
+.um-card__description { color: var(--um-text-secondary); font-size: var(--um-font-size-caption); }
+
 .um-card__footer {
   padding: var(--um-space-sm);
   border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
   background: var(--um-fill-lighter);
 }
 
+/* The cover is the picture at the top of the card. It carries no surface of
+   its own — the picture is the host's, and it fills the cover — so the cover
+   is only the frame that holds it and the box that clips it.
+
+   Whatever stands in the cover fills it. The cover is the library's frame;
+   the picture inside it is the host's, and a picture that did not reach the
+   frame's edges would leave the frame showing, which is not what a frame is
+   for. The picture decides how tall the cover is: it has no height of its
+   own, so the cover is exactly as tall as the picture it holds. It is the
+   first thing in the cover — a tag or a mark can stand over it, and that is
+   not the picture. */
+.um-card__cover { position: relative; overflow: hidden; }
+.um-card__cover > :first-child { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* The actions are the row at the end of the card: what can be done with it,
+   and what it costs. They stand at the end of the row, so the card is read
+   from its picture down to the thing the reader can act on. */
+.um-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--um-space-xs);
+  padding: var(--um-space-xs) var(--um-space-sm) var(--um-space-sm);
+}
+
+/* An empty part takes no space. A cover with no picture in it, a
+   description with no words in it, a row of actions with nothing in it —
+   each is written out or not written out, and the part that is written out
+   with nothing in it must not leave a gap behind. */
+.um-card__cover:empty,
+.um-card__description:empty,
+.um-card__actions:empty { display: none; }
+
 /* A frosted card is the quality hook a glass-like mood plugs into. */
 .um-card--frosted {
-  background: var(--um-bg-overlay);
   backdrop-filter: var(--um-backdrop, none);
 }
+
+/* The container run sits on the container surface rather than the overlay
+   one — for a card that is part of the page rather than floating over it. */
+.um-card--container { background: var(--um-bg-container); }
 
 /* The shadow run. The always run is the base class on its own; the never run
    takes the shadow away and the hover run keeps it for the pointer. */

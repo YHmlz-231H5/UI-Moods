@@ -11,18 +11,22 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **2** |
-| 待迁移(组件层有对应件) | 26 |
+| **已是组件层的块类型** | **6** |
+| 待迁移(组件层有对应件) | 22 |
 | 应用包自己的块类型 | 20 |
-| **已迁移的块实例** | **118 / 596** |
-| 待迁移的块实例 | 248 |
-| 应用包自己画的类 | 182 |
-| 组件层的类(应用包已经用上的) | 15 |
+| **已迁移的块实例** | **217 / 596** |
+| 待迁移的块实例 | 149 |
+| 应用包自己画的类 | 171 |
+| 组件层的类(应用包已经用上的) | 31 |
 
 ## 已迁移
 
+- `card` → `card`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The badge, the price and the tag over the picture stay the pack's own — the library ships no images and no numbers — and the buttons are the library's now: they were spans that only looked like buttons
 - `list` → `list`(67 次)—— the frame, the row and the three parts of a row. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
+- `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
+- `prices` → `card`(8 次)—— the frame is the library's card; the rows inside are still the pack's own — they are the prices, and the library's description list carries them next 还差 `descriptions`。
+- `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
 
 ## 待迁移
 
@@ -30,18 +34,14 @@
 
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
-| `card` | 73 | `card` | the frame is the library's and the body is its `card__body`, but the app's card carries a picture above them and a muted line under the title, and the library's card has no part for either — the component has to grow first |
 | `statGrid` | 18 | `statistic` | each figure is the library's statistic; the grid around the figures is a layout, and the layout is the app's |
 | `formGroup` | 17 | `field` | each row is the library's field; the group and the row that carries the control at the end are the app's |
 | `kv` | 14 | `descriptions` | a label and a value is the library's description list; the app's pairs sit in a plain column |
 | `search` | 13 | `input` | the field is the library's input; the glyph and the placeholder inside it are the app's |
-| `carousel` | 11 | `carousel` | the frame that holds the slides and moves them is the library's; the slides are the app's own cards, so this one waits for the card block |
 | `header` | 10 | `page-header` | a large title with a subtitle and a row of badges. The library's page header carries a title and what acts on it; the subtitle and the badges are the app's |
 | `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
 | `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
 | `timeline` | 9 | `timeline` | the library's timeline is an ordered list with a rail and a dot; the app's draws the same picture from its own classes |
-| `prices` | 8 | `descriptions` | the rows are the library's description list; the price row and its total are the app's |
-| `progress` | 7 | `progress` | the bar is the library's; the label and the value over it are the app's figure |
 | `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
 | `field` | 6 | `field` | the label, the control and the help text. The app's control carries its states as classes, and the library's field answers to the browser's own |
 | `tabs` | 6 | `tabs` | the library's tabs are real tab buttons; the app's is a strip of spans that only looks like one — migrating it makes the app's strip work |

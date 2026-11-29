@@ -484,7 +484,7 @@ browser composites what is really on the page — so the pages are measured too.
 `tools/probe/contrast.html` loads every component's live examples, walks the
 whole document once per mood, and measures the colours the browser actually
 painted: the foreground it resolved, and the background composited through
-every layer between the element and the page. the current run is **58 080
+every layer between the element and the page. the current run is **58 176
 measurements across 84 components and 32 moods, with zero failures**.
 
 Four things the probe had to learn, each of them a false alarm in the first
@@ -546,7 +546,7 @@ for a while, and the contrast probe reported zero failures on every one of
 its sixty examples in all thirty-two moods.
 
 `tools/probe/geometry.html` measures the boxes the browser laid out. The
-current run is **133 248 measurements across 84 components and 32 moods, with
+current run is **133 536 measurements across 84 components and 32 moods, with
 zero failures**, and it is a command in exactly the same way:
 
 ```
@@ -663,7 +663,7 @@ audit-render · the published package · package
   failures: 0
 ```
 
-The same 58 080 measurements and the same zero failures. A host that links one
+The same 58 176 measurements and the same zero failures. A host that links one
 file per component gets the library the whole sheet would have given it.
 
 ### The fifth instrument: the rules the browser kept

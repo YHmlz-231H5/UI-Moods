@@ -218,42 +218,20 @@
 
 /* ----------------------------------------------------------------- card */
 
-.card {
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-card);
-  box-shadow: var(--mood-shadows-card);
-  backdrop-filter: var(--mood-effects-backdrop-filter, none);
-  overflow: hidden;
-}
+/* The card is the component layer's `card`: the frame, the picture at the
+   top of it, the title and the line under it, and the row of actions at the
+   end. What is left here is the content the library does not ship — the
+   price, the tag over the picture — because the library ships no numbers
+   and no images. The buttons are the library's own now: they were spans
+   that only looked like buttons. */
 
-.card.flat { box-shadow: none; }
-.card.tint { background: var(--mood-colors-panel); }
-
-.card-media {
-  height: 132px;
-  background: var(--mood-colors-panel);
-  border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  padding: 12px;
-  overflow: hidden;
-}
-
-/* The generated picture fills the media area; the tag floats above it. */
-.card-media .gen {
+/* The tag over the picture: it stands at the bottom of the cover, on the
+   picture. */
+.cm-tag {
   position: absolute;
-  inset: 0;
-  border-radius: 0;
-}
-
-.card-media .cm-tag {
-  position: relative;
+  inset-inline-start: 12px;
+  inset-block-end: 12px;
   z-index: 1;
-}
-
-.card-media .cm-tag {
   padding: 3px 9px;
   border-radius: var(--mood-radii-badge);
   background: var(--mood-colors-accent);
@@ -262,53 +240,10 @@
   font-weight: 600;
 }
 
-.card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-
-.card-title {
-  display: block;
-  font-size: var(--mood-typography-title-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
-}
-
-.card-sub {
-  display: block;
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-colors-text-secondary);
-}
-
-.card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 8px;
-}
-
 .card-price {
   font-size: var(--mood-typography-title-size);
   font-weight: 700;
   color: var(--mood-colors-accent-text);
-}
-
-.card-actions { display: flex; gap: 8px; }
-
-.card-actions .btn {
-  flex: 1;
-  padding: 9px 12px;
-  border-radius: var(--mood-radii-button);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  background: var(--mood-colors-surface);
-  color: var(--mood-colors-accent-text);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-  text-align: center;
-}
-
-.card-actions .btn.primary {
-  background: var(--mood-colors-accent);
-  border-color: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
 }
 
 /* ------------------------------------------------------------ list rows */
@@ -495,22 +430,9 @@
 
 /* ------------------------------------------------------------- progress */
 
-.progress {
-  height: 8px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-border);
-  overflow: hidden;
-}
-
-.progress > i {
-  display: block;
-  height: 100%;
-  background: var(--mood-colors-accent);
-}
-
-.progress.ok > i { background: var(--mood-colors-ok); }
-.progress.warn > i { background: var(--mood-colors-warn); }
-.progress.danger > i { background: var(--mood-colors-danger); }
+/* The bar is the library's `progress` and the frame around it is the
+   library's `card`. The row with the label and the figure is the pack's
+   own — they are the numbers, and the library ships no numbers. */
 
 .progress-row {
   display: flex;
@@ -1485,6 +1407,13 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* A picture that stands in a card's cover fills it edge to edge: the cover
+   is the frame, so the picture does not draw a frame of its own. */
+.cover-art {
+  border: 0;
+  border-radius: 0;
 }
 
 .art-frame { width: 100%; }

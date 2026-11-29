@@ -1109,7 +1109,7 @@ export interface CalendarProps {
 }
 
 /** Card · 卡片 — A surface that groups one thing: a title, a body, a footer. Its border, radius, shadow and fill all come from the mood, so one card reads correctly in all thirty-two of them. */
-export type CardVariant = "frosted";
+export type CardVariant = "frosted" | "container";
 export interface CardProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "card";
