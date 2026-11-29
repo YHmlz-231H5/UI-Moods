@@ -51,6 +51,17 @@ function toneAttr(tone) {
   return tone && TONES.includes(tone) ? ` ${tone}` : "";
 }
 
+// The pack's tone names are its own; the library's alert says the same four
+// things under other names. "info" and "accent" both meant the brand-coloured
+// panel in the pack, and the brand colour is the library's primary.
+const ALERT_TONES = {
+  ok: "success",
+  warn: "warning",
+  danger: "danger",
+  accent: "primary",
+  info: "primary",
+};
+
 /* -------------------------------------------------------------- blocks */
 
 const BLOCKS = {
@@ -364,9 +375,19 @@ const BLOCKS = {
     `<span class="pr-body"><span class="pr-title">${esc(b.title ?? "")}</span>` +
     (b.sub ? `<span class="pr-sub">${esc(b.sub)}</span>` : "") + `</span></div>`,
 
-  notice: (b) =>
-    `<div class="notice${toneClass(b.tone)}"><span class="n-mark">${esc(b.mark ?? "INFO")}</span>` +
-    `<span>${esc(b.text ?? "")}</span></div>`,
+  // The notice is the component layer's `alert`: the panel, the state chip in
+  // front of it and the message behind it all come from the library. The chip
+  // is the alert's mark and the message is its body — the same two parts, in
+  // the same order, and the tone the pack named is the alert's variant.
+  notice: (b) => {
+    const variant = ALERT_TONES[b.tone] ?? "info";
+    return (
+      `<div class="um-alert um-alert--${variant}">` +
+      `<span class="um-alert__mark">${esc(b.mark ?? "INFO")}</span>` +
+      `<div class="um-alert__body">${esc(b.text ?? "")}</div>` +
+      `</div>`
+    );
+  },
 
   /* --- media --- */
 

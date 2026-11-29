@@ -834,14 +834,16 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **1 of 48 block types on the component layer** — 67 of the 596 block
-instances — with 27 planned and 20 the app pack's own.
+today: **2 of 48 block types on the component layer** — 118 of the 596 block
+instances — with 26 planned and 20 the app pack's own.
 
-The first one is the row layout: the frame, the row, and the three parts of a
-row. The app packs' own classes for it are gone, and the shared screen
-stylesheet is **2 092 bytes shorter**. What is *inside* a row stays the app
-pack's own — the picture, the glyph, the value and the tone it carries —
-because the library ships no images and no numbers.
+The first is the row layout: the frame, the row, and the three parts of a
+row. The second is the notice: the panel, the state chip in front of it and
+the message behind it are the library's `alert` now. The app packs' own
+classes for both are gone, and the shared screen stylesheet is **3 878 bytes
+shorter**. What is *inside* a row or a notice stays the app pack's own — the
+picture, the glyph, the value and the tone it carries — because the library
+ships no images and no numbers.
 
 ## Current moods
 

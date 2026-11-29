@@ -11,17 +11,18 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **1** |
-| 待迁移(组件层有对应件) | 27 |
+| **已是组件层的块类型** | **2** |
+| 待迁移(组件层有对应件) | 26 |
 | 应用包自己的块类型 | 20 |
-| **已迁移的块实例** | **67 / 596** |
-| 待迁移的块实例 | 299 |
-| 应用包自己画的类 | 184 |
-| 组件层的类(应用包已经用上的) | 8 |
+| **已迁移的块实例** | **118 / 596** |
+| 待迁移的块实例 | 248 |
+| 应用包自己画的类 | 182 |
+| 组件层的类(应用包已经用上的) | 15 |
 
 ## 已迁移
 
 - `list` → `list`(67 次)—— the frame, the row and the three parts of a row. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
+- `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 
 ## 待迁移
 
@@ -30,7 +31,6 @@
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
 | `card` | 73 | `card` | the frame is the library's and the body is its `card__body`, but the app's card carries a picture above them and a muted line under the title, and the library's card has no part for either — the component has to grow first |
-| `notice` | 51 | `alert` | the library's alert is a mark and a body; the app's notice is one line with a word in a chip in front of it, and the word is the app's |
 | `statGrid` | 18 | `statistic` | each figure is the library's statistic; the grid around the figures is a layout, and the layout is the app's |
 | `formGroup` | 17 | `field` | each row is the library's field; the group and the row that carries the control at the end are the app's |
 | `kv` | 14 | `descriptions` | a label and a value is the library's description list; the app's pairs sit in a plain column |

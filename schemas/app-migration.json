@@ -26,7 +26,7 @@
     "map": { "state": "own", "why": "a picture of a place with a pin on it. The library ships no maps" },
     "mediaGrid": { "state": "own", "why": "a grid of pictures with a caption. The grid is a layout and the pictures are the app's" },
     "navbar": { "state": "own", "why": "the app's top bar: a back mark, a title with a subtitle and one action. The library's page header is a page's heading, and it has no back mark" },
-    "notice": { "state": "planned", "component": "alert", "why": "the library's alert is a mark and a body; the app's notice is one line with a word in a chip in front of it, and the word is the app's" },
+    "notice": { "state": "migrated", "component": "alert", "why": "the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names" },
     "order": { "state": "planned", "component": "card", "why": "the frame is the library's card and the rows are its description list; the order's own head and foot are the app's" },
     "prices": { "state": "planned", "component": "descriptions", "why": "the rows are the library's description list; the price row and its total are the app's" },
     "profile": { "state": "planned", "component": "avatar", "why": "the face and the badges are the library's; the arrangement of them is the app's" },

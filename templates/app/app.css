@@ -863,41 +863,10 @@
 .promo .pr-title { display: block; font-size: var(--mood-typography-body-size); font-weight: 600; color: var(--mood-colors-text-strong); }
 .promo .pr-sub { display: block; font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
 
-.notice {
-  display: flex;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--mood-radii-block);
-  background: var(--mood-components-alert-neutral-bg);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-components-alert-neutral-border);
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-components-alert-neutral-fg);
-}
-
-/* The mark is a solid state chip, not coloured text: a state colour on a
-   panel is unreadable in most moods (measured: 79/128 pairs clear 4.5:1),
-   while the chip's own foreground is readable by construction. */
-.notice .n-mark {
-  flex-shrink: 0;
-  padding: 2px 8px;
-  border-radius: var(--mood-components-badge-neutral-radius);
-  background: var(--mood-components-badge-neutral-bg);
-  color: var(--mood-components-badge-neutral-fg);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.notice.ok { background: var(--mood-components-alert-ok-bg); border-color: var(--mood-components-alert-ok-border); color: var(--mood-components-alert-ok-fg); }
-.notice.ok .n-mark { background: var(--mood-components-badge-ok-bg); color: var(--mood-components-badge-ok-fg); }
-.notice.warn { background: var(--mood-components-alert-warn-bg); border-color: var(--mood-components-alert-warn-border); color: var(--mood-components-alert-warn-fg); }
-.notice.warn .n-mark { background: var(--mood-components-badge-warn-bg); color: var(--mood-components-badge-warn-fg); }
-.notice.danger { background: var(--mood-components-alert-danger-bg); border-color: var(--mood-components-alert-danger-border); color: var(--mood-components-alert-danger-fg); }
-.notice.danger .n-mark { background: var(--mood-components-badge-danger-bg); color: var(--mood-components-badge-danger-fg); }
-.notice.accent,
-.notice.info { background: var(--mood-components-alert-accent-bg); border-color: var(--mood-components-alert-accent-border); color: var(--mood-components-alert-accent-fg); }
-.notice.accent .n-mark,
-.notice.info .n-mark { background: var(--mood-components-badge-accent-bg); color: var(--mood-components-badge-accent-fg); }
+/* The notice is the component layer's `alert`: the panel, the state chip in
+   front of it and the message behind it all come from the library now. The
+   pack's own tone names went with the rules that read them — the alert's
+   variants say the same four things under other names. */
 
 /* ---------------------------------------------------------------- media */
 
