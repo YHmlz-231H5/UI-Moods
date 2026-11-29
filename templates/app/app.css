@@ -562,32 +562,9 @@
   font-weight: 700;
 }
 
-.promo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--mood-radii-block);
-  background: var(--mood-colors-panel);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-}
-
-.promo .pr-icon {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-}
-
-.promo .pr-icon svg { width: 17px; height: 17px; }
-.promo .pr-body { flex: 1; min-width: 0; }
-.promo .pr-title { display: block; font-size: var(--mood-typography-body-size); font-weight: 600; color: var(--mood-colors-text-strong); }
-.promo .pr-sub { display: block; font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
+/* The promo is the component layer's `alert` as well: the panel, the disc in
+   front of it and the two lines of text behind it are the library's now. The
+   mark inside the disc is the pack's own, because the library ships no glyph. */
 
 /* The notice is the component layer's `alert`: the panel, the state chip in
    front of it and the message behind it all come from the library now. The

@@ -15,6 +15,7 @@
    ========================================================================== */
 .um-alert {
   display: flex;
+  align-items: center;
   gap: var(--um-space-xs);
   padding: var(--um-space-xs) var(--um-space-sm);
   border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
@@ -25,9 +26,11 @@
   font-size: var(--um-font-size-body);
   line-height: 1.6;
 }
+/* The row is centred the way Element Plus centres its own alert: the mark in
+   front of the body stands against the middle of the words, not against their
+   first line. A one-line message and a two-line one then read the same way. */
 .um-alert__mark {
   flex-shrink: 0;
-  align-self: flex-start;
   padding: 2px var(--um-space-xs);
   border-radius: var(--um-radius-round);
   background: var(--um-fill-light);
@@ -37,20 +40,68 @@
   letter-spacing: var(--um-letter-spacing-wide);
   text-transform: uppercase;
 }
-.um-alert__body { min-width: 0; }
+.um-alert__body { flex: 1 1 auto; min-width: 0; }
 .um-alert__title { display: block; color: var(--um-text-primary); font-weight: var(--um-font-weight-bold); }
-.um-alert__description { color: var(--um-text-regular); }
+
+/* The line under the title is the same line the list puts under its titles:
+   the caption size, in the mood's secondary text colour. The alert says it in
+   its own words, but the two components read the same way — a line that is
+   smaller and quieter than the title above it.
+
+   It is a block of its own, so the line it stands on is the line of its own
+   size: an inline box would be laid on the strut of the body, and the strut
+   is a size larger, so the line under the title would be as tall as the title
+   even though it is smaller than the title. */
+.um-alert__description {
+  display: block;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+
+/* A part with nothing in it takes no room: the wrapper writes the whole
+   alert either way, and an empty title would otherwise leave a line of its
+   own between the mark and the words. */
+.um-alert__title:empty,
+.um-alert__description:empty { display: none; }
+
+/* The glyph is the host's own mark in front of the body. The library draws
+   the disc it stands in and the host puts the picture inside it — the library
+   ships no glyph, so the disc is the part that belongs here and the shape in
+   it is the host's.
+
+   The disc takes the variant's own colour, the way the mark chip does, so the
+   panel says what kind of thing it is before a word of it is read. It shows
+   only when something is in it: the slot is empty when the host has no mark
+   to give, and an empty slot takes no room. */
+.um-alert__glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--um-height-sm);
+  height: var(--um-height-sm);
+  border-radius: var(--um-radius-round);
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+.um-alert__glyph:empty { display: none; }
+.um-alert__glyph svg { width: 50%; height: 50%; }
 
 .um-alert--primary { border-color: var(--um-color-primary-text); --um-alert-fill: var(--um-color-primary); --um-alert-on: var(--um-color-primary-on); }
 .um-alert--primary .um-alert__mark { background: var(--um-color-primary); color: var(--um-color-primary-on); }
+.um-alert--primary .um-alert__glyph { background: var(--um-color-primary); color: var(--um-color-primary-on); }
 .um-alert--success { border-color: var(--um-color-success-text); --um-alert-fill: var(--um-color-success); --um-alert-on: var(--um-color-success-on); }
 .um-alert--success .um-alert__mark { background: var(--um-color-success); color: var(--um-color-success-on); }
+.um-alert--success .um-alert__glyph { background: var(--um-color-success); color: var(--um-color-success-on); }
 .um-alert--warning { border-color: var(--um-color-warning-text); --um-alert-fill: var(--um-color-warning); --um-alert-on: var(--um-color-warning-on); }
 .um-alert--warning .um-alert__mark { background: var(--um-color-warning); color: var(--um-color-warning-on); }
+.um-alert--warning .um-alert__glyph { background: var(--um-color-warning); color: var(--um-color-warning-on); }
 .um-alert--danger { border-color: var(--um-color-danger-text); --um-alert-fill: var(--um-color-danger); --um-alert-on: var(--um-color-danger-on); }
 .um-alert--danger .um-alert__mark { background: var(--um-color-danger); color: var(--um-color-danger-on); }
+.um-alert--danger .um-alert__glyph { background: var(--um-color-danger); color: var(--um-color-danger-on); }
 .um-alert--info { border-color: var(--um-color-info-text); --um-alert-fill: var(--um-color-info); --um-alert-on: var(--um-color-info-on); }
 .um-alert--info .um-alert__mark { background: var(--um-color-info); color: var(--um-color-info-on); }
+.um-alert--info .um-alert__glyph { background: var(--um-color-info); color: var(--um-color-info-on); }
 
 /* The effect says how the panel itself is painted. The dark effect fills it
    with the variant's own colour, so the words on it take the foreground that
@@ -70,8 +121,11 @@
 }
 
 /* On the filled panel the chip cannot be a chip of the same colour, so it
-   becomes an outline: the panel's own words inside a ring of those words. */
-.um-alert--effect-dark .um-alert__mark {
+   becomes an outline: the panel's own words inside a ring of those words.
+   The disc in front of the body is turned the same way — a filled disc of the
+   panel's own colour would vanish into it. */
+.um-alert--effect-dark .um-alert__mark,
+.um-alert--effect-dark .um-alert__glyph {
   background: transparent;
   border: var(--um-border-width) var(--um-border-style) currentColor;
   color: inherit;
@@ -104,7 +158,6 @@
 .um-alert__icon {
   display: none;
   flex: 0 0 auto;
-  align-self: flex-start;
   width: var(--um-space-sm);
   height: var(--um-space-sm);
   border-radius: var(--um-radius-circle);

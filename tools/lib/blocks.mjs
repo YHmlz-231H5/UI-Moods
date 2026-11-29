@@ -595,10 +595,19 @@ const BLOCKS = {
     (b.cta ? `<span class="bn-cta">${esc(b.cta)}</span>` : "") +
     `</span></div>`,
 
+  // The promo is the component layer's `alert` too: the panel, the disc in front
+  // of it and the two lines of text behind it all come from the library. The
+  // disc is the alert's glyph slot and the mark inside it is the pack's own —
+  // the library ships no glyph, so the pack brings one and the library holds
+  // it. The title and the line under it are the alert's own title and
+  // description, the same two parts the notice uses.
   promo: (b) =>
-    `<div class="promo"><span class="pr-icon">${icon(b.icon ?? "bolt")}</span>` +
-    `<span class="pr-body"><span class="pr-title">${esc(b.title ?? "")}</span>` +
-    (b.sub ? `<span class="pr-sub">${esc(b.sub)}</span>` : "") + `</span></div>`,
+    `<div class="um-alert um-alert--primary">` +
+    `<span class="um-alert__glyph">${icon(b.icon ?? "bolt")}</span>` +
+    `<div class="um-alert__body">` +
+    `<span class="um-alert__title">${esc(b.title ?? "")}</span>` +
+    `<span class="um-alert__description">${esc(b.sub ?? "")}</span>` +
+    `</div></div>`,
 
   // The notice is the component layer's `alert`: the panel, the state chip in
   // front of it and the message behind it all come from the library. The chip

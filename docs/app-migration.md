@@ -11,13 +11,13 @@
 | 屏 | 60 |
 | 块类型 | 48 |
 | 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **21** |
-| 待迁移(组件层有对应件) | 8 |
+| **已是组件层的块类型** | **22** |
+| 待迁移(组件层有对应件) | 7 |
 | 应用包自己的块类型 | 19 |
-| **已迁移的块实例** | **445 / 596** |
-| 待迁移的块实例 | 41 |
-| 应用包自己画的类 | 129 |
-| 组件层的类(应用包已经用上的) | 110 |
+| **已迁移的块实例** | **455 / 596** |
+| 待迁移的块实例 | 31 |
+| 应用包自己画的类 | 124 |
+| 组件层的类(应用包已经用上的) | 113 |
 
 ## 已迁移
 
@@ -31,6 +31,7 @@
 - `search` → `input`(13 次)—— the bar is the library's input field: the box, the control inside it and the mark in front of it. The pack's was a row of words that only looked like a field, so the reader could not type into it at all
 - `carousel` → `card`(11 次)—— the slides are the library's cards; the frame that holds them and moves them along is still the pack's own — it is a scroll strip, and the library's carousel moves its slides by anchor 还差 `carousel`。
 - `header` → `page-header`(10 次)—— the title, the line under it and the place the chips stand are the library's page header at its large size. The chips are the pack's own — the library ships no chips — and so is the row they stand in, because the library's actions area stands beside the title and these belong under it
+- `promo` → `alert`(10 次)—— the panel, the disc in front of it and the two lines of text are the library's alert. The disc is the alert's glyph slot and the mark inside it is the app's own, because the library ships no glyph
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
 - `prices` → `card` + `descriptions`(8 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The tone of a row — the muted lines and the line that carries the total — is the pack's own, because which row matters is the host's decision
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
@@ -49,7 +50,6 @@
 
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
-| `promo` | 10 | `alert` | the alert's mark is drawn in CSS and the app's is a glyph the host brings; the body is the app's |
 | `filterbar` | 9 | `button` | the filter is the library's button; the bar that filters is the app's |
 | `avatars` | 6 | `avatar` | each face is the library's avatar; the row they stand in and the way they overlap are the app's |
 | `profile` | 5 | `avatar` | the face and the badges are the library's; the arrangement of them is the app's |

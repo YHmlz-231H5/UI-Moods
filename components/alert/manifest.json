@@ -31,9 +31,10 @@
   "parts": [
     { "id": "icon", "name": "Icon", "nameZh": "图标", "note": "The mark in front of the body. It is drawn here rather than borrowed, because a component may not lean on another's class, and it takes the variant's graphic colour: it is a shape that carries its meaning on its own, and the graphic form is the one contracted to 3:1." },
     { "id": "mark", "name": "Mark", "nameZh": "标记", "note": "The chip in front of the body. The variant fills it with the theme's own colour." },
+    { "id": "glyph", "name": "Glyph", "nameZh": "字形", "note": "The disc in front of the body that the host's own mark stands in. The library draws the disc and fills it with the variant's own colour; the mark inside it is the host's, because the library ships no glyph. It shows only when something is in it." },
     { "id": "body", "name": "Body", "nameZh": "正文" },
     { "id": "title", "name": "Title", "nameZh": "标题" },
-    { "id": "description", "name": "Description", "nameZh": "描述" },
+    { "id": "description", "name": "Description", "nameZh": "描述", "note": "The line under the title: the caption size, in the mood's secondary text colour — the same line the list puts under its titles." },
     { "id": "close", "name": "Close", "nameZh": "关闭按钮", "note": "The button that takes the alert off the page. It is a real button, and its mark is drawn from two bars rather than shipped as a glyph." }
   ],
   "props": [
@@ -46,7 +47,8 @@
   "slots": [
     { "name": "default", "description": "The body of the alert: the text under the title.", "descriptionZh": "提示条的正文:标题下面那段文字。" },
     { "name": "title", "description": "The title of the alert.", "descriptionZh": "提示条的标题。" },
-    { "name": "mark", "description": "The chip in front of the body.", "descriptionZh": "正文前面的标记片。" }
+    { "name": "mark", "description": "The chip in front of the body.", "descriptionZh": "正文前面的标记片。" },
+    { "name": "glyph", "description": "The host's own mark, standing in the disc in front of the body. The library draws the disc; the mark inside it is the host's.", "descriptionZh": "宿主自己的标记，站在正文前面那个圆盘里。圆盘是库画的，里面的标记是宿主的。" }
   ],
   "events": [
     { "name": "close", "description": "Fires when the reader presses the close button. The library installs no listener — the host decides what closing means, and the alert itself stays on the page until the host takes it away.", "descriptionZh": "读者按下关闭按钮时触发。库没有安装任何监听器 —— 关掉意味着什么由宿主决定,提示条本身会一直留在页面上,直到宿主把它拿走。" }
@@ -73,6 +75,14 @@
       "markup": "<div class=\"um-alert um-alert--info\">\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Nothing to report</span>\n    <span class=\"um-alert__description\">The last run found nothing to reconcile.</span>\n  </div>\n</div>"
     },
     {
+      "id": "the-host-mark",
+      "title": "The host's own mark",
+      "titleZh": "宿主自己的标记",
+      "description": "The disc in front of the body belongs to the library: it is drawn, sized and filled with the variant's own colour. The mark inside it is the host's — the library ships no glyph, so the host brings one and the disc holds it.",
+      "descriptionZh": "正文前面那个圆盘是库画的:形状、大小和颜色都由变体决定。里面的标记是宿主的 —— 库不发字形,所以由宿主带来,圆盘把它托住。",
+      "markup": "<div class=\"um-alert um-alert--primary\">\n  <span class=\"um-alert__glyph\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg></span>\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Twelve months, no interest</span>\n    <span class=\"um-alert__description\">The rest of this year's bill is spread over twelve parts, at no fee.</span>\n  </div>\n</div>"
+    },
+    {
       "id": "announced",
       "title": "Announced",
       "titleZh": "会播报",
@@ -89,6 +99,6 @@
       "markup": "<div class=\"um-alert um-alert--warning um-alert--effect-dark\">\n  <span class=\"um-alert__mark\">Review</span>\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Storage at 68%</span>\n    <span class=\"um-alert__description\">Two more connectors will exceed the plan limit.</span>\n  </div>\n</div>\n<div class=\"um-alert um-alert--info um-alert--effect-plain\">\n  <span class=\"um-alert__mark\">Info</span>\n  <div class=\"um-alert__body\">\n    <span class=\"um-alert__title\">Maintenance window</span>\n    <span class=\"um-alert__description\">The console is read-only from 02:00 to 02:30.</span>\n  </div>\n</div>"
     }
   ],
-  "notes": "The variant colours the border, the mark chip and the icon, and nothing else. The body text stays in the mood's regular text colour, so an alert never changes the reading colour of the paragraph it interrupts. The icon takes the variant's graphic colour rather than its fill colour, because it is a shape that carries its meaning on its own.",
-  "notesZh": "变体只给描边、标记片和图标上色,别的都不动。正文还是 mood 的常规文字色 —— 一条提示不该改变它打断的那段正文的阅读颜色。图标用的是变体的 graphic 形态而不是填充形态,因为它是一个自己就带着意思的形状。"
+  "notes": "The variant colours the border, the mark chip, the disc in front of the body and the icon, and nothing else. The words keep the mood's own text colours — the title in the strong one, the line under it in the secondary one — so an alert never changes the reading colour of the paragraph it interrupts. The icon takes the variant's graphic colour rather than its fill colour, because it is a shape that carries its meaning on its own.",
+  "notesZh": "变体只给描边、标记片、正文前面那个圆盘和图标上色,别的都不动。字还是 mood 自己的那几个文字色 —— 标题用最重的那一个,标题下面那一行用次一档的那一个 —— 一条提示不该改变它打断的那段正文的阅读颜色。图标用的是变体的 graphic 形态而不是填充形态,因为它是一个自己就带着意思的形状。"
 }
