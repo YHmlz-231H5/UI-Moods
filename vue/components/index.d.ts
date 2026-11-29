@@ -854,6 +854,20 @@ export interface UMLinkProps {
 
 export declare const UMLink: DefineComponent<UMLinkProps>;
 
+/** List · 列表 — A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about. */
+export interface UMListProps {
+  /** Whether the list is framed. The plain run is the base class on its own; the bordered run adds um-list--bordered. */
+  variant?: "plain" | "bordered";
+  /** How much room a row takes. The medium size is the base class on its own. */
+  size?: "sm" | "md" | "lg";
+  /** Whether a rule divides the rows. It is on by default — the base class on its own — and turning it off adds um-list--no-split. */
+  split?: boolean;
+  /** Whether a row takes the light fill while the pointer is on it. It is off by default: a row that highlights under the pointer says the row can be acted on, and a row that cannot be should not say so. */
+  hoverable?: boolean;
+}
+
+export declare const UMList: DefineComponent<UMListProps>;
+
 /** Loading · 加载中 — A ring that turns while the library waits for something. The ring is two borders with one side left out, and the turn is a keyframe, so it needs neither a timer nor a script. */
 export interface UMLoadingProps {
   /** Which of the three shapes this is. The ring on its own is the base class, so the spinner variant only needs the modifier when the markup wants to say so. */

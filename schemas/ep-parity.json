@@ -861,6 +861,7 @@
     "input-tag": { "ep": ["el-input-tag"], "rename": { "tag-type": "variant" } },
     "layout": { "ep": ["el-row", "el-col"] , "values": {"align":{"top":"start","middle":"center","bottom":"end"}}},
     "link": { "ep": ["el-link"], "equiv": { "type": "variant" } },
+    "list": { "ep": [] },
     "loading": { "ep": ["loading"], "ignore": ["parent", "svg", "svg-view-box", "spinner", "visible"] },
     "menu": {
       "ep": ["el-menu", "el-sub-menu", "el-menu-item", "el-menu-item-group"],

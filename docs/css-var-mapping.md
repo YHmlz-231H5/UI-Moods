@@ -452,8 +452,8 @@ browser composites what is really on the page — so the pages are measured too.
 `tools/probe/contrast.html` loads every component's live examples, walks the
 whole document once per mood, and measures the colours the browser actually
 painted: the foreground it resolved, and the background composited through
-every layer between the element and the page. the current run is **57 216
-measurements across 83 components and 32 moods, with zero failures**.
+every layer between the element and the page. the current run is **58 080
+measurements across 84 components and 32 moods, with zero failures**.
 
 Four things the probe had to learn, each of them a false alarm in the first
 place:
@@ -514,7 +514,7 @@ for a while, and the contrast probe reported zero failures on every one of
 its sixty examples in all thirty-two moods.
 
 `tools/probe/geometry.html` measures the boxes the browser laid out. The
-current run is **131 520 measurements across 83 components and 32 moods, with
+current run is **133 248 measurements across 84 components and 32 moods, with
 zero failures**, and it is a command in exactly the same way:
 
 ```
@@ -607,10 +607,10 @@ not re-implement the resolver: it uses Node's own, resolving the package by
 its own name through the `exports` field.
 
 ```
-package: PASS — 206 public names resolved, 83 components and 32 moods published, Vue renders
+package: PASS — 208 public names resolved, 84 components and 32 moods published, Vue renders
 ```
 
-That is 206 names — every component's Vue wrapper, every component's CSS
+That is 208 names — every component's Vue wrapper, every component's CSS
 file, every mood's CSS file, and the fixed entries — each one resolved
 through the public name a consumer would type, and each one checked to be
 inside a directory `package.json` actually publishes. The Vue package is then
@@ -631,7 +631,7 @@ audit-render · the published package · package
   failures: 0
 ```
 
-The same 57 216 measurements and the same zero failures. A host that links one
+The same 58 080 measurements and the same zero failures. A host that links one
 file per component gets the library the whole sheet would have given it.
 
 ### The fifth instrument: the rules the browser kept

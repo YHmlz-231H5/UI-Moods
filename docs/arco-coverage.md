@@ -9,8 +9,8 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | | 数量 |
 | --- | --- |
 | Arco 发布的组件标签 | 118 |
-| 本库覆盖的 | 110 |
-| 本库不带、写明理由的 | 8 |
+| 本库覆盖的 | 113 |
+| 本库不带、写明理由的 | 5 |
 | **差口** | **0** |
 | 本库有、Arco 没有的 | 16 |
 
@@ -20,9 +20,6 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 - `a-dgroup` —— the drag and drop lists are a list the reader drags, and the reordering is the host's; the shape underneath is the list's, and that is not carried either
 - `a-doption` —— the drag and drop lists are a list the reader drags, and the reordering is the host's; the shape underneath is the list's, and that is not carried either
 - `a-dsubmenu` —— the drag and drop lists are a list the reader drags, and the reordering is the host's; the shape underneath is the list's, and that is not carried either
-- `a-list` —— the row layout — a leading slot, a body and a trailing one — is the one primitive this library is missing, and it is the next one on the work list
-- `a-list-item` —— the row layout — a leading slot, a body and a trailing one — is the one primitive this library is missing, and it is the next one on the work list
-- `a-list-item-meta` —— the row layout — a leading slot, a body and a trailing one — is the one primitive this library is missing, and it is the next one on the work list
 - `a-overflow-list` —— the items that collapse into a more-mark are measured by the browser, not by a stylesheet — the library cannot know how many of them fit
 
 ## 本库有、Arco 没有的
@@ -91,6 +88,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `input-tag` | `a-input-tag` | 16 / 3 / 7 |
 | `layout` | `a-grid`, `a-grid-item`, `a-row`, `a-col` | 23 / 0 / 0 |
 | `link` | `a-link` | 6 / 0 / 1 |
+| `list` | `a-list`, `a-list-item`, `a-list-item-meta` | 15 / 11 / 4 |
 | `loading` | `a-spin` | 5 / 3 / 0 |
 | `mention` | `a-mention` | 8 / 1 / 6 |
 | `menu` | `a-menu`, `a-menu-item`, `a-menu-item-group`, `a-sub-menu` | 26 / 9 / 3 |

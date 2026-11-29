@@ -1,0 +1,85 @@
+{
+  "id": "list",
+  "name": "List",
+  "nameZh": "列表",
+  "category": "data",
+  "element": "ul, li, div, span",
+  "summary": "A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about.",
+  "summaryZh": "一排行。每一行有前部、正文和后部,所以不论行里装的是什么,一份列表读起来都是同一个样子。",
+  "since": "1.1.0",
+  "style": "style.css",
+  "class": {
+    "base": "um-list",
+    "modifier": "um-list--",
+    "part": "um-list__"
+  },
+  "variants": [
+    { "id": "plain", "name": "Plain", "nameZh": "无边框", "state": "ghost", "note": "The rows sit straight on the page with no frame around them. The base class on its own is already this, so the modifier is only needed to name the state." },
+    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "The list gets a frame and a surface of its own, and the rows sit inside it. The surface is the flattened one rather than a translucent fill, because a translucent fill lets the colour behind it through and the rows would come out a step lighter than the contract says." }
+  ],
+  "sizes": [
+    { "id": "sm", "name": "Small", "nameZh": "小", "note": "The row is padded tightly and the title takes the caption size." },
+    { "id": "md", "name": "Medium", "nameZh": "中", "default": true, "note": "The default size. The base class is already this size, so it needs no modifier." },
+    { "id": "lg", "name": "Large", "nameZh": "大", "note": "The row is padded loosely and the title takes the title size." }
+  ],
+  "states": [
+    { "id": "no-split", "name": "No divider", "nameZh": "不分隔", "selector": ".um-list--no-split", "note": "The rows are not divided by a rule. The divider is on by default — it is the base class on its own — and this class takes it away." },
+    { "id": "hoverable", "name": "Hoverable", "nameZh": "可悬停", "selector": ".um-list--hoverable", "note": "The row takes the light fill while the pointer is on it. It is off by default, because a row that highlights under the pointer says the row can be acted on — and a row that cannot be should not say so." }
+  ],
+  "parts": [
+    { "id": "item", "name": "Item", "nameZh": "条目", "note": "One row. It is an li, so the reader is told how many rows there are and can step from one to the next." },
+    { "id": "leading", "name": "Leading", "nameZh": "前部", "note": "What comes before the text: an avatar, a mark, a tick box. It holds whatever the host puts in it, keeps its own size, and does not shrink." },
+    { "id": "body", "name": "Body", "nameZh": "正文", "note": "The text column: the title and the description. It takes the room that is left over, and it is the part that gives way when the row is too narrow." },
+    { "id": "title", "name": "Title", "nameZh": "标题", "note": "The headline of the row." },
+    { "id": "description", "name": "Description", "nameZh": "描述", "note": "The line under the title." },
+    { "id": "meta", "name": "Meta", "nameZh": "元信息", "note": "The trailing part: the time, the count, the actions. It stands at the end of the row." }
+  ],
+  "props": [
+    { "name": "variant", "type": "enum", "values": ["plain", "bordered"], "default": "plain", "description": "Whether the list is framed. The plain run is the base class on its own; the bordered run adds um-list--bordered.", "descriptionZh": "这份列表要不要加框。无边框就是只写基类;带边框再加上 um-list--bordered。" },
+    { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "How much room a row takes. The medium size is the base class on its own.", "descriptionZh": "每一行占多少地方。中号就是只写基类。" },
+    { "name": "split", "type": "boolean", "default": "true", "description": "Whether a rule divides the rows. It is on by default — the base class on its own — and turning it off adds um-list--no-split.", "descriptionZh": "各行之间要不要有一道线。默认是有的 —— 只写基类就有 —— 关掉它要加上 um-list--no-split。" },
+    { "name": "hoverable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Whether a row takes the light fill while the pointer is on it. It is off by default: a row that highlights under the pointer says the row can be acted on, and a row that cannot be should not say so.", "descriptionZh": "指针停在某一行上时,这一行要不要变成浅色底。默认是不变:会跟着指针高亮的行,是在说这一行可以操作,而不能操作的行不该这么说。" }
+  ],
+  "slots": [
+    { "name": "default", "description": "The rows. Each one is the caller's own li, and the wrapper puts um-list__item on it.", "descriptionZh": "各行。每一行都是使用方自己的 li,包装组件会把 um-list__item 加上。" },
+    { "name": "leading", "description": "The leading part of the one row the wrapper writes when the caller wrote no rows of their own.", "descriptionZh": "使用方没有自己写行的时候,包装组件写出的那一行的前部。" },
+    { "name": "title", "description": "The title of the one row the wrapper writes when the caller wrote no rows of their own.", "descriptionZh": "使用方没有自己写行的时候,包装组件写出的那一行的标题。" },
+    { "name": "description", "description": "The description of the one row the wrapper writes when the caller wrote no rows of their own.", "descriptionZh": "使用方没有自己写行的时候,包装组件写出的那一行的描述。" },
+    { "name": "meta", "description": "The trailing part of the one row the wrapper writes when the caller wrote no rows of their own.", "descriptionZh": "使用方没有自己写行的时候,包装组件写出的那一行的后部。" }
+  ],
+  "events": [],
+  "a11y": {
+    "role": "list",
+    "keyboard": [],
+    "notes": "The list is a real ul and each row a real li, so a screen reader is told how many rows there are and can step from one to the next. The parts of a row are ordinary elements: the leading part is often a picture or an avatar, and a mark that only repeats what the title already says should carry aria-hidden, so the row is read once and not twice. A row that is a link is a link: put the <a> in the body and let it fill the row, rather than making the row itself clickable, because a row that is not a control cannot be reached with the keyboard.",
+    "notesZh": "这份列表是真的 ul,每一行是真的 li,所以读屏会告诉读者一共几行,也能按行往下走。一行里的各部分都是普通元素:前部常常是一张图或者一个头像,如果那个记号只是把标题已经说过的话又说一遍,就给它加上 aria-hidden,这一行就读一遍,而不是两遍。哪一行是链接,那一行里就放 <a>:让链接把整行铺开,而不是把整行做成可点的东西 —— 一行本身不是控件,键盘就走不到它。"
+  },
+  "examples": [
+    {
+      "id": "rows",
+      "title": "A run of rows",
+      "titleZh": "一排行",
+      "description": "The plain form. The rule between two rows is drawn by the row below it, so a list of one has no stray line above it. The leading part holds the library's own avatar: it holds whatever the host puts in it.",
+      "descriptionZh": "无边框的形态。两行之间的线是由下面那行画的,所以只有一行的列表顶上不会多出一道孤零零的线。前部放的是本库自己的头像 —— 它放使用方自己的东西。",
+      "markup": "<ul class=\"um-list um-list--plain\">\n  <li class=\"um-list__item\">\n    <span class=\"um-list__leading\"><span class=\"um-avatar um-avatar--sm\">AK</span></span>\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">Build 214 passed on node A</span>\n      <span class=\"um-list__description\">Flight operations · 4 minutes ago</span>\n    </div>\n    <time class=\"um-list__meta\" datetime=\"2026-11-28T14:20\">14:20</time>\n  </li>\n  <li class=\"um-list__item\">\n    <span class=\"um-list__leading\"><span class=\"um-avatar um-avatar--sm\">JM</span></span>\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">Two devices were replaced under warranty</span>\n      <span class=\"um-list__description\">Ground handling · 41 minutes ago</span>\n    </div>\n    <time class=\"um-list__meta\" datetime=\"2026-11-28T13:43\">13:43</time>\n  </li>\n  <li class=\"um-list__item\">\n    <span class=\"um-list__leading\"><span class=\"um-avatar um-avatar--sm\">RS</span></span>\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">The certificate was renewed</span>\n      <span class=\"um-list__description\">Security · 2 hours ago</span>\n    </div>\n    <time class=\"um-list__meta\" datetime=\"2026-11-28T12:20\">12:20</time>\n  </li>\n</ul>"
+    },
+    {
+      "id": "bordered",
+      "title": "Framed",
+      "titleZh": "带边框",
+      "description": "The framed form: the list gets a border and a surface of its own, and the rows sit inside it. The rows are not padded at the sides, so the rule runs the whole width of the frame.",
+      "descriptionZh": "带边框的形态:列表有自己的外框和底色,各行排在里面。行的两侧不留白,所以那道线从外框的一头通到另一头。",
+      "markup": "<ul class=\"um-list um-list--bordered\">\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">North Europe</span>\n      <span class=\"um-list__description\">18 nodes · all reporting</span>\n    </div>\n    <span class=\"um-list__meta\">healthy</span>\n  </li>\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">South America</span>\n      <span class=\"um-list__description\">9 nodes · 2 not reporting</span>\n    </div>\n    <span class=\"um-list__meta\">degraded</span>\n  </li>\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">East Asia</span>\n      <span class=\"um-list__description\">24 nodes · all reporting</span>\n    </div>\n    <span class=\"um-list__meta\">healthy</span>\n  </li>\n</ul>"
+    },
+    {
+      "id": "no-divider",
+      "title": "Without a divider",
+      "titleZh": "不分隔",
+      "description": "The rows are not divided by a rule. The divider is on by default, so taking it away is the thing that needs saying.",
+      "descriptionZh": "各行之间没有线。线默认是有的,所以要拿掉它,反而得说一声。",
+      "markup": "<ul class=\"um-list um-list--plain um-list--no-split\">\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">Aurora</span>\n      <span class=\"um-list__description\">A cold sky over a bright horizon.</span>\n    </div>\n  </li>\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">Brutal</span>\n      <span class=\"um-list__description\">Hard edges and a loud accent.</span>\n    </div>\n  </li>\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">Sakura</span>\n      <span class=\"um-list__description\">Pale pink, and very quiet.</span>\n    </div>\n  </li>\n</ul>"
+    }
+  ],
+  "notes": "The row is the primitive: a leading part, a body and a trailing part. Whatever a row is about, the parts are the same, so a list of anything reads the same way. The list is a real ul and the rows are real li, so the reader is told how many rows there are. The rule between two rows is drawn by the row below it, so a list of one has no stray line above it. Element Plus has no list component at all. Arco Design's has a header and a footer, a loading state, a grid, a pagination and a virtual scroll: the header and the footer are this library's card, and the rest of it is not carried.",
+  "notesZh": "行才是那个基元:前部、正文、后部。一行里装的是什么不重要,各部分都是同一个,所以任何一份列表读起来都是同一个样子。这份列表是真的 ul,各行是真的 li,读屏会告诉读者一共几行。两行之间的线是由下面那行画的,所以只有一行的列表顶上不会多出一道孤零零的线。Element Plus 根本没有列表这个组件。Arco Design 的那份带标题栏、页脚、加载态、栅格、分页和虚拟滚动:标题栏和页脚是本库的卡片,其余的不带。"
+}

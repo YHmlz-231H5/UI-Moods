@@ -1,0 +1,138 @@
+/* ============================================================================
+   List
+   ========================================================================== */
+.um-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-body);
+}
+
+/* The row is the primitive: a leading part, a body and a trailing part.
+   Whatever the row is about, the parts are the same, so a list of anything
+   reads the same way.
+
+   The body takes the room that is left over, and it is the part that gives
+   way when the row is too narrow — `min-width: 0` is what lets it shrink
+   below the width its own text asks for, and the text inside it wraps
+   instead of pushing the trailing part off the edge. */
+.um-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  padding-block: var(--um-space-xs);
+}
+
+/* The rule between two rows is drawn by the row below it, so a list of one
+   has no stray line above it, and a list that starts halfway down a page
+   does not carry a line from nowhere. */
+.um-list__item + .um-list__item {
+  border-block-start: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+}
+
+/* The leading part holds whatever the host puts in it — an avatar, a mark, a
+   tick box — so it keeps its own size and does not shrink. */
+.um-list__leading {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* The body is the column of text: the title and the description under it. */
+.um-list__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--um-space-xs);
+  min-width: 0;
+}
+
+.um-list__title {
+  color: var(--um-text-primary);
+  font-weight: var(--um-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.um-list__description {
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  overflow-wrap: anywhere;
+}
+
+/* The trailing part stands at the end of the row: the time, the count, the
+   actions. It does not grow, so a long body cannot push it off the edge. */
+.um-list__meta {
+  flex: none;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  text-align: end;
+}
+
+/* A part with nothing in it takes no room. The wrapper writes the whole row
+   even when the caller filled in only some of it, and an empty span standing
+   in the middle of a row would still push the parts apart. */
+.um-list__leading:empty,
+.um-list__title:empty,
+.um-list__description:empty,
+.um-list__meta:empty {
+  display: none;
+}
+
+/* The plain form is the base class: the rows sit straight on the page, with
+   no frame around them and no space at their sides. The modifier paints the
+   same thing, so the class list can name the form the host is in. */
+.um-list--plain {
+  border: none;
+  border-radius: var(--um-radius-none);
+  background: none;
+}
+
+/* The framed form: the list gets a border and a surface of its own.
+
+   The surface is the flattened one rather than the translucent overlay. A
+   translucent fill lets the colour behind it through, and the rows came out
+   a step lighter than the contract says they are — the same thing the
+   bordered cells of a description list had to be fixed for. The flattened
+   colour is the colour the rows would have had anyway, in one layer. */
+.um-list--bordered {
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+  background: var(--um-surface-panel);
+}
+
+/* The rows of a framed list are inset from the frame, so the text does not
+   touch the border — but the rule between two rows still runs the whole
+   width of the frame, because the rule is drawn on the row and the row's
+   own padding is inside it. */
+.um-list--bordered .um-list__item {
+  padding-inline: var(--um-space-sm);
+}
+
+/* The rows are not divided by a rule. The divider is on by default — it is
+   the base class on its own — so this class is what takes it away. */
+.um-list--no-split .um-list__item + .um-list__item {
+  border-block-start: none;
+}
+
+/* A hoverable row takes the light fill while the pointer is on it, which is
+   the fill the hovered row of a table and the hovered entry of a menu take.
+   It is off by default: a row that highlights under the pointer is saying
+   the row can be acted on, and a row that cannot be should not say so. */
+.um-list--hoverable .um-list__item {
+  transition: background-color var(--um-motion);
+}
+.um-list--hoverable .um-list__item:hover {
+  background: var(--um-fill-light);
+}
+
+/* The size run. The middle size is the base class on its own: the title
+   takes the body size and the description the caption size. The small run
+   takes the caption size for the title as well, and the large run gives the
+   title the title size, the description the body size, and the row more
+   room to sit in. */
+.um-list--sm .um-list__title { font-size: var(--um-font-size-caption); }
+.um-list--lg .um-list__item { padding-block: var(--um-space-md); }
+.um-list--lg .um-list__title { font-size: var(--um-font-size-title); }
+.um-list--lg .um-list__description { font-size: var(--um-font-size-body); }

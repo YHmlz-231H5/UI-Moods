@@ -1279,6 +1279,21 @@ export interface InfiniteScrollProps {
   endText?: string;
 }
 
+/** List · 列表 — A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about. */
+export type ListVariant = "plain" | "bordered";
+/** List — the sizes it can be rendered at. */
+export type ListSize = "sm" | "md" | "lg";
+export interface ListProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "list";
+  variant?: ListVariant;
+  size?: ListSize;
+  /** Whether a rule divides the rows. It is on by default — the base class on its own — and turning it off adds um-list--no-split. */
+  split?: boolean;
+  /** Whether a row takes the light fill while the pointer is on it. It is off by default: a row that highlights under the pointer says the row can be acted on, and a row that cannot be should not say so. */
+  hoverable?: boolean;
+}
+
 /** Progress · 进度条 — How much of something is done. The bar is a groove with a fill inside it, and the fill takes its width from the host. */
 export type ProgressVariant = "success" | "warning" | "danger";
 export interface ProgressProps {
@@ -2061,6 +2076,7 @@ export interface ComponentRegistry {
   empty: EmptyProps;
   image: ImageProps;
   "infinite-scroll": InfiniteScrollProps;
+  list: ListProps;
   progress: ProgressProps;
   result: ResultProps;
   segmented: SegmentedProps;
@@ -2167,6 +2183,7 @@ export type ComponentId =
   | "empty"
   | "image"
   | "infinite-scroll"
+  | "list"
   | "progress"
   | "result"
   | "segmented"

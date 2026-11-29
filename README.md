@@ -211,7 +211,7 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **4 177 boxes
+example twice and holds the two readings against each other: **4 228 boxes
 read in two directions, zero failures**.
 
 ### The CSS is the product; Vue is a thin layer on top
@@ -348,13 +348,13 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **57 216 measurements, zero failures**. A second
+  browser actually painted: **58 080 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
-  fourth measures the *published* package: the same 57 216 measurements against
+  fourth measures the *published* package: the same 58 080 measurements against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
-- **Motion is a reader's choice.** 371 of the library's elements move when the
+- **Motion is a reader's choice.** 366 of the library's elements move when the
   reader does something. When the reader has asked the system for reduced
   motion, **none of them do**: the durations drop to a hundredth of a
   millisecond, which is short enough that nothing visibly moves and long
@@ -369,7 +369,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 4 177 boxes are read in two
+  along the reading direction turns with it. 4 228 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -473,14 +473,15 @@ written down rather than glossed over.
 
 ### What is in the library now
 
-**83 component manifests, covering all 82 of Element Plus's components** — one
-manifest can cover more than one native control, and two of them are forms EP
-does not list separately:
+**84 component manifests, covering all 82 of Element Plus's components** — one
+manifest can cover more than one native control, two of them are forms EP
+does not list separately, and one is the row layout EP does not have at all:
 
 | Manifest | Covers | Element Plus |
 | --- | --- | --- |
 | `input` | `um-input`, `um-textarea`, `um-select` | Input, Select |
 | `field` | `um-field`, `um-field__label`, `um-field__message` | Form, Form Item |
+| `list` | `um-list`, `um-list__item`, `um-list__body` | — Element Plus has no list |
 | the other 81 | one each | one each |
 
 - **Basic** — border, color, container, icon, layout, link, scrollbar, space,
@@ -490,7 +491,7 @@ does not list separately:
   time-picker, time-select, autocomplete, color-picker, color-picker-panel,
   date-picker-panel, mention, input-tag, input-otp, tree-select
 - **Data** — avatar, badge, calendar, card, carousel, collapse, descriptions,
-  empty, image, infinite-scroll, pagination, progress, result, skeleton,
+  empty, image, infinite-scroll, list, pagination, progress, result, skeleton,
   statistic, table, virtual-table, tag, timeline, tour, tree, virtual-tree,
   segmented, transfer, cascader
 - **Navigation** — affix, anchor, backtop, breadcrumb, dropdown, menu,
@@ -670,13 +671,13 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 57 216 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 131 520 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 57 216 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 489 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 1 936 rules, 0 failures |
+| `contrast` | do the colours read? | 58 080 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 133 248 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 58 080 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 540 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 1 957 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 43 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 177 boxes, 0 failures |
+| `rtl` | does the library still read from the right? | 4 228 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 352 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 364 measurements, 0 failures |
@@ -794,8 +795,8 @@ node tools/arco-coverage.mjs --check   # fail if the report is out of date
 The table in `schemas/arco-parity.json` maps in both directions: each manifest
 names the Arco tags it covers, and each Arco component this library does not
 carry is named with the reason. An Arco component nobody has answered for is
-a gap, and so is a manifest with no entry in the table. The run today: **110
-of Arco's 118 tags covered, 8 not carried, 0 gaps** — and 16 manifests here
+a gap, and so is a manifest with no entry in the table. The run today: **113
+of Arco's 118 tags covered, 5 not carried, 0 gaps** — and 16 manifests here
 that Arco does not have.
 
 A prop name is only half of a prop. The same comparison is made again for the

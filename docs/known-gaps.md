@@ -167,14 +167,17 @@ The component library is new, and the honest limits are these:
   renamed, 22 equivalent, 1 103 skipped), 206 slots (171 covered, 35 skipped),
   301 events (86 covered, 1 renamed, 2 equivalent, 212 skipped) — 0 gaps on
   all three axes**.
-- **83 components so far, covering all 82 Element Plus components** — the
+- **84 components so far, covering all 82 Element Plus components** — the
   library started with fifteen (button, input, textarea, select, field, switch,
   checkbox, radio, slider, badge, tag, alert, card, progress, empty, divider,
   skeleton) and now covers the whole Element Plus surface: Basic, Form, Data,
   Navigation, Feedback and Others, plus the one Configuration component. The
   `input` manifest covers Input and Select; the `field` manifest covers Form
   and Form Item; and two of the manifests — `checkbox-group` and
-  `radio-group` — are forms Element Plus does not list separately.
+  `radio-group` — are forms Element Plus does not list separately. The one
+  manifest that has no Element Plus counterpart at all is `list`: the row
+  layout — a leading part, a body and a trailing one — which Element Plus
+  does not have and Arco does.
   `docs/component-parity.md` lists all 82 against what is here, and names the
   three places where the answer is not "the same as EP's".
 - **Arco Design is compared too, and the surface matches** — the second
@@ -182,14 +185,15 @@ The component library is new, and the honest limits are these:
   matches, but whether the **components** do. The table in
   `schemas/arco-parity.json` maps both ways — each manifest names the Arco
   tags it covers, and each Arco component this library does not carry is
-  named with its reason. The run today: **110 of Arco's 118 published tags
-  covered, 8 not carried, 0 gaps**, and 16 manifests here that Arco does not
+  named with its reason. The run today: **113 of Arco's 118 published tags
+  covered, 5 not carried, 0 gaps**, and 16 manifests here that Arco does not
   have (the segmented control, the tour, the three virtual lists, the text and
-  icon helpers). The eight Arco components that are not carried are a comment
-  block, the row layout behind the list, the list itself, the overflow list,
-  and the three parts of the drag and drop lists — and the row layout is the
-  one primitive this library is missing, so it is the next one on the work
-  list.
+  icon helpers). The five Arco components that are not carried are a comment
+  block, the overflow list, and the three parts of the drag and drop lists —
+  the overflow list because the items that collapse into a more-mark are
+  measured by the browser and not by a stylesheet, and the drag and drop
+  parts because the reordering is the host's. The row layout behind the list
+  was the one primitive this library was missing; it is here now, as `list`.
 - **No JavaScript, so no composed components** — a dialog, a dropdown and a
   tooltip need behaviour that `:checked` and `:focus-within` can only partly
   provide. The library ships the parts that can be expressed in CSS and leaves
@@ -210,20 +214,20 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 57 216 measurements, zero failures. A host that puts the library
+  32 moods: 58 080 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
-  each other: 4 177 boxes, zero failures. What is outside it: the mood
+  each other: 4 228 boxes, zero failures. What is outside it: the mood
   specimens and the 60 app-pack screens are still written left-to-right, and
   the library cannot tell a host that a *placement* should follow the reading
   direction. The modifiers that name a side — `.um-drawer--left`,
   `.um-tooltip--left`, `.um-input-number--left` — stay physical on purpose,
   because the name is the contract.
 - **The package is checked, but it is not published** — the tarball is
-  correct: 206 public names resolve through the `exports` map, the Vue package
+  correct: 208 public names resolve through the `exports` map, the Vue package
   imports through those names and renders, and the split stylesheet in `css/`
-  measures the same 51 328 times with the same zero failures as the whole
+  measures the same 58 080 times with the same zero failures as the whole
   sheet. What has not happened is `npm publish`; until it does, the library is
   consumed from the repository or from a local `npm install ./path`.
 - **Motion is reduced, not removed** — when a reader has asked for reduced

@@ -46,6 +46,7 @@
     "input-tag": { "arco": ["a-input-tag"] },
     "layout": { "arco": ["a-grid", "a-grid-item", "a-row", "a-col"] },
     "link": { "arco": ["a-link"] },
+    "list": { "arco": ["a-list", "a-list-item", "a-list-item-meta"] },
     "loading": { "arco": ["a-spin"] },
     "mention": { "arco": ["a-mention"] },
     "menu": { "arco": ["a-menu", "a-menu-item", "a-menu-item-group", "a-sub-menu"] },
@@ -94,9 +95,6 @@
     "a-dgroup": "the drag and drop lists are a list the reader drags, and the reordering is the host's; the shape underneath is the list's, and that is not carried either",
     "a-doption": "the drag and drop lists are a list the reader drags, and the reordering is the host's; the shape underneath is the list's, and that is not carried either",
     "a-dsubmenu": "the drag and drop lists are a list the reader drags, and the reordering is the host's; the shape underneath is the list's, and that is not carried either",
-    "a-list": "the row layout — a leading slot, a body and a trailing one — is the one primitive this library is missing, and it is the next one on the work list",
-    "a-list-item": "the row layout — a leading slot, a body and a trailing one — is the one primitive this library is missing, and it is the next one on the work list",
-    "a-list-item-meta": "the row layout — a leading slot, a body and a trailing one — is the one primitive this library is missing, and it is the next one on the work list",
     "a-overflow-list": "the items that collapse into a more-mark are measured by the browser, not by a stylesheet — the library cannot know how many of them fit"
   }
 }

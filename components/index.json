@@ -884,6 +884,23 @@
       "props": 6
     },
     {
+      "id": "list",
+      "name": "List",
+      "nameZh": "列表",
+      "category": "data",
+      "element": "ul, li, div, span",
+      "summary": "A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about.",
+      "since": "1.1.0",
+      "file": "components/list/manifest.json",
+      "style": "components/list/style.css",
+      "doc": "site/component/list.html",
+      "variants": 2,
+      "sizes": 3,
+      "states": 2,
+      "parts": 6,
+      "props": 4
+    },
+    {
       "id": "progress",
       "name": "Progress",
       "nameZh": "进度条",
