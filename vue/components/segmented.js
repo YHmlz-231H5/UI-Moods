@@ -27,7 +27,7 @@ export const UMSegmented = defineComponent({
     label: { type: String, default: "" },
     block: { type: Boolean, default: false },
   },
-  emits: ["change"],
+  emits: ["change", "update:modelValue"],
   setup(props, { slots, emit }) {
     return () => {
       const options = slots.default ? slots.default() : [];
@@ -54,8 +54,12 @@ export const UMSegmented = defineComponent({
           "aria-label": props.label || undefined,
           // The change event bubbles out of the radio, so the handler sits on
           // the row: it fires for the caller's options and for the wrapper's
-          // alike.
-          onChange: (e) => emit("change", e),
+          // alike. The picked radio is the event's own target, so the value it
+          // carries is the value the row now holds.
+          onChange: (e) => {
+            emit("change", e);
+            emit("update:modelValue", e.target?.value);
+          },
         },
         painted,
       );

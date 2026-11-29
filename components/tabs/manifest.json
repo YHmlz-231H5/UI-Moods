@@ -232,6 +232,11 @@
       "name": "tab-remove",
       "description": "Fires when the mark that closes a tab is pressed, carrying the number of the tab it belongs to. The library draws the mark and installs no listener — taking the tab out of the document is the host's.",
       "descriptionZh": "按下那个关闭标签页的记号时触发,带着它属于第几个标签页。库只画那个记号,没有安装监听器 —— 把这个标签页从文档里拿走,归宿主。"
+    },
+    {
+      "name": "update:modelValue",
+      "description": "Fires when another tab is picked, carrying the number of the tab that is now on screen. This is the event `v-model` listens to.",
+      "descriptionZh": "切换到别的标签页时触发,带着现在在屏幕上的那个标签页的序号。v-model 监听的就是这个事件。"
     }
   ],
   "a11y": {

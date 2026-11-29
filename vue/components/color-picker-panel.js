@@ -53,7 +53,7 @@ export const UMColorPickerPanel = defineComponent({
     showAlpha: { type: Boolean, default: false },
     alpha: { type: Number, default: 100 },
   },
-  emits: ["change", "alpha"],
+  emits: ["change", "alpha", "update:modelValue"],
   setup(props, { slots, emit }) {
     // The radios share a name, so it has to be this instance's own — two
     // panels on one page may not steal each other's colours.
@@ -98,7 +98,12 @@ export const UMColorPickerPanel = defineComponent({
                       checked: entry.colour === modelValue(props, props.value),
                       disabled: props.disabled,
                       "aria-label": entry.name,
-                      onChange: (e) => emit("change", e),
+                      onChange: (e) => {
+                        emit("change", e);
+                        // The swatch is a radio, so the colour it carries is
+                        // the value the radio now holds.
+                        emit("update:modelValue", e.target?.value);
+                      },
                     }),
                   ],
                 ),

@@ -59,7 +59,9 @@
     { "name": "default", "description": "The label of the button.", "descriptionZh": "按钮的文字。" },
     { "name": "loading", "description": "The mark that replaces the label while the button is busy. The library's own ring is drawn when the slot is empty.", "descriptionZh": "按钮忙着的时候替掉标签的那个记号。插槽是空的时候,库里自己画的那个圈就在那里。" }
   ],
-  "events": [],
+  "events": [
+    { "name": "click", "description": "Fires when the button is pressed. It is the browser's own event on the element — the library installs no listener.", "descriptionZh": "按钮被按下时触发。这是元素上的浏览器原生事件 —— 库没有安装任何监听器。" }
+  ],
   "a11y": {
     "role": "button",
     "keyboard": ["Enter", "Space"],

@@ -469,6 +469,11 @@
       "name": "clear",
       "description": "Fires when the clear mark is pressed. The value that follows is the empty one, and the update:modelValue event carries it.",
       "descriptionZh": "按下清空记号时触发。接下来的值是空值,update:modelValue 事件会带着它。"
+    },
+    {
+      "name": "update:modelValue",
+      "description": "Fires when the choice changes, carrying the new value. This is the event `v-model` listens to.",
+      "descriptionZh": "选中项变化时触发,携带新的值。v-model 监听的就是这个事件。"
     }
   ],
   "a11y": {

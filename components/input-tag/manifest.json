@@ -66,7 +66,8 @@
   ],
   "events": [
     { "name": "input", "description": "Fires when the text in the field changes.", "descriptionZh": "输入框里的文字变了就触发。" },
-    { "name": "clear", "description": "Fires when the reader presses the clear button. The text in the field goes with it; the tags are the host's to take away.", "descriptionZh": "读者按下清空按钮时触发。字段里的字跟着清掉;标签由宿主来拿走。" }
+    { "name": "clear", "description": "Fires when the reader presses the clear button. The text in the field goes with it; the tags are the host's to take away.", "descriptionZh": "读者按下清空按钮时触发。字段里的字跟着清掉;标签由宿主来拿走。" },
+    { "name": "update:modelValue", "description": "Fires when the value changes, carrying the new value. This is the event `v-model` listens to.", "descriptionZh": "值变化时触发,携带新的值。v-model 监听的就是这个事件。" }
   ],
   "a11y": {
     "keyboard": ["Tab", "Space"],

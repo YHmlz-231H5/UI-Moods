@@ -106,6 +106,8 @@ export function compareEpApi(root, options = {}) {
     const events = new Set([...ourEvents(manifest)].map(eventKey));
     const rename = mapping.rename ?? {};
     const equiv = mapping.equiv ?? {};
+    const eventRename = mapping.eventRename ?? {};
+    const eventEquiv = mapping.eventEquiv ?? {};
     const skipProps = mapping.skip?.props ?? {};
     const skipSlots = mapping.skip?.slots ?? {};
     const skipEvents = mapping.skip?.events ?? {};
@@ -202,8 +204,29 @@ export function compareEpApi(root, options = {}) {
 
     const eventRows = [];
     for (const event of epEvents) {
+      // The same five verdicts a prop gets, and for the same reasons: a name
+      // this library spells differently is a rename, a thing this library
+      // expresses in another place is an equivalent, and a thing it does not
+      // carry is a skip with a reason.
+      const renamedTo = eventRename[event] ?? eventRename[eventKey(event)];
+      if (renamedTo !== undefined) {
+        eventRows.push({
+          name: event,
+          status: events.has(eventKey(renamedTo)) ? "renamed" : "gap",
+          as: renamedTo,
+        });
+        continue;
+      }
       if (events.has(eventKey(event))) {
         eventRows.push({ name: event, status: "covered" });
+        continue;
+      }
+      if (eventEquiv[event] ?? eventEquiv[eventKey(event)]) {
+        eventRows.push({
+          name: event,
+          status: "equivalent",
+          as: eventEquiv[event] ?? eventEquiv[eventKey(event)],
+        });
         continue;
       }
       // A component can write its own reason for an event it does not carry,
@@ -299,10 +322,21 @@ export function renderReport(comparison) {
   lines.push("这份对照不是拿 Element Plus 的文档散文比出来的,是拿它**自己发布的两样东西**比出来的:");
   lines.push("");
   lines.push(
-    "- `web-types.json` —— Element Plus 的文档构建为编辑器生成的元数据,逐个组件列出属性与插槽;",
+    "- `web-types.json` —— Element Plus 的文档构建为编辑器生成的元数据,逐个组件列出属性、插槽与事件;",
   );
   lines.push(
-    "- 发布包里的 TypeScript 声明 —— `interface XxxProps`、`interface XxxOptions` 与 `declare const xxxEmits`,属性与事件都是声明,不是描述。",
+    "- 发布包里的 TypeScript 声明 —— `interface XxxProps`、`interface XxxOptions`、`declare const xxxProps` 与 `declare const xxxEmits`,属性与事件都是声明,不是描述。",
+  );
+  lines.push("");
+  lines.push(
+    "两样东西的分工是固定的:**元数据优先,声明兜底**。八个组件的元数据里一个属性都没写 —— 锚点、统计、引导都在其中 —— " +
+      "拿一张空表去比,等于什么都没比,所以这些组件的属性由声明补上。事件则是两边的并集:声明里写着的 " +
+      "`update:modelValue` 一族,和元数据自己那张事件表,都是 Element Plus 发出的事件。",
+  );
+  lines.push("");
+  lines.push(
+    "表里的「来源」写的是**属性**那份清单的出处:属性来自元数据就是 `web-types`,来自声明就是 `declarations`。" +
+      "事件两边都有,不另立一列。",
   );
   lines.push("");
   lines.push(
@@ -320,8 +354,9 @@ export function renderReport(comparison) {
   lines.push("| 跳过 | 本库不带它,并写明了为什么 |");
   lines.push("| **差口** | 本库既不带它,也没写为什么 —— 这是待办,报告里逐条列出 |");
   lines.push("");
+  lines.push("事件走同样五种结论:一个事件在本库换了名字,或者由另一个事件表达了,都写在对照表里。");
   lines.push(
-    "「跳过」的理由有七个共享的组,写在 `schemas/ep-parity.json` 的 `skipGroups` 里;" +
+    `「跳过」的理由有 ${Object.keys(comparison.skipGroups ?? {}).length} 个共享的组,写在 \`schemas/ep-parity.json\` 的 \`skipGroups\` 里;` +
       "一个组件也可以写自己的理由,写在同一文件的 `skip` 里。",
   );
   lines.push("");
@@ -378,7 +413,7 @@ export function renderReport(comparison) {
   lines.push("");
   lines.push(
     "本库不带的东西,每一条都写明了为什么。这张表是那些理由本身 —— " +
-      "七个共享的组在上面(`schemas/ep-parity.json` 的 `skipGroups`)," +
+      `${Object.keys(comparison.skipGroups ?? {}).length} 个共享的组在上面(\`schemas/ep-parity.json\` 的 \`skipGroups\`),` +
       "组件自己的理由写在同一文件的 `skip` 里,两者都在这里逐条列出。",
   );
   lines.push("");
@@ -414,6 +449,8 @@ export function renderReport(comparison) {
     const rows = [
       ...r.props.filter((x) => x.status === "renamed").map((x) => ({ ...x, kind: "prop" })),
       ...r.props.filter((x) => x.status === "equivalent").map((x) => ({ ...x, kind: "prop" })),
+      ...r.events.filter((x) => x.status === "renamed").map((x) => ({ ...x, kind: "event" })),
+      ...r.events.filter((x) => x.status === "equivalent").map((x) => ({ ...x, kind: "event" })),
     ];
     if (!rows.length) continue;
     renamedAny = true;

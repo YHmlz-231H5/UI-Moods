@@ -749,14 +749,26 @@ expresses it as a value of another prop), **skipped** (this library does not
 carry it, and says why), or a **gap** (it does not carry it and has not said
 why — a gap is the work list).
 
-The skips are grouped into seven reasons, not written out one prop at a time:
+Events get the same five verdicts, and a **slot** gets three of them. The
+comparison reads Element Plus's two published sources with a fixed rule:
+**the metadata first, the declarations to fill in**. Eight of Element Plus's
+components are listed in the metadata with their slots and no props at all —
+anchor, statistic and tour among them — and comparing a component against an
+empty list compares it against nothing, so the declarations take over there.
+Events are the union of both: the `update:modelValue` family the declarations
+write, and the event table the metadata publishes.
+
+The skips are grouped into eight reasons, not written out one prop at a time:
 a prop that needs JavaScript, a value the host supplies, data for the host to
 render, a component to put in a slot, a place in the DOM, a duration, an
 attribute of the native element, or a style string the host passes.
 
 The report lives in [`docs/ep-api-parity.md`](./docs/ep-api-parity.md), and
 `validate` checks that it still matches the sources — a stale report is a
-wrong report.
+wrong report. It currently stands at **1 584 props, 206 slots and 301 events,
+with no gaps left**: every prop, slot and event Element Plus publishes is
+either carried here, carried under another name, expressed in another place,
+or written down as a difference with its reason.
 
 A prop name is only half of a prop. The same comparison is made again for the
 **values** each prop accepts. Element Plus writes them in the prop's own type

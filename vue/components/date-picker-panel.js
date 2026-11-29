@@ -40,7 +40,7 @@ export const UMDatePickerPanel = defineComponent({
     showWeekNumber: { type: Boolean, default: false },
     unlinkPanels: { type: Boolean, default: false },
   },
-  emits: ["click"],
+  emits: ["click", "clear"],
   setup(props, { slots, emit }) {
     // The grid is named by its own title, so the two travel together.
     const titleId = `um-date-picker-panel-title-${useId()}`;
@@ -187,7 +187,12 @@ export const UMDatePickerPanel = defineComponent({
                   {
                     class: "um-date-picker-panel__clear",
                     type: "button",
-                    onClick: (e) => emit("click", e),
+                    onClick: (e) => {
+                      emit("click", e);
+                      // The clear action is one of the three, and it says so
+                      // on its own: the host clears the value it holds.
+                      emit("clear", e);
+                    },
                   },
                   "清除",
                 ),

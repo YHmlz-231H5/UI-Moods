@@ -12,10 +12,15 @@
 //   2. The wrapper's props are the manifest's props — same names, same
 //      types, same defaults. A prop the manifest does not declare is a prop
 //      the documentation will never mention.
-//   3. Rendering the wrapper produces only class names that the component's
+//   3. The wrapper's events are the manifest's events — same names, spelled
+//      the same way. An event the wrapper emits and the manifest does not
+//      declare is an event the documentation never mentions; an event the
+//      manifest declares and the wrapper does not emit is an event a host can
+//      listen for and never hear.
+//   4. Rendering the wrapper produces only class names that the component's
 //      stylesheet actually declares. A wrapper that emits `um-button--ghost`
 //      when no such variant exists would paint nothing, silently.
-//   4. Rendering the wrapper produces every part the manifest declares, and
+//   5. Rendering the wrapper produces every part the manifest declares, and
 //      no part it does not. A part that is documented but never rendered is
 //      a part nobody can use.
 //
@@ -167,6 +172,28 @@ export async function checkVueComponents(root, options = {}) {
     for (const name of actual.keys()) {
       if (!declared.has(name)) {
         errors.push(`vue: ${expected} has a "${name}" prop the manifest does not declare`);
+      }
+    }
+
+    // --- the events agree with the manifest ---------------------------------
+    //
+    // An event is a name Vue delivers to the host, so the spelling is part of
+    // it: `onUpdate:modelValue` and `onUpdate:model-value` are two different
+    // events as far as the host is concerned. The manifest is the library's
+    // declared API, so an event the wrapper emits and the manifest does not
+    // declare is an event the documentation never mentions, and an event the
+    // manifest declares and the wrapper does not emit is an event a host can
+    // listen for and never hear.
+    const declaredEvents = (m.events ?? []).map((e) => e.name);
+    const actualEvents = component.emits ?? [];
+    for (const name of declaredEvents) {
+      if (!actualEvents.includes(name)) {
+        errors.push(`vue: ${expected} declares no "${name}" event, but the manifest declares it`);
+      }
+    }
+    for (const name of actualEvents) {
+      if (!declaredEvents.includes(name)) {
+        errors.push(`vue: ${expected} emits "${name}", which the manifest does not declare`);
       }
     }
 

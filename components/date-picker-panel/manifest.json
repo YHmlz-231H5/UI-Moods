@@ -366,6 +366,11 @@
       "name": "click",
       "description": "Fires when one of the buttons is pressed. It is the browser's own event — the library installs no listener, and the panel does not keep a month, so what a press means is the host's business.",
       "descriptionZh": "按到其中一个按钮的时候触发。这是浏览器原生事件 —— 库没有安装任何监听器,而且面板自己不记着是哪个月,所以按下去是什么意思是宿主的事。"
+    },
+    {
+      "name": "clear",
+      "description": "Fires when the clear action is pressed. The panel holds no value of its own, so what is cleared is the value the host holds.",
+      "descriptionZh": "按下清除按钮时触发。面板自己不存值,所以清掉的是宿主手里那个值。"
     }
   ],
   "a11y": {

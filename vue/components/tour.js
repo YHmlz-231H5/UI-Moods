@@ -19,7 +19,7 @@ export const UMTour = defineComponent({
     step: { type: Number, default: 1 },
     total: { type: Number, default: 3 },
   },
-  emits: ["close"],
+  emits: ["close", "update:step"],
   setup(props, { slots, emit }) {
     return () => {
       const count = Math.max(props.total, 0);
@@ -68,7 +68,13 @@ export const UMTour = defineComponent({
               h("div", { class: "um-tour__dots", "aria-label": `Step ${props.step} of ${count}` }, dots),
               h(
                 "button",
-                { class: "um-tour__action", type: "button" },
+                {
+                  class: "um-tour__action",
+                  type: "button",
+                  // The button moves the walkthrough on, and the step it moves
+                  // to is the one after this — the last step stays where it is.
+                  onClick: () => emit("update:step", Math.min(props.step + 1, props.total)),
+                },
                 slots.action ? slots.action() : "Next",
               ),
             ]),

@@ -57,7 +57,8 @@
   ],
   "events": [
     { "name": "change", "description": "Fires when a colour is picked or the value field is edited. It is the browser's own event on the radios and on the field — the library installs no listener.", "descriptionZh": "选了颜色或者改了颜色值字段的时候触发。这是单选按钮和字段上的浏览器原生事件 —— 库没有安装任何监听器。" },
-    { "name": "alpha", "description": "Fires when the opacity slider moves, carrying the new number. The library does no colour maths, so it reports the opacity and leaves the colour to the host.", "descriptionZh": "透明度滑杆被拖动时触发,携带新的数字。库里不做颜色运算,所以它只报透明度,颜色交给使用方。" }
+    { "name": "alpha", "description": "Fires when the opacity slider moves, carrying the new number. The library does no colour maths, so it reports the opacity and leaves the colour to the host.", "descriptionZh": "透明度滑杆被拖动时触发,携带新的数字。库里不做颜色运算,所以它只报透明度,颜色交给使用方。" },
+    { "name": "update:modelValue", "description": "Fires when a colour is picked, carrying the colour that was picked. This is the event `v-model` listens to.", "descriptionZh": "选了颜色时触发,带着被选中的那个颜色。v-model 监听的就是这个事件。" }
   ],
   "a11y": {
     "role": "group",

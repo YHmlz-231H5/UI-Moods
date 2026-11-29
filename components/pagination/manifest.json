@@ -177,7 +177,9 @@
       "descriptionZh": "当前这一页写什么。不给就写它的页码。"
     }
   ],
-  "events": [],
+  "events": [
+    { "name": "update:currentPage", "description": "Fires when another page is picked, carrying its number. This is the event `v-model:current-page` listens to.", "descriptionZh": "选了别的页时触发,带着那一页的页码。v-model:current-page 监听的就是这个事件。" }
+  ],
   "a11y": {
     "role": "navigation",
     "keyboard": ["Tab"],

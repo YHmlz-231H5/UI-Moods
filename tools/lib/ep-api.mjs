@@ -53,14 +53,19 @@ function blockAt(text, open) {
  *
  * Only the keys at the top level of the body are returned: a nested option
  * object is part of one prop's type, not a prop of its own.
+ *
+ * A key may be written bare or quoted, and Element Plus writes both: an
+ * event name with a colon in it is always quoted — `'update:modelValue'` —
+ * because a bare one would not be a name at all. A reader that only accepted
+ * the bare spelling would miss every `update:` event in the package.
  */
 function keysOf(body) {
   const out = [];
   let depth = 0;
   let line = "";
   const flush = () => {
-    const m = /^\s*([A-Za-z_$][\w$]*)\s*\??\s*:/.exec(line);
-    if (m && depth === 0) out.push(m[1]);
+    const m = /^\s*(?:'([^']+)'|"([^"]+)"|([A-Za-z_$][\w$]*))\s*\??\s*:/.exec(line);
+    if (m && depth === 0) out.push(m[1] ?? m[2] ?? m[3]);
     line = "";
   };
   for (const ch of body) {
@@ -80,16 +85,23 @@ function keysOf(body) {
  * writes above each property, because that is the text Element Plus's own
  * documentation shows.
  *
- * Three shapes are read: an `interface`, a `type` alias of an object literal,
- * and an `interface` of options — Element Plus writes the message box's
+ * Four shapes are read: an `interface`, a `type` alias of an object literal,
+ * an `interface` of options — Element Plus writes the message box's
  * options as `ElMessageBoxOptions` and the loading directive's as
- * `LoadingOptionsResolved`, neither of which is named "Props".
+ * `LoadingOptionsResolved`, neither of which is named "Props" — and a
+ * `declare const` of an object literal.
+ *
+ * The fourth shape is the one the build emits for a component written with
+ * `buildProps`, and it is where most of Element Plus's own prop list lives:
+ * the editor metadata documents the props a page mentions, and the
+ * declaration carries the rest. A reader of the parity report is looking
+ * for the whole list, so the declaration has to be read as well.
  */
 function propsOfDeclaration(text) {
   const props = new Map();
-  const pattern = /(?:interface\s+(\w+)|type\s+(\w+)\s*=)\s*\{/g;
+  const pattern = /(?:interface\s+(\w+)|type\s+(\w+)\s*=|declare\s+const\s+(\w+)\s*:\s*)\s*\{/g;
   for (const m of text.matchAll(pattern)) {
-    const name = m[1] ?? m[2];
+    const name = m[1] ?? m[2] ?? m[3];
     if (!/(?:Props|Options|OptionsResolved)$/.test(name)) continue;
     const body = blockAt(text, text.indexOf("{", m.index));
     // Each property is preceded by a comment block that carries the
@@ -101,7 +113,9 @@ function propsOfDeclaration(text) {
         description = desc[1].trim();
         continue;
       }
-      const key = /^\s{2}([A-Za-z_$][\w$]*)\s*\??\s*:\s*(.*)$/.exec(line);
+      // A declared const writes its properties `readonly`, an interface does
+      // not; both are the same prop either way.
+      const key = /^\s{2}(?:readonly\s+)?([A-Za-z_$][\w$]*)\s*\??\s*:\s*(.*)$/.exec(line);
       if (!key) continue;
       // The type expression is kept, because a union of string literals is
       // the list of values the prop accepts, and that list is what a
@@ -234,6 +248,14 @@ export function readEpApi(packageRoot) {
       const slots = (tag.slots ?? [])
         .map((s) => kebab(s.name))
         .filter((name) => !name.startsWith("["));
+      // The metadata carries a table of events as well, under `js.events`.
+      // It is the documentation's own list of what the component fires, and
+      // for fifteen components it is the only place their events are
+      // written — the declarations say nothing at all. A name in brackets is
+      // a pointer to another table, not an event.
+      const emits = (tag.js?.events ?? [])
+        .map((e) => String(e.name))
+        .filter((name) => !name.startsWith("["));
       // The existing merges, so the two halves of a component the metadata
       // lists twice end up as one component.
       const existing = tags.get(label);
@@ -243,6 +265,7 @@ export function readEpApi(packageRoot) {
         }
         for (const slot of slots) if (!existing.slots.includes(slot)) existing.slots.push(slot);
         for (const table of tables) existing.tables.push(table);
+        for (const event of emits) if (!existing.emits.includes(event)) existing.emits.push(event);
         continue;
       }
       tags.set(label, {
@@ -250,7 +273,7 @@ export function readEpApi(packageRoot) {
         props,
         slots,
         tables,
-        emits: [],
+        emits,
         source: "web-types",
       });
     }
@@ -289,7 +312,20 @@ export function resolveEp(api, identifier) {
     // the two describe the same component.
     const dir = api.dirs.get(identifier.replace(/^el-/, ""));
     const emits = [...new Set([...(dir?.emits ?? []), ...tag.emits])].sort();
-    return { ...tag, emits };
+    // The metadata can also cover a component and leave its props out: eight
+    // of Element Plus's components are listed with their slots and no props
+    // at all, and a component compared against an empty list is a component
+    // nothing was checked against. So the declarations fill in a list the
+    // metadata did not write — the fallback the instrument already makes for
+    // the components the metadata does not cover at all.
+    const props = tag.props.length ? tag.props : (dir?.props ?? []);
+    // The source names where the compared list of props came from. The
+    // events come from both places — the declarations write them as
+    // declarations, and the metadata lists them in its own event table — so
+    // the source speaks only of the props, which is the list that can come
+    // from one place or the other.
+    const source = tag.props.length ? "web-types" : "declarations";
+    return { ...tag, props, emits, source };
   }
 
   const dirName = identifier.replace(/^el-/, "");

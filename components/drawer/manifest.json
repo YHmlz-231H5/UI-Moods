@@ -165,7 +165,8 @@
       "description": "Fires when the close button is pressed. A drawer is not a dialog, so the browser has no close of its own: the panel stays where it is until the host takes it away.",
       "descriptionZh": "关闭按钮被按下时触发。抽屉不是对话框,浏览器没有自己的关闭动作:面板会一直待在那儿,直到宿主把它收走。"
     },
-    { "name": "open", "description": "Fires when the panel appears. It is the moment a host hangs something off the drawer — what the drawer shows then is the host's to decide.", "descriptionZh": "面板出现时触发。宿主可以趁这一刻挂上点东西 —— 抽屉那时显示什么由宿主决定。" }
+    { "name": "open", "description": "Fires when the panel appears. It is the moment a host hangs something off the drawer — what the drawer shows then is the host's to decide.", "descriptionZh": "面板出现时触发。宿主可以趁这一刻挂上点东西 —— 抽屉那时显示什么由宿主决定。" },
+    { "name": "update:modelValue", "description": "Fires when the panel appears or is taken away, carrying the new state. This is the event `v-model` listens to.", "descriptionZh": "面板出现或被收走时触发,携带新的状态。v-model 监听的就是这个事件。" }
   ],
   "a11y": {
     "role": "complementary",

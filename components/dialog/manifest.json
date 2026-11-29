@@ -203,7 +203,8 @@
       "name": "open",
       "description": "Fires when the panel opens. The panel is open in the markup, so the event fires when it reaches the page and again whenever the host opens it after that.",
       "descriptionZh": "浮层打开时触发。浮层在标记里就是打开的,所以事件在它进入页面时触发,之后宿主每次再打开它也会触发。"
-    }
+    },
+    { "name": "update:modelValue", "description": "Fires when the panel opens or closes, carrying the new state. This is the event `v-model` listens to.", "descriptionZh": "浮层打开或关闭时触发,携带新的状态。v-model 监听的就是这个事件。" }
   ],
   "a11y": {
     "role": "dialog",

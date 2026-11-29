@@ -55,7 +55,8 @@
     { "name": "action", "description": "The label of the button that moves the walkthrough on.", "descriptionZh": "把引导往前推一步那个按钮上的字。" }
   ],
   "events": [
-    { "name": "close", "description": "Fires when the reader presses the button that takes the walkthrough away. The library installs no listener — the walkthrough is the host's, and so is what happens to the page when it ends.", "descriptionZh": "读者按下那个把导览关掉的按钮时触发。库没有安装任何监听器 —— 导览归宿主,结束后页面怎么办也归宿主。" }
+    { "name": "close", "description": "Fires when the reader presses the button that takes the walkthrough away. The library installs no listener — the walkthrough is the host's, and so is what happens to the page when it ends.", "descriptionZh": "读者按下那个把导览关掉的按钮时触发。库没有安装任何监听器 —— 导览归宿主,结束后页面怎么办也归宿主。" },
+    { "name": "update:step", "description": "Fires when the action moves the walkthrough on, carrying the step it moved to. The last step stays where it is. This is the event `v-model:step` listens to.", "descriptionZh": "按下操作按钮把导览往前推一步时触发,带着它推到了第几步。最后一步就停在那儿不动。v-model:step 监听的就是这个事件。" }
   ],
   "a11y": {
     "role": "group",

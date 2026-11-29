@@ -22,7 +22,8 @@ export const UMPagination = defineComponent({
     hideOnSinglePage: { type: Boolean, default: false },
     layout: { type: String, default: "full" },
   },
-  setup(props, { slots }) {
+  emits: ["update:currentPage"],
+  setup(props, { slots, emit }) {
     // The jumper's field needs a label of its own, so it needs an id that
     // no other pager on the page shares.
     const jumpId = `um-pagination-jump-${useId()}`;
@@ -46,6 +47,13 @@ export const UMPagination = defineComponent({
                 // A link cannot be disabled the way a button can, so it says
                 // so instead.
                 "aria-disabled": props.disabled ? "true" : undefined,
+                // The link is a link, so it says where it goes; the page it
+                // goes to is the host's to decide, and the wrapper only says
+                // which page was picked.
+                onClick: (e) => {
+                  e.preventDefault();
+                  emit("update:currentPage", i);
+                },
               },
               // What the page the reader is on says. The default slot is the
               // name Element Plus gives that content.
@@ -75,6 +83,7 @@ export const UMPagination = defineComponent({
                 type: "button",
                 disabled: props.disabled || current <= 1,
                 "aria-label": "Previous page",
+                onClick: () => emit("update:currentPage", current - 1),
               }),
             ]),
             ...numbers,
@@ -84,6 +93,7 @@ export const UMPagination = defineComponent({
                 type: "button",
                 disabled: props.disabled || current >= pages,
                 "aria-label": "Next page",
+                onClick: () => emit("update:currentPage", current + 1),
               }),
             ]),
           ]),

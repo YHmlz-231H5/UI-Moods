@@ -49,7 +49,8 @@
     { "name": "default", "description": "One segment per option: a label holding the real radio and the text.", "descriptionZh": "一个选项一段:一个包住真正 radio 和文字的 label。" }
   ],
   "events": [
-    { "name": "change", "description": "Fires when the selection moves to a segment. It is the browser's own event on the radio — the library installs no listener.", "descriptionZh": "选中项移到某一段时触发。这是 radio 上的浏览器原生事件 —— 库没有安装任何监听器。" }
+    { "name": "change", "description": "Fires when the selection moves to a segment. It is the browser's own event on the radio — the library installs no listener.", "descriptionZh": "选中项移到某一段时触发。这是 radio 上的浏览器原生事件 —— 库没有安装任何监听器。" },
+    { "name": "update:modelValue", "description": "Fires when the selection moves to a segment, carrying the value of the segment that is now picked. This is the event `v-model` listens to.", "descriptionZh": "选中项移到某一段时触发,带着现在被选中那一段的值。v-model 监听的就是这个事件。" }
   ],
   "a11y": {
     "role": "radiogroup",

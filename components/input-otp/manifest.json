@@ -47,7 +47,8 @@
   ],
   "events": [
     { "name": "input", "description": "Fires on every keystroke in any of the boxes. It is the browser's own event on the input — the library installs no listener.", "descriptionZh": "在任何一个格子里每敲一个字就触发。这是 input 上的浏览器原生事件 —— 库没有安装任何监听器。" },
-    { "name": "change", "description": "Fires when a box loses focus with a value in it.", "descriptionZh": "某个格子带着内容失去焦点时触发。" }
+    { "name": "change", "description": "Fires when a box loses focus with a value in it.", "descriptionZh": "某个格子带着内容失去焦点时触发。" },
+    { "name": "update:modelValue", "description": "Fires when the code changes, carrying the whole code — it is one string spread over the boxes, so the whole of it is published rather than the one character that changed. This is the event `v-model` listens to.", "descriptionZh": "验证码变化时触发,携带整串代码 —— 它是一个摊在几个格子里的字符串,所以发布的是整串,而不是变了的那一个字符。v-model 监听的就是这个事件。" }
   ],
   "a11y": {
     "role": "group",

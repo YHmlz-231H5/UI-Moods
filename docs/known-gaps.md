@@ -154,6 +154,19 @@ The component library is new, and the honest limits are these:
   spelling — `large` is `lg`, `left` is `start`), equivalent (the same thing
   expressed somewhere else), skipped with a stated reason, or a gap. The run
   today: **166 covered, 114 renamed, 8 equivalent, 40 skipped, 0 gaps**.
+- **The names, the slots and the events are compared, and none are left** — the
+  same instrument that compares the prop names also compares the slots and the
+  events, against the same two published sources with one rule: the metadata
+  first, the declarations to fill in. Eight of Element Plus's components are
+  listed in the metadata with their slots and no props at all — anchor,
+  statistic and tour among them — and a component compared against an empty
+  list is compared against nothing, so the declarations take over there. The
+  events are the union of both sources, because the `update:modelValue` family
+  the declarations write and the event table the metadata publishes are both
+  things Element Plus fires. The run today: **1 584 props (453 covered, 6
+  renamed, 22 equivalent, 1 103 skipped), 206 slots (171 covered, 35 skipped),
+  301 events (86 covered, 1 renamed, 2 equivalent, 212 skipped) — 0 gaps on
+  all three axes**.
 - **83 components so far, covering all 82 Element Plus components** — the
   library started with fifteen (button, input, textarea, select, field, switch,
   checkbox, radio, slider, badge, tag, alert, card, progress, empty, divider,

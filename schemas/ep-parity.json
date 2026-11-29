@@ -92,11 +92,13 @@
         "save-on-blur",
         "scroll-into-view-options",
         "scroll-to-error",
+        "select-scroll-top",
         "select-when-unmatched",
         "show-overflow-tooltip",
         "sort-method",
         "span-method",
         "summary-method",
+        "target-area-clickable",
         "tooltip-formatter",
         "validate-event",
         "validate-on-rule-change",
@@ -106,37 +108,90 @@
       ],
       "events": [
         "activeChange",
+        "add-tag",
+        "after-enter",
+        "after-leave",
         "back",
+        "before-enter",
+        "before-hide",
+        "before-leave",
+        "before-show",
+        "calendar-change",
         "cancel",
+        "cell-click",
+        "cell-contextmenu",
+        "cell-dblclick",
+        "cell-mouse-enter",
+        "cell-mouse-leave",
+        "check-change",
         "closeAutoFocus",
         "closed",
         "collapse",
+        "column-sort",
+        "command",
         "confirm",
+        "current-change",
         "destroy",
+        "drag-tag",
         "drop",
         "edit",
+        "end-reached",
         "error",
         "expandChange",
+        "expanded-rows-change",
         "file",
+        "filter-change",
         "finish",
+        "header-click",
+        "header-contextmenu",
+        "header-dragend",
+        "hide",
+        "left-check-change",
         "load",
+        "next-click",
+        "node-click",
+        "node-collapse",
+        "node-contextmenu",
+        "node-drag-end",
+        "node-drag-enter",
+        "node-drag-leave",
+        "node-drag-over",
+        "node-drag-start",
+        "node-drop",
+        "node-expand",
         "openAutoFocus",
         "opened",
+        "panel-change",
         "pick",
+        "popup-scroll",
+        "prev-click",
         "remove",
         "removeTag",
         "resize",
         "resizeEnd",
         "resizeStart",
+        "right-check-change",
         "rotate",
+        "row-click",
+        "row-contextmenu",
+        "row-dblclick",
+        "row-expand",
+        "rows-rendered",
+        "scroll",
+        "select",
+        "select-all",
+        "selection-change",
         "show",
+        "size-change",
+        "sort-change",
         "switch",
         "tabAdd",
         "tabChange",
         "tabClick",
         "tabRemove",
         "validate",
-        "visibleChange"
+        "visibleChange",
+        "whole-remove"
       ],
       "slots": [
         "viewer",
@@ -159,6 +214,7 @@
         "background-color",
         "border-color",
         "bottom",
+        "bound",
         "button-props",
         "button-texts",
         "cancel-button-text",
@@ -179,6 +235,7 @@
         "current-page",
         "current-row-key",
         "date-format",
+        "decimal-separator",
         "default-active",
         "default-current-page",
         "default-page-size",
@@ -209,6 +266,7 @@
         "format",
         "footer-height",
         "gap",
+        "group-separator",
         "gutter",
         "h-scrollbar-size",
         "header-align",
@@ -421,10 +479,12 @@
         "append-size-to",
         "append-to",
         "append-to-body",
+        "container",
         "destroy-on-close",
         "persistent",
         "popper-append-to-body",
         "preview-teleported",
+        "reference",
         "scroll-container",
         "target",
         "teleported"
@@ -464,6 +524,7 @@
         "directory",
         "for",
         "header-aria-level",
+        "href",
         "id",
         "inputmode",
         "maxlength",
@@ -506,6 +567,7 @@
         "class-name",
         "collapse-class",
         "collapse-style",
+        "content-style",
         "custom-class",
         "filter-class-name",
         "footer-class",
@@ -529,6 +591,7 @@
         "tooltip-class",
         "view-class",
         "view-style",
+        "value-style",
         "wrap-class",
         "wrap-style"
       ]
@@ -537,7 +600,17 @@
   "components": {
     "affix": { "ep": ["el-affix"] },
     "alert": { "ep": ["el-alert"], "equiv": { "type": "variant" } },
-    "anchor": { "ep": ["el-anchor", "el-anchor-link"] },
+    "anchor": {
+      "ep": ["el-anchor", "el-anchor-link"],
+      "equiv": {
+        "type": "variant `line` is Element Plus's `underline` — the rule down the side of the column — and variant `plain` is its `default`"
+      },
+      "skip": {
+        "props": {
+          "marker": "the marker is a bar that slides to the entry being read — the library ships no script, so it cannot measure the column or move anything"
+        }
+      }
+    },
     "autocomplete": {
       "ep": ["el-autocomplete"],
       "skip": {
@@ -557,7 +630,15 @@
     "border": { "ep": [] },
     "breadcrumb": { "ep": ["el-breadcrumb", "el-breadcrumb-item"] },
     "button": { "ep": ["el-button", "el-button-group"], "rename": { "type": "variant" }, "equiv": { "plain": "variant `default` is the outline button", "text": "variant `text` is the ghost button" } },
-    "calendar": { "ep": ["el-calendar"] },
+    "calendar": {
+      "ep": ["el-calendar"],
+      "skip": {
+        "events": {
+          "date-change": "the days are grid cells rather than buttons — the host puts its own control in the cell and picks the day with it",
+          "update:modelValue": "the days are grid cells rather than buttons — the host puts its own control in the cell and picks the day with it"
+        }
+      }
+    },
     "card": { "ep": ["el-card"] },
     "carousel": { "ep": ["el-carousel", "el-carousel-item"] },
     "cascader": {
@@ -825,9 +906,21 @@
     },
     "notification": { "ep": ["notification"], "equiv": { "type": "variant" } },
     "page-header": { "ep": ["el-page-header"] },
-    "pagination": { "ep": ["el-pagination"] },
+    "pagination": {
+      "ep": ["el-pagination"],
+      "skip": {
+        "events": {
+          "update:page-size": "the page size is one of four fixed choices the host sets — the pager draws no control that changes it"
+        }
+      }
+    },
     "popconfirm": { "ep": ["el-popconfirm"] },
-    "popover": { "ep": ["el-popover"] },
+    "popover": {
+      "ep": ["el-popover"],
+      "eventEquiv": {
+        "update:visible": "the `toggle` event — the browser's own open and close, which carries the new state"
+      }
+    },
     "progress": { "ep": ["el-progress"], "equiv": { "type": "variant" } , "values": {"status":{"exception":"danger"}}},
     "radio": { "ep": ["el-radio", "el-radio-button"] },
     "radio-group": {
@@ -875,8 +968,22 @@
       }
     },
     "space": { "ep": ["el-space"] },
-    "splitter": { "ep": ["el-splitter", "el-splitter-panel"] },
-    "statistic": { "ep": ["el-statistic", "el-countdown"], "equiv": { "type": "variant" } },
+    "splitter": {
+      "ep": ["el-splitter", "el-splitter-panel"],
+      "skip": {
+        "events": {
+          "update:size": "the size of the panes is what the host's own drag produces — the library ships no script to measure the divider"
+        }
+      }
+    },
+    "statistic": {
+      "ep": ["el-statistic", "el-countdown"],
+      "equiv": {
+        "type": "variant",
+        "prefix": "the `prefix` slot and part",
+        "suffix": "the `suffix` slot and part"
+      }
+    },
     "steps": { "ep": ["el-steps", "el-step"] , "values": {"status":{"wait":"default","process":"active","finish":"success"},"process-status":{"wait":"default","process":"active","finish":"success"},"finish-status":{"finish":"success"}}, "valueSkip": {"finish-status":{"wait":"this library names the outcome of a step that is already behind the current one, so a step that has not started has nothing to say there","process":"this library names the outcome of a step that is already behind the current one, so a step in progress has nothing to say there"}}},
     "switch": { "ep": ["el-switch"] },
     "table": {
@@ -914,7 +1021,15 @@
           "right": "end"
         }
       }},
-    "tag": { "ep": ["el-tag", "el-check-tag"], "equiv": { "type": "variant" } },
+    "tag": {
+      "ep": ["el-tag", "el-check-tag"],
+      "equiv": { "type": "variant" },
+      "skip": {
+        "events": {
+          "update:checked": "the checkable tag is a radio with a label — Element Plus's own `el-check-tag`, which this library's tag is not"
+        }
+      }
+    },
     "text": { "ep": ["el-text"] },
     "time-picker": {
       "ep": ["el-time-picker"],
@@ -935,8 +1050,43 @@
     },
     "timeline": { "ep": ["el-timeline", "el-timeline-item"], "equiv": { "type": "variant" } , "values": {"size":{"normal":"md"}}},
     "tooltip": { "ep": ["el-tooltip"] },
-    "tour": { "ep": ["el-tour", "el-tour-step"] },
-    "transfer": { "ep": ["el-transfer"] },
+    "tour": {
+      "ep": ["el-tour", "el-tour-step"],
+      "rename": { "current": "step" },
+      "equiv": {
+        "children": "the `action` slot",
+        "show-arrow": "the `arrow` part",
+        "show-close": "the `close` part"
+      },
+      "eventRename": { "update:current": "update:step" },
+      "skip": {
+        "props": {
+          "fill": "the colour of the mask — the library has no mask to fill",
+          "mask": "the mask is a spotlight — the library would have to measure the box of the thing being pointed at to cut the hole in it, and it ships no script to measure anything",
+          "model-value": "whether the walkthrough is running — the card is part of the host's markup, so a walkthrough that is not running is simply not in the document",
+          "next-button-props": "a table of settings for the next button — the host writes those settings on the button",
+          "pos": "the measured box of the thing being pointed at — a stylesheet cannot measure anything, so the host places the card",
+          "prev-button-props": "a table of settings for the previous button — the host writes those settings on the button",
+          "strategy": "the card hangs off the target absolutely — a card fixed to the viewport is the host's own layout",
+          "type": "the primary form paints the card in the brand colour — this library's card is always the floating surface, and the brand colour is already on the action inside it",
+          "visible": "the mask's own visibility — the library has no mask; the card is the host's to render"
+        },
+        "events": {
+          "update:modelValue": "whether the walkthrough is running — the card is part of the host's markup, so a walkthrough that is not running is simply not in the document"
+        }
+      }
+    },
+    "transfer": {
+      "ep": ["el-transfer"],
+      "eventEquiv": {
+        "checked-change": "the `change` event — the browser's own change on the option's input"
+      },
+      "skip": {
+        "events": {
+          "update:modelValue": "the transfer is a form: the ticked options are submitted with it, so the host reads the post rather than a binding"
+        }
+      }
+    },
     "tree": {
       "ep": ["el-tree"],
       "skip": {

@@ -2,8 +2,12 @@
 
 这份对照不是拿 Element Plus 的文档散文比出来的,是拿它**自己发布的两样东西**比出来的:
 
-- `web-types.json` —— Element Plus 的文档构建为编辑器生成的元数据,逐个组件列出属性与插槽;
-- 发布包里的 TypeScript 声明 —— `interface XxxProps`、`interface XxxOptions` 与 `declare const xxxEmits`,属性与事件都是声明,不是描述。
+- `web-types.json` —— Element Plus 的文档构建为编辑器生成的元数据,逐个组件列出属性、插槽与事件;
+- 发布包里的 TypeScript 声明 —— `interface XxxProps`、`interface XxxOptions`、`declare const xxxProps` 与 `declare const xxxEmits`,属性与事件都是声明,不是描述。
+
+两样东西的分工是固定的:**元数据优先,声明兜底**。八个组件的元数据里一个属性都没写 —— 锚点、统计、引导都在其中 —— 拿一张空表去比,等于什么都没比,所以这些组件的属性由声明补上。事件则是两边的并集:声明里写着的 `update:modelValue` 一族,和元数据自己那张事件表,都是 Element Plus 发出的事件。
+
+表里的「来源」写的是**属性**那份清单的出处:属性来自元数据就是 `web-types`,来自声明就是 `declarations`。事件两边都有,不另立一列。
 
 对照的是 **element-plus 2.14.9**,由 `node tools/ep-api-parity.mjs` 生成,由 `validate` 校验它没有过期。换一版 Element Plus 重新对照,改 `schemas/ep-parity.json` 里的 `source.version` 即可。
 
@@ -17,7 +21,8 @@
 | 跳过 | 本库不带它,并写明了为什么 |
 | **差口** | 本库既不带它,也没写为什么 —— 这是待办,报告里逐条列出 |
 
-「跳过」的理由有七个共享的组,写在 `schemas/ep-parity.json` 的 `skipGroups` 里;一个组件也可以写自己的理由,写在同一文件的 `skip` 里。
+事件走同样五种结论:一个事件在本库换了名字,或者由另一个事件表达了,都写在对照表里。
+「跳过」的理由有 8 个共享的组,写在 `schemas/ep-parity.json` 的 `skipGroups` 里;一个组件也可以写自己的理由,写在同一文件的 `skip` 里。
 
 | 组 | 为什么跳过 |
 | --- | --- |
@@ -34,9 +39,9 @@
 
 | | 覆盖 | 改名 | 等价 | 跳过 | 差口 | 合计 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 属性 | 449 | 5 | 16 | 1066 | 0 | 1536 |
+| 属性 | 453 | 6 | 22 | 1103 | 0 | 1584 |
 | 插槽 | 171 | 0 | 0 | 35 | 0 | 206 |
-| 事件 | 48 | 0 | 0 | 80 | 0 | 128 |
+| 事件 | 86 | 1 | 2 | 212 | 0 | 301 |
 
 ## 逐组件
 
@@ -44,7 +49,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `affix` | el-affix | web-types | 6 | 1 | 0 | 0 | 5 | 0 |
 | `alert` | el-alert | web-types | 8 | 4 | 0 | 1 | 3 | 0 |
-| `anchor` | el-anchor, el-anchor-link | web-types | 0 | 0 | 0 | 0 | 0 | 0 |
+| `anchor` | el-anchor, el-anchor-link | declarations | 10 | 0 | 0 | 1 | 9 | 0 |
 | `autocomplete` | el-autocomplete | web-types | 52 | 14 | 0 | 0 | 38 | 0 |
 | `avatar` | el-avatar, el-avatar-group | web-types | 16 | 5 | 0 | 1 | 10 | 0 |
 | `backtop` | el-backtop | web-types | 4 | 2 | 0 | 0 | 2 | 0 |
@@ -63,7 +68,7 @@
 | `color-picker` | el-color-picker | web-types | 19 | 6 | 0 | 0 | 13 | 0 |
 | `color-picker-panel` | el-color-picker-panel | web-types | 9 | 5 | 0 | 0 | 4 | 0 |
 | `config-provider` | el-config-provider | web-types | 12 | 1 | 0 | 0 | 11 | 0 |
-| `container` | el-container, el-header, el-aside, el-main, el-footer | web-types | 3 | 0 | 0 | 0 | 3 | 0 |
+| `container` | el-container, el-header, el-aside, el-main, el-footer | web-types, declarations | 3 | 0 | 0 | 0 | 3 | 0 |
 | `date-picker` | el-date-picker | web-types | 37 | 8 | 0 | 0 | 29 | 0 |
 | `date-picker-panel` | el-date-picker-panel | web-types | 19 | 10 | 0 | 0 | 9 | 0 |
 | `date-time-picker` | el-date-picker | web-types | 37 | 8 | 0 | 0 | 29 | 0 |
@@ -71,7 +76,7 @@
 | `dialog` | el-dialog | web-types | 30 | 7 | 0 | 0 | 23 | 0 |
 | `divider` | el-divider | web-types | 3 | 2 | 0 | 1 | 0 | 0 |
 | `drawer` | el-drawer | web-types | 24 | 6 | 0 | 0 | 18 | 0 |
-| `dropdown` | el-dropdown, el-dropdown-menu, el-dropdown-item | web-types | 27 | 8 | 0 | 0 | 19 | 0 |
+| `dropdown` | el-dropdown, el-dropdown-menu, el-dropdown-item | web-types, declarations | 27 | 8 | 0 | 0 | 19 | 0 |
 | `empty` | el-empty | web-types | 3 | 0 | 0 | 0 | 3 | 0 |
 | `field` | el-form, el-form-item | web-types | 22 | 6 | 0 | 0 | 16 | 0 |
 | `icon` | el-icon | web-types | 2 | 1 | 0 | 0 | 1 | 0 |
@@ -104,7 +109,7 @@
 | `slider` | el-slider | web-types | 25 | 8 | 0 | 0 | 17 | 0 |
 | `space` | el-space | web-types | 10 | 4 | 0 | 0 | 6 | 0 |
 | `splitter` | el-splitter, el-splitter-panel | web-types | 7 | 3 | 0 | 0 | 4 | 0 |
-| `statistic` | el-statistic, el-countdown | web-types | 0 | 0 | 0 | 0 | 0 | 0 |
+| `statistic` | el-statistic, el-countdown | declarations | 10 | 2 | 0 | 2 | 6 | 0 |
 | `steps` | el-steps, el-step | web-types | 11 | 7 | 0 | 0 | 4 | 0 |
 | `switch` | el-switch | web-types | 24 | 6 | 0 | 0 | 18 | 0 |
 | `table` | el-table, el-table-column | web-types | 72 | 13 | 0 | 1 | 58 | 0 |
@@ -115,7 +120,7 @@
 | `time-select` | el-time-select | web-types | 21 | 9 | 0 | 0 | 12 | 0 |
 | `timeline` | el-timeline, el-timeline-item | web-types | 11 | 7 | 0 | 1 | 3 | 0 |
 | `tooltip` | el-tooltip | web-types | 27 | 6 | 0 | 0 | 21 | 0 |
-| `tour` | el-tour, el-tour-step | web-types | 0 | 0 | 0 | 0 | 0 | 0 |
+| `tour` | el-tour, el-tour-step | declarations | 28 | 2 | 1 | 3 | 22 | 0 |
 | `transfer` | el-transfer | web-types | 15 | 3 | 0 | 0 | 12 | 0 |
 | `tree` | el-tree | web-types | 25 | 6 | 0 | 0 | 19 | 0 |
 | `tree-select` | el-select, el-tree | web-types | 76 | 20 | 0 | 0 | 56 | 0 |
@@ -132,7 +137,7 @@
 
 ## 跳过的属性与理由
 
-本库不带的东西,每一条都写明了为什么。这张表是那些理由本身 —— 七个共享的组在上面(`schemas/ep-parity.json` 的 `skipGroups`),组件自己的理由写在同一文件的 `skip` 里,两者都在这里逐条列出。
+本库不带的东西,每一条都写明了为什么。这张表是那些理由本身 —— 8 个共享的组在上面(`schemas/ep-parity.json` 的 `skipGroups`),组件自己的理由写在同一文件的 `skip` 里,两者都在这里逐条列出。
 
 ### `affix`
 
@@ -142,6 +147,7 @@
 - prop · `teleported` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
 - prop · `z-index` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `scroll` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `alert`
 
@@ -152,6 +158,15 @@
 
 ### `anchor`
 
+- prop · `bound` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `container` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
+- prop · `direction` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `duration` —— a duration or a delay — a stylesheet cannot time anything
+- prop · `href` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- prop · `marker` —— the marker is a bar that slides to the entry being read — the library ships no script, so it cannot measure the column or move anything
+- prop · `offset` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `select-scroll-top` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- prop · `title` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `click` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 
@@ -244,14 +259,15 @@
 - prop · `native-type` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - prop · `tag` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - slot · `icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
-- event · `click` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 
 ### `calendar`
 
 - prop · `controller-type` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `formatter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `date-change` —— the days are grid cells rather than buttons — the host puts its own control in the cell and picks the day with it
 - event · `input` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `pick` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `update:modelValue` —— the days are grid cells rather than buttons — the host puts its own control in the cell and picks the day with it
 
 ### `card`
 
@@ -300,9 +316,12 @@
 - slot · `suggestion-item` —— the search suggestion list — the library paints the filter field and the panel, and the rows the host's own filter returns are the host's rows
 - event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `expand-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `expandChange` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `remove-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `removeTag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `visibleChange` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `checkbox`
@@ -353,6 +372,7 @@
 - prop · `teleported` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
 - prop · `validate-event` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - prop · `value-on-clear` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `active-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `activeChange` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
@@ -420,6 +440,11 @@
 - slot · `next-year` —— the panel's own slot — the `date-picker-panel` component carries it
 - slot · `prev-month` —— the panel's own slot — the `date-picker-panel` component carries it
 - slot · `prev-year` —— the panel's own slot — the `date-picker-panel` component carries it
+- event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `calendar-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `panel-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `date-picker-panel`
 
@@ -432,6 +457,8 @@
 - prop · `shortcuts` —— rows, options or nodes for the host to render — the library paints the frame, not the data
 - prop · `time-format` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `value-format` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `calendar-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `panel-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `date-time-picker`
 
@@ -469,6 +496,11 @@
 - slot · `next-year` —— the panel's own slot — the `date-picker-panel` component carries it
 - slot · `prev-month` —— the panel's own slot — the `date-picker-panel` component carries it
 - slot · `prev-year` —— the panel's own slot — the `date-picker-panel` component carries it
+- event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `calendar-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `panel-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `descriptions`
 
@@ -511,8 +543,10 @@
 - prop · `transition` —— a duration or a delay — a stylesheet cannot time anything
 - prop · `width` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `z-index` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `close-auto-focus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `closeAutoFocus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `closed` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `open-auto-focus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `openAutoFocus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `opened` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
@@ -536,11 +570,15 @@
 - prop · `modal-penetrable` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - prop · `open-delay` —— a duration or a delay — a stylesheet cannot time anything
 - prop · `z-index` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `close-auto-focus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `closeAutoFocus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `closed` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `open-auto-focus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `openAutoFocus` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `opened` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `resize` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `resize-end` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `resize-start` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `dropdown`
 
@@ -564,6 +602,9 @@
 - prop · `virtual-ref` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - prop · `virtual-triggering` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - slot · `icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
+- event · `click` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `command` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `empty`
 
@@ -701,9 +742,13 @@
 - event · `compositionend` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `compositionstart` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `compositionupdate` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `end-reached` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `keydown` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `mouseenter` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `mouseleave` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `popup-scroll` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `remove-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `input-number`
 
@@ -757,9 +802,12 @@
 - prop · `tabindex` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - prop · `trigger` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `validate-event` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `add-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `drag-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `remove-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `layout`
 
@@ -825,6 +873,7 @@
 - prop · `word-limit-position` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `whole-remove` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `menu`
 
@@ -947,6 +996,11 @@
 - prop · `small` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `teleported` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `current-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `next-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `prev-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `size-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `update:page-size` —— the page size is one of four fixed choices the host sets — the pager draws no control that changes it
 
 ### `popconfirm`
 
@@ -1003,6 +1057,12 @@
 - prop · `trigger-keys` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `virtual-ref` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - prop · `virtual-triggering` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `after-enter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `after-leave` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `before-enter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `before-leave` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `hide` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `show` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `progress`
 
@@ -1069,6 +1129,8 @@
 - prop · `view-style` —— a style string or a class the host passes — the library paints its own classes and lets the host's own CSS do the rest
 - prop · `wrap-class` —— a style string or a class the host passes — the library paints its own classes and lets the host's own CSS do the rest
 - prop · `wrap-style` —— a style string or a class the host passes — the library paints its own classes and lets the host's own CSS do the rest
+- event · `end-reached` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `scroll` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `segmented`
 
@@ -1122,11 +1184,20 @@
 - prop · `resizable` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `collapse` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `resize` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `resize-end` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `resize-start` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `resizeEnd` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `resizeStart` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `update:size` —— the size of the panes is what the host's own drag produces — the library ships no script to measure the divider
 
 ### `statistic`
 
+- prop · `decimal-separator` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `format` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `formatter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- prop · `group-separator` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `precision` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `value-style` —— a style string or a class the host passes — the library paints its own classes and lets the host's own CSS do the rest
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `finish` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
@@ -1221,6 +1292,25 @@
 - prop · `tree-props` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `width` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - slot · `filter-icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
+- event · `cell-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `cell-contextmenu` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `cell-dblclick` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `cell-mouse-enter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `cell-mouse-leave` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `current-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `expand-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `filter-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `header-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `header-contextmenu` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `header-dragend` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `row-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `row-contextmenu` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `row-dblclick` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `scroll` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `select` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `select-all` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `selection-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `sort-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `tabs`
 
@@ -1231,6 +1321,8 @@
 - prop · `tabindex` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - slot · `add-icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
 - event · `edit` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `tab-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `tab-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `tabChange` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `tabClick` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
@@ -1241,6 +1333,7 @@
 - prop · `disable-transitions` —— a duration or a delay — a stylesheet cannot time anything
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `click` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `update:checked` —— the checkable tag is a radio with a label — Element Plus's own `el-check-tag`, which this library's tag is not
 
 ### `time-picker`
 
@@ -1270,6 +1363,9 @@
 - prop · `teleported` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
 - prop · `value-format` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `value-on-clear` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `time-select`
 
@@ -1285,6 +1381,8 @@
 - prop · `popper-style` —— a style string or a class the host passes — the library paints its own classes and lets the host's own CSS do the rest
 - prop · `prefix-icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
 - prop · `value-on-clear` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 
 ### `timeline`
 
@@ -1315,11 +1413,38 @@
 - prop · `trigger-keys` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `virtual-ref` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - prop · `virtual-triggering` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `before-hide` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `before-show` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `hide` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `show` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `tour`
 
+- prop · `append-to` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
+- prop · `close-icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
+- prop · `close-on-press-escape` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- prop · `content-style` —— a style string or a class the host passes — the library paints its own classes and lets the host's own CSS do the rest
+- prop · `description` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `fill` —— the colour of the mask — the library has no mask to fill
+- prop · `gap` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `mask` —— the mask is a spotlight — the library would have to measure the box of the thing being pointed at to cut the hole in it, and it ships no script to measure anything
+- prop · `model-value` —— whether the walkthrough is running — the card is part of the host's markup, so a walkthrough that is not running is simply not in the document
+- prop · `next-button-props` —— a table of settings for the next button — the host writes those settings on the button
+- prop · `offset` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- prop · `on-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- prop · `pos` —— the measured box of the thing being pointed at — a stylesheet cannot measure anything, so the host places the card
+- prop · `prev-button-props` —— a table of settings for the previous button — the host writes those settings on the button
+- prop · `reference` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
+- prop · `scroll-into-view-options` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- prop · `strategy` —— the card hangs off the target absolutely — a card fixed to the viewport is the host's own layout
+- prop · `target` —— where the panel lives or how it is torn down — a stylesheet has no DOM to move and no lifecycle to end
+- prop · `target-area-clickable` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- prop · `type` —— the primary form paints the card in the brand colour — this library's card is always the floating surface, and the brand colour is already on the action inside it
+- prop · `visible` —— the mask's own visibility — the library has no mask; the card is the host's to render
+- prop · `z-index` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - event · `change` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
 - event · `finish` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `update:modelValue` —— whether the walkthrough is running — the card is part of the host's markup, so a walkthrough that is not running is simply not in the document
 
 ### `transfer`
 
@@ -1335,6 +1460,9 @@
 - prop · `target-order` —— rows, options or nodes for the host to render — the library paints the frame, not the data
 - prop · `titles` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `validate-event` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `left-check-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `right-check-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `update:modelValue` —— the transfer is a form: the ticked options are submitted with it, so the host reads the post rather than a binding
 
 ### `tree`
 
@@ -1357,6 +1485,18 @@
 - prop · `node-key` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `render-after-expand` —— a JavaScript behaviour — the library ships no script, so the host owns it
 - prop · `render-content` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `check-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `current-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-collapse` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-contextmenu` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-end` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-enter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-leave` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-over` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-start` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drop` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-expand` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `tree-select`
 
@@ -1417,7 +1557,23 @@
 - prop · `value-key` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `value-on-clear` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `check-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `current-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `end-reached` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `node-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-collapse` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-contextmenu` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-end` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-enter` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-leave` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-over` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drag-start` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drop` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-expand` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `popup-scroll` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `remove-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `upload`
 
@@ -1486,6 +1642,11 @@
 - prop · `validate-event` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - prop · `value-key` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `value-on-clear` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `blur` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `end-reached` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `focus` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `remove-tag` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `visible-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `virtual-table`
 
@@ -1516,6 +1677,12 @@
 - prop · `sort-state` —— rows, options or nodes for the host to render — the library paints the frame, not the data
 - prop · `v-scrollbar-size` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `width` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `column-sort` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `end-reached` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `expanded-rows-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `row-expand` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `rows-rendered` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `scroll` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `virtual-tree`
 
@@ -1531,8 +1698,15 @@
 - prop · `icon` —— a component to put in a slot — this library draws its own shapes in CSS and has no component to place
 - prop · `indent` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
 - prop · `item-size` —— a value the host supplies — a number, a colour or a string. A stylesheet cannot paint a value the host chooses; the host writes it as an attribute or an inline style
+- event · `check-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `click` —— an attribute of the native element, or an event the browser fires — the library states the element, and the attribute and the listener are the host's to write
+- event · `current-change` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 - event · `drop` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-click` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-collapse` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-contextmenu` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-drop` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
+- event · `node-expand` —— a JavaScript callback, a handler or a method — the library ships no script, so the host owns it
 
 ### `watermark`
 
@@ -1553,6 +1727,10 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 ### `alert`
 
 - prop · `type` —— variant
+
+### `anchor`
+
+- prop · `type` —— variant `line` is Element Plus's `underline` — the rule down the side of the column — and variant `plain` is its `default`
 
 ### `avatar`
 
@@ -1597,9 +1775,18 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 
 - prop · `type` —— variant
 
+### `popover`
+
+- event · `update:visible` —— the `toggle` event — the browser's own open and close, which carries the new state
+
 ### `progress`
 
 - prop · `type` —— variant
+
+### `statistic`
+
+- prop · `prefix` —— the `prefix` slot and part
+- prop · `suffix` —— the `suffix` slot and part
 
 ### `table`
 
@@ -1620,6 +1807,18 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 ### `timeline`
 
 - prop · `type` —— variant
+
+### `tour`
+
+- prop · `current` —— step
+- prop · `children` —— the `action` slot
+- prop · `show-arrow` —— the `arrow` part
+- prop · `show-close` —— the `close` part
+- event · `update:current` —— update:step
+
+### `transfer`
+
+- event · `checked-change` —— the `change` event — the browser's own change on the option's input
 
 ### `upload`
 
