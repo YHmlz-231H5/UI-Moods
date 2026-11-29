@@ -177,6 +177,19 @@ The component library is new, and the honest limits are these:
   `radio-group` — are forms Element Plus does not list separately.
   `docs/component-parity.md` lists all 82 against what is here, and names the
   three places where the answer is not "the same as EP's".
+- **Arco Design is compared too, and the surface matches** — the second
+  library the brief names is compared from the other side: not whether the API
+  matches, but whether the **components** do. The table in
+  `schemas/arco-parity.json` maps both ways — each manifest names the Arco
+  tags it covers, and each Arco component this library does not carry is
+  named with its reason. The run today: **110 of Arco's 118 published tags
+  covered, 8 not carried, 0 gaps**, and 16 manifests here that Arco does not
+  have (the segmented control, the tour, the three virtual lists, the text and
+  icon helpers). The eight Arco components that are not carried are a comment
+  block, the row layout behind the list, the list itself, the overflow list,
+  and the three parts of the drag and drop lists — and the row layout is the
+  one primitive this library is missing, so it is the next one on the work
+  list.
 - **No JavaScript, so no composed components** — a dialog, a dropdown and a
   tooltip need behaviour that `:checked` and `:focus-within` can only partly
   provide. The library ships the parts that can be expressed in CSS and leaves

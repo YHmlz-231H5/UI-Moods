@@ -780,6 +780,24 @@ with no gaps left**: every prop, slot and event Element Plus publishes is
 either carried here, carried under another name, expressed in another place,
 or written down as a difference with its reason.
 
+The other library the brief names — Arco Design — is compared the other way
+round, because the two questions are different. Element Plus asks whether the
+**API** matches; Arco asks whether the **component surface** matches, and the
+answer is read out of the editor metadata Arco publishes
+(`json/web-types.json` in `@arco-design/web-vue`).
+
+```bash
+npm run audit-arco              # write the report, fail while gaps are left
+node tools/arco-coverage.mjs --check   # fail if the report is out of date
+```
+
+The table in `schemas/arco-parity.json` maps in both directions: each manifest
+names the Arco tags it covers, and each Arco component this library does not
+carry is named with the reason. An Arco component nobody has answered for is
+a gap, and so is a manifest with no entry in the table. The run today: **110
+of Arco's 118 tags covered, 8 not carried, 0 gaps** — and 16 manifests here
+that Arco does not have.
+
 A prop name is only half of a prop. The same comparison is made again for the
 **values** each prop accepts. Element Plus writes them in the prop's own type
 (`'primary' | 'success'`), this library writes them in the manifest's `values`,

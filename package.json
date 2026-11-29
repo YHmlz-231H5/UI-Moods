@@ -115,7 +115,8 @@
     "serve": "node tools/serve.mjs",
     "scaffold": "node tools/scaffold.mjs",
     "prepublishOnly": "npm run build:package",
-    "build:all": "node tools/build-specimen.mjs anime archive aurora bauhaus blueprint brutal clay corporate crypto eco fashion finance food forest gaming glass instrument ios luxury medical monochrome neon night nordic pastel retro sakura swiss travel vaporwave verdant y2k && node tools/build-apps.mjs --all"
+    "build:all": "node tools/build-specimen.mjs anime archive aurora bauhaus blueprint brutal clay corporate crypto eco fashion finance food forest gaming glass instrument ios luxury medical monochrome neon night nordic pastel retro sakura swiss travel vaporwave verdant y2k && node tools/build-apps.mjs --all",
+    "audit-arco": "node tools/arco-coverage.mjs"
   },
   "keywords": [
     "ui",
@@ -130,6 +131,7 @@
     "ai-agents"
   ],
   "devDependencies": {
+    "@arco-design/web-vue": "2.59.0",
     "@vue/server-renderer": "^3.5.46",
     "element-plus": "2.14.9",
     "typescript": "^5.6.3",

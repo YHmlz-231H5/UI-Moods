@@ -20,6 +20,7 @@ import { checkPackage } from "./lib/package-check.mjs";
 import { checkVModel } from "./lib/v-model-check.mjs";
 import { checkEpApi } from "./lib/ep-api-check.mjs";
 import { checkEpValues } from "./lib/ep-value-parity.mjs";
+import { checkArco } from "./lib/arco-coverage.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -730,6 +731,24 @@ if (epValueResult.skipped.length) {
     `element-plus values: PASS (${epValueResult.stats.version} compared, ` +
       `${v.covered} covered, ${v.renamed} renamed, ${v.equivalent} equivalent, ` +
       `${v.skipped} skipped, ${epValueResult.stats.gaps} gaps left — docs/ep-value-parity.md)`,
+  );
+}
+
+// arco: the other library the brief names — the component surface has to
+// match what Arco publishes, and what is not carried has to say why
+const arcoResult = checkArco(root);
+if (arcoResult.skipped.length) {
+  for (const s of arcoResult.skipped) console.log(`arco: skip — ${s}`);
+} else if (arcoResult.errors.length > 0) {
+  failed++;
+  console.log(`arco: FAIL (${arcoResult.errors.length} errors)`);
+  for (const e of arcoResult.errors) console.log(`  - ${e}`);
+} else {
+  console.log(
+    `arco: PASS (${arcoResult.stats.version} compared, ` +
+      `${arcoResult.stats.covered} of ${arcoResult.stats.arcoTags} tags covered, ` +
+      `${arcoResult.stats.notCarried} not carried, ${arcoResult.stats.gaps} gaps left — ` +
+      `docs/arco-coverage.md)`,
   );
 }
 
