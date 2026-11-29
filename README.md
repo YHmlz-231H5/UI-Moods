@@ -841,8 +841,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **11 of 48 block types on the component layer** — 264 of the 596 block
-instances — with 17 planned and 20 the app pack's own.
+today: **13 of 48 block types on the component layer** — 270 of the 596 block
+instances — with 15 planned and 20 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -865,8 +865,19 @@ strip of tabs is the library's tabs, with the indicator under the picked tab
 drawn by the stylesheet. **24 more rows of spans that only looked like
 controls.**
 
+The eighth and the ninth are the last two hands: the run of steps is the
+library's steps — a number in a round slot above its title, centred — and the
+track is the library's slider, a real range input the reader can drag where
+the pack's was a picture of one.
+
+The library's own centred run was the half of Element Plus's `align-center`
+that had not been written: it centred the title but left the icon beside it.
+It stands the icon above the title now, and the line between two steps runs
+between their icons, so the run the app packs draw is the run the library
+draws.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **6 955 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **8 108 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 

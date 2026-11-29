@@ -56,7 +56,7 @@
       "name": "Aligned to the centre",
       "nameZh": "居中对齐",
       "selector": ".um-steps--align-center",
-      "note": "The title and the description stand in the middle of the step rather than at its start."
+      "note": "The icon stands above its title and both stand in the middle of the step. This is the run Element Plus calls align-center: the title is under the icon, not beside it, and the line between two steps runs between their icons."
     },
     {
       "id": "simple",
@@ -168,8 +168,8 @@
       "name": "align-center",
       "type": "boolean",
       "default": "false",
-      "description": "Whether the title and the description stand in the middle of the step rather than at its start. It adds um-steps--align-center.",
-      "descriptionZh": "标题和说明是否居中而不是靠前。它加上 um-steps--align-center。"
+      "description": "Whether the icon stands above its title and both stand in the middle of the step. It adds um-steps--align-center, and the line between two steps runs between their icons.",
+      "descriptionZh": "图标是否站在标题上方,两者都居中。它加上 um-steps--align-center,两步之间的线走在两个图标之间。"
     },
     {
       "name": "simple",

@@ -997,30 +997,10 @@
 
 /* --------------------------------------------------------------- slider */
 
+/* The track is the library's slider — a real range input the reader can drag.
+   What is left here is the pack's: the column the track stands in and the two
+   figures at its ends, which are the numbers the library does not ship. */
 .slider { display: flex; flex-direction: column; gap: 6px; }
-.slider .sl-track {
-  height: 6px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-border);
-  position: relative;
-}
-.slider .sl-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-accent);
-}
-.slider .sl-knob {
-  position: absolute;
-  top: 50%;
-  width: 16px;
-  height: 16px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-accent);
-  transform: translate(-50%, -50%);
-}
 .slider .sl-ends { display: flex; justify-content: space-between; font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
 
 /* ------------------------------------------------------------------ map */
@@ -1145,35 +1125,9 @@
 
 /* ---------------------------------------------------------------- steps */
 
-.steps { display: flex; align-items: flex-start; gap: 6px; }
-
-.steps .step {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-
-.steps .s-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--mood-radii-badge);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--mood-colors-panel);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  color: var(--mood-colors-text-secondary);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 700;
-}
-
-.steps .step.done .s-dot { background: var(--mood-colors-accent); border-color: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid); }
-.steps .step.active .s-dot { border-color: var(--mood-colors-accent-text); color: var(--mood-colors-accent-text); }
-.steps .s-label { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
-.steps .step.active .s-label { color: var(--mood-colors-accent-text); font-weight: 600; }
+/* The run of steps is the library's now: a number in a round slot above its
+   title, centred — the run Element Plus calls align-center. Nothing is left
+   here for it. */
 
 /* --------------------------------------------------------------- footer */
 

@@ -1338,7 +1338,7 @@ export interface UMStepsProps {
   processStatus?: "default" | "active" | "success" | "error" | "danger";
   /** Which step is being worked on, counted from one. That step carries the running state; zero leaves the states where the markup put them. */
   active?: number;
-  /** Whether the title and the description stand in the middle of the step rather than at its start. It adds um-steps--align-center. */
+  /** Whether the icon stands above its title and both stand in the middle of the step. It adds um-steps--align-center, and the line between two steps runs between their icons. */
   alignCenter?: boolean;
   /** Whether the run is the simple one: the titles stand in a row and the descriptions and the line are not drawn. It adds um-steps--simple. */
   simple?: boolean;

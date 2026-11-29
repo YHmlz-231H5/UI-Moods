@@ -201,14 +201,15 @@ The component library is new, and the honest limits are these:
 - **The app packs are being moved onto the components, and the move is
   partial** — the table in `schemas/app-migration.json` says where each of the
   48 block types stands, and `node tools/app-migration.mjs` writes the report
-  that `validate` checks against the code. The run today: **11 block types on
+  that `validate` checks against the code. The run today: **13 block types on
   the component layer** (the row layout, the notice, the card, the progress
   bar, the price panel, the carousel's slides, the field, the settings row, the
-  search bar, the segmented row and the tab strip — 264 of the 596 block
-  instances), **17 planned** — the library has the counterpart and the block is
-  on the list — and **20 the app pack's own**, each with the reason written
-  down (the phone's own status bar, the charts, the generated pictures, the
-  map). The shared screen stylesheet is 6 955 bytes shorter than it was. The two
+  search bar, the segmented row, the tab strip, the run of steps and the
+  slider — 270 of the 596 block instances), **15 planned** — the library has
+  the counterpart and the block is on the list — and **20 the app pack's own**,
+  each with the reason written down (the phone's own status bar, the charts,
+  the generated pictures, the map). The shared screen stylesheet is 8 108 bytes
+  shorter than it was. The two
   layers can still drift: a block that is the app pack's own is painted by
   `templates/app/app.css`, and the component layer knows nothing about it.
 - **The guarantees assume a known surface** — the contract measures text

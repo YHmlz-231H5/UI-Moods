@@ -10997,11 +10997,32 @@
 
 .um-steps__item--active .um-steps__title { color: var(--um-color-primary-text); }
 
-/* A centred run: the title and the line under it stand in the middle of the
-   step rather than at its start. */
+/* A centred run: the icon stands above its title, and both stand in the
+   middle of the step. This is the run Element Plus calls `align-center` —
+   the title is under the icon, not beside it — and the line between two steps
+   runs between their icons, so it stands at the icon's height and not at the
+   title's. */
+.um-steps.um-steps--align-center .um-steps__item {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 .um-steps.um-steps--align-center .um-steps__content {
   align-items: center;
   text-align: center;
+}
+
+/* The line runs from the icon's edge to the next step's icon: it starts
+   beside this icon and reaches exactly as far as the next one begins, which
+   is the width of the step without the icon in it. */
+.um-steps.um-steps--align-center .um-steps__line {
+  position: absolute;
+  top: calc(var(--um-height-sm) / 2);
+  inset-inline-start: calc(50% + var(--um-height-sm) / 2);
+  width: calc(100% - var(--um-height-sm));
+  height: var(--um-border-width);
+  margin: 0;
 }
 
 /* A simple run: the titles stand in a row and the descriptions and the line

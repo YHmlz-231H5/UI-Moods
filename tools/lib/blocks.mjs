@@ -87,6 +87,13 @@ const FIELD_STATES = {
   ok: "success",
 };
 
+// The pack's step states are the library's: a step that is done, a step that
+// is being worked on, and a step that is waiting for its turn.
+const STEP_STATES = {
+  done: " um-steps__item--success",
+  active: " um-steps__item--active",
+};
+
 /* -------------------------------------------------------------- blocks */
 
 const BLOCKS = {
@@ -607,15 +614,21 @@ const BLOCKS = {
       )
       .join("")}</div>`,
 
+  // The run of steps is the library's: a number in a round slot above its
+  // title, centred — the run Element Plus calls `align-center`. The pack's
+  // was the same picture drawn by hand, and the line between two steps is
+  // left out, because the pack's had none.
   steps: (b) =>
-    `<div class="steps">${(b.items ?? [])
+    `<ol class="um-steps um-steps--align-center um-steps--simple">${(b.items ?? [])
       .map(
         (it) =>
-          `<span class="step${it.state ? " " + it.state : ""}">` +
-          `<span class="s-dot">${it.state === "done" ? icon("check") : esc(it.n ?? "")}</span>` +
-          `<span class="s-label">${esc(it.label ?? "")}</span></span>`,
+          `<li class="um-steps__item${STEP_STATES[it.state] ?? ""}">` +
+          `<span class="um-steps__icon">${esc(it.n ?? "")}</span>` +
+          `<span class="um-steps__content">` +
+          `<span class="um-steps__title">${esc(it.label ?? "")}</span>` +
+          `</span></li>`,
       )
-      .join("")}</div>`,
+      .join("")}</ol>`,
 
   kanban: (b) =>
     `<div class="kanban">${(b.columns ?? [])
@@ -742,11 +755,21 @@ const BLOCKS = {
       )
       .join("")}</div>`,
 
-  slider: (b) =>
-    `<div class="slider"><div class="sl-track">` +
-    `<span class="sl-fill" style="width:${Math.max(0, Math.min(100, Number(b.pct) || 0))}%"></span>` +
-    `<span class="sl-knob" style="left:${Math.max(0, Math.min(100, Number(b.pct) || 0))}%"></span>` +
-    `</div><div class="sl-ends"><span>${esc(b.min ?? "")}</span><span>${esc(b.max ?? "")}</span></div></div>`,
+  // The slider is the library's: a real range input the reader can drag. The
+  // two ends under it are the pack's own — they are the figures the track
+  // runs between, and the library ships no numbers.
+  slider: (b) => {
+    const pct = Math.max(0, Math.min(100, Number(b.pct) || 0));
+    const ends = [b.min, b.max].filter(Boolean).join(" 至 ");
+    return (
+      `<div class="slider">` +
+      `<input class="um-slider" type="range" min="0" max="100" step="1" value="${pct}"` +
+      (ends ? ` aria-label="${escapeAttr(ends)}"` : "") +
+      `>` +
+      `<div class="sl-ends"><span>${esc(b.min ?? "")}</span><span>${esc(b.max ?? "")}</span></div>` +
+      `</div>`
+    );
+  },
 
   scoreRing: (b) =>
     `<div class="score-ring"><svg width="58" height="58" viewBox="0 0 58 58">` +
