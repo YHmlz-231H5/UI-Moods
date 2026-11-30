@@ -16,6 +16,7 @@ export const UMBadge = defineComponent({
   example: "variants",
   props: {
     variant: { type: String, default: "" },
+    size: { type: String, default: "md" },
     dot: { type: Boolean, default: false },
     isDot: { type: Boolean, default: false },
     hidden: { type: Boolean, default: false },
@@ -35,6 +36,9 @@ export const UMBadge = defineComponent({
           class: [
             "um-badge",
             props.variant ? `um-badge--${props.variant}` : null,
+            // The medium badge is the base class on its own; the small one
+            // stands on a glyph, so it is a count and not a chip.
+            props.size !== "md" ? `um-badge--${props.size}` : null,
             props.isDot ? "um-badge--is-dot" : null,
           ],
           hidden: props.hidden || (!props.showZero && isZero),

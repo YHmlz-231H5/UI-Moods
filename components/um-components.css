@@ -6574,6 +6574,17 @@
 
 .um-badge__dot { width: 6px; height: 6px; border-radius: var(--um-radius-circle); background: currentColor; }
 
+/* A small badge is a count on a glyph: it stands on an icon or on the corner
+   of a picture, so it is smaller than the chip the badge is at its usual size.
+   The label keeps the caption size — the smallest the type scale goes — and
+   the box is the caption's own height with a little of the spacing step added,
+   so the count fits without the badge growing back into a chip. */
+.um-badge--sm {
+  height: calc(var(--um-font-size-caption) + var(--um-space-xs) * 0.25);
+  padding: 0 4px;
+  font-size: var(--um-font-size-caption);
+}
+
 /* The dot-only badge: the mark is the whole badge, so the chip closes around
    it and takes the circle the badge's own radius gives it. */
 .um-badge--is-dot {
@@ -10791,6 +10802,28 @@
   padding: 0;
   list-style: none;
 }
+
+/* A stacked menu puts the glyph above the word: the phone's navigation bar,
+   where the mark is the thing that is read first and the label under it names
+   it. It composes with the horizontal run — a horizontal stacked menu is the
+   bar at the bottom of a screen.
+
+   The icon slot takes the glyph's own size here. The slot is there to hold
+   the space so the text does not move when a glyph arrives; a stacked menu
+   has the glyph above the text, so nothing has to be held in line and the
+   slot may be as big as the mark it holds.
+
+   The spacing is the tight one: the glyph and the word under it are one
+   thing, not two blocks of a menu, so the gap and the padding between them
+   are the small step rather than the theme's own. A menu row's padding would
+   make the bar of glyphs twice as tall as the bar it is meant to be. */
+.um-menu--stacked .um-menu__link {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.um-menu--stacked .um-menu__icon { width: auto; height: auto; }
 
 /* A horizontal menu keeps its groups in a row and hangs each submenu under
    the group it belongs to. The submenu is a panel of its own there: it has

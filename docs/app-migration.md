@@ -10,20 +10,24 @@
 | --- | --- |
 | 屏 | 60 |
 | 块类型 | 48 |
-| 块实例(全部屏) | 596 |
-| **已是组件层的块类型** | **29** |
+| 屏里的块实例 | 596 |
+| chrome 的块实例 | 180 |
+| 块实例(全部) | 776 |
+| **已是组件层的块类型** | **31** |
 | 待迁移(组件层有对应件) | 2 |
-| 应用包自己的块类型 | 17 |
-| **已迁移的块实例** | **523 / 596** |
+| 应用包自己的块类型 | 15 |
+| **已迁移的块实例** | **643 / 776** |
 | 待迁移的块实例 | 6 |
-| 应用包自己画的类 | 114 |
-| 组件层的类(应用包已经用上的) | 137 |
+| 应用包自己画的类 | 122 |
+| 组件层的类(应用包已经用上的) | 145 |
 
 ## 已迁移
 
 - `sectionHead` → `page-header`(120 次)—— the row, the title and the place the trailing word stands are the library's page header at its small size. The title is a real heading at the level the page asks for — the pack's was a span, so the document had no outline at all — and the trailing word is a real link, so a reader can reach it with the keyboard
 - `card` → `card` + `badge`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The chip on it is the library's badge. The price and the tag over the picture stay the pack's own — the library ships no images and no numbers — and the buttons are the library's now: they were spans that only looked like buttons
 - `list` → `list` + `badge`(67 次)—— the frame, the row and the three parts of a row. The chip at the end of a row is the library's badge. What is inside the parts stays the app's: the picture, the glyph, the value and its tone
+- `navbar` → `button`(60 次)—— the two controls in it are the library's buttons: the mark in front is a real button in its circle run, and the action at the end is the library's primary button — the filled one the pack drew by hand. The bar across the top and the title in it are the pack's own: a bar at the top of a screen is the phone's furniture, and the library's page header is a page's heading
+- `tabbar` → `menu` + `badge`(60 次)—— the entries are the library's menu: links, the way a navigation bar is, stacked so the glyph stands above the word, with the current page the library's active entry. The count that stands on a glyph is the library's badge in its small run. The strip pinned to the bottom of the phone's frame is the pack's own — the frame's
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 - `mediaGrid` → `card`(30 次)—— the cell is the library's card — the picture at the top of it, the caption and the line under it, the same three parts a card on a page is made of. The grid that holds the cells is the pack's own: two columns across, or three, is a layout. The mark that stands on the picture is the pack's own too, because the library ships no glyph
 - `statGrid` → `statistic`(18 次)—— the name of the figure and the figure itself are the library's statistic, at its small size. The tile around it is the app's own — a card that fits three across a phone is not the library's card — and so is the delta under it, because it is a figure with a tone
@@ -66,6 +70,7 @@
 
 | 块 | 次数 | 理由 |
 | --- | --- | --- |
+| `statusbar` | 60 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
 | `banner` | 13 | a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner |
 | `bars` | 10 | a bar chart. The library ships no charts: a chart is data, and drawing it is the host's |
 | `calendar` | 7 | a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's |
@@ -79,8 +84,5 @@
 | `code` | 2 | a block of code with its keywords coloured. The library has no code block |
 | `kanban` | 1 | a board of columns of cards. It is a layout of the app's own, and there is no board in the library |
 | `footer` | 0 | the app's own footer: a brand, a row of links and a line of small print. It belongs to the app, not to the library |
-| `navbar` | 0 | the app's top bar: a back mark, a title with a subtitle and one action. The library's page header is a page's heading, and it has no back mark |
 | `spacer` | 0 | a gap of a given height. There is nothing to draw |
-| `statusbar` | 0 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
-| `tabbar` | 0 | the strip along the bottom. The library's menu runs down the side and its tabs run across the top; the bottom strip is the phone's |
 

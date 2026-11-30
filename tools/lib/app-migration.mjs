@@ -107,7 +107,18 @@ function ownMarkup(sample) {
     const path = join(root, "apps", dir, "app.json");
     if (!existsSync(path)) continue;
     const app = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+    // The chrome counts: the status bar, the app bar and the tab bar are
+    // painted on every screen that has them, even though they are declared
+    // on the app or on the screen rather than in a screen's block list.
+    const appChrome = app.chrome ?? {};
     for (const screen of app.screens ?? []) {
+      const screenChrome = screen.chrome ?? {};
+      for (const type of ["statusbar", "navbar", "tabbar"]) {
+        const piece = screenChrome[type] ?? appChrome[type];
+        if (!piece) continue;
+        if (!samples.has(type)) samples.set(type, []);
+        samples.get(type).push({ type, ...piece });
+      }
       for (const b of screen.blocks ?? []) {
         if (!samples.has(b.type)) samples.set(b.type, []);
         samples.get(b.type).push(b);
@@ -158,14 +169,31 @@ function ownMarkup(sample) {
   // --- the numbers -----------------------------------------------------------
   const usage = new Map();
   const screens = [];
+  let chromeInstances = 0;
   for (const dir of readdirSync(join(root, "apps")).sort()) {
     const path = join(root, "apps", dir, "app.json");
     if (!existsSync(path)) continue;
     const app = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+    const appChrome = app.chrome ?? {};
     for (const screen of app.screens ?? []) {
-      screens.push({ app: app.id, screen: screen.id, blocks: screen.blocks ?? [] });
+      const screenChrome = screen.chrome ?? {};
+      const chrome = ["statusbar", "navbar", "tabbar"]
+        .map((type) => {
+          const piece = screenChrome[type] ?? appChrome[type];
+          return piece ? { type, ...piece } : null;
+        })
+        .filter(Boolean);
+      screens.push({ app: app.id, screen: screen.id, blocks: screen.blocks ?? [], chrome });
       for (const b of screen.blocks ?? []) {
         usage.set(b.type, (usage.get(b.type) ?? 0) + 1);
+      }
+      // The chrome is furniture around the screen rather than a block in it,
+      // but it is painted on the screen all the same, so it is counted.
+      for (const type of ["statusbar", "navbar", "tabbar"]) {
+        const piece = screenChrome[type] ?? appChrome[type];
+        if (!piece) continue;
+        chromeInstances += 1;
+        usage.set(type, (usage.get(type) ?? 0) + 1);
       }
     }
   }
@@ -175,7 +203,7 @@ function ownMarkup(sample) {
   const umClasses = new Set();
   let instances = 0;
   for (const s of screens) {
-    const html = renderBlocks(s.blocks);
+    const html = renderBlocks([...s.chrome, ...s.blocks]);
     for (const m of html.matchAll(/class="([^"]*)"/g)) {
       for (const c of m[1].split(/\s+/)) {
         if (!c) continue;
@@ -201,16 +229,19 @@ function ownMarkup(sample) {
 
   const migratedUses = byState.migrated.reduce((n, r) => n + r.uses, 0);
   const plannedUses = byState.planned.reduce((n, r) => n + r.uses, 0);
+  const totalInstances = instances + chromeInstances;
 
   return {
     errors,
     screens: screens.length,
     blockTypes: BLOCK_TYPES.length,
-    instances,
+    instances: totalInstances,
+    screenInstances: instances,
+    chromeInstances,
     byState,
     migratedUses,
     plannedUses,
-    ownUses: instances - migratedUses - plannedUses,
+    ownUses: totalInstances - migratedUses - plannedUses,
     appClasses: appClasses.size,
     umClasses: umClasses.size,
     usage,
@@ -275,7 +306,9 @@ export function renderReport(c) {
   lines.push("| --- | --- |");
   lines.push(`| 屏 | ${c.screens} |`);
   lines.push(`| 块类型 | ${c.blockTypes} |`);
-  lines.push(`| 块实例(全部屏) | ${c.instances} |`);
+  lines.push(`| 屏里的块实例 | ${c.screenInstances} |`);
+  lines.push(`| chrome 的块实例 | ${c.chromeInstances} |`);
+  lines.push(`| 块实例(全部) | ${c.instances} |`);
   lines.push(`| **已是组件层的块类型** | **${c.byState.migrated.length}** |`);
   lines.push(`| 待迁移(组件层有对应件) | ${c.byState.planned.length} |`);
   lines.push(`| 应用包自己的块类型 | ${c.byState.own.length} |`);

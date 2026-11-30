@@ -12,21 +12,19 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 19 |
-| 应用包样式表的规则 | 170 条,21309 字节 |
-| 还留在应用包身上的 CSS | 14799 字节 |
+| 还没搬的块类型 | 17 |
+| 应用包样式表的规则 | 168 条,20107 字节 |
+| 还留在应用包身上的 CSS | 12179 字节 |
 
 ## 按次数排
 
 | 块 | 状态 | 次数 | 手写规则 | 字节 |
 | --- | --- | --- | --- | --- |
-| `navbar` | own | 60 | 7 | 1450 |
-| `tabbar` | own | 60 | 7 | 1054 |
 | `statusbar` | own | 60 | 3 | 438 |
 | `banner` | own | 13 | 10 | 1415 |
 | `bars` | own | 10 | 15 | 1746 |
 | `sheet` | own | 7 | 7 | 1064 |
-| `calendar` | own | 7 | 7 | 912 |
+| `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 3 | 721 |
 | `donut` | own | 6 | 8 | 1048 |
 | `scoreRing` | own | 5 | 4 | 413 |
@@ -41,38 +39,6 @@
 | `spacer` | own | 0 | 0 | 0 |
 
 ## 每块剩了什么
-
-### `navbar` —— own(60 次,1450 字节)
-
-> the app's top bar: a back mark, a title with a subtitle and one action. The library's page header is a page's heading, and it has no back mark
-
-画的类:`nav-action` `nav-icon` `nav-title` `navbar`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.navbar` | 241 |  |
-| `.navbar .nav-icon` | 354 |  |
-| `.navbar .nav-icon svg` | 54 |  |
-| `.navbar .nav-title` | 159 |  |
-| `.navbar .nav-sub` | 152 |  |
-| `.navbar .nav-action` | 302 | 是 |
-| `.navbar .nav-action.ghost` | 188 | 是 |
-
-### `tabbar` —— own(60 次,1054 字节)
-
-> the strip along the bottom. The library's menu runs down the side and its tabs run across the top; the bottom strip is the phone's
-
-画的类:`active` `tab` `tab-badge` `tab-label` `tabbar`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.tabbar` | 230 |  |
-| `.tabbar .tab` | 199 |  |
-| `.tabbar .tab svg` | 49 |  |
-| `.tabbar .tab.active` | 63 | 是 |
-| `.tabbar .tab.active .tab-label` | 53 | 是 |
-| `.tabbar .tab-badge` | 349 |  |
-| `.cal-day.active .cd-num` | 111 | 是 |
 
 ### `statusbar` —— own(60 次,438 字节)
 
@@ -145,7 +111,7 @@
 | `.sheet .sh-item svg` | 94 |  |
 | `.sheet .sh-item.danger` | 66 | 是 |
 
-### `calendar` —— own(7 次,912 字节)
+### `calendar` —— own(7 次,796 字节)
 
 > a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's
 
@@ -153,12 +119,10 @@
 
 | 选择器 | 字节 | 共用 |
 | --- | --- | --- |
-| `.tabbar .tab.active` | 63 | 是 |
-| `.tabbar .tab.active .tab-label` | 53 | 是 |
 | `.cal-strip` | 92 |  |
 | `.cal-day` | 245 |  |
 | `.cal-day .cd-num` | 223 |  |
-| `.cal-day.active .cd-num` | 111 | 是 |
+| `.cal-day.active .cd-num` | 111 |  |
 | `.cal-day .cd-dot` | 125 |  |
 
 ### `map` —— own(7 次,721 字节)

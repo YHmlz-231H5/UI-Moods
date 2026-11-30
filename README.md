@@ -848,8 +848,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **29 of 48 block types on the component layer** — 523 of the 596 block
-instances — with 2 planned and 17 the app pack's own.
+today: **31 of 48 block types on the component layer** — 643 of the 776 block
+instances — with 2 planned and 15 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -978,8 +978,31 @@ hundred and seventeen cells in the thirty screens, the picture keeps its own
 proportions instead of being stretched into the thumb, and the cell is four
 pixels taller.
 
+The sixteenth is the chrome — the furniture around a screen. The app bar's back
+mark, the app bar's action and the tab bar's entries were spans that only
+looked like controls: **395 of them, painted on all sixty screens**. The mark in
+front of a title is the library's button now, in its circle run, and the action
+at the end of the bar is the library's primary button — the filled one the pack
+drew by hand. The entries of the bottom bar are the library's menu: links, the
+way a navigation bar is, stacked so the glyph stands above the word, with the
+count that stands on a glyph the library's badge in its small run. The bar
+across the top and the strip pinned to the bottom are the pack's own: a phone's
+frame is the phone's, and so is the status bar with its clock and its battery.
+
+The library had to learn two things for that. A stacked menu is a shape of its
+own — the **stacked** run, where the mark stands above the word — and the badge
+had no small run, so it grew one: the size a count on a glyph is drawn at.
+
+What changed is the box: the mark in front of a title becomes a disc instead of
+a rounded square, the bottom bar's entries take the library's padding and the
+library's type size — the word under the glyph goes from ten pixels to twelve —
+and the current page takes the library's soft fill instead of a coloured glyph.
+Measured over the sixty screens: the bar across the top is two pixels shorter,
+the bar at the bottom is fifteen pixels taller, and the mark is a disc of the
+library's own diameter.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **13 029 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **13 499 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 
@@ -993,13 +1016,14 @@ still the app pack's own, how many times it appears, which pack classes it
 paints, and how many bytes of hand-written CSS those classes carry. The build
 checks that the report is up to date, so the numbers cannot drift.
 
-It says where the weight is. The chrome is the largest thing left: the app
-bar, the tab bar and the status bar are painted on all sixty screens and
-carry 2 942 bytes between them — and the app bar's back mark and the tab bar's
-items are spans that only look like controls. Under them sit the banner
-(thirteen, 1 415 bytes) and the charts — the bar chart, the donut and the
-score ring — which are the app pack's own on purpose: a chart is data, and
-drawing it is the host's.
+It says where the weight is. The status bar is the largest thing left: it is
+painted on all sixty screens and carries 438 bytes — the clock, the signal and
+the battery are the phone's, and a page that is not a phone has no status bar.
+The app bar and the tab bar went with the last batch: the controls in them are
+the library's buttons, menu and badge now, and 2 504 bytes of hand-written CSS
+went with them. Under them sit the banner (thirteen, 1 415 bytes) and the
+charts — the bar chart, the donut and the score ring — which are the app pack's
+own on purpose: a chart is data, and drawing it is the host's.
 
 ## Current moods
 

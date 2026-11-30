@@ -1078,10 +1078,13 @@ export interface AvatarProps {
 
 /** Badge · 徽标 — A small marker that counts or names a state, attached to something else. It comes in a solid fill and a soft tint, so a page can let what matters come forward and the rest recede. */
 export type BadgeVariant = "primary" | "success" | "warning" | "danger" | "info" | "soft-primary" | "soft-success" | "soft-warning" | "soft-danger" | "soft-info";
+/** Badge — the sizes it can be rendered at. */
+export type BadgeSize = "sm" | "md";
 export interface BadgeProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "badge";
   variant?: BadgeVariant;
+  size?: BadgeSize;
   /** Puts a dot in front of the label, in the badge's own foreground colour. */
   dot?: boolean;
   /** Shows the mark on its own: the badge carries the dot and no count beside it. */
@@ -1676,7 +1679,7 @@ export interface DropdownProps {
 }
 
 /** Menu · 菜单 — A list of places to go, with groups that fold away. The groups are <details> elements, so the browser opens and closes them and keeps them open across a reload. */
-export type MenuVariant = "horizontal";
+export type MenuVariant = "horizontal" | "stacked";
 export interface MenuProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "menu";
@@ -1685,6 +1688,8 @@ export interface MenuProps {
   direction?: "vertical" | "horizontal";
   /** Which entry is the current one. It is the um-menu__active class on that entry's item. */
   active?: string;
+  /** Puts the glyph above the word. It adds um-menu--stacked, and it composes with the horizontal run: a horizontal stacked menu is the bar of glyphs at the bottom of a screen. */
+  stacked?: boolean;
   /** Which way the entries run. This is Element Plus's name for the `direction` prop; either one of them lays the menu out. */
   mode?: "vertical" | "horizontal";
   /** Whether the menu is a column of glyphs. It adds um-menu--collapse: every entry is narrowed to the icon column and its label is clipped out of it. The library draws no icons of its own, so the glyph in a collapsed entry is the host's. */

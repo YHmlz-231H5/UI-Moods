@@ -134,6 +134,8 @@ export interface UMBadgeProps {
   hidden?: boolean;
   /** Keeps the badge visible when its count is zero. Without it a badge whose count is zero is hidden. */
   showZero?: boolean;
+  /** The size of the badge. The medium size is the base class on its own; the small size adds um-badge--sm, for a count that stands on a glyph. */
+  size?: "sm" | "md";
 }
 
 export declare const UMBadge: DefineComponent<UMBadgeProps>;
@@ -936,6 +938,8 @@ export interface UMMenuProps {
   direction?: "vertical" | "horizontal";
   /** Which entry is the current one. It is the um-menu__active class on that entry's item. */
   active?: string;
+  /** Puts the glyph above the word. It adds um-menu--stacked, and it composes with the horizontal run: a horizontal stacked menu is the bar of glyphs at the bottom of a screen. */
+  stacked?: boolean;
   /** Which way the entries run. This is Element Plus's name for the `direction` prop; either one of them lays the menu out. */
   mode?: "vertical" | "horizontal";
   /** Whether the menu is a column of glyphs. It adds um-menu--collapse: every entry is narrowed to the icon column and its label is clipped out of it. The library draws no icons of its own, so the glyph in a collapsed entry is the host's. */

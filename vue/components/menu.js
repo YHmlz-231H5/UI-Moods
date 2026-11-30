@@ -24,6 +24,7 @@ export const UMMenu = defineComponent({
     active: { type: String, default: "" },
     mode: { type: String, default: "vertical" },
     collapse: { type: Boolean, default: false },
+    stacked: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },
     ellipsis: { type: Boolean, default: false },
     popperEffect: { type: String, default: "light" },
@@ -43,6 +44,10 @@ export const UMMenu = defineComponent({
           class: [
             "um-menu",
             mode === "horizontal" ? "um-menu--horizontal" : null,
+            // The stacked run puts the glyph above the word. It composes with
+            // the horizontal one: a horizontal stacked menu is the bar of
+            // glyphs at the bottom of a screen.
+            props.stacked ? "um-menu--stacked" : null,
             props.collapse ? "um-menu--collapse" : null,
             props.disabled ? "um-menu--disabled" : null,
             props.ellipsis ? "um-menu--ellipsis" : null,

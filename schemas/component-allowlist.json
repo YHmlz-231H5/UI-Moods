@@ -4,7 +4,7 @@
   "reasons": {
     "1": "the visually-hidden input that carries a control's checked state",
     "2": "spinner and thumb border width, switch thumb offset, focus ring width",
-    "4": "the tick mark's width",
+    "4": "the tick mark's width, and the gap and the padding of a stacked menu entry — the glyph and the word under it are one thing, not two blocks of a menu",
     "5": "the select chevron's background size",
     "6": "the badge dot's diameter",
     "8": "the tick mark's height",

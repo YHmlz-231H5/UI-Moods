@@ -19,6 +19,12 @@
       "name": "Horizontal",
       "nameZh": "横向",
       "note": "The entries run along the top and each group's submenu hangs under the group it belongs to."
+    },
+    {
+      "id": "stacked",
+      "name": "Stacked",
+      "nameZh": "上下排列",
+      "note": "The glyph stands above the word: the phone's navigation bar, where the mark is the thing that is read first and the label under it names it. It composes with the horizontal run — a horizontal stacked menu is the bar at the bottom of a screen."
     }
   ],
   "sizes": [],
@@ -124,6 +130,14 @@
       "type": "string",
       "description": "Which entry is the current one. It is the um-menu__active class on that entry's item.",
       "descriptionZh": "当前是哪一个条目。它是那个条目的 item 上的 um-menu__active 类。"
+    },
+    {
+      "name": "stacked",
+      "type": "boolean",
+      "default": "false",
+      "since": "1.1.0",
+      "description": "Puts the glyph above the word. It adds um-menu--stacked, and it composes with the horizontal run: a horizontal stacked menu is the bar of glyphs at the bottom of a screen.",
+      "descriptionZh": "让图标记号站在文字上面。它加上 um-menu--stacked,并且可以和横向一起用:横向 + 上下排列就是屏幕底部那排图标。"
     },
     {
       "name": "mode",

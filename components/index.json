@@ -725,10 +725,10 @@
       "style": "components/badge/style.css",
       "doc": "site/component/badge.html",
       "variants": 10,
-      "sizes": 0,
+      "sizes": 2,
       "states": 1,
       "parts": 1,
-      "props": 5
+      "props": 6
     },
     {
       "id": "calendar",
@@ -1200,11 +1200,11 @@
       "file": "components/menu/manifest.json",
       "style": "components/menu/style.css",
       "doc": "site/component/menu.html",
-      "variants": 1,
+      "variants": 2,
       "sizes": 0,
       "states": 6,
       "parts": 7,
-      "props": 8
+      "props": 9
     },
     {
       "id": "pagination",

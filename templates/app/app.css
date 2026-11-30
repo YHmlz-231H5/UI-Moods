@@ -70,6 +70,9 @@
 
 /* ---------------------------------------------------------------- appbar */
 
+/* The bar across the top of a screen is the pack's own — it is the phone's
+   furniture, and so is the title in it. The mark in front and the action at
+   the end are the library's buttons now. */
 .navbar {
   flex-shrink: 0;
   display: flex;
@@ -80,20 +83,9 @@
   border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
 }
 
-.navbar .nav-icon {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--mood-radii-button);
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  color: var(--mood-colors-text-strong);
-}
+/* The glyph in the mark is the pack's own: the library ships no glyph. */
+.navbar .um-button svg { width: 17px; height: 17px; }
 
-.navbar .nav-icon svg { width: 17px; height: 17px; }
 .navbar .nav-title {
   flex: 1;
   min-width: 0;
@@ -109,26 +101,11 @@
   color: var(--mood-colors-text-secondary);
 }
 
-.navbar .nav-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: var(--mood-radii-button);
-  background: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-}
-
-.navbar .nav-action.ghost {
-  background: transparent;
-  color: var(--mood-colors-accent-text);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-accent);
-}
-
 /* -------------------------------------------------------------- tab bar */
 
+/* The bar at the bottom of the phone's frame is the pack's own — a strip
+   pinned to the frame is the frame's. The entries in it are the library's
+   menu: links, stacked, with the current page filled. */
 .tabbar {
   flex-shrink: 0;
   display: flex;
@@ -138,34 +115,25 @@
   padding: 6px 0 10px;
 }
 
-.tabbar .tab {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  color: var(--mood-colors-text-secondary);
+.tabbar .um-menu { width: 100%; }
+
+/* Every entry takes a share of the bar: the bar of glyphs is divided, not
+   the glyphs lined up from the start of it. */
+.tabbar .um-menu__item { flex: 1; }
+
+/* The glyph in an entry is the pack's own: the library ships no glyph. The
+   count that stands on it is the library's badge. */
+.tabbar .um-menu__icon { position: relative; }
+.tabbar .um-menu__icon svg { width: 21px; height: 21px; }
+
+.tabbar .tb-label {
   font-size: var(--mood-typography-label-size);
 }
 
-.tabbar .tab svg { width: 21px; height: 21px; }
-.tabbar .tab.active { color: var(--mood-colors-accent-text); }
-.tabbar .tab.active .tab-label { font-weight: 600; }
-
-.tabbar .tab-badge {
+.tabbar .tb-badge {
   position: absolute;
-  margin-left: 15px;
-  margin-top: -4px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 4px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-danger);
-  color: var(--mood-colors-on-danger-solid);
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 15px;
-  text-align: center;
+  inset-block-start: -6px;
+  inset-inline-start: 8px;
 }
 
 /* --------------------------------------------------------- page heading */

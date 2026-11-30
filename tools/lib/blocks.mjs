@@ -186,34 +186,53 @@ const BLOCKS = {
     return `<div class="statusbar"><span>${time}</span>${right}</div>`;
   },
 
+  // The app bar's frame and its title are the pack's own: a bar across the
+  // top of a screen is the phone's furniture. The two controls in it are the
+  // library's — the mark in front is a real button, and the action at the end
+  // is the library's primary button, the filled one the pack drew by hand.
   navbar: (b) => {
-    const left = b.back
-      ? `<span class="nav-icon">${icon("chevronLeft")}</span>`
+    const mark = b.back
+      ? `<button type="button" class="um-button um-button--default um-button--sm um-button--circle" aria-label="返回">${icon("chevronLeft")}</button>`
       : b.icon
-        ? `<span class="nav-icon">${icon(b.icon)}</span>`
+        ? `<button type="button" class="um-button um-button--default um-button--sm um-button--circle" aria-label="${esc(b.title ?? "")}">${icon(b.icon)}</button>`
         : "";
     const sub = b.subtitle ? `<span class="nav-sub">${esc(b.subtitle)}</span>` : "";
     const action = b.action
-      ? `<span class="nav-action${b.actionGhost ? " ghost" : ""}">${esc(b.action)}</span>`
+      ? `<button type="button" class="um-button um-button--primary um-button--sm">${esc(b.action)}</button>`
       : "";
     return (
-      `<div class="navbar">${left}` +
+      `<div class="navbar">${mark}` +
       `<span class="nav-title">${esc(b.title ?? "")}${sub}</span>${action}</div>`
     );
   },
 
+  // The bar of glyphs at the bottom of a screen is the library's menu: the
+  // entries are links, the way a navigation bar is, and the one that is the
+  // current page is the library's active entry. The menu is stacked, so the
+  // glyph stands above the word. The bar that holds them is the pack's own —
+  // a strip pinned to the bottom of the phone's frame is the phone's — and
+  // so is the count that stands on a glyph, except that the count itself is
+  // the library's badge.
   tabbar: (b) => {
     const items = (b.items ?? [])
       .map((it) => {
-        const badge = it.badge ? `<span class="tab-badge">${esc(it.badge)}</span>` : "";
+        const badge = it.badge
+          ? `<span class="um-badge um-badge--sm um-badge--danger tb-badge">${esc(it.badge)}</span>`
+          : "";
         return (
-          `<span class="tab${it.active ? " active" : ""}">` +
-          `${icon(it.icon ?? "circle")}${badge}` +
-          `<span class="tab-label">${esc(it.label ?? "")}</span></span>`
+          `<li class="um-menu__item${it.active ? " um-menu__active" : ""}">` +
+          `<a class="um-menu__link" href="#">` +
+          `<span class="um-menu__icon tb-icon">${icon(it.icon ?? "circle")}${badge}</span>` +
+          `<span class="tb-label">${esc(it.label ?? "")}</span>` +
+          `</a></li>`
         );
       })
       .join("");
-    return `<div class="tabbar">${items}</div>`;
+    return (
+      `<div class="tabbar">` +
+      `<ul class="um-menu um-menu--horizontal um-menu--stacked">${items}</ul>` +
+      `</div>`
+    );
   },
 
   /* --- headings --- */

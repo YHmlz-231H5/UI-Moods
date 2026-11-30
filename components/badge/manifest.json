@@ -25,7 +25,10 @@
     { "id": "soft-danger", "name": "Soft danger", "nameZh": "柔和危险", "state": "soft" },
     { "id": "soft-info", "name": "Soft info", "nameZh": "柔和信息", "state": "soft" }
   ],
-  "sizes": [],
+  "sizes": [
+    { "id": "sm", "name": "Small", "nameZh": "小", "note": "A count on a glyph: the badge is smaller than the chip, because it stands on an icon rather than beside a word." },
+    { "id": "md", "name": "Medium", "nameZh": "中", "default": true, "note": "The default size. The base class is already this size, so it needs no modifier." }
+  ],
   "states": [
     { "id": "is-dot", "name": "Dot only", "nameZh": "只有圆点", "selector": ".um-badge--is-dot", "note": "The mark is the whole badge: the chip closes around the dot and carries no count." }
   ],
@@ -37,7 +40,8 @@
     { "name": "dot", "type": "boolean", "default": "false", "description": "Puts a dot in front of the label, in the badge's own foreground colour.", "descriptionZh": "在文字前放一个圆点,颜色取徽标自己的前景色。" },
     { "name": "is-dot", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Shows the mark on its own: the badge carries the dot and no count beside it.", "descriptionZh": "只显示圆点:徽标里只有那个圆点,旁边没有计数。" },
     { "name": "hidden", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Hides the badge. It is the native hidden attribute, so the badge leaves the page and the reader's eye with it.", "descriptionZh": "把徽标藏起来。它是原生 hidden 属性,所以徽标会从页面和读者的视线里一起消失。" },
-    { "name": "show-zero", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Keeps the badge visible when its count is zero. Without it a badge whose count is zero is hidden.", "descriptionZh": "计数为零时仍然显示徽标。不开的话,计数为零的徽标会被藏起来。" }
+    { "name": "show-zero", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Keeps the badge visible when its count is zero. Without it a badge whose count is zero is hidden.", "descriptionZh": "计数为零时仍然显示徽标。不开的话,计数为零的徽标会被藏起来。" },
+    { "name": "size", "type": "enum", "values": ["sm", "md"], "default": "md", "since": "1.1.0", "description": "The size of the badge. The medium size is the base class on its own; the small size adds um-badge--sm, for a count that stands on a glyph.", "descriptionZh": "徽标的尺寸。中号就是只写基类;小号加上 um-badge--sm,给站在图标上的计数用。" }
   ],
   "slots": [
     { "name": "default", "description": "The text of the badge.", "descriptionZh": "徽标上的文字。" },

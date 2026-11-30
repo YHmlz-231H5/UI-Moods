@@ -315,6 +315,7 @@
       <tbody>
       <tr><td><code>um-menu</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-menu--horizontal</code></td><td>Horizontal</td></tr>
+      <tr><td><code>um-menu--stacked</code></td><td>Stacked</td></tr>
       <tr><td><code>um-menu__item</code></td><td>Item</td></tr>
       <tr><td><code>um-menu__active</code></td><td>Active</td></tr>
       <tr><td><code>um-menu__link</code></td><td>Link</td></tr>
@@ -336,6 +337,7 @@
       <tbody>
       <tr><td><span class="api__name"><code>direction</code></span></td><td><code>enum = vertical | horizontal</code></td><td><code>vertical</code></td><td>Which way the entries run. The vertical menu is the base class on its own; the horizontal menu adds um-menu--horizontal.</td></tr>
       <tr><td><span class="api__name"><code>active</code></span></td><td><code>string</code></td><td>—</td><td>Which entry is the current one. It is the um-menu__active class on that entry's item.</td></tr>
+      <tr><td><span class="api__name"><code>stacked</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the glyph above the word. It adds um-menu--stacked, and it composes with the horizontal run: a horizontal stacked menu is the bar of glyphs at the bottom of a screen.</td></tr>
       <tr><td><span class="api__name"><code>mode</code></span></td><td><code>enum = vertical | horizontal</code></td><td><code>vertical</code></td><td>Which way the entries run. This is Element Plus's name for the `direction` prop; either one of them lays the menu out.</td></tr>
       <tr><td><span class="api__name"><code>collapse</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the menu is a column of glyphs. It adds um-menu--collapse: every entry is narrowed to the icon column and its label is clipped out of it. The library draws no icons of its own, so the glyph in a collapsed entry is the host's.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the menu is inert. It adds um-menu--disabled: the pointer does not reach the entries and they take the derived disabled colour.</td></tr>
