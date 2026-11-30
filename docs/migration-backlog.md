@@ -33,7 +33,7 @@
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 552 |
 | `kanban` | own | 1 | 6 | 991 |
-| `tree` | planned | 1 | 6 | 605 |
+| `tree` | own | 1 | 6 | 605 |
 | `footer` | own | 0 | 5 | 697 |
 | `spacer` | own | 0 | 0 | 0 |
 
@@ -235,7 +235,7 @@
 | `.kb-title` | 117 |  |
 | `.kb-meta` | 101 |  |
 
-### `tree` —— planned → `tree`(1 次,605 字节)
+### `tree` —— own(1 次,605 字节)
 
 > the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree
 

@@ -48,6 +48,6 @@
     "tabs": { "state": "migrated", "component": "tabs", "why": "the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one" },
     "timeline": { "state": "migrated", "component": "timeline", "why": "the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words" },
     "toast": { "state": "migrated", "component": "message", "why": "the bar, the mark in front of it and the shadow under it are the library's message. The mark is the message's own — drawn in CSS, one for each kind of message — and the words are the app's" },
-    "tree": { "state": "planned", "component": "tree", "why": "the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree" }
+    "tree": { "state": "own", "why": "the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree" }
   }
 }

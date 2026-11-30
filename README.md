@@ -866,7 +866,7 @@ against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
 today: **32 of 48 block types on the component layer** — 648 of the 776 block
-instances — with 1 planned and 15 the app pack's own.
+instances — with **none left planned** and 16 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and

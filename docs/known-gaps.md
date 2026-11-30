@@ -208,8 +208,9 @@ The component library is new, and the honest limits are these:
   the timeline, the empty state, the skeleton, the page's heading, the section
   heading, the figure on a tile, the label and the value, the order card, the
   state chip, the filter chip, the media cell, the app bar, the tab bar and the
-  score — 648 of the 776 block instances), **1 planned** — the library has the
-  counterpart and the block is on the list — and **15 the app pack's own**,
+  score — 648 of the 776 block instances), **none left planned** — every block
+  is either the component's own markup or the app pack's own, with the reason
+  written down — and **16 the app pack's own**,
   each with the reason written down (the phone's own status bar, the charts,
   the generated pictures, the map). The shared screen stylesheet is 13 872 bytes
   shorter than it was. The two
