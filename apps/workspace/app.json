@@ -65,7 +65,7 @@
           { "initials": "+6" }
         ] },
         { "type": "notice", "tone": "warn", "mark": "风险", "text": "「会员等级规则落地」已逾期 1 天，建议今天内重新排期。" },
-        { "type": "fab", "icon": "plus" }
+        { "type": "fab", "icon": "plus", "label": "新建任务" }
       ]
     },
     {

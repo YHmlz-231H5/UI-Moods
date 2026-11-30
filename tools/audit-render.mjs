@@ -45,6 +45,11 @@ const PROBES = {
   rtl: { page: "rtl.html", title: "the reading direction" },
   keyboard: { page: "keyboard.html", title: "the keyboard" },
   apps: { page: "apps.html", title: "app packs" },
+  "apps-keyboard": {
+    page: null,
+    title: "the app packs, by keyboard",
+    screens: true,
+  },
   moods: { page: "moods.html", title: "the specimens" },
 };
 
@@ -220,7 +225,8 @@ function devtoolsPort(wsUrl) {
 function describe(row) {
   // The geometry probe reports a check and a sentence; the contrast probes
   // report a pair of colours and a ratio.
-  if (row.detail) return `${row.theme ?? ""}  ${row.element} — ${row.detail}`;
+  if (row.detail)
+    return `${row.theme ?? row.screen ?? row.group ?? ""}  ${row.element} — ${row.detail}`;
   const parts = [
     row.theme ?? row.screen ?? row.group ?? "",
     row.element ?? "",
@@ -239,12 +245,13 @@ function describe(row) {
  * starts, so the first listing may still show a blank page. The listing is
  * therefore polled until the probe's own URL shows up.
  */
-async function findProbePage(port, timeoutMs = 20000) {
+async function findProbePage(port, timeoutMs = 20000, probe = true) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
       const list = await fetch(`http://127.0.0.1:${port}/json/list`).then((r) => r.json());
-      const page = list.find((t) => t.type === "page" && t.url.includes("/probe/")) ?? null;
+      const page =
+        list.find((t) => t.type === "page" && (!probe || t.url.includes("/probe/"))) ?? null;
       if (page?.webSocketDebuggerUrl) return page;
     } catch {
       // the DevTools http server may not be up yet
@@ -332,6 +339,88 @@ const AWAIT_PROBE = `new Promise((resolve) => {
   tick();
 })`;
 
+/**
+ * The screens of the app packs, listed from the registry the build wrote.
+ */
+async function listScreens(base) {
+  const registry = await fetch(`${base}/apps.json`).then((r) => r.json());
+  const out = [];
+  for (const app of registry.apps ?? []) {
+    const manifest = await fetch(`${base}/apps/${app.id}/app.json`).then((r) => r.json());
+    for (const screen of manifest.screens ?? []) {
+      out.push({ app: app.id, screen: screen.id });
+    }
+  }
+  return out;
+}
+
+/**
+ * Measure every screen in place.
+ *
+ * The screen is the page being measured, not a copy of it in a frame: the
+ * browser is in keyboard mode in the very document a reader would meet, and
+ * the ring the reader would see is the ring this measures.
+ */
+async function measureScreens(client, base, screens, budgetMs) {
+  const rows = [];
+  /** The controls that change when focused but paint no shape to see. */
+  const noIndicator = [];
+  let measurements = 0;
+  let focusables = 0;
+  let focusVisible = 0;
+  let named = 0;
+  let keyboard = false;
+
+  for (const s of screens) {
+    await sendWithRetry(client, "Page.navigate", {
+      url: `${base}/apps/${s.app}/screens/${s.screen}.html`,
+    });
+    await waitUntilReady(client);
+
+    // The screen is a new document, so the browser's memory of the last
+    // keypress went with the old one. The keyboard has to be put back before
+    // anything is measured, or every control on the screen looks like it has
+    // no focus ring at all.
+    await pressTab(client);
+
+    const evaluated = await sendWithRetry(client, "Runtime.evaluate", {
+      expression: `import("/probe/app-keyboard-measure.js").then((m) => m.measureAppKeyboard(${JSON.stringify(s.app)}, ${JSON.stringify(s.screen)}))`,
+      awaitPromise: true,
+      returnByValue: true,
+      timeout: budgetMs,
+    });
+
+    if (evaluated.exceptionDetails) {
+      throw new Error(
+        `the probe threw on ${s.app}/${s.screen} — ${evaluated.exceptionDetails.exception?.description ?? evaluated.exceptionDetails.text}`,
+      );
+    }
+
+    const r = evaluated.result.value;
+    measurements += r.measurements;
+    focusables += r.focusables;
+    focusVisible += r.focusVisible;
+    named += r.named;
+    keyboard = keyboard || r.keyboard;
+    rows.push(...r.rows);
+    for (const n of r.noIndicator ?? []) {
+      noIndicator.push(n);
+    }
+  }
+
+  return {
+    measurements,
+    failures: rows.length,
+    focusables,
+    focusVisible,
+    named,
+    keyboard,
+    screens: screens.length,
+    noIndicator,
+    rows,
+  };
+}
+
 // --- the run -----------------------------------------------------------------
 
 const chrome = findChrome();
@@ -376,17 +465,19 @@ try {
   const base = `http://127.0.0.1:${port}`;
   await waitForServer(`${base}/index.html`);
   const query = dir ? `?dir=${encodeURIComponent(dir)}` : "";
-  const url = `${base}/probe/${PROBES[which].page}${query}`;
+  const screens = PROBES[which].screens;
+  const url = screens ? "about:blank" : `${base}/probe/${PROBES[which].page}${query}`;
 
   browser = await launchBrowser(chrome, url, profileDir);
 
   // The browser's own endpoint lists the pages it has open; the probe is the
   // one whose URL is the page we asked for.
-  const page = await findProbePage(devtoolsPort(browser.browserWs));
+  const page = await findProbePage(devtoolsPort(browser.browserWs), 20000, !screens);
   if (!page?.webSocketDebuggerUrl) throw new Error("the browser opened no page to measure");
 
   const client = await connect(page.webSocketDebuggerUrl);
   await sendWithRetry(client, "Runtime.enable");
+  if (screens) await sendWithRetry(client, "Page.enable");
 
   // Tell the browser what the reader has asked for.
   //
@@ -401,27 +492,34 @@ try {
     });
   }
 
-  await waitUntilReady(client);
-
-  // The keyboard probe can only see a focus ring if the browser is in
-  // keyboard mode, so the driver presses a key before the probe measures.
-  if (which === "keyboard") await pressTab(client);
-
   const budgetMs = Number(valueOf("timeout") ?? 600000);
-  const evaluated = await sendWithRetry(client, "Runtime.evaluate", {
-    expression: AWAIT_PROBE,
-    awaitPromise: true,
-    returnByValue: true,
-    timeout: budgetMs,
-  });
 
-  if (evaluated.exceptionDetails) {
-    throw new Error(
-      `the probe threw — ${evaluated.exceptionDetails.exception?.description ?? evaluated.exceptionDetails.text}`,
-    );
+  let report;
+  if (screens) {
+    report = await measureScreens(client, base, await listScreens(base), budgetMs);
+  } else {
+    await waitUntilReady(client);
+
+    // The keyboard probe can only see a focus ring if the browser is in
+    // keyboard mode, so the driver presses a key before the probe measures.
+    if (which === "keyboard") await pressTab(client);
+
+    const evaluated = await sendWithRetry(client, "Runtime.evaluate", {
+      expression: AWAIT_PROBE,
+      awaitPromise: true,
+      returnByValue: true,
+      timeout: budgetMs,
+    });
+
+    if (evaluated.exceptionDetails) {
+      throw new Error(
+        `the probe threw — ${evaluated.exceptionDetails.exception?.description ?? evaluated.exceptionDetails.text}`,
+      );
+    }
+
+    report = JSON.parse(evaluated.result.value);
   }
 
-  const report = JSON.parse(evaluated.result.value);
   const rows = report.rows ?? [];
   const failures = report.failures ?? rows.length;
   const measured = report.measurements ?? 0;
@@ -433,6 +531,15 @@ try {
   if (report.unmeasurable !== undefined) console.log(`  unmeasurable: ${report.unmeasurable}`);
   if (report.screens !== undefined) console.log(`  screens: ${report.screens}`);
   if (report.pages !== undefined) console.log(`  pages: ${report.pages}`);
+  // The keyboard probes count what they found as well as what failed: the
+  // controls a reader can reach, the ones that say what they are, and the
+  // ones that show where they are. The last number is the one that says
+  // whether the ring is there.
+  if (report.focusables !== undefined) {
+    console.log(`  controls the keyboard can reach: ${report.focusables}`);
+    console.log(`  controls that say what they are: ${report.named}`);
+    console.log(`  controls that show the focus: ${report.focusVisible}`);
+  }
   // The motion probe reports what the reader asked for and how much the
   // library would have moved without being asked — the baseline is what makes
   // the reduced-motion number mean something.
@@ -442,12 +549,25 @@ try {
     console.log(`  elements that visibly move: ${report.moving}`);
   }
 
+  if (report.noIndicator?.length) {
+    console.log(`  controls that change when focused but paint no shape: ${report.noIndicator.length}`);
+    const seen = new Map();
+    for (const n of report.noIndicator) {
+      const key = `${n.element} — ${n.detail}`;
+      if (!seen.has(key)) seen.set(key, { count: 0, where: n.screen });
+      seen.get(key).count++;
+    }
+    for (const [key, info] of seen) {
+      console.log(`    ${key}  (${info.count}×, first at ${info.where})`);
+    }
+  }
+
   if (rows.length) {
     // Grouped by the second column: that is the component (or the app
     // screen), and one component's failure is one thing to go and look at.
     const groups = new Map();
     for (const r of rows) {
-      const key = r.component ?? r.app ?? r.group ?? "?";
+      const key = r.component ?? r.screen ?? r.app ?? r.group ?? "?";
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(r);
     }

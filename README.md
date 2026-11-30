@@ -579,7 +579,7 @@ ui-moods/
 │                     # · audit-render · verify-themes · serve · scaffold
 │                     # · probe/ (the measuring instruments:
 │                     #   contrast · geometry · motion · package · validity
-│                     #   · state · rtl · apps)
+│                     #   · state · rtl · apps · apps-keyboard)
 ├─ docs/              # mapping convention · checklist semantics · parity checklist
 │                     # · contribution guide · vue-components · known gaps
 ├─ AGENTS.md          # protocol for AI agents
@@ -685,16 +685,17 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 58 688 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 134 688 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 58 688 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 575 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 1 991 rules, 0 failures |
-| `state` | does a selected thing look different from an unselected one? | 43 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 263 boxes, 0 failures |
-| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 480 measurements, 0 failures |
+| `contrast` | do the colours read? | 58 784 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 134 816 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 58 784 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 581 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 004 rules, 0 failures |
+| `state` | does a selected thing look different from an unselected one? | 44 states, 0 failures |
+| `rtl` | does the library still read from the right? | 4 266 boxes, 0 failures |
+| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
+| `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather
@@ -747,6 +748,22 @@ it. It reads 44 480 measurements and **0 failures** now, and it reads them in
 a browser that has been told a real Tab key was pressed — a probe that
 focused things with a script would ask the browser a question it answers
 "no" to, and blame the library for the answer.
+
+The app packs are measured by the same instrument now. The chrome alone put
+three hundred and ninety-five real controls on the sixty screens, and a real
+control that cannot be reached, or cannot be named, or cannot be seen when it
+has the focus, is worse than the span it replaced: the span at least made no
+promise. So `node tools/audit-render.mjs apps-keyboard` asks the same three
+questions of the screens themselves — the screen is the page being measured,
+not a copy of it in a frame, so the browser is in keyboard mode in the very
+document a reader would meet.
+
+It found **16 controls with no name** on the first run: thirteen search fields
+and three floating buttons, all of them the pack's own words rather than the
+library's. The search field's name says what the control is and its
+placeholder still says what to look for in it; the floating button carries the
+word the screen's own action carries. The run today: **789 controls the
+keyboard can reach, 789 that say what they are, 789 that show the focus.**
 
 The fixes were measured, not asserted: the ring has a role of its own
 (`--um-focus-ring`) with the surfaces it can land on written into the

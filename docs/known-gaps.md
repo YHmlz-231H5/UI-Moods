@@ -201,17 +201,17 @@ The component library is new, and the honest limits are these:
 - **The app packs are being moved onto the components, and the move is
   partial** — the table in `schemas/app-migration.json` says where each of the
   48 block types stands, and `node tools/app-migration.mjs` writes the report
-  that `validate` checks against the code. The run today: **29 block types on
+  that `validate` checks against the code. The run today: **31 block types on
   the component layer** (the row layout, the notice, the card, the progress
   bar, the price panel, the carousel's slides, the field, the settings row, the
   search bar, the segmented row, the tab strip, the run of steps, the slider,
   the timeline, the empty state, the skeleton, the page's heading, the section
   heading, the figure on a tile, the label and the value, the order card, the
-  state chip, the filter chip and the media cell —
-  523 of the 596 block instances), **2 planned** — the library has the
-  counterpart and the block is on the list — and **17 the app pack's own**,
+  state chip, the filter chip, the media cell, the app bar and the tab bar —
+  643 of the 776 block instances), **2 planned** — the library has the
+  counterpart and the block is on the list — and **15 the app pack's own**,
   each with the reason written down (the phone's own status bar, the charts,
-  the generated pictures, the map). The shared screen stylesheet is 13 029 bytes
+  the generated pictures, the map). The shared screen stylesheet is 13 499 bytes
   shorter than it was. The two
   layers can still drift: a block that is the app pack's own is painted by
   `templates/app/app.css`, and the component layer knows nothing about it.
@@ -220,11 +220,11 @@ The component library is new, and the honest limits are these:
   screens, and writes `docs/migration-backlog.md`: every block still the app
   pack's own, how often it appears, which pack classes it paints, and how many
   bytes of hand-written CSS those classes carry. `validate` checks that the
-  report is up to date. It says the chrome is the largest thing left — the app
-  bar, the tab bar and the status bar are painted on all sixty screens and
-  carry 2 942 bytes between them — and that the app bar's back mark and the
-  tab bar's items are spans that only look like controls, so the keyboard
-  cannot reach them yet.
+  report is up to date. What it says now is that the status bar is the largest
+  thing left — it is painted on all sixty screens and carries 438 bytes, and
+  the clock, the signal and the battery are the phone's own. The banner
+  (thirteen screens, 1 415 bytes) and the charts follow it: a chart is data,
+  and drawing it is the host's.
 - **The guarantees assume a known surface** — the contract measures text
   against the page, an overlay, a container and the library's own control
   fills. A host that stacks a component inside a surface the library does not
@@ -303,5 +303,8 @@ The component library is new, and the honest limits are these:
   that the states exist in the stylesheet. The keyboard is measured now —
   `node tools/audit-render.mjs keyboard` asks every focusable control in every
   example whether it is named, whether the keyboard can reach it and whether
-  the reader can see where they are — but nobody has yet run a screen reader
-  over the library, and there is no automated axe-style check.
+  the reader can see where they are, and
+  `node tools/audit-render.mjs apps-keyboard` asks the same three questions of
+  the seven hundred and eighty-nine controls on the sixty app screens — but
+  nobody has yet run a screen reader over the library, and there is no
+  automated axe-style check.

@@ -59,7 +59,7 @@
           { "label": "跳过热身", "primary": false },
           { "label": "开始下一组", "primary": true }
         ] },
-        { "type": "fab", "icon": "plus" }
+        { "type": "fab", "icon": "plus", "label": "记录训练" }
       ]
     },
     {

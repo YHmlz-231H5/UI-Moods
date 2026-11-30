@@ -57,7 +57,7 @@
           { "label": "收藏", "primary": false }
         ] },
         { "type": "notice", "tone": "info", "mark": "社区", "text": "请友善发言，不发布广告与不实信息，违规内容将被折叠。" },
-        { "type": "fab", "icon": "camera" }
+        { "type": "fab", "icon": "camera", "label": "发布动态" }
       ]
     },
     {

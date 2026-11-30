@@ -194,7 +194,7 @@ const BLOCKS = {
     const mark = b.back
       ? `<button type="button" class="um-button um-button--default um-button--sm um-button--circle" aria-label="返回">${icon("chevronLeft")}</button>`
       : b.icon
-        ? `<button type="button" class="um-button um-button--default um-button--sm um-button--circle" aria-label="${esc(b.title ?? "")}">${icon(b.icon)}</button>`
+        ? `<button type="button" class="um-button um-button--default um-button--sm um-button--circle"${b.title ? ` aria-label="${esc(b.title)}"` : ""}>${icon(b.icon)}</button>`
         : "";
     const sub = b.subtitle ? `<span class="nav-sub">${esc(b.subtitle)}</span>` : "";
     const action = b.action
@@ -562,12 +562,16 @@ const BLOCKS = {
   // The search bar is the library's input field with the pack's glyph in
   // front of it: a real field the reader can type into, where the pack's was
   // a row of words that only looked like one.
+  //
+  // The field is named, because a placeholder is a hint and not a name: the
+  // name says what the control is, and the placeholder says what to look for
+  // in it. The name is the pack's own word.
   search: (b, ctx) => {
     const id = uid("um-s", ctx);
     return (
       `<div class="um-input__field search">` +
       `<span class="um-input__prefix">${icon("search")}</span>` +
-      `<input class="um-input" id="${id}" type="search" placeholder="${escapeAttr(b.placeholder ?? "搜索")}">` +
+      `<input class="um-input" id="${id}" type="search" aria-label="${esc(b.label ?? "搜索")}" placeholder="${escapeAttr(b.placeholder ?? "搜索")}">` +
       `</div>`
     );
   },
@@ -912,9 +916,10 @@ const BLOCKS = {
   // The floating button is the component layer's now: a real button the
   // keyboard reaches, in the library's disc, the library's brand fill and the
   // library's elevation. The place it stands in and the mark inside it are the
-  // pack's own.
+  // pack's own — and so is its name, because the library ships no words and a
+  // disc with a mark in it says nothing to a reader who cannot see the mark.
   fab: (b) =>
-    `<button type="button" class="um-button um-button--primary um-button--circle um-button--lg um-button--floating fab">${icon(b.icon ?? "plus")}</button>`,
+    `<button type="button" class="um-button um-button--primary um-button--circle um-button--lg um-button--floating fab" aria-label="${esc(b.label ?? "新建")}">${icon(b.icon ?? "plus")}</button>`,
 
   sheet: (b) =>
     `<div class="sheet"><div class="sh-handle"></div>` +

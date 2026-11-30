@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **58 688 measurements with zero failures**, and a change that
+   current run is **58 784 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — and the word `apps`
@@ -237,7 +237,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 263 boxes read in two directions, zero failures**.
+    current run is **4 266 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -298,6 +298,12 @@ language in every mood, and it is the only path whose contrast is measured.
       focusable control in every example: is it named, is it reachable, is it
       visible. The ring has to read against what it sits on at 3:1, which is
       what WCAG 2.2 asks of a non-text indicator.
+    - `node tools/audit-render.mjs apps-keyboard` asks the same three questions
+      of the controls on the sixty app screens. The screen is the page being
+      measured — not a copy of it in a frame — so the browser is in keyboard
+      mode in the very document a reader would meet. A control on a screen
+      that has no name is the pack's own word missing, not the library's: the
+      library ships no words.
 
 20. If you change **an app pack's blocks**, the block table has to change with
     it. The app packs are the reference library, and they are being moved onto
@@ -337,7 +343,10 @@ language in every mood, and it is the only path whose contrast is measured.
     hand-written CSS those classes carry. `validate` checks that the report is
     up to date, so the numbers cannot drift from the code. The chrome counts:
     the app bar, the tab bar and the status bar are painted on every screen,
-    and they are declared as chrome rather than as blocks in a screen.
+    and they are declared as chrome rather than as blocks in a screen. The app
+    bar and the tab bar are the library's now — the buttons, the menu and the
+    badge — and the status bar is the phone's own: the clock, the signal and
+    the battery are not the library's to draw.
 
 `site/index.html` is the documentation: an overview plus one page per
 component, with the examples, the API tables and the class list, and a live
