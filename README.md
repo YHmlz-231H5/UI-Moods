@@ -685,13 +685,13 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 58 784 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 134 816 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 58 784 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 581 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 004 rules, 0 failures |
-| `state` | does a selected thing look different from an unselected one? | 44 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 266 boxes, 0 failures |
+| `contrast` | do the colours read? | 59 072 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 135 328 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 59 072 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 604 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 008 rules, 0 failures |
+| `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
+| `rtl` | does the library still read from the right? | 4 281 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
@@ -865,8 +865,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **31 of 48 block types on the component layer** — 643 of the 776 block
-instances — with 2 planned and 15 the app pack's own.
+today: **32 of 48 block types on the component layer** — 648 of the 776 block
+instances — with 1 planned and 15 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -1014,12 +1014,29 @@ What changed is the box: the mark in front of a title becomes a disc instead of
 a rounded square, the bottom bar's entries take the library's padding and the
 library's type size — the word under the glyph goes from ten pixels to twelve —
 and the current page takes the library's soft fill instead of a coloured glyph.
-Measured over the sixty screens: the bar across the top is two pixels shorter,
-the bar at the bottom is fifteen pixels taller, and the mark is a disc of the
-library's own diameter.
+Measured over the sixty screens: the bar across the top is three pixels
+shorter on fifty-six of them and within half a pixel on the other four, the
+bar at the bottom is fifteen pixels taller on every one, and the mark is a
+disc of the library's own diameter.
+
+The seventeenth is the score, and it was broken before it moved. The pack's
+rating was a row of stars the pack drew itself, and it did not read: the stars
+were outlines, so a score of four and a score of one looked the same at a
+glance. The library's rate in its **read-only** form is the fix, and the
+library had to learn the form to get it: a rate the reader works is a group of
+radios, but a rate the reader only reads has nothing for them to choose, so
+the radios leave the tab order and the accessibility tree while the stars keep
+their colour — a score is a figure, not an unavailable control. Element Plus
+has no read-only rate; Arco's does.
+
+Measured over the five screens that carry a score: the star goes from fourteen
+pixels to twenty-three, the gap between two stars from two pixels to four,
+the filled star takes the library's warning tone rather than the pack's text
+tone, and the words beside the stars come back onto the same line as the
+stars — they had been pushed onto a line of their own.
 
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **13 499 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **13 872 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers.
 

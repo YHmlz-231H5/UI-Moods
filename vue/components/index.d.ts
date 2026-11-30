@@ -1198,6 +1198,8 @@ export interface UMRateProps {
   color?: "primary" | "success" | "warning" | "danger";
   /** Makes the group inert. It uses the real disabled attribute on the radios, so it leaves the tab order. */
   disabled?: boolean;
+  /** Makes the group a figure the reader reads rather than a control the reader works. The radios leave the tab order and the accessibility tree, and the stars keep their colour. Write the score as the group's own name — role="group" with an aria-label — because there is nothing left inside the group for the reader to hear. */
+  readonly?: boolean;
   /** How big the stars are. The medium size is the base class on its own, so it needs no modifier class. */
   size?: "small" | "medium" | "large";
   /** How many stars are filled, bound with v-model in Vue. Leave it out and the `value` prop is the score; bind it and the group answers to the binding. */

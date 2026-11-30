@@ -573,9 +573,9 @@
       "doc": "site/component/rate.html",
       "variants": 3,
       "sizes": 3,
-      "states": 5,
+      "states": 6,
       "parts": 6,
-      "props": 8
+      "props": 9
     },
     {
       "id": "slider",

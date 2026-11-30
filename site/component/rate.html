@@ -232,6 +232,40 @@
 &lt;/div&gt;</pre>
       </div>
 <div class="example">
+        <div class="example__title">Read only · 只读</div>
+        <div class="example__desc">A score the reader reads rather than sets. The radios are gone from the page, so the group carries the score as its own name and the words beside the stars are read as its content. The stars keep their colour: a score is a figure, not an unavailable control.</div>
+        <div class="example__demo">
+<div class="um-rate um-rate--readonly um-rate--warning" role="group" aria-label="4 out of 5">
+  <input class="um-rate__input" type="radio" name="um-rate-score" id="um-rate-score-1" value="1" />
+  <label class="um-rate__item" for="um-rate-score-1"><span class="um-rate__icon"></span><span class="um-rate__active"></span></label>
+  <input class="um-rate__input" type="radio" name="um-rate-score" id="um-rate-score-2" value="2" />
+  <label class="um-rate__item" for="um-rate-score-2"><span class="um-rate__icon"></span><span class="um-rate__active"></span></label>
+  <input class="um-rate__input" type="radio" name="um-rate-score" id="um-rate-score-3" value="3" />
+  <label class="um-rate__item" for="um-rate-score-3"><span class="um-rate__icon"></span><span class="um-rate__active"></span></label>
+  <input class="um-rate__input" type="radio" name="um-rate-score" id="um-rate-score-4" value="4" checked />
+  <label class="um-rate__item" for="um-rate-score-4"><span class="um-rate__icon"></span><span class="um-rate__active"></span></label>
+  <input class="um-rate__input" type="radio" name="um-rate-score" id="um-rate-score-5" value="5" />
+  <label class="um-rate__item" for="um-rate-score-5"><span class="um-rate__icon"></span><span class="um-rate__active"></span></label>
+  <span class="um-rate__score">4</span>
+  <span class="um-rate__text">4 out of 5</span>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-rate um-rate--readonly um-rate--warning&quot; role=&quot;group&quot; aria-label=&quot;4 out of 5&quot;&gt;
+  &lt;input class=&quot;um-rate__input&quot; type=&quot;radio&quot; name=&quot;um-rate-score&quot; id=&quot;um-rate-score-1&quot; value=&quot;1&quot; /&gt;
+  &lt;label class=&quot;um-rate__item&quot; for=&quot;um-rate-score-1&quot;&gt;&lt;span class=&quot;um-rate__icon&quot;&gt;&lt;/span&gt;&lt;span class=&quot;um-rate__active&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;input class=&quot;um-rate__input&quot; type=&quot;radio&quot; name=&quot;um-rate-score&quot; id=&quot;um-rate-score-2&quot; value=&quot;2&quot; /&gt;
+  &lt;label class=&quot;um-rate__item&quot; for=&quot;um-rate-score-2&quot;&gt;&lt;span class=&quot;um-rate__icon&quot;&gt;&lt;/span&gt;&lt;span class=&quot;um-rate__active&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;input class=&quot;um-rate__input&quot; type=&quot;radio&quot; name=&quot;um-rate-score&quot; id=&quot;um-rate-score-3&quot; value=&quot;3&quot; /&gt;
+  &lt;label class=&quot;um-rate__item&quot; for=&quot;um-rate-score-3&quot;&gt;&lt;span class=&quot;um-rate__icon&quot;&gt;&lt;/span&gt;&lt;span class=&quot;um-rate__active&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;input class=&quot;um-rate__input&quot; type=&quot;radio&quot; name=&quot;um-rate-score&quot; id=&quot;um-rate-score-4&quot; value=&quot;4&quot; checked /&gt;
+  &lt;label class=&quot;um-rate__item&quot; for=&quot;um-rate-score-4&quot;&gt;&lt;span class=&quot;um-rate__icon&quot;&gt;&lt;/span&gt;&lt;span class=&quot;um-rate__active&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;input class=&quot;um-rate__input&quot; type=&quot;radio&quot; name=&quot;um-rate-score&quot; id=&quot;um-rate-score-5&quot; value=&quot;5&quot; /&gt;
+  &lt;label class=&quot;um-rate__item&quot; for=&quot;um-rate-score-5&quot;&gt;&lt;span class=&quot;um-rate__icon&quot;&gt;&lt;/span&gt;&lt;span class=&quot;um-rate__active&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;span class=&quot;um-rate__score&quot;&gt;4&lt;/span&gt;
+  &lt;span class=&quot;um-rate__text&quot;&gt;4 out of 5&lt;/span&gt;
+&lt;/div&gt;</pre>
+      </div>
+<div class="example">
         <div class="example__title">Sizes · 尺寸</div>
         <div class="example__desc">Three sizes. The middle one is the base class on its own, because the base class is already the medium star.</div>
         <div class="example__demo">
@@ -292,6 +326,7 @@
       <tr><td><code>um-rate__text</code></td><td>Text</td></tr>
       <tr><td><code>:checked</code></td><td>Checked</td></tr>
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
+      <tr><td><code>.um-rate--readonly</code></td><td>Read only</td></tr>
       <tr><td><code>:focus-visible</code></td><td>Focus ring</td></tr>
       <tr><td><code>.um-rate--show-score</code></td><td>Show score</td></tr>
       <tr><td><code>.um-rate--show-text</code></td><td>Show text</td></tr>
@@ -305,6 +340,7 @@
       <tr><td><span class="api__name"><code>max</code></span></td><td><code>number</code></td><td><code>5</code></td><td>How many stars the group has. The stylesheet ships five positions, so a group longer than that needs more rules.</td></tr>
       <tr><td><span class="api__name"><code>color</code></span></td><td><code>enum = primary | success | warning | danger</code></td><td><code>primary</code></td><td>The colour of the filled stars. The primary colour is the base class on its own; the other three add um-rate--success, um-rate--warning or um-rate--danger.</td></tr>
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the group inert. It uses the real disabled attribute on the radios, so it leaves the tab order.</td></tr>
+      <tr><td><span class="api__name"><code>readonly</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the group a figure the reader reads rather than a control the reader works. The radios leave the tab order and the accessibility tree, and the stars keep their colour. Write the score as the group's own name — role=&quot;group&quot; with an aria-label — because there is nothing left inside the group for the reader to hear.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = small | medium | large</code></td><td><code>medium</code></td><td>How big the stars are. The medium size is the base class on its own, so it needs no modifier class.</td></tr>
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>number</code></td><td>—</td><td>How many stars are filled, bound with v-model in Vue. Leave it out and the `value` prop is the score; bind it and the group answers to the binding.</td></tr>
       <tr><td><span class="api__name"><code>show-score</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the score beside the stars, so the number is written down and not only counted.</td></tr>
@@ -323,7 +359,7 @@
       <h2>Accessibility</h2>
       <p><strong>Role:</strong> <code>radiogroup</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>ArrowLeft</code> <code>ArrowRight</code></p>
-        <p>The stars are five real radio buttons in one group, so the browser announces the group, moves between the stars with the arrow keys and keeps the chosen one. Each radio needs an accessible name of its own — the label beside it carries no text, because the star is a drawn shape — so give every radio an aria-label such as &quot;3 out of 5&quot;. The drawn star is a picture and is hidden from the accessibility tree by the radio's own name; the focus ring goes on the item, because a clipped element cannot show an outline.</p>
+        <p>The stars are five real radio buttons in one group, so the browser announces the group, moves between the stars with the arrow keys and keeps the chosen one. Each radio needs an accessible name of its own — the label beside it carries no text, because the star is a drawn shape — so give every radio an aria-label such as &quot;3 out of 5&quot;. The drawn star is a picture and is hidden from the accessibility tree by the radio's own name; the focus ring goes on the item, because a clipped element cannot show an outline. In the read-only form the radios are gone from the tree, so the group needs a name of its own: role=&quot;group&quot; with an aria-label carrying the score, and the words beside the stars are read as the group's content.</p>
 
     </main>
   </div>

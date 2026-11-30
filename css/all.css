@@ -4746,6 +4746,30 @@
   opacity: 0.45;
 }
 
+/* A rate that is only read is not a rate the reader works.
+   The stars still say how many: the filled count is read off the checked
+   radio, and a radio that is not drawn is still checked — the browser keeps
+   the checkedness whether it is painted or not.
+
+   What leaves is the radio. A read-only rate has nothing for the reader to
+   choose, so the radio leaves the tab order and the accessibility tree: it
+   is not drawn at all, rather than hidden by size and opacity the way the
+   rate the reader works hides its own.
+
+   The stars do not dim. A dimmed rate is an unavailable control, and a score
+   is not unavailable — it is a figure the reader reads. Arco's rate draws it
+   the same way: a read-only rate and an enabled one look alike, and only the
+   pointer and the focus differ. */
+.um-rate--readonly .um-rate__input { display: none; }
+.um-rate--readonly .um-rate__item { cursor: default; opacity: 1; }
+/* The stars of a read-only rate are one figure rather than five things the
+   reader aims at, so they stand closer together than the stars the reader
+   presses. The gap a control needs is the gap a target needs. */
+.um-rate--readonly { gap: 4px; }
+/* A host may mark the group disabled as well, and a score is still a score: the
+   read-only form does not dim, so it says so over the dimming rule. */
+.um-rate--readonly .um-rate__input:disabled + .um-rate__item { cursor: default; opacity: 1; }
+
 /* The score is the number beside the stars. It is in the markup either way, so
    it only takes up room when the stars ask for it. */
 .um-rate__score {

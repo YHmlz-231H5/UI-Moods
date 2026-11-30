@@ -30,6 +30,7 @@ export const UMRate = defineComponent({
     modelValue: { type: Number, default: undefined },
     showScore: { type: Boolean, default: false },
     showText: { type: Boolean, default: false },
+    readonly: { type: Boolean, default: false },
   },
   emits: ["change", "update:modelValue"],
   setup(props, { emit }) {
@@ -73,8 +74,13 @@ export const UMRate = defineComponent({
             props.size !== "medium" ? `um-rate--${props.size}` : null,
             props.showScore ? "um-rate--show-score" : null,
             props.showText ? "um-rate--show-text" : null,
+            props.readonly ? "um-rate--readonly" : null,
           ],
-          role: "radiogroup",
+          // A read-only rate has no radios in the tree, so the group carries
+          // the score as its own name; a rate the reader works is a group of
+          // radios and the browser names it.
+          role: props.readonly ? "group" : "radiogroup",
+          "aria-label": props.readonly ? `${score} out of ${props.max}` : undefined,
         },
         [
           ...stars,

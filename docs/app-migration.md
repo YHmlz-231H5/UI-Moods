@@ -13,13 +13,13 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **31** |
-| 待迁移(组件层有对应件) | 2 |
+| **已是组件层的块类型** | **32** |
+| 待迁移(组件层有对应件) | 1 |
 | 应用包自己的块类型 | 15 |
-| **已迁移的块实例** | **643 / 776** |
-| 待迁移的块实例 | 6 |
-| 应用包自己画的类 | 122 |
-| 组件层的类(应用包已经用上的) | 145 |
+| **已迁移的块实例** | **648 / 776** |
+| 待迁移的块实例 | 1 |
+| 应用包自己画的类 | 119 |
+| 组件层的类(应用包已经用上的) | 155 |
 
 ## 已迁移
 
@@ -46,6 +46,7 @@
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
 - `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
 - `profile` → `avatar` + `badge`(5 次)—— the face is the library's avatar and the badges under the name are the library's badge; the name and the line under it are the app's own
+- `rating` → `rate`(5 次)—— the score is the library's rate in its read-only form: the stars are the library's own drawn shapes, and the group is a figure the reader reads rather than a control they work, so it leaves the tab order and keeps its colour. The words beside the stars are the app's own
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
 - `fab` → `button`(3 次)—— the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own
@@ -61,7 +62,6 @@
 
 | 块 | 次数 | 对应组件 | 还差什么 |
 | --- | --- | --- | --- |
-| `rating` | 5 | `rate` | the library's rate is a group of radios the reader rates with, and a rate that is only read has to be dimmed to say so. The app's is the product's score — a figure the reader reads, not a control they work — so it stays the pack's own |
 | `tree` | 1 | `tree` | the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree |
 
 ## 应用包自己的

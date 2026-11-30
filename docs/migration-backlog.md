@@ -12,9 +12,9 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 17 |
-| 应用包样式表的规则 | 168 条,20107 字节 |
-| 还留在应用包身上的 CSS | 12179 字节 |
+| 还没搬的块类型 | 16 |
+| 应用包样式表的规则 | 164 条,19810 字节 |
+| 还留在应用包身上的 CSS | 11882 字节 |
 
 ## 按次数排
 
@@ -28,7 +28,6 @@
 | `map` | own | 7 | 3 | 721 |
 | `donut` | own | 6 | 8 | 1048 |
 | `scoreRing` | own | 5 | 4 | 413 |
-| `rating` | planned | 5 | 4 | 297 |
 | `chat` | own | 3 | 5 | 736 |
 | `artwork` | own | 3 | 8 | 590 |
 | `form` | own | 3 | 1 | 70 |
@@ -166,19 +165,6 @@
 | `.score-ring .score-ring-body` | 72 |  |
 | `.score-ring .sr-num` | 145 |  |
 | `.score-ring .sr-label` | 130 |  |
-
-### `rating` —— planned → `rate`(5 次,297 字节)
-
-> the library's rate is a group of radios the reader rates with, and a rate that is only read has to be dimmed to say so. The app's is the product's score — a figure the reader reads, not a control they work — so it stays the pack's own
-
-画的类:`off` `rating` `rating-text`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.rating` | 98 |  |
-| `.rating svg` | 43 |  |
-| `.rating .off` | 51 |  |
-| `.rating-text` | 105 |  |
 
 ### `chat` —— own(3 次,736 字节)
 

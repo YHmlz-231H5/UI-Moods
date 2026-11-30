@@ -582,13 +582,6 @@
    overlap that tell the row from a crowd are the library's grouped form. */
 .avatar-group { display: flex; }
 
-/* --------------------------------------------------------------- rating */
-
-.rating { display: flex; align-items: center; gap: 2px; color: var(--mood-colors-warn-text); }
-.rating svg { width: 14px; height: 14px; }
-.rating .off { color: var(--mood-colors-border); }
-.rating-text { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
-
 /* ------------------------------------------------------------- timeline */
 
 /* The node, the rail under it and the column the text stands in are the

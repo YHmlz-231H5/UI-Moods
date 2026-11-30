@@ -747,14 +747,25 @@ const BLOCKS = {
       )
       .join("")}</div>`,
 
-  rating: (b) => {
-    const full = Math.round(Number(b.value) || 0);
-    const stars = Array.from({ length: 5 }, (_, i) =>
-      `<span class="${i < full ? "" : "off"}">${icon("star")}</span>`,
-    ).join("");
+  // The score is the library's rate in its read-only form: the stars are the
+  // library's own drawn shapes, and the group is a figure the reader reads
+  // rather than a control they work — so it keeps its colour and leaves the
+  // tab order. The words beside the stars are the app's own.
+  rating: (b, ctx) => {
+    const full = Math.max(0, Math.min(5, Math.round(Number(b.value) || 0)));
+    const id = uid("um-r", ctx);
+    const stars = Array.from({ length: 5 }, (_, i) => {
+      const n = i + 1;
+      return (
+        `<input class="um-rate__input" type="radio" name="${id}" id="${id}-${n}" value="${n}"${n === full ? " checked" : ""}>` +
+        `<label class="um-rate__item" for="${id}-${n}"><span class="um-rate__icon"></span><span class="um-rate__active"></span></label>`
+      );
+    }).join("");
     return (
-      `<span class="rating">${stars}</span>` +
-      (b.count ? `<span class="rating-text">(${esc(b.count)})</span>` : "")
+      `<div class="um-rate um-rate--readonly um-rate--small um-rate--warning um-rate--show-text" role="group" aria-label="${full} 星，满分 5 星">` +
+      stars +
+      (b.count ? `<span class="um-rate__text">(${esc(b.count)})</span>` : "") +
+      `</div>`
     );
   },
 

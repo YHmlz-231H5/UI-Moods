@@ -812,6 +812,8 @@ export interface RateProps {
   color?: "primary" | "success" | "warning" | "danger";
   /** Makes the group inert. It uses the real disabled attribute on the radios, so it leaves the tab order. */
   disabled?: boolean;
+  /** Makes the group a figure the reader reads rather than a control the reader works. The radios leave the tab order and the accessibility tree, and the stars keep their colour. Write the score as the group's own name — role="group" with an aria-label — because there is nothing left inside the group for the reader to hear. */
+  readonly?: boolean;
   /** How many stars are filled, bound with v-model in Vue. Leave it out and the `value` prop is the score; bind it and the group answers to the binding. */
   modelValue?: number;
   /** Writes the score beside the stars, so the number is written down and not only counted. */

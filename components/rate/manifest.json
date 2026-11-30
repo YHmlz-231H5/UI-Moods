@@ -59,6 +59,13 @@
       "note": "The star dims and the pointer is refused. It uses the real disabled attribute, so the group leaves the tab order."
     },
     {
+      "id": "readonly",
+      "name": "Read only",
+      "nameZh": "只读",
+      "selector": ".um-rate--readonly",
+      "note": "The score is read, not set. The radios leave the tab order and the accessibility tree, the pointer does not change the value, and the stars keep their colour — a score is a figure, not an unavailable control."
+    },
+    {
       "id": "focus-ring",
       "name": "Focus ring",
       "nameZh": "焦点环",
@@ -150,6 +157,14 @@
       "descriptionZh": "让这一组不可用。它用的是 radio 上的原生 disabled 属性,因此会退出 Tab 顺序。"
     },
     {
+      "name": "readonly",
+      "type": "boolean",
+      "default": "false",
+      "since": "1.1.0",
+      "description": "Makes the group a figure the reader reads rather than a control the reader works. The radios leave the tab order and the accessibility tree, and the stars keep their colour. Write the score as the group's own name — role=\"group\" with an aria-label — because there is nothing left inside the group for the reader to hear.",
+      "descriptionZh": "让这一组从读者能操作的控件变成读者读得到的分数。radio 退出 Tab 顺序和可访问性树,星星保持原来的颜色。用组自己的名字来写分数 —— role=\"group\" 加一个 aria-label —— 因为组里已经没有什么可供读者听见的了。"
+    },
+    {
       "name": "size",
       "type": "enum",
       "values": ["small", "medium", "large"],
@@ -196,7 +211,7 @@
   "a11y": {
     "role": "radiogroup",
     "keyboard": ["Tab", "ArrowLeft", "ArrowRight"],
-    "notes": "The stars are five real radio buttons in one group, so the browser announces the group, moves between the stars with the arrow keys and keeps the chosen one. Each radio needs an accessible name of its own — the label beside it carries no text, because the star is a drawn shape — so give every radio an aria-label such as \"3 out of 5\". The drawn star is a picture and is hidden from the accessibility tree by the radio's own name; the focus ring goes on the item, because a clipped element cannot show an outline.",
+    "notes": "The stars are five real radio buttons in one group, so the browser announces the group, moves between the stars with the arrow keys and keeps the chosen one. Each radio needs an accessible name of its own — the label beside it carries no text, because the star is a drawn shape — so give every radio an aria-label such as \"3 out of 5\". The drawn star is a picture and is hidden from the accessibility tree by the radio's own name; the focus ring goes on the item, because a clipped element cannot show an outline. In the read-only form the radios are gone from the tree, so the group needs a name of its own: role=\"group\" with an aria-label carrying the score, and the words beside the stars are read as the group's content.",
     "notesZh": "星星是同一组里的五个真 radio 按钮,所以浏览器会播报这一组、用方向键在星星之间移动,并记住选中的那颗。每个 radio 都得有自己的可访问名称 —— 旁边的标签里没有文字,因为星星是画出来的形状 —— 所以给每个 radio 写一个 aria-label,比如\"第 3 星,共 5 星\"。焦点环画在星位上,因为被裁剪过的元素没法显示 outline。"
   },
   "examples": [
@@ -223,6 +238,14 @@
       "description": "A disabled group leaves the tab order and refuses the pointer. The value it already carries stays on screen.",
       "descriptionZh": "禁用的这一组会退出 Tab 顺序,也不理指针。它已经带着的那个分数仍然留在屏幕上。",
       "markup": "<div class=\"um-rate\" role=\"radiogroup\" aria-label=\"Rating given last month\">\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-locked\" id=\"um-rate-locked-1\" value=\"1\" aria-label=\"1 out of 4\" disabled />\n  <label class=\"um-rate__item\" for=\"um-rate-locked-1\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-locked\" id=\"um-rate-locked-2\" value=\"2\" aria-label=\"2 out of 4\" checked disabled />\n  <label class=\"um-rate__item\" for=\"um-rate-locked-2\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-locked\" id=\"um-rate-locked-3\" value=\"3\" aria-label=\"3 out of 4\" disabled />\n  <label class=\"um-rate__item\" for=\"um-rate-locked-3\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-locked\" id=\"um-rate-locked-4\" value=\"4\" aria-label=\"4 out of 4\" disabled />\n  <label class=\"um-rate__item\" for=\"um-rate-locked-4\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n</div>"
+    },
+    {
+      "id": "readonly",
+      "title": "Read only",
+      "titleZh": "只读",
+      "description": "A score the reader reads rather than sets. The radios are gone from the page, so the group carries the score as its own name and the words beside the stars are read as its content. The stars keep their colour: a score is a figure, not an unavailable control.",
+      "descriptionZh": "读者只读不写的分数。radio 从页面上退场,于是这一组把分数当作自己的名字,星星旁边的文字当作自己的内容被读出来。星星保持原来的颜色:分数是一个图形,不是一个用不了的控件。",
+      "markup": "<div class=\"um-rate um-rate--readonly um-rate--warning\" role=\"group\" aria-label=\"4 out of 5\">\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-score\" id=\"um-rate-score-1\" value=\"1\" />\n  <label class=\"um-rate__item\" for=\"um-rate-score-1\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-score\" id=\"um-rate-score-2\" value=\"2\" />\n  <label class=\"um-rate__item\" for=\"um-rate-score-2\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-score\" id=\"um-rate-score-3\" value=\"3\" />\n  <label class=\"um-rate__item\" for=\"um-rate-score-3\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-score\" id=\"um-rate-score-4\" value=\"4\" checked />\n  <label class=\"um-rate__item\" for=\"um-rate-score-4\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <input class=\"um-rate__input\" type=\"radio\" name=\"um-rate-score\" id=\"um-rate-score-5\" value=\"5\" />\n  <label class=\"um-rate__item\" for=\"um-rate-score-5\"><span class=\"um-rate__icon\"></span><span class=\"um-rate__active\"></span></label>\n  <span class=\"um-rate__score\">4</span>\n  <span class=\"um-rate__text\">4 out of 5</span>\n</div>"
     },
     {
       "id": "sizes",
