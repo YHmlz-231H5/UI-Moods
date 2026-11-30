@@ -922,7 +922,7 @@
         "update:visible": "the `toggle` event — the browser's own open and close, which carries the new state"
       }
     },
-    "progress": { "ep": ["el-progress"], "equiv": { "type": "variant" } , "values": {"status":{"exception":"danger"}}},
+    "progress": { "ep": ["el-progress"], "values": {"status":{"exception":"danger"}}, "valueSkip": { "type": { "dashboard": "this library draws two shapes of the same number, the bar and the ring; the gauge is a third shape of it, and a shape the library has no use for is a shape nothing would ever check" } } },
     "radio": { "ep": ["el-radio", "el-radio-button"] },
     "radio-group": {
       "ep": ["el-radio-group"],

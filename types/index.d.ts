@@ -1308,13 +1308,15 @@ export interface ListProps {
   hoverable?: boolean;
 }
 
-/** Progress · 进度条 — How much of something is done. The bar is a groove with a fill inside it, and the fill takes its width from the host. */
+/** Progress · 进度条 — How much of something is done. The bar is a groove with a fill inside it, and the ring is the same groove drawn as a circle. The fill takes the value from the host. */
 export type ProgressVariant = "success" | "warning" | "danger";
 export interface ProgressProps {
   /** The component's own id, so a registry can be keyed by it. */
   id: "progress";
   variant?: ProgressVariant;
-  /** How much is done, as a percentage of the track. It is written to the inline width of the bar. */
+  /** The shape of the progress. The bar is the base class on its own; the ring is the same groove drawn as a circle, and it takes `um-progress--circle`. */
+  type?: "line" | "circle";
+  /** How much is done, as a percentage of the track. It is written to `--um-progress-value` on the container: in the bar form the value is the width of the fill, and in the ring form it is the angle of the sweep. */
   value?: number;
   /** The text under the bar. */
   label?: string;

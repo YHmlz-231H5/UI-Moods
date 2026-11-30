@@ -1120,11 +1120,13 @@ export interface UMPopoverProps {
 
 export declare const UMPopover: DefineComponent<UMPopoverProps>;
 
-/** Progress · 进度条 — How much of something is done. The bar is a groove with a fill inside it, and the fill takes its width from the host. */
+/** Progress · 进度条 — How much of something is done. The bar is a groove with a fill inside it, and the ring is the same groove drawn as a circle. The fill takes the value from the host. */
 export interface UMProgressProps {
   /** Which state the fill paints. The base class is already the primary progress, so a plain um-progress needs no modifier at all. */
   variant?: "success" | "warning" | "danger";
-  /** How much is done, as a percentage of the track. It is written to the inline width of the bar. */
+  /** The shape of the progress. The bar is the base class on its own; the ring is the same groove drawn as a circle, and it takes `um-progress--circle`. */
+  type?: "line" | "circle";
+  /** How much is done, as a percentage of the track. It is written to `--um-progress-value` on the container: in the bar form the value is the width of the fill, and in the ring form it is the angle of the sweep. */
   value?: number;
   /** The text under the bar. */
   label?: string;

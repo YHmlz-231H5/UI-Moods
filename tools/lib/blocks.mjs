@@ -444,8 +444,8 @@ const BLOCKS = {
       `<div class="um-card um-card--container um-card--shadow-never">` +
       `<div class="um-card__body">` +
       `<div class="progress-row"><span>${esc(b.label ?? "")}</span><b>${esc(b.value ?? "")}</b></div>` +
-      `<div class="um-progress${variant ? ` um-progress--${variant}` : ""}">` +
-      `<div class="um-progress__track"><div class="um-progress__bar" style="width:${pct}%"></div></div>` +
+      `<div class="um-progress${variant ? ` um-progress--${variant}` : ""}" style="--um-progress-value:${pct}">` +
+      `<div class="um-progress__track"><div class="um-progress__bar"></div></div>` +
       `</div></div></div>`
     );
   },
@@ -978,14 +978,24 @@ const BLOCKS = {
     );
   },
 
-  scoreRing: (b) =>
-    `<div class="score-ring"><svg width="58" height="58" viewBox="0 0 58 58">` +
-    `<circle cx="29" cy="29" r="24" fill="none" stroke="var(--mood-colors-border)" stroke-width="7"/>` +
-    `<circle cx="29" cy="29" r="24" fill="none" stroke="var(--mood-colors-accent)" stroke-width="7" stroke-linecap="round" ` +
-    `stroke-dasharray="${(2 * Math.PI * 24 * (Number(b.pct) || 0)) / 100} ${2 * Math.PI * 24}" transform="rotate(-90 29 29)"/>` +
-    `</svg><span class="score-ring-body">` +
-    `<span class="sr-num">${esc(b.value ?? "")}</span>` +
-    `<span class="sr-label">${esc(b.label ?? "")}</span></span></div>`,
+  // The ring is the library's progress in its circle form: the library draws
+  // the band and the sweep, and the number in the middle of it and the word
+  // under it are the pack's own — the library ships no numbers.
+  scoreRing: (b) => {
+    const pct = Math.max(0, Math.min(100, Number(b.pct) || 0));
+    const label = b.label ?? "";
+    return (
+      `<div class="score-ring">` +
+      `<div class="um-progress um-progress--circle" style="--um-progress-value:${pct}" role="progressbar" ` +
+      `aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"` +
+      (label ? ` aria-label="${escapeAttr(label)}"` : "") +
+      `>` +
+      `<div class="um-progress__track"><div class="um-progress__bar"></div></div>` +
+      `</div><span class="score-ring-body">` +
+      `<span class="sr-num">${esc(b.value ?? "")}</span>` +
+      `<span class="sr-label">${esc(label)}</span></span></div>`
+    );
+  },
 
   footer: (b) =>
     `<div class="m-footer"><div class="f-brand">${icon("layers")}${esc(b.brand ?? "")}</div>` +

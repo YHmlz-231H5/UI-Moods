@@ -685,13 +685,13 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 59 072 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 135 328 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 59 072 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 604 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 008 rules, 0 failures |
+| `contrast` | do the colours read? | 59 168 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 135 616 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 59 168 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 611 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 011 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 281 boxes, 0 failures |
+| `rtl` | does the library still read from the right? | 4 288 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
@@ -865,8 +865,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **32 of 48 block types on the component layer** — 648 of the 776 block
-instances — with **none left planned** and 16 the app pack's own.
+today: **33 of 48 block types on the component layer** — 653 of the 776 block
+instances — with **none left planned** and 15 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -1035,10 +1035,41 @@ the filled star takes the library's warning tone rather than the pack's text
 tone, and the words beside the stars come back onto the same line as the
 stars — they had been pushed onto a line of their own.
 
+The eighteenth is the ring, and it was broken in five moods before it moved.
+The pack's score ring was an SVG arc the pack drew itself: the mood's own
+accent over the mood's own border colour. In five of the thirty-two moods the
+sweep did not read against its own groove — **1.36:1 in retro, 1.74:1 in
+pastel, 2.30:1 in anime, 2.54:1 in sakura and 2.75:1 in food** — and a ring
+whose sweep cannot be seen is not a score. The library's progress grew a
+**circle** form to carry it: the same groove drawn as a ring, the value the
+angle of the sweep rather than the width of a bar, and the band cut out of the
+sweep with a mask, so the middle of the ring is a hole and not a patch of the
+page's colour. The sweep takes the graphic form of the tone and the groove the
+light fill, and that pair clears 3:1 in all thirty-two moods.
+
+The library had to learn the shape of it, and the shape of it is the number.
+One number now fills both forms of the progress, and it rides in
+`--um-progress-value` on the container: the bar takes it as a width, the ring
+as an angle. The line form's carrier changed with it — the host wrote
+`style="width: 68%"` on the fill and now writes `style="--um-progress-value:
+68"` on the container — and the painted width is the same: measured, 228
+pixels of a 300-pixel track under both.
+
+Measured over the nine screens that carry a score: the sweep is the same angle
+in every one of them — 331.2°, 244.8°, 180°, 316.8°, 309.6° — and so are the
+number beside it, the gap between them and the block's own box. What changed
+is the ring itself. It is the mood's tall control high now — fifty-four pixels
+in the instrument mood, forty-five in the others — where the pack's was a
+fixed fifty-eight, and the band is half the mood's tightest gap where the
+pack's was a fixed seven. The ends of the sweep are square where the pack's
+arc was round, because a gradient has no cap to round.
+
 The app packs' own classes for all of them are gone, and the shared screen
 stylesheet is **13 872 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
-it carries — because the library ships no images and no numbers.
+it carries — because the library ships no images and no numbers. The score
+ring is the same case: the ring is the library's now, and the number beside it
+and the word under it are still the pack's.
 
 ## What is left
 
@@ -1056,8 +1087,10 @@ the battery are the phone's, and a page that is not a phone has no status bar.
 The app bar and the tab bar went with the last batch: the controls in them are
 the library's buttons, menu and badge now, and 2 504 bytes of hand-written CSS
 went with them. Under them sit the banner (thirteen, 1 415 bytes) and the
-charts — the bar chart, the donut and the score ring — which are the app pack's
-own on purpose: a chart is data, and drawing it is the host's.
+charts — the bar chart and the donut — which are the app pack's
+own on purpose: a chart is data, and drawing it is the host's. The score ring
+went with the last batch: it is a progress bar drawn as a ring, and it is the
+library's.
 
 ## Current moods
 

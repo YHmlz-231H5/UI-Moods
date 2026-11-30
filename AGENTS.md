@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **59 072 measurements with zero failures**, and a change that
+   current run is **59 168 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — and the word `apps`
@@ -237,7 +237,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 281 boxes read in two directions, zero failures**.
+    current run is **4 288 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -372,6 +372,12 @@ switcher over all 32 themes.
   raw `font-size`, and `validate` fails the build if it does. A brand colour
   used as text takes `color-*-text`, never `color-*` — the raw one is a fill
   colour and it is not guaranteed to read as text.
+- A **mask** cuts out everything the element paints, its children included. A
+  masked element takes its subtree with it: the hole cut in the progress ring's
+  groove would have taken the word written inside the ring with it. So the
+  hole is painted as a hole — a gradient that is transparent in the middle —
+  and the sweep is cut on the pseudo-element that draws it, which is the one
+  thing in the ring that has no child to lose.
 - A muted role (`text-secondary`, `text-placeholder`, `text-disabled`) is
   already derived to be readable. Do not re-derive it, and do not replace it
   with the mood's raw `colors.muted`, which sits below 4.5:1 as text in 20 of

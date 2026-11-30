@@ -8173,7 +8173,45 @@
 /* ============================================================================
    Progress
    ========================================================================== */
-.um-progress { display: flex; flex-direction: column; gap: var(--um-space-xs); }
+.um-progress {
+  /* The value is a number, and a number cannot be a class: the host writes it
+     in. One number and two shapes — the bar takes it as a width, the ring
+     takes it as an angle. */
+  --um-progress-value: 0;
+
+  /* The tone the fill is painted in. The graphic form is the default: the
+     fill is a shape, and a shape is held to the 3:1 WCAG asks of a graphic
+     rather than to the 4.5:1 it asks of text. The fill form and the word
+     that sits on it are kept beside it, so the two ways of painting a tone
+     are named once and both shapes agree. */
+  --um-progress-tone: var(--um-color-primary-graphic);
+  --um-progress-fill: var(--um-color-primary);
+  --um-progress-on: var(--um-color-primary-on);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--um-space-xs);
+}
+
+/* The three tones. They paint the fill, and the fill form and the word that
+   sits on it follow, so neither the bar nor the ring has to know which tone
+   it is in. */
+.um-progress--success {
+  --um-progress-tone: var(--um-color-success-graphic);
+  --um-progress-fill: var(--um-color-success);
+  --um-progress-on: var(--um-color-success-on);
+}
+.um-progress--warning {
+  --um-progress-tone: var(--um-color-warning-graphic);
+  --um-progress-fill: var(--um-color-warning);
+  --um-progress-on: var(--um-color-warning-on);
+}
+.um-progress--danger {
+  --um-progress-tone: var(--um-color-danger-graphic);
+  --um-progress-fill: var(--um-color-danger);
+  --um-progress-on: var(--um-color-danger-on);
+}
+
 .um-progress__track {
   width: 100%;
   height: var(--um-space-xs);
@@ -8189,12 +8227,10 @@
   height: 100%;
   position: relative;
   border-radius: var(--um-radius-round);
-  background: var(--um-color-primary-graphic);
+  background: var(--um-progress-tone);
+  width: calc(var(--um-progress-value, 0) * 1%);
   transition: width var(--um-motion);
 }
-.um-progress--success .um-progress__bar { background: var(--um-color-success-graphic); }
-.um-progress--warning .um-progress__bar { background: var(--um-color-warning-graphic); }
-.um-progress--danger  .um-progress__bar { background: var(--um-color-danger-graphic); }
 .um-progress__label {
   color: var(--um-text-secondary);
   font-size: var(--um-font-size-caption);
@@ -8209,10 +8245,7 @@
    graphic — a word on a graphic cannot be measured, because the graphic form
    only promises 3:1 — and the word takes the foreground that was derived for
    that fill. */
-.um-progress--text-inside .um-progress__bar { background: var(--um-color-primary); }
-.um-progress--text-inside.um-progress--success .um-progress__bar { background: var(--um-color-success); }
-.um-progress--text-inside.um-progress--warning .um-progress__bar { background: var(--um-color-warning); }
-.um-progress--text-inside.um-progress--danger .um-progress__bar { background: var(--um-color-danger); }
+.um-progress--text-inside .um-progress__bar { background: var(--um-progress-fill); }
 
 /* The word is centred in the fill rather than placed at one end of it, so it
    belongs to the fill wherever the fill ends. It is centred with a translate
@@ -8225,11 +8258,8 @@
   display: block;
   transform: translate(-50%, -50%);
   white-space: nowrap;
-  color: var(--um-color-primary-on);
+  color: var(--um-progress-on);
 }
-.um-progress--text-inside.um-progress--success .um-progress__label { color: var(--um-color-success-on); }
-.um-progress--text-inside.um-progress--warning .um-progress__label { color: var(--um-color-warning-on); }
-.um-progress--text-inside.um-progress--danger .um-progress__label { color: var(--um-color-danger-on); }
 
 /* The track stops clipping in this run: the word may reach past the fill when
    the fill is narrow, and a clipped word is no word at all. The bar carries
@@ -8267,6 +8297,124 @@
 @keyframes um-progress-stripes {
   0% { background-position: 0 0; }
   100% { background-position: 8px 0; }
+}
+
+/* --- the circle -----------------------------------------------------------
+   The ring. The track is the whole ring, and the fill is the part of it that
+   has been done — so the value is an angle rather than a width.
+
+   The sweep is a conic gradient, and the band it fills is cut out of the
+   gradient with a radial mask: the library ships no SVG, so what it draws it
+   draws in CSS. The ends of the sweep are square where a reference library's
+   arc is round, because a gradient has no cap to round. */
+.um-progress--circle {
+  /* The ring is as big as a tall control, so it stands in a row with the
+     controls beside it, and it grows with the mood's own type. */
+  --um-progress-size: var(--um-height-lg);
+  /* The band is half the tightest gap: a ring drawn at this size needs a
+     band thick enough to read as a band. */
+  --um-progress-stroke: calc(var(--um-space-xs) * 0.5);
+  /* The sweep is kept in a variable of its own, so the striped run can lay
+     its stripes over the sweep without writing the gradient out twice. */
+  --um-progress-sweep: conic-gradient(
+    var(--um-progress-tone) 0 calc(var(--um-progress-value, 0) * 1%),
+    transparent calc(var(--um-progress-value, 0) * 1%)
+  );
+
+  align-items: center;
+}
+
+/* The groove of the ring: a band with a hole in the middle. The hole is
+   painted as a hole — the groove is a radial gradient that is transparent in
+   the middle — rather than cut out with a mask. A mask cuts out everything
+   the element paints, and the ring's own word is painted inside it: a masked
+   track would take the word with it.
+
+   The groove is therefore a gradient and not a background colour, which
+   means the surface behind a ring is read out of the gradient's own stops
+   rather than out of a background colour. */
+.um-progress--circle .um-progress__track {
+  width: var(--um-progress-size);
+  height: var(--um-progress-size);
+  border-radius: var(--um-radius-circle);
+  background: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--um-progress-stroke)),
+    var(--um-fill-light) calc(100% - var(--um-progress-stroke))
+  );
+}
+
+/* The fill of the ring fills the whole groove: how much of it is done is the
+   sweep's angle, not the box's width. */
+.um-progress--circle .um-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border-radius: var(--um-radius-circle);
+}
+
+/* The sweep is drawn by the bar's own pseudo-element rather than by the bar
+   itself, so that a word written inside the ring is not masked away with
+   the band. The pseudo-element is the band's twin: the same hole, cut the
+   same way, so the two line up. */
+.um-progress--circle .um-progress__bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  border-radius: var(--um-radius-circle);
+  background-image: var(--um-progress-sweep);
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--um-progress-stroke)),
+    var(--um-progress-tone) calc(100% - var(--um-progress-stroke))
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--um-progress-stroke)),
+    var(--um-progress-tone) calc(100% - var(--um-progress-stroke))
+  );
+}
+
+/* The word inside a ring sits in the hole, not on the band, so it takes the
+   text colour rather than the colour that was derived for a fill. */
+.um-progress--circle.um-progress--text-inside .um-progress__label {
+  color: var(--um-text-primary);
+}
+
+/* The indeterminate run slides the fill along the groove, and a ring has no
+   end to slide towards: the run means nothing here, and the fill keeps the
+   whole groove to itself. */
+.um-progress--circle.um-progress--indeterminate .um-progress__bar {
+  animation: none;
+  width: 100%;
+}
+
+/* The stripes lie over the sweep, so they fall only on the part that has
+   been done: the sweep is transparent where the ring is not filled, and the
+   stripes are the layer on top of it. */
+.um-progress--circle.um-progress--striped .um-progress__bar::before {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--um-fill-light) 0,
+    var(--um-fill-light) 4px,
+    transparent 4px,
+    transparent 8px
+  ),
+    var(--um-progress-sweep);
+}
+
+/* The flowing stripes travel along the band. The sweep stands still while
+   they move, so the run has a keyframes of its own: one background-position
+   for two layers moves both of them. */
+@media (prefers-reduced-motion: no-preference) {
+  .um-progress--circle.um-progress--striped-flow .um-progress__bar::before {
+    animation: um-progress-stripes-circle 1.4s linear infinite;
+  }
+}
+@keyframes um-progress-stripes-circle {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 0, 8px 0; }
 }
 
 /* ============================================================================

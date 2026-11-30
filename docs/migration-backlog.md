@@ -12,9 +12,9 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 16 |
+| 还没搬的块类型 | 15 |
 | 应用包样式表的规则 | 164 条,19810 字节 |
-| 还留在应用包身上的 CSS | 11882 字节 |
+| 还留在应用包身上的 CSS | 11469 字节 |
 
 ## 按次数排
 
@@ -27,7 +27,6 @@
 | `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 3 | 721 |
 | `donut` | own | 6 | 8 | 1048 |
-| `scoreRing` | own | 5 | 4 | 413 |
 | `chat` | own | 3 | 5 | 736 |
 | `artwork` | own | 3 | 8 | 590 |
 | `form` | own | 3 | 1 | 70 |
@@ -152,19 +151,6 @@
 | `.chart-donut .dlegend` | 93 |  |
 | `.chart-donut .dlegend .dl` | 210 |  |
 | `.chart-donut .dlegend .dl b` | 94 |  |
-
-### `scoreRing` —— own(5 次,413 字节)
-
-> a ring with a number in the middle, drawn from an SVG arc. The library ships no charts, and a score ring is one
-
-画的类:`score-ring` `score-ring-body` `sr-label` `sr-num`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.score-ring` | 66 |  |
-| `.score-ring .score-ring-body` | 72 |  |
-| `.score-ring .sr-num` | 145 |  |
-| `.score-ring .sr-label` | 130 |  |
 
 ### `chat` —— own(3 次,736 字节)
 

@@ -13,13 +13,13 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **32** |
+| **已是组件层的块类型** | **33** |
 | 待迁移(组件层有对应件) | 0 |
-| 应用包自己的块类型 | 16 |
-| **已迁移的块实例** | **648 / 776** |
+| 应用包自己的块类型 | 15 |
+| **已迁移的块实例** | **653 / 776** |
 | 待迁移的块实例 | 0 |
 | 应用包自己画的类 | 119 |
-| 组件层的类(应用包已经用上的) | 155 |
+| 组件层的类(应用包已经用上的) | 156 |
 
 ## 已迁移
 
@@ -47,6 +47,7 @@
 - `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
 - `profile` → `avatar` + `badge`(5 次)—— the face is the library's avatar and the badges under the name are the library's badge; the name and the line under it are the app's own
 - `rating` → `rate`(5 次)—— the score is the library's rate in its read-only form: the stars are the library's own drawn shapes, and the group is a figure the reader reads rather than a control they work, so it leaves the tab order and keeps its colour. The words beside the stars are the app's own
+- `scoreRing` → `progress`(5 次)—— the ring is the library's progress in its circle form: the library draws the band and the sweep of the tone across it, and the band is cut out with a mask rather than painted over with the page's colour. The number beside it and the word under it are the pack's own, because the library ships no numbers
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
 - `fab` → `button`(3 次)—— the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own
@@ -76,7 +77,6 @@
 | `map` | 7 | a picture of a place with a pin on it. The library ships no maps |
 | `sheet` | 7 | a panel that rises from the bottom with a handle on it. It is the phone's own drawer, and the library's drawer is a page's |
 | `donut` | 6 | a ring chart, drawn from an SVG arc. The library ships no charts |
-| `scoreRing` | 5 | a ring with a number in the middle, drawn from an SVG arc. The library ships no charts, and a score ring is one |
 | `artwork` | 3 | a generated picture. The library ships no images: every picture is drawn from the mood's own tokens, by the app pack's own artwork generator |
 | `chat` | 3 | a column of bubbles. It is a conversation, and there is no conversation in the library |
 | `form` | 3 | a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one |

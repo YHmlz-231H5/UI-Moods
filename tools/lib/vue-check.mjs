@@ -237,17 +237,25 @@ export async function checkVueComponents(root, options = {}) {
     }
 
     // --- rendering ----------------------------------------------------------
+    //
+    // The wrapper is rendered once for every shape it can take. A prop that
+    // takes several values paints a class of its own for each of them, and a
+    // wrapper that painted an undeclared class for one of them would pass
+    // this check if that value was never rendered — the progress's circle was
+    // exactly that: a shape nothing had ever drawn.
     let html = "";
-    try {
-      const app = vue.createSSRApp({
-        render() {
-          return vue.h(component, { ...componentProps(m) });
-        },
-      });
-      html = await serverRenderer.renderToString(app);
-    } catch (e) {
-      errors.push(`vue: ${expected} does not render — ${e.message}`);
-      continue;
+    for (const props of renderProps(m)) {
+      try {
+        const app = vue.createSSRApp({
+          render() {
+            return vue.h(component, { ...props });
+          },
+        });
+        html += await serverRenderer.renderToString(app);
+      } catch (e) {
+        errors.push(`vue: ${expected} does not render — ${e.message}`);
+        break;
+      }
     }
 
     const painted = classList(html);
@@ -327,4 +335,27 @@ function componentProps(m) {
     }
   }
   return props;
+}
+
+/**
+ * Every set of props a component is rendered with.
+ *
+ * The default set, and then one set for each value of each enumerated prop.
+ * An enumerated prop is a shape the component can take — a tone, a size, a
+ * form — and each of those shapes paints classes of its own. Rendering only
+ * the default leaves every other shape unchecked, and a wrapper that painted
+ * something the stylesheet does not declare would go unnoticed.
+ */
+function renderProps(m) {
+  const base = componentProps(m);
+  const out = [base];
+  for (const p of m.props ?? []) {
+    if (!Array.isArray(p.values)) continue;
+    const name = propName(p.name);
+    for (const value of p.values) {
+      if (base[name] === value) continue;
+      out.push({ ...base, [name]: value });
+    }
+  }
+  return out;
 }

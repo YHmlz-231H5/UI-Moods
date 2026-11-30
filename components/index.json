@@ -906,16 +906,16 @@
       "nameZh": "进度条",
       "category": "data",
       "element": "div",
-      "summary": "How much of something is done. The bar is a groove with a fill inside it, and the fill takes its width from the host.",
+      "summary": "How much of something is done. The bar is a groove with a fill inside it, and the ring is the same groove drawn as a circle. The fill takes the value from the host.",
       "since": "1.1.0",
       "file": "components/progress/manifest.json",
       "style": "components/progress/style.css",
       "doc": "site/component/progress.html",
       "variants": 3,
       "sizes": 0,
-      "states": 5,
+      "states": 6,
       "parts": 3,
-      "props": 9
+      "props": 10
     },
     {
       "id": "result",

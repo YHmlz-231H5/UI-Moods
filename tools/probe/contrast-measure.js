@@ -109,8 +109,7 @@ export async function measureContrast({ mode = "whole" } = {}) {
           // spinner is drawn with borders and the star with a fill, and a probe
           // that only looked at one of them would miss half the library.
           const candidates = [];
-          const fill = parse(style.backgroundColor);
-          if (fill && fill.a > 0) candidates.push(over(fill, bg));
+          for (const c of shapeColours(el, style)) candidates.push(over(c, bg));
           for (const side of ["borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor"]) {
             const c = parse(style[side]);
             if (c && c.a > 0) candidates.push(over(c, bg));
@@ -275,7 +274,7 @@ export function effectiveBackground(el) {
   let rect = el.getBoundingClientRect();
   while (node && node.nodeType === 1 && node !== document.body && node !== document.documentElement) {
     const style = getComputedStyle(node);
-    const own = parse(style.backgroundColor);
+    const own = surfaceColour(style);
     const box = node.getBoundingClientRect();
     // A clipping ancestor — a scroll box — holds its content inside its own
     // box: the content is painted over that background whether or not the
@@ -360,4 +359,76 @@ function ownText(el) {
     if (node.nodeType === 3) out += node.textContent;
   }
   return out.trim();
+}
+
+/**
+ * The colour stops of a gradient.
+ *
+ * A shape is not always painted with a background colour. The ring of a
+ * progress is a sweep of the tone across a circle, and that is an image: it
+ * has no background colour to read, only the stops it is made of.
+ */
+function gradientStops(image) {
+  if (!image || image === "none") return [];
+  if (!/gradient\(/i.test(image)) return [];
+  const out = [];
+  for (const m of image.matchAll(/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b/g)) {
+    const c = parse(m[0]);
+    if (c) out.push(c);
+  }
+  return out;
+}
+
+/**
+ * The colour a surface is painted in.
+ *
+ * A surface is usually painted with a background colour. Sometimes it is
+ * painted with a gradient instead: the groove of a progress ring is a band
+ * with a hole in the middle, and the hole is painted as a hole rather than
+ * cut out with a mask — a mask cuts out everything the element paints, and
+ * the ring's own word is painted inside it.
+ *
+ * So a gradient surface has no background colour to read, and the probe has
+ * to read its stops instead. The first stop that is not transparent is the
+ * colour of the surface: a gradient that starts with a hole starts with a
+ * transparent stop, and the band behind it is the surface.
+ */
+function surfaceColour(style) {
+  const c = parse(style.backgroundColor);
+  if (c && c.a > 0) return c;
+  for (const stop of gradientStops(style.backgroundImage)) {
+    if (stop.a > 0) return stop;
+  }
+  return c;
+}
+
+/**
+ * Every colour a shape is painted in.
+ *
+ * Three places, because the library paints shapes in three ways. The
+ * background colour is the ordinary one. The gradient's stops are a shape
+ * drawn as an image — the ring of a progress. And the element's own
+ * pseudo-elements are a shape the element paints for itself: the ring's band
+ * is cut out with a mask, and a masked element takes its children with it,
+ * so the sweep is drawn by the bar's ::before rather than by the bar.
+ *
+ * The stops of a gradient are several colours at once, and not all of them
+ * carry the meaning — the stripes of a striped fill are the track's own
+ * colour, laid over the tone. The caller keeps the one that reads best
+ * against the surface behind, which is the one that has to be seen.
+ */
+function shapeColours(el, style) {
+  const out = [];
+  const push = (c) => {
+    if (c && c.a > 0) out.push(c);
+  };
+  push(parse(style.backgroundColor));
+  for (const c of gradientStops(style.backgroundImage)) push(c);
+  for (const pseudo of ["::before", "::after"]) {
+    const ps = getComputedStyle(el, pseudo);
+    if (!ps) continue;
+    push(parse(ps.backgroundColor));
+    for (const c of gradientStops(ps.backgroundImage)) push(c);
+  }
+  return out;
 }

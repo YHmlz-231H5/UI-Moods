@@ -22,7 +22,7 @@ Element Plus 写在属性的类型里(`'primary' | 'success' | 'warning'`),本�
 
 | | 覆盖 | 改名 | 等价 | 跳过 | 差口 | 合计 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 取值 | 166 | 114 | 8 | 40 | 0 | 328 |
+| 取值 | 168 | 114 | 8 | 41 | 0 | 331 |
 
 ## 逐组件
 
@@ -85,6 +85,7 @@ Element Plus 写在属性的类型里(`'primary' | 'success' | 'warning'`),本�
 | `popconfirm` | el-popconfirm | `effect` | 2 | 0 | 0 | 0 | 0 |
 | `popover` | el-popover | `effect` | 2 | 0 | 0 | 0 | 0 |
 | `progress` | el-progress | `status` | 2 | 1 | 0 | 0 | 0 |
+| `progress` | el-progress | `type` | 2 | 0 | 0 | 1 | 0 |
 | `radio` | el-radio, el-radio-button | `size` | 0 | 3 | 0 | 0 | 0 |
 | `radio-group` | el-radio-group | `type` | 2 | 0 | 0 | 0 | 0 |
 | `rate` | el-rate | `size` | 2 | 1 | 0 | 0 | 0 |
@@ -428,6 +429,10 @@ Element Plus 叫一个拼写、本库叫另一个拼写的,对照表里写着换
 ### `divider`
 
 - `border-style` · `hidden` —— a hidden rule and no rule are the same picture; the `none` value draws it
+
+### `progress`
+
+- `type` · `dashboard` —— this library draws two shapes of the same number, the bar and the ring; the gauge is a third shape of it, and a shape the library has no use for is a shape nothing would ever check
 
 ### `steps`
 

@@ -39,7 +39,7 @@
 
 | | 覆盖 | 改名 | 等价 | 跳过 | 差口 | 合计 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 属性 | 454 | 6 | 22 | 1102 | 0 | 1584 |
+| 属性 | 455 | 6 | 21 | 1102 | 0 | 1584 |
 | 插槽 | 171 | 0 | 0 | 35 | 0 | 206 |
 | 事件 | 88 | 1 | 2 | 210 | 0 | 301 |
 
@@ -99,7 +99,7 @@
 | `pagination` | el-pagination | web-types | 22 | 5 | 0 | 0 | 17 | 0 |
 | `popconfirm` | el-popconfirm | web-types | 36 | 10 | 0 | 0 | 26 | 0 |
 | `popover` | el-popover | web-types | 30 | 8 | 0 | 0 | 22 | 0 |
-| `progress` | el-progress | web-types | 14 | 6 | 0 | 1 | 7 | 0 |
+| `progress` | el-progress | web-types | 14 | 7 | 0 | 0 | 7 | 0 |
 | `radio` | el-radio, el-radio-button | web-types | 7 | 6 | 0 | 0 | 1 | 0 |
 | `radio-group` | el-radio-group | web-types | 13 | 6 | 0 | 0 | 7 | 0 |
 | `rate` | el-rate | web-types | 22 | 6 | 0 | 0 | 16 | 0 |
@@ -1776,10 +1776,6 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 ### `popover`
 
 - event · `update:visible` —— the `toggle` event — the browser's own open and close, which carries the new state
-
-### `progress`
-
-- prop · `type` —— variant
 
 ### `statistic`
 

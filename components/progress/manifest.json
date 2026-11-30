@@ -4,8 +4,8 @@
   "nameZh": "进度条",
   "category": "data",
   "element": "div",
-  "summary": "How much of something is done. The bar is a groove with a fill inside it, and the fill takes its width from the host.",
-  "summaryZh": "一件事完成了多少。进度条是一条槽,里面填一段,填充宽度由宿主给。",
+  "summary": "How much of something is done. The bar is a groove with a fill inside it, and the ring is the same groove drawn as a circle. The fill takes the value from the host.",
+  "summaryZh": "一件事完成了多少。进度条是一条槽,里面填一段;圆环是同一条槽画成圆形。填充的数值由宿主给。",
   "since": "1.1.0",
   "style": "style.css",
   "class": {
@@ -24,16 +24,18 @@
     { "id": "show-text", "name": "Show the percentage", "nameZh": "显示百分比", "selector": ".um-progress--show-text", "note": "The percentage is written under the bar." },
     { "id": "striped", "name": "Striped", "nameZh": "条纹", "selector": ".um-progress--striped", "note": "The fill is striped, the way a bar of hazard tape is." },
     { "id": "striped-flow", "name": "Striped and flowing", "nameZh": "条纹流动", "selector": ".um-progress--striped-flow", "note": "The stripes travel along the bar." },
-    { "id": "text-inside", "name": "Text inside", "nameZh": "文字在内", "selector": ".um-progress--text-inside", "note": "The percentage is written inside the bar rather than under it. The bar then carries a fill rather than a graphic, because a word on a graphic cannot be measured." }
+    { "id": "text-inside", "name": "Text inside", "nameZh": "文字在内", "selector": ".um-progress--text-inside", "note": "The percentage is written inside the bar rather than under it. The bar then carries a fill rather than a graphic, because a word on a graphic cannot be measured." },
+    { "id": "circle", "name": "Circle", "nameZh": "圆环", "selector": ".um-progress--circle", "note": "The ring form. The track is the whole circle and the fill is the sweep of the tone across it, so the value is an angle rather than a width. The band is cut out of the sweep with a mask rather than painted over with the page's colour, so the ring can stand on any surface and still be a hole." }
   ],
   "parts": [
-    { "id": "track", "name": "Track", "nameZh": "轨道", "note": "The groove. It is the full width and hides what is behind the fill." },
-    { "id": "bar", "name": "Bar", "nameZh": "填充", "note": "The fill. Its width comes from the host as an inline style, because the value is data and no class can carry a number." },
-    { "id": "label", "name": "Label", "nameZh": "文字", "note": "The text below the bar. Optional — leave the element out to hide it." }
+    { "id": "track", "name": "Track", "nameZh": "轨道", "note": "The groove. It is the full width and hides what is behind the fill. In the ring form it is a band with a hole in the middle." },
+    { "id": "bar", "name": "Bar", "nameZh": "填充", "note": "The fill. The value comes from the host as `--um-progress-value` on the container, because the value is data and no class can carry a number. In the bar form the value is the width of the fill; in the ring form it is the angle of the sweep." },
+    { "id": "label", "name": "Label", "nameZh": "文字", "note": "The text below the bar. Optional — leave the element out to hide it. In the ring form it can also be written inside the ring." }
   ],
   "props": [
     { "name": "variant", "type": "enum", "values": ["success", "warning", "danger"], "description": "Which state the fill paints. The base class is already the primary progress, so a plain um-progress needs no modifier at all.", "descriptionZh": "填充用哪种状态色。基础类本身就是主色进度,所以只写 um-progress 时不需要任何修饰类。" },
-    { "name": "value", "type": "number", "default": "0", "description": "How much is done, as a percentage of the track. It is written to the inline width of the bar.", "descriptionZh": "完成了多少,按轨道的百分比算。它写在填充条的内联宽度上。" },
+    { "name": "type", "type": "enum", "values": ["line", "circle"], "default": "line", "since": "1.1.0", "description": "The shape of the progress. The bar is the base class on its own; the ring is the same groove drawn as a circle, and it takes `um-progress--circle`.", "descriptionZh": "进度条的形状。条形就是基础类本身;圆环是同一条槽画成的圆形,写 `um-progress--circle`。" },
+    { "name": "value", "type": "number", "default": "0", "description": "How much is done, as a percentage of the track. It is written to `--um-progress-value` on the container: in the bar form the value is the width of the fill, and in the ring form it is the angle of the sweep.", "descriptionZh": "完成了多少,按轨道的百分比算。它写在容器上的 `--um-progress-value` 里:条形里是填充的宽度,圆环里是扫过的角度。" },
     { "name": "label", "type": "string", "description": "The text under the bar.", "descriptionZh": "进度条下方的文字。" },
     { "name": "status", "type": "enum", "values": ["success", "warning", "danger"], "since": "1.1.0", "description": "Which state the fill paints, under the name Element Plus gives it. It falls back to the variant when it is left out.", "descriptionZh": "填充用哪种状态色,用的是 Element Plus 的叫法。不传就以变体为准。" },
     { "name": "indeterminate", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Runs the bar along the track without a value to show. The animation is wrapped in the motion contract, so a reader who asked for less motion gets a still bar.", "descriptionZh": "让填充条在轨道上走,不给一个具体的量。动画包在动效约定里,所以要求减弱动效的用户看到的是静止的进度条。" },
@@ -50,8 +52,8 @@
   "a11y": {
     "role": "progressbar",
     "keyboard": [],
-    "notes": "A progress bar is read, not operated: it is not focusable. Put role=\"progressbar\" on the container with aria-valuenow, aria-valuemin and aria-valuemax, and the value is announced when it changes. The painted bar carries no value of its own, so the ARIA attributes are the whole contract.",
-    "notesZh": "进度条是被读的,不是被操作的:它不可聚焦。在容器上写 role=\"progressbar\",再配上 aria-valuenow、aria-valuemin 和 aria-valuemax,数值变化时就会被播报。画出来的进度条本身不带任何数值,所以 ARIA 属性就是全部的约定。"
+    "notes": "A progress bar is read, not operated: it is not focusable. Put role=\"progressbar\" on the container with aria-valuenow, aria-valuemin and aria-valuemax, and the value is announced when it changes. The painted bar carries no value of its own, so the ARIA attributes are the whole contract — and the ring carries none either: the sweep is a picture of the number, not the number.",
+    "notesZh": "进度条是被读的,不是被操作的:它不可聚焦。在容器上写 role=\"progressbar\",再配上 aria-valuenow、aria-valuemin 和 aria-valuemax,数值变化时就会被播报。画出来的进度条本身不带任何数值,所以 ARIA 属性就是全部的约定 —— 圆环也一样:扫过的那一段是这个数的样子,不是这个数。"
   },
   "examples": [
     {
@@ -60,7 +62,7 @@
       "titleZh": "变体",
       "description": "The base class is the primary progress. The three modifiers paint the fill with the success, warning and danger colours instead.",
       "descriptionZh": "基础类就是主色进度。三个修饰类把填充换成成功、警告和危险色。",
-      "markup": "<div class=\"um-progress\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\" style=\"width:68%\"></div></div>\n</div>\n<div class=\"um-progress um-progress--success\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\" style=\"width:100%\"></div></div>\n</div>\n<div class=\"um-progress um-progress--warning\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\" style=\"width:45%\"></div></div>\n</div>\n<div class=\"um-progress um-progress--danger\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\" style=\"width:12%\"></div></div>\n</div>"
+      "markup": "<div class=\"um-progress\" style=\"--um-progress-value:68\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\"></div></div>\n</div>\n<div class=\"um-progress um-progress--success\" style=\"--um-progress-value:100\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\"></div></div>\n</div>\n<div class=\"um-progress um-progress--warning\" style=\"--um-progress-value:45\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\"></div></div>\n</div>\n<div class=\"um-progress um-progress--danger\" style=\"--um-progress-value:12\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\"></div></div>\n</div>"
     },
     {
       "id": "with-a-label",
@@ -68,7 +70,7 @@
       "titleZh": "带文字",
       "description": "The label is a separate element, so it can be left out. The role and the aria values belong on the container, not on the bar.",
       "descriptionZh": "文字是独立的元素,可以不写。role 和 aria 的值要写在容器上,不是写在填充条上。",
-      "markup": "<div class=\"um-progress\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\" style=\"width:68%\"></div></div>\n  <span class=\"um-progress__label\">68% of the plan limit</span>\n</div>"
+      "markup": "<div class=\"um-progress\" style=\"--um-progress-value:68\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n  <div class=\"um-progress__track\"><div class=\"um-progress__bar\"></div></div>\n  <span class=\"um-progress__label\">68% of the plan limit</span>\n</div>"
     },
     {
       "id": "text-inside",
@@ -76,9 +78,17 @@
       "titleZh": "百分比在内",
       "description": "The percentage is written inside the bar. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more. The word is centred in the fill, so it belongs to the fill wherever the fill ends.",
       "descriptionZh": "百分比写在进度条里面。这时进度条用的是那个色调的填充形态而不是图形形态 —— 图形形态只保证 3:1,一个字需要更多。这个字在填充里居中,所以填充到哪里,它就属于哪里。",
-      "markup": "<div class=\"um-progress um-progress--text-inside\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n  <div class=\"um-progress__track\">\n    <div class=\"um-progress__bar\" style=\"width:68%\"><span class=\"um-progress__label\">68%</span></div>\n  </div>\n</div>"
+      "markup": "<div class=\"um-progress um-progress--text-inside\" style=\"--um-progress-value:68\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n  <div class=\"um-progress__track\">\n    <div class=\"um-progress__bar\"><span class=\"um-progress__label\">68%</span></div>\n  </div>\n</div>"
+    },
+    {
+      "id": "circle",
+      "title": "The ring",
+      "titleZh": "圆环",
+      "description": "The same groove drawn as a circle. The value is the angle of the sweep rather than the width of a bar, so one number fills both shapes. The band is cut out of the sweep with a mask, so the middle of the ring is a hole and not a patch of the page's colour, and the ring can stand on any surface.",
+      "descriptionZh": "同一条槽画成圆形。同一个数值在条形里是宽度,在圆环里是扫过的角度。环带是从扫过的渐变上用遮罩挖出来的,所以中间是一个洞,不是一块页面颜色 —— 圆环放在任何表面上都还是中间透空。",
+      "markup": "<div style=\"display: flex; gap: 24px; align-items: center\">\n  <div class=\"um-progress um-progress--circle\" style=\"--um-progress-value:68\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <div class=\"um-progress__track\"><div class=\"um-progress__bar\"></div></div>\n  </div>\n  <div class=\"um-progress um-progress--circle um-progress--text-inside\" style=\"--um-progress-value:68\" role=\"progressbar\" aria-valuenow=\"68\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <div class=\"um-progress__track\">\n      <div class=\"um-progress__bar\"><span class=\"um-progress__label\">68%</span></div>\n    </div>\n  </div>\n</div>"
     }
   ],
-  "notes": "The width of the fill is set by the host, not by a class: it is a number that changes, and a class cannot carry a number. The track and the fill are both rounded, and the track hides what is behind it, so the fill never escapes the groove at any width.",
-  "notesZh": "填充的宽度由宿主设置,而不是靠一个类:它是一个会变的数字,而类带不了数字。轨道和填充都是圆角,轨道会把后面的东西挡住,所以不管填充多宽都不会跑出槽外。"
+  "notes": "The value is set by the host, not by a class: it is a number that changes, and a class cannot carry a number. It rides in `--um-progress-value` on the container, and the shape decides what to do with it — the bar takes it as a width, the ring as an angle. The track and the fill are both rounded, and the track hides what is behind it, so the fill never escapes the groove at any width.",
+  "notesZh": "数值由宿主设置,而不是靠一个类:它是一个会变的数字,而类带不了数字。它写在容器上的 `--um-progress-value` 里,形状决定拿它做什么 —— 条形把它当宽度,圆环把它当角度。轨道和填充都是圆角,轨道会把后面的东西挡住,所以不管填充多宽都不会跑出槽外。"
 }
