@@ -46,6 +46,7 @@ const PROBES = {
   keyboard: { page: "keyboard.html", title: "the keyboard" },
   a11y: { page: "a11y.html", title: "the accessibility of the markup" },
   frames: { page: "frames.html", title: "the pictures stay pictures" },
+  switcher: { page: "switcher.html", title: "the switcher" },
   apps: { page: "apps.html", title: "app packs" },
   "apps-keyboard": {
     page: null,

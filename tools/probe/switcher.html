@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ui-moods · switcher probe</title>
+
+<!-- The probe is a measuring instrument, not a page anybody looks at.
+
+     The switcher is the only JavaScript this project ships, and it is the
+     thing that makes a mood switchable in a host's own system: one
+     attribute, one file, no network request. It is also the one piece of the
+     library that nothing measures.
+
+     This probe asks the switcher its own questions, in a browser, against the
+     shipped file:
+
+     1. Does setting a mood change what is painted?
+     2. Does a typo get refused, so that the page does not lose its variables?
+     3. Does the catalogue list every mood, and does it know which are dark?
+     4. Does cycling step to the next mood?
+     5. Is the choice remembered?
+     6. Does a fresh page — one the switcher has never seen — come up in the
+        mood that was chosen?
+     7. Does a link that names a mood win over the remembered one?
+     8. Does another tab's change follow?
+     9. Is the change announced, so that a picker can keep up? -->
+
+<link rel="stylesheet" href="/components/um-components.css" />
+<link rel="stylesheet" href="/themes/all.css" />
+
+<style>
+  body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; padding: 16px; background: var(--um-bg-page); color: var(--um-text-regular); }
+  h1 { font-size: 15px; margin: 0 0 8px; color: var(--um-text-primary); }
+  #summary { font-size: 13px; margin: 0 0 12px; white-space: pre-wrap; color: var(--um-text-regular); }
+  #report { font-size: 11px; border-collapse: collapse; width: 100%; }
+  #report th, #report td { border: 1px solid var(--um-border-base); padding: 3px 6px; text-align: left; vertical-align: top; }
+  #report th { background: var(--um-fill-light); color: var(--um-text-primary); }
+  .fail { background: var(--um-color-danger-soft-4); }
+  #probe-button { margin-bottom: 12px; }
+  #frames { position: absolute; left: -99999px; top: 0; width: 400px; height: 300px; }
+</style>
+</head>
+<body>
+
+<h1>ui-moods · switcher probe</h1>
+<div id="summary">running…</div>
+<table id="report"><thead><tr><th>check</th><th>detail</th></tr></thead><tbody></tbody></table>
+
+<button class="um-button um-button--primary" type="button" id="probe-button">Probe</button>
+
+<div id="frames"></div>
+
+<script type="module">
+// --- the shipped file, loaded the way a host loads it ------------------------
+
+const ATTR = "data-um-theme";
+const KEY = "um-theme";
+
+const root = document.documentElement;
+const rows = [];
+let measurements = 0;
+
+const fail = (check, detail) => rows.push({ check, detail });
+const ok = () => {
+  measurements++;
+};
+
+// The catalogue is read first, so that the switcher knows the moods before it
+// is loaded — the documentation site does the same, and a host who inlines
+// the list gets the same refusal of a typo.
+const index = await fetch("/themes/index.json").then((r) => r.json());
+window.UM_THEMES = {
+  light: index.themes.filter((t) => t.appearance !== "dark").map((t) => t.id),
+  dark: index.themes.filter((t) => t.appearance === "dark").map((t) => t.id),
+};
+
+await new Promise((resolve, reject) => {
+  const s = document.createElement("script");
+  s.src = "/themes/switcher.js";
+  s.onload = resolve;
+  s.onerror = () => reject(new Error("the switcher did not load"));
+  document.head.append(s);
+});
+
+if (!window.UMTheme) {
+  fail("load", "themes/switcher.js did not install window.UMTheme");
+} else {
+  const button = document.getElementById("probe-button");
+  const painted = () => getComputedStyle(button).backgroundColor;
+
+  // --- 1. a mood that is set is a mood that is painted ----------------------
+  UMTheme.set("night");
+  const night = painted();
+  UMTheme.set("sakura");
+  const sakura = painted();
+  ok();
+  if (root.getAttribute(ATTR) !== "sakura") {
+    fail("set", `the attribute is "${root.getAttribute(ATTR)}", not "sakura"`);
+  } else if (night === sakura) {
+    fail("set", `the button is painted the same in night (${night}) and sakura (${sakura})`);
+  }
+
+  // --- 2. a typo is refused --------------------------------------------------
+  //
+  // An attribute that names nothing would strip the page of its variables and
+  // leave it wearing whichever mood happened to be linked last, so the
+  // switcher refuses a mood it does not know.
+  const before = root.getAttribute(ATTR);
+  const got = UMTheme.set("nope-not-a-mood");
+  ok();
+  if (got !== before || root.getAttribute(ATTR) !== before) {
+    fail("typo", `a mood that does not exist was accepted (${root.getAttribute(ATTR)})`);
+  }
+
+  // --- 3. the catalogue ------------------------------------------------------
+  const catalogue = await UMTheme.list();
+  ok();
+  if (catalogue.all.length !== index.themes.length) {
+    fail("catalogue", `${catalogue.all.length} moods listed, ${index.themes.length} exist`);
+  }
+  if (new Set(catalogue.all).size !== catalogue.all.length) {
+    fail("catalogue", "a mood is listed twice");
+  }
+  const dark = index.themes.filter((t) => t.appearance === "dark").map((t) => t.id);
+  if (catalogue.dark.join(",") !== dark.join(",")) {
+    fail("catalogue", `the dark moods are ${catalogue.dark.join(", ")}, the index says ${dark.join(", ")}`);
+  }
+  if (catalogue.light.length + catalogue.dark.length !== catalogue.all.length) {
+    fail("catalogue", "a mood is neither light nor dark");
+  }
+
+  // --- 4. cycling steps ------------------------------------------------------
+  const beforeCycle = UMTheme.get();
+  const afterCycle = await UMTheme.cycle();
+  ok();
+  if (afterCycle === beforeCycle || root.getAttribute(ATTR) !== afterCycle) {
+    fail("cycle", `cycling stayed on "${afterCycle}"`);
+  }
+
+  // --- 5. the choice is remembered -------------------------------------------
+  UMTheme.set("sakura");
+  let stored = null;
+  try {
+    stored = localStorage.getItem(KEY);
+  } catch (e) {
+    stored = null;
+  }
+  ok();
+  if (stored !== "sakura") {
+    fail("remember", `the choice was stored as "${stored}"`);
+  }
+
+  // --- 6 and 7. a fresh page, and a link that names a mood --------------------
+  //
+  // The frame is a bare page with the switcher and nothing else — what a
+  // host's own page looks like. It has never seen this document, so what it
+  // wears is what the switcher decided on its own.
+  const frames = document.getElementById("frames");
+
+  async function frameMood(src) {
+    const frame = document.createElement("iframe");
+    frame.src = src;
+    frames.append(frame);
+    await new Promise((r) => frame.addEventListener("load", r, { once: true }));
+    await new Promise((r) => setTimeout(r, 250));
+    const attr = frame.contentDocument.documentElement.getAttribute(ATTR);
+    frame.remove();
+    return attr;
+  }
+
+  const fresh = await frameMood("/probe/switcher-frame.html");
+  ok();
+  if (fresh !== "sakura") {
+    fail("fresh-load", `a page that had never been here came up in "${fresh}", not "sakura"`);
+  }
+
+  const named = await frameMood("/probe/switcher-frame.html?theme=night");
+  ok();
+  if (named !== "night") {
+    fail("url", `a link that names a mood came up in "${named}", not "night"`);
+  }
+
+  // --- 8. another tab's change follows ---------------------------------------
+  UMTheme.set("sakura");
+  window.dispatchEvent(new StorageEvent("storage", { key: KEY, newValue: "aurora" }));
+  ok();
+  if (root.getAttribute(ATTR) !== "aurora") {
+    fail("cross-tab", `another tab's change left the mood at "${root.getAttribute(ATTR)}"`);
+  }
+
+  // --- 9. the change is announced --------------------------------------------
+  let announced = null;
+  root.addEventListener("um-theme-change", (e) => {
+    announced = e.detail && e.detail.theme;
+  });
+  UMTheme.set("forest");
+  ok();
+  if (announced !== "forest") {
+    fail("announce", `the change was announced as "${announced}"`);
+  }
+}
+
+// --- the report ---------------------------------------------------------------
+
+const tbody = document.querySelector("#report tbody");
+for (const row of rows) {
+  const tr = document.createElement("tr");
+  tr.className = "fail";
+  for (const key of ["check", "detail"]) {
+    const td = document.createElement("td");
+    td.textContent = String(row[key]);
+    tr.append(td);
+  }
+  tbody.append(tr);
+}
+
+document.getElementById("summary").textContent =
+  `measurements: ${measurements}\n` +
+  `failures: ${rows.length}\n` +
+  (rows.length
+    ? "\n" + rows.map((r) => `${r.check} — ${r.detail}`).join("\n")
+    : "");
+
+window.__PROBE__ = { measurements, failures: rows.length, rows };
+document.title = `probe · ${measurements} measurements · ${rows.length} failures`;
+</script>
+</body>
+</html>

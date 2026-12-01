@@ -284,7 +284,14 @@ The component library is new, and the honest limits are these:
   (`ui-moods build-themes`), not editing the CSS by hand. What a *host* does
   with a theme is not static, though: `themes/all.css` carries all 32 moods
   at once and the mood in force is one attribute on the document, so a
-  runtime switch costs no request and a median of 1.4 ms.
+  runtime switch costs no request and a median of 1.4 ms. The switcher that
+  owns the attribute — `themes/switcher.js`, the only JavaScript the project
+  ships — is measured now: `node tools/audit-render.mjs switcher` asks it nine
+  questions in a browser, **9 measurements, 0 failures**, and catches all seven
+  of the ways it could be broken. What it cannot do is know which theme files
+  a host has actually linked: a host who links one mood's file and then asks
+  for another will lose the page's variables, and the catalogue says the mood
+  exists.
 - **The Vue 3 package exists, but it is thin** — `vue/` ships one wrapper per
   component, generated from the same manifests as the CSS, and every wrapper is
   checked against its manifest by `tools/check-vue.mjs`. It applies the

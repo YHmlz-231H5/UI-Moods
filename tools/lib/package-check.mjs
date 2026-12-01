@@ -79,6 +79,29 @@ export async function checkPackage(root) {
     }
   }
 
+  // Every export that declares types has to point at a file that exists.
+  //
+  // A TypeScript consumer resolves the `types` field of an entry, not the
+  // `default` one: an entry whose types target is missing is an entry that
+  // works at runtime and fails in the editor, with an error about a file the
+  // host never heard of. The resolver above cannot see it, because the
+  // runtime never asks for the types.
+  const typeTargets = [];
+  const walkExports = (node, path) => {
+    if (!node || typeof node !== "object") return;
+    if (typeof node.types === "string") typeTargets.push({ path, target: node.types });
+    for (const key of Object.keys(node)) {
+      const child = node[key];
+      if (child && typeof child === "object") walkExports(child, path ? `${path}/${key}` : key);
+    }
+  };
+  walkExports(pkg.exports ?? {}, "");
+  for (const { path, target } of typeTargets) {
+    if (!existsSync(join(root, target))) {
+      note(`exports: "${path}" declares types at ${target}, which does not exist`);
+    }
+  }
+
   // --- 2. every public file is inside a directory the package publishes ------
 
   // A file that resolves but is not in `files` is a file that works in the

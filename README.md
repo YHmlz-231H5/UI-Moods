@@ -192,6 +192,19 @@ glass, whatever the last visit chose), remembers the choice in
 framework-agnostic on purpose: a Vue app, a React app and a plain HTML page
 all call the same three lines.
 
+It is also measured, because it is the one piece of the project that is
+JavaScript and the one a host's own system leans on. `node tools/audit-render.mjs
+switcher` loads the shipped file in a browser and asks it nine questions: does
+setting a mood change what is painted, is a mood that does not exist refused
+so that the page does not lose its variables, does the catalogue list every
+mood and know which are dark, does cycling step, is the choice remembered,
+does a page the switcher has never seen come up in the mood that was chosen,
+does a link that names a mood win over the remembered one, does another tab's
+change follow, and is the change announced so that a picker can keep up. The
+run: **9 measurements, 0 failures** — and the probe catches all seven of the
+ways the switcher could be broken, which is how it was proved to be worth
+trusting.
+
 ### It reads from the right as well
 
 `dir="rtl"` is a one-attribute change, and the library follows it. The sides of
@@ -594,8 +607,8 @@ ui-moods/
 │                     # · audit-render · verify-themes · serve · scaffold
 │                     # · probe/ (the measuring instruments:
 │                     #   contrast · geometry · motion · package · validity
-│                     #   · state · rtl · keyboard · a11y · frames · apps
-│                     #   · apps-keyboard · apps-a11y)
+│                     #   · state · rtl · keyboard · a11y · frames
+│                     #   · switcher · apps · apps-keyboard · apps-a11y)
 ├─ docs/              # mapping convention · checklist semantics · parity checklist
 │                     # · contribution guide · vue-components · known gaps
 ├─ AGENTS.md          # protocol for AI agents
@@ -688,6 +701,10 @@ And for the component library:
 - every Vue wrapper agrees with the manifest it was written from — the props
   are the manifest's props, and every class it paints is a class the
   stylesheet declares;
+- every public name in the package resolves, through the package's own
+  `exports`, to a file that exists **and is in the tarball** — and every entry
+  that declares `types` points at a file that exists, because a TypeScript
+  consumer resolves the types field and not the default one;
 - **no custom property inside a selector** — a custom property is substituted
   into a declaration, never into a selector, so a selector that reads one is
   a rule the browser throws away whole, and the state it was to paint never
@@ -711,6 +728,7 @@ The rendered library is measured in a headless browser by
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
 | `a11y` | does the markup hold together — do the names point at something that is there? | 1 191 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
+| `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
