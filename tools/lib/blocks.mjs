@@ -26,14 +26,34 @@ const PALETTE = tokenPalette();
 const ART_HEIGHTS = [120, 144, 160, 180, 200, 240];
 
 /**
- * A generated artwork layer. `seed` decides the composition, so the same
- * screen always renders the same picture.
+ * A generated picture.
+ *
+ * The picture is the library's image: the frame that holds it, the shape and
+ * the rule around it, and the fill under it. What is left to the pack is the
+ * size — how big a picture stands on a screen is the screen's own business.
+ *
+ * `rounded` and `bordered` say which shape the frame takes. A picture that
+ * fills a card's cover takes neither: the card's own edge is the shape, and
+ * the frame around it would only draw a second one a pixel or two inside it.
+ *
+ * @param {string} seed    decides the composition, so the same screen always
+ *                         renders the same picture
+ * @param {string} variant the composition to draw
+ * @param {number} width   the picture's own width
+ * @param {number} height  the picture's own height
  */
-function art(seed, variant, width = 360, height = 180, extraClass = "") {
+function art(seed, variant, width, height, options = {}) {
+  const { rounded = true, bordered = true, extraClass = "" } = options;
+  const classes = ["um-image", "um-image--fluid", "um-image--surface"];
+  if (rounded) classes.push("um-image--rounded");
+  if (bordered) classes.push("um-image--bordered");
+  if (extraClass) classes.push(extraClass);
+
   return (
-    `<div class="gen${extraClass ? ` ${extraClass}` : ""}">` +
-    renderArtwork(PALETTE, seed ?? "art", { width, height, variant }) +
-    `</div>`
+    `<figure class="${classes.join(" ")}">` +
+    `<div class="um-image__frame">` +
+    renderArtwork(PALETTE, seed ?? "art", { width, height, variant, className: "um-image__figure" }) +
+    `</div></figure>`
   );
 }
 
@@ -280,14 +300,18 @@ const BLOCKS = {
 
   // The card is the component layer's `card`: the frame, the picture at the
   // top of it, the title and the line under it, and the row of actions at
-  // the end. The chip on it is the library's badge. What is *inside* the parts
-  // stays the app pack's own — the price, the tag over the picture — because
-  // the library ships no images and no numbers. The buttons are the library's
-  // own: they were spans that only looked like buttons.
+  // the end. The chip on it is the library's badge and the picture is the
+  // library's image. What is *inside* the parts stays the app pack's own —
+  // the price, the tag over the picture — because the library ships no
+  // numbers. The buttons are the library's own: they were spans that only
+  // looked like buttons.
   card: (b) => {
     const cover = b.media
       ? `<div class="um-card__cover">` +
-        art(b.artSeed ?? b.title ?? "card", b.artVariant, 360, 132, "cover-art") +
+        art(b.artSeed ?? b.title ?? "card", b.artVariant, 360, 132, {
+          rounded: false,
+          bordered: false,
+        }) +
         (b.mediaTag ? `<span class="cm-tag">${esc(b.mediaTag)}</span>` : "") +
         `</div>`
       : "";
@@ -319,15 +343,15 @@ const BLOCKS = {
 
   // The row layout is the component layer's `list`: the frame, the row, and
   // the three parts of a row — the leading mark, the body, the trailing
-  // block. The chip at the end of a row is the library's badge. What is
-  // *inside* the parts stays the host's: the picture, the glyph, the value
-  // and its tone are the app pack's own, because the library ships no images
-  // and no numbers.
+  // block. The chip at the end of a row is the library's badge, and the
+  // picture that leads a row is the library's image. What is *inside* the
+  // parts stays the host's: the glyph, the value and its tone are the app
+  // pack's own, because the library ships no glyphs and no numbers.
   list: (b) => {
     const items = (b.items ?? [])
       .map((it) => {
         const lead = it.art
-          ? `<span class="um-list__leading"><span class="li-thumb">${art(it.art, it.artVariant, 44, 44)}</span></span>`
+          ? `<span class="um-list__leading"><span class="li-thumb">${art(it.art, it.artVariant, 44, 44, { bordered: false })}</span></span>`
           : it.icon
             ? `<span class="um-list__leading li-icon">${icon(it.icon)}</span>`
             : it.avatar
@@ -647,9 +671,20 @@ const BLOCKS = {
 
   /* --- promotion --- */
 
+  // The banner is the pack's own: an accent panel with a headline and a call
+  // to action over it. The picture behind the copy is a wash rather than a
+  // picture in a frame — the banner's own edge is the frame — so it is the
+  // pack's drawing, not the library's image.
   banner: (b) =>
     `<div class="banner${b.art ? " has-art" : ""}">` +
-    (b.art ? art(b.art, b.artVariant, 360, 220) : "") +
+    (b.art
+      ? renderArtwork(PALETTE, b.art, {
+          width: 360,
+          height: 220,
+          variant: b.artVariant,
+          className: "banner-art",
+        })
+      : "") +
     `<span class="bn-body">` +
     `<span class="bn-title">${esc(b.title ?? "")}</span>` +
     (b.sub ? `<span class="bn-sub">${esc(b.sub)}</span>` : "") +
@@ -687,15 +722,14 @@ const BLOCKS = {
   /* --- media --- */
 
   // A standalone generated picture — the block that replaces stock photography.
+  // The picture is the library's image; the height it stands at is the
+  // block's own, because the library's image takes the size of a control and
+  // a picture on a page is not a control.
   artwork: (b) => {
     const h = ART_HEIGHTS.includes(Number(b.height)) ? Number(b.height) : 160;
-    return `<div class="gen art-frame art-h${h}">` +
-      renderArtwork(PALETTE, b.seed ?? "art", {
-        width: 360,
-        height: h,
-        variant: b.variant,
-      }) +
-      `</div>`;
+    return art(b.seed ?? "art", b.variant, 360, h, {
+      extraClass: `art-frame art-h${h}`,
+    });
   },
 
   // The cell is the library's card: the picture at the top of it, the caption
@@ -709,7 +743,10 @@ const BLOCKS = {
       .map(
         (it) =>
           `<div class="um-card"><div class="um-card__cover">` +
-          art(it.art ?? it.title ?? "media", it.artVariant, 168, 96, "cover-art") +
+          art(it.art ?? it.title ?? "media", it.artVariant, 168, 96, {
+            rounded: false,
+            bordered: false,
+          }) +
           (it.icon ? `<span class="mt-icon">${icon(it.icon)}</span>` : "") +
           `</div><div class="um-card__body">` +
           `<span class="um-card__title">${esc(it.title ?? "")}</span>` +
@@ -726,7 +763,10 @@ const BLOCKS = {
       .map(
         (it) =>
           `<div class="slide"><div class="um-card"><div class="um-card__cover">` +
-          art(it.art ?? it.title ?? "slide", it.artVariant, 264, 132, "cover-art") +
+          art(it.art ?? it.title ?? "slide", it.artVariant, 264, 132, {
+            rounded: false,
+            bordered: false,
+          }) +
           (it.tag ? `<span class="cm-tag">${esc(it.tag)}</span>` : "") +
           `</div><div class="um-card__body"><span class="um-card__title">${esc(it.title ?? "")}</span>` +
           `<span class="um-card__description">${esc(it.sub ?? "")}</span></div></div></div>`,

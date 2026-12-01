@@ -389,9 +389,13 @@ function compose(variant, palette, r, width, height, uid) {
 /**
  * Render a generated artwork region as inline SVG.
  *
+ * The class on the <svg> says what the picture is: the library's figure part
+ * when the drawing stands in a picture frame, and the pack's own class when
+ * it is a wash behind a banner's copy. The drawing itself does not care.
+ *
  * @param {object} palette  colour roles → CSS colour strings
  * @param {string} seed     deterministic seed (same seed → same picture)
- * @param {object} opts     { width, height, variant, uid }
+ * @param {object} opts     { width, height, variant, uid, className }
  */
 export function renderArtwork(palette, seed = "", opts = {}) {
   const width = opts.width ?? 320;
@@ -414,9 +418,10 @@ export function renderArtwork(palette, seed = "", opts = {}) {
   const uid = opts.uid ?? `g${hashSeed(`${seed}:${variant}`).toString(36)}`;
   const r = rng(`${seed}:${variant}`);
   const { defs, body } = compose(variant, palette, r, width, height, uid);
+  const cls = opts.className ?? "gen-svg";
 
   return (
-    `<svg class="gen-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice" ` +
+    `<svg class="${cls}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice" ` +
     `role="img" aria-hidden="true" focusable="false">` +
     (defs ? `<defs>${defs}</defs>` : "") +
     body +

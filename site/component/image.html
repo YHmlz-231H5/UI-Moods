@@ -150,7 +150,7 @@
         <span class="tag">data</span>
         <span class="tag">since 1.1.0</span>
       </p>
-      <div class="note">The frame owns the shape and the fill behind the picture, and the picture owns only how it fills the frame. The caption is under the frame rather than over it, because a band of colour on top of a picture is a colour no role names and its contrast cannot be measured against anything. The placeholder is drawn from borders in the muted-shape role: it is a shape with no label, so it has to clear 3:1 against the page on its own. A picture that failed is not a picture, so the broken one is taken out of the frame and the placeholder stands in for it.</div>
+      <div class="note">The frame owns the shape and the fill behind the picture, and the picture owns only how it fills the frame. The caption is under the frame rather than over it, because a band of colour on top of a picture is a colour no role names and its contrast cannot be measured against anything. The placeholder is drawn from borders in the muted-shape role: it is a shape with no label, so it has to clear 3:1 against the page on its own. A picture that failed is not a picture, so the broken one is taken out of the frame and the placeholder stands in for it. A picture that was drawn rather than loaded goes in the figure part, and the frame treats it as a picture in every way — the placeholder gives way to it — so a host that draws its own pictures needs no separate component. The fluid run is for a picture that fills a card's cover or a panel of its own: the frame takes the size of the place it stands in rather than the height of a control. The surface run is for a picture that is not opaque, because what shows through it is the picture's own paper.</div>
 
       <h2 class="site-heading">Examples</h2>
 <div class="example">
@@ -217,6 +217,24 @@
   &lt;figcaption class=&quot;um-image__caption&quot;&gt;The build that passed&lt;/figcaption&gt;
 &lt;/figure&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">A picture that is drawn · 画出来的图</div>
+        <div class="example__desc">A picture the host drew itself — an inline vector rather than a file — goes in the figure part, and the frame cannot tell it from a loaded one. The fluid run hands the frame its size from the place it stands in, and the surface run stands it on the container surface, because a picture that is not opaque lets that surface show through it.</div>
+        <div class="example__demo">
+<figure class="um-image um-image--fluid um-image--surface um-image--rounded">
+  <div class="um-image__frame">
+    <svg class="um-image__figure" viewBox="0 0 160 72" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><rect x="0" y="0" width="104" height="72" fill="var(--um-shape-muted)"/><circle cx="132" cy="36" r="20" fill="var(--um-border-base)"/></svg>
+  </div>
+  <figcaption class="um-image__caption">A drawing, not a file</figcaption>
+</figure>
+        </div>
+        <pre class="example__code">&lt;figure class=&quot;um-image um-image--fluid um-image--surface um-image--rounded&quot;&gt;
+  &lt;div class=&quot;um-image__frame&quot;&gt;
+    &lt;svg class=&quot;um-image__figure&quot; viewBox=&quot;0 0 160 72&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; role=&quot;img&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;104&quot; height=&quot;72&quot; fill=&quot;var(--um-shape-muted)&quot;/&gt;&lt;circle cx=&quot;132&quot; cy=&quot;36&quot; r=&quot;20&quot; fill=&quot;var(--um-border-base)&quot;/&gt;&lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;um-image__caption&quot;&gt;A drawing, not a file&lt;/figcaption&gt;
+&lt;/figure&gt;</pre>
+      </div>
       <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -230,11 +248,14 @@
       <tr><td><code>um-image--rounded</code></td><td>Rounded</td></tr>
       <tr><td><code>um-image--circle</code></td><td>Circle</td></tr>
       <tr><td><code>um-image--bordered</code></td><td>Bordered</td></tr>
+      <tr><td><code>um-image--fluid</code></td><td>Fluid</td></tr>
+      <tr><td><code>um-image--surface</code></td><td>Surface</td></tr>
       <tr><td><code>um-image--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-image--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-image--lg</code></td><td>Size: lg</td></tr>
       <tr><td><code>um-image__frame</code></td><td>Frame</td></tr>
       <tr><td><code>um-image__image</code></td><td>Image</td></tr>
+      <tr><td><code>um-image__figure</code></td><td>Figure</td></tr>
       <tr><td><code>um-image__placeholder</code></td><td>Placeholder</td></tr>
       <tr><td><code>um-image__error</code></td><td>Error</td></tr>
       <tr><td><code>um-image__caption</code></td><td>Caption</td></tr>
@@ -254,13 +275,16 @@
       <tr><td><span class="api__name"><code>error</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Says the picture failed to load, so the placeholder stands in for it.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the frame.</td></tr>
       <tr><td><span class="api__name"><code>loading</code></span></td><td><code>enum = eager | lazy</code></td><td><code>eager</code></td><td>How the browser loads the picture. It is the native loading attribute on the img, so the browser decides.</td></tr>
+      <tr><td><span class="api__name"><code>fluid</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Hands the frame its size from the place it stands in, rather than the height of a control.</td></tr>
+      <tr><td><span class="api__name"><code>surface</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Stands the frame on the container surface rather than on a recessed fill, for a picture that is drawn rather than loaded.</td></tr>
       </tbody>
     </table>
       <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
-      <tr><td><span class="api__name"><code>default</code></span></td><td>The picture, as an img element of the caller's own. The class goes on it, so the caller does not have to write it.</td></tr>
+      <tr><td><span class="api__name"><code>default</code></span></td><td>The picture, as an img element of the caller's own. The class goes on it, so the caller does not have to write it. A picture that is drawn rather than loaded goes in the figure slot instead.</td></tr>
+      <tr><td><span class="api__name"><code>figure</code></span></td><td>A picture that is drawn rather than loaded: an inline vector, a chart, a drawing the host made. The class goes on it, and the frame treats it as a picture in every way.</td></tr>
       <tr><td><span class="api__name"><code>placeholder</code></span></td><td>What stands in for a picture that is not there yet. It goes in the placeholder part.</td></tr>
       <tr><td><span class="api__name"><code>error</code></span></td><td>What stands in for a picture that failed to load. It goes in the error part, and the placeholder gives way to it.</td></tr>
       </tbody>

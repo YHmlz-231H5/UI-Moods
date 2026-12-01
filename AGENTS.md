@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **59 584 measurements with zero failures**, and a change that
+   current run is **59 616 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — the word `a11y`
@@ -240,7 +240,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 325 boxes read in two directions, zero failures**.
+    current run is **4 329 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -330,9 +330,13 @@ language in every mood, and it is the only path whose contrast is measured.
     Two rules hold the migration honest:
 
     - **The container and the row are the library's; what is inside them is
-      the host's.** The library ships no images and no numbers, so a picture,
-      a glyph, a value and the tone it carries stay the app pack's. The
-      parts the library declares carry the layout, the colour and the type.
+      the host's.** The library ships no numbers and no glyphs, so a value, a
+      mark and the tone it carries stay the app pack's. A picture is the
+      library's `image` — but the *drawing* in it is the host's, because the
+      library ships no image assets: the frame, the shape, the rule and the
+      fill belong to the component, and the picture inside them is drawn by
+      the host from the mood's own tokens. The parts the library declares
+      carry the layout, the colour and the type.
     - **A container block is judged on what it paints itself.** A form holds
       three fields, and the fields are counted on their own rows: a container is
       not on the component layer because of the blocks it holds. The instrument
@@ -343,6 +347,13 @@ language in every mood, and it is the only path whose contrast is measured.
       spacing steps, its type scale and its line colour. That is the point of
       the migration, and it is a visible change, so it is measured (the row
       boxes, the colours the browser resolved) before it is committed.
+    - **A migration that claims to change nothing is measured pixel by pixel.**
+      An app screen is a picture, and "the reader sees the same thing" is a
+      claim about pixels. `node tools/app-pixels.mjs shot <dir>` photographs
+      every screen and `node tools/app-pixels.mjs diff <a> <b>` compares two
+      sets of pictures pixel by pixel. The differences that remain are the
+      ones the library's box model makes — a rule drawn inside the box rather
+      than outside it — and they are written down rather than waved through.
 
     What is left is measured too, so the next migration is picked by weight
     and not by taste. `node tools/own-audit.mjs` reads the migration table, the

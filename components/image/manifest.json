@@ -21,7 +21,9 @@
     { "id": "fill", "name": "Fill", "nameZh": "拉伸填满", "note": "The picture is stretched to the frame, so it takes the frame's shape and loses its own." },
     { "id": "rounded", "name": "Rounded", "nameZh": "圆角", "state": "outline", "note": "The frame takes the mood's default corner radius." },
     { "id": "circle", "name": "Circle", "nameZh": "圆形", "state": "outline", "note": "The frame becomes a circle, so the picture is cropped to it." },
-    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "The frame takes a rule around it, so the edge of the picture is stated rather than implied." }
+    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "The frame takes a rule around it, so the edge of the picture is stated rather than implied." },
+    { "id": "fluid", "name": "Fluid", "nameZh": "随容器", "note": "The frame takes its size from the place it stands in rather than the height of a control — a picture that fills a card's cover, or a panel of its own." },
+    { "id": "surface", "name": "Surface", "nameZh": "容器面", "note": "The frame stands on the mood's container surface rather than on a recessed fill. It is for a picture that is drawn rather than loaded: one that is not opaque lets the fill show through it, and what a viewer sees under a picture is the picture's own paper." }
   ],
   "sizes": [
     { "id": "sm", "name": "Small", "nameZh": "小", "note": "The frame takes the medium control height." },
@@ -34,6 +36,7 @@
   "parts": [
     { "id": "frame", "name": "Frame", "nameZh": "画框", "note": "The box the picture goes in. It owns the shape, the rule and the recessed fill behind the picture." },
     { "id": "image", "name": "Image", "nameZh": "图片", "note": "The picture itself. It fills the frame, and the fill variant decides whether it is cropped, fitted or stretched." },
+    { "id": "figure", "name": "Figure", "nameZh": "图形", "note": "A picture that is drawn rather than loaded: an inline vector, a chart, a drawing the host made. It fills the frame the way a loaded picture does, and the frame cannot tell the two apart." },
     { "id": "placeholder", "name": "Placeholder", "nameZh": "占位图", "note": "The mark that stands in for a picture that is not there yet. It is drawn from borders and carries no text of its own." },
     { "id": "error", "name": "Error", "nameZh": "错误", "note": "What stands in for a picture that failed to load. It is empty until the caller fills it." },
     { "id": "caption", "name": "Caption", "nameZh": "说明", "note": "The line under the frame that says what the picture is." }
@@ -47,10 +50,13 @@
     { "name": "bordered", "type": "boolean", "default": "false", "description": "Puts a rule around the frame. It is a class rather than an attribute, because the rule is a picture of the frame and not a state of it.", "descriptionZh": "给画框加一道边。它是一个类而不是属性,因为这道边是画框的样子,不是画框的状态。" },
     { "name": "error", "type": "boolean", "default": "false", "description": "Says the picture failed to load, so the placeholder stands in for it.", "descriptionZh": "说明这张图没加载出来,于是由占位图顶上。" },
     { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "The size of the frame.", "descriptionZh": "画框的大小。" },
-    { "name": "loading", "type": "enum", "values": ["eager", "lazy"], "default": "eager", "since": "1.1.0", "description": "How the browser loads the picture. It is the native loading attribute on the img, so the browser decides.", "descriptionZh": "浏览器怎么加载这张图。它是 img 上的原生 loading 属性,所以由浏览器决定。" }
+    { "name": "loading", "type": "enum", "values": ["eager", "lazy"], "default": "eager", "since": "1.1.0", "description": "How the browser loads the picture. It is the native loading attribute on the img, so the browser decides.", "descriptionZh": "浏览器怎么加载这张图。它是 img 上的原生 loading 属性,所以由浏览器决定。" },
+    { "name": "fluid", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Hands the frame its size from the place it stands in, rather than the height of a control.", "descriptionZh": "画框的大小由它所在的位置决定,而不是由控件高度决定。" },
+    { "name": "surface", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Stands the frame on the container surface rather than on a recessed fill, for a picture that is drawn rather than loaded.", "descriptionZh": "画框落在容器面上,而不是落在凹陷的填充上 —— 给画出来的图用。" }
   ],
   "slots": [
-    { "name": "default", "description": "The picture, as an img element of the caller's own. The class goes on it, so the caller does not have to write it.", "descriptionZh": "图片,用使用方自己的 img 元素。类会加在它身上,所以使用方不用自己写。" },
+    { "name": "default", "description": "The picture, as an img element of the caller's own. The class goes on it, so the caller does not have to write it. A picture that is drawn rather than loaded goes in the figure slot instead.", "descriptionZh": "图片,用使用方自己的 img 元素。类会加在它身上,所以使用方不用自己写。画出来的图(不是加载进来的图)放在图形那一档里。" },
+    { "name": "figure", "description": "A picture that is drawn rather than loaded: an inline vector, a chart, a drawing the host made. The class goes on it, and the frame treats it as a picture in every way.", "descriptionZh": "画出来的图(不是加载进来的图):内联矢量、图表、使用方自己画的图。类会加在它身上,画框在每一件事上都把它当图片看。" },
     { "name": "placeholder", "description": "What stands in for a picture that is not there yet. It goes in the placeholder part.", "descriptionZh": "还没有图片时顶上来的东西。它放在占位图那一块里。" },
     { "name": "error", "description": "What stands in for a picture that failed to load. It goes in the error part, and the placeholder gives way to it.", "descriptionZh": "图片没加载出来时顶上来的东西。它放在错误那一块里,占位图会让位给它。" }
   ],
@@ -85,8 +91,16 @@
       "description": "The frame is a circle and it takes a rule around it. The two modifiers are independent, so they can be used together or on their own.",
       "descriptionZh": "画框是一个圆,外面还加了一道边。这两个修饰类是独立的,可以一起用,也可以分开用。",
       "markup": "<figure class=\"um-image um-image--cover um-image--circle um-image--bordered\">\n  <div class=\"um-image__frame\">\n    <img class=\"um-image__image\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Ccircle cx='80' cy='80' r='80' fill='%23c8ccd4'/%3E%3C/svg%3E\" alt=\"A grey disc standing for a picture\" />\n  </div>\n  <figcaption class=\"um-image__caption\">The build that passed</figcaption>\n</figure>"
+    },
+    {
+      "id": "drawn",
+      "title": "A picture that is drawn",
+      "titleZh": "画出来的图",
+      "description": "A picture the host drew itself — an inline vector rather than a file — goes in the figure part, and the frame cannot tell it from a loaded one. The fluid run hands the frame its size from the place it stands in, and the surface run stands it on the container surface, because a picture that is not opaque lets that surface show through it.",
+      "descriptionZh": "使用方自己画出来的图(内联矢量,而不是一个文件)放在图形那一块里,画框分不出它和加载进来的图。随容器这一档让画框的大小由所在位置决定,容器面这一档让它落在容器面上 —— 因为不透明的图会让底下的容器面透出来。",
+      "markup": "<figure class=\"um-image um-image--fluid um-image--surface um-image--rounded\">\n  <div class=\"um-image__frame\">\n    <svg class=\"um-image__figure\" viewBox=\"0 0 160 72\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"0\" y=\"0\" width=\"104\" height=\"72\" fill=\"var(--um-shape-muted)\"/><circle cx=\"132\" cy=\"36\" r=\"20\" fill=\"var(--um-border-base)\"/></svg>\n  </div>\n  <figcaption class=\"um-image__caption\">A drawing, not a file</figcaption>\n</figure>"
     }
   ],
-  "notes": "The frame owns the shape and the fill behind the picture, and the picture owns only how it fills the frame. The caption is under the frame rather than over it, because a band of colour on top of a picture is a colour no role names and its contrast cannot be measured against anything. The placeholder is drawn from borders in the muted-shape role: it is a shape with no label, so it has to clear 3:1 against the page on its own. A picture that failed is not a picture, so the broken one is taken out of the frame and the placeholder stands in for it.",
-  "notesZh": "画框管形状,管图片背后的底色;图片只管自己怎么填进画框。说明写在画框下面而不是盖在上面,因为盖在图片上的一条色块是谁都没命名的颜色,它的对比度也对不上任何东西。占位图是用边框画出来的,用的是 muted 形状的角色:它是一个没有标签的形状,所以得自己对上页面就有 3:1。没加载出来的图片不算图片,所以那张坏掉的被拿出画框,由占位图顶上。"
+  "notes": "The frame owns the shape and the fill behind the picture, and the picture owns only how it fills the frame. The caption is under the frame rather than over it, because a band of colour on top of a picture is a colour no role names and its contrast cannot be measured against anything. The placeholder is drawn from borders in the muted-shape role: it is a shape with no label, so it has to clear 3:1 against the page on its own. A picture that failed is not a picture, so the broken one is taken out of the frame and the placeholder stands in for it. A picture that was drawn rather than loaded goes in the figure part, and the frame treats it as a picture in every way — the placeholder gives way to it — so a host that draws its own pictures needs no separate component. The fluid run is for a picture that fills a card's cover or a panel of its own: the frame takes the size of the place it stands in rather than the height of a control. The surface run is for a picture that is not opaque, because what shows through it is the picture's own paper.",
+  "notesZh": "画框管形状,管图片背后的底色;图片只管自己怎么填进画框。说明写在画框下面而不是盖在上面,因为盖在图片上的一条色块是谁都没命名的颜色,它的对比度也对不上任何东西。占位图是用边框画出来的,用的是 muted 形状的角色:它是一个没有标签的形状,所以得自己对上页面就有 3:1。没加载出来的图片不算图片,所以那张坏掉的被拿出画框,由占位图顶上。画出来的图(不是加载进来的图)放在图形那一块里,画框在每一件事上都把它当图片看 —— 占位图会让位给它 —— 所以自己画图的使用方不需要另一个组件。随容器这一档是给填满卡片封面或整块面板的图:画框的大小由所在位置决定,而不是由控件高度决定。容器面这一档是给不透明的图 —— 因为透出来的那层底色,就是这张图自己的纸。"
 }

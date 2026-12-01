@@ -138,6 +138,18 @@ Omitting the seed lets the renderer pick one from the screen's own context —
 good enough for a reference screen, but name the seed whenever the picture
 means something ("recipe-cover", not "img1").
 
+The picture itself is the library's `image` component: the frame that holds
+it, the shape and the rule around it, and the fill under it belong to the
+component, and the drawing inside them is the pack's own. Two runs make that
+work — `um-image--fluid` hands the frame its size from the place it stands
+in, and `um-image--surface` stands it on the container surface rather than on
+a recessed fill, because a drawing that is not opaque lets that surface show
+through it. A picture that fills a card's cover takes neither: the card's own
+edge is the shape, and a rule inside it would draw a second one a pixel or two
+in. The banner is the one picture that is **not** the component's: it is a
+wash behind the banner's copy, the banner's own edge is its frame, so it
+stays the pack's own.
+
 Two geometric rules catch most "the picture looks off" bugs — see
 `docs/css-var-mapping.md` §5.3:
 
@@ -147,6 +159,12 @@ Two geometric rules catch most "the picture looks off" bugs — see
 - A thumbnail that fills a card must not carry a corner radius of its own;
   the card's `border-radius` already rounds the corners, and a second radius
   renders at a different size.
+
+And one that is not geometric at all: the picture's frame measures itself
+from the outside in, like every box the library paints, so a rule around it
+is drawn **inside** the height a block asks for. A standalone picture that
+asked for 144px is 144px tall, rule included — two pixels shorter than a box
+that drew its rule outside itself.
 # Contributing a new component
 
 A component is two files, and everything else about it is generated.

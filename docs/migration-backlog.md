@@ -12,22 +12,21 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 14 |
-| 应用包样式表的规则 | 160 条,18995 字节 |
-| 还留在应用包身上的 CSS | 10405 字节 |
+| 还没搬的块类型 | 13 |
+| 应用包样式表的规则 | 156 条,18755 字节 |
+| 还留在应用包身上的 CSS | 9621 字节 |
 
 ## 按次数排
 
 | 块 | 状态 | 次数 | 手写规则 | 字节 |
 | --- | --- | --- | --- | --- |
 | `statusbar` | own | 60 | 3 | 438 |
-| `banner` | own | 13 | 10 | 1415 |
+| `banner` | own | 13 | 7 | 1221 |
 | `bars` | own | 10 | 15 | 1746 |
 | `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 3 | 721 |
 | `donut` | own | 6 | 8 | 1048 |
 | `chat` | own | 3 | 5 | 736 |
-| `artwork` | own | 3 | 8 | 590 |
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 552 |
 | `kanban` | own | 1 | 6 | 991 |
@@ -49,24 +48,21 @@
 | `.statusbar .sb-icons` | 78 |  |
 | `.statusbar svg` | 69 |  |
 
-### `banner` —— own(13 次,1415 字节)
+### `banner` —— own(13 次,1221 字节)
 
-> a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner
+> a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner. The picture behind the copy is a wash rather than a picture in a frame — the banner's own edge is the frame — so it is the pack's own drawing
 
-画的类:`banner` `bn-body` `bn-cta` `bn-sub` `bn-title` `gen` `gen-svg` `has-art`
+画的类:`banner` `banner-art` `bn-body` `bn-cta` `bn-sub` `bn-title` `has-art`
 
 | 选择器 | 字节 | 共用 |
 | --- | --- | --- |
 | `.banner` | 258 |  |
-| `.banner.has-art .gen` | 87 | 是 |
+| `.banner.has-art .banner-art` | 280 |  |
 | `.banner.has-art::after` | 134 |  |
 | `.banner .bn-body` | 113 |  |
 | `.banner .bn-title` | 91 |  |
 | `.banner .bn-sub` | 69 |  |
 | `.banner .bn-cta` | 276 |  |
-| `.gen` | 226 | 是 |
-| `.gen .gen-svg` | 68 | 是 |
-| `.li-thumb .gen` | 93 | 是 |
 
 ### `bars` —— own(10 次,1746 字节)
 
@@ -148,23 +144,6 @@
 | `.bubble .b-time` | 126 |  |
 | `.bubble.out .b-time` | 67 |  |
 | `.chat-list` | 66 |  |
-
-### `artwork` —— own(3 次,590 字节)
-
-> a generated picture. The library ships no images: every picture is drawn from the mood's own tokens, by the app pack's own artwork generator
-
-画的类:`art-frame` `art-h144` `art-h160` `art-h200` `gen` `gen-svg`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.banner.has-art .gen` | 87 | 是 |
-| `.gen` | 226 | 是 |
-| `.gen .gen-svg` | 68 | 是 |
-| `.art-frame` | 29 |  |
-| `.art-h144` | 29 |  |
-| `.art-h160` | 29 |  |
-| `.art-h200` | 29 |  |
-| `.li-thumb .gen` | 93 | 是 |
 
 ### `form` —— own(3 次,70 字节)
 

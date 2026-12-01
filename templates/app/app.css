@@ -161,10 +161,11 @@
 
 /* The card is the component layer's `card`: the frame, the picture at the
    top of it, the title and the line under it, and the row of actions at the
-   end. The chip on it is the library's badge. What is left here is the content
-   the library does not ship — the price, the tag over the picture — because
-   the library ships no numbers and no images. The buttons are the library's
-   own now: they were spans that only looked like buttons. */
+   end. The chip on it is the library's badge and the picture is the library's
+   image. What is left here is the content the library does not ship — the
+   price, the tag over the picture — because the library ships no numbers.
+   The buttons are the library's own now: they were spans that only looked
+   like buttons. */
 
 /* The tag over the picture: it stands at the bottom of the cover, on the
    picture. */
@@ -190,9 +191,10 @@
 /* ------------------------------------------------------------ list rows */
 
 /* The row layout itself is the component layer's `list`: the frame, the row,
-   the leading part, the body and the trailing block. What is inside the
-   parts is still the app pack's own — the picture, the glyph, the value and
-   the tone it carries — because the library ships no images and no numbers. */
+   the leading part, the body and the trailing block. The picture that leads
+   a row is the library's image; what is inside the parts is still the app
+   pack's own — the glyph, the value and the tone it carries — because the
+   library ships no glyphs and no numbers. */
 
 .li-icon {
   width: 36px;
@@ -477,11 +479,18 @@
   overflow: hidden;
 }
 
-/* A banner may carry a generated picture behind its copy. */
-.banner.has-art .gen {
+/* A banner may carry a generated picture behind its copy. It is a wash rather
+   than a picture in a frame — the banner's own edge is the frame, and the
+   copy stands over it — so the drawing is the pack's own. */
+.banner.has-art .banner-art {
   position: absolute;
   inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
   border-radius: inherit;
+  background: var(--mood-colors-panel);
 }
 
 .banner.has-art::after {
@@ -883,29 +892,12 @@
 
 /* --------------------------------------------------- generated artwork */
 /* Every "picture" in a screen is drawn from the mood's tokens by
-   tools/lib/artwork.mjs — there are no image assets in this library. */
+   tools/lib/artwork.mjs — there are no image assets in this library. The
+   picture itself is the library's image: the frame that holds it, the shape
+   and the rule around it, and the fill under it. What is left to the pack is
+   the size — how big a picture stands on a screen is the screen's own. */
 
-.gen {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--mood-radii-block);
-  background: var(--mood-colors-panel);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-}
-
-.gen .gen-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* A picture that stands in a card's cover fills it edge to edge: the cover
-   is the frame, so the picture does not draw a frame of its own. */
-.cover-art {
-  border: 0;
-  border-radius: 0;
-}
-
+/* A picture that stands on its own, at the height the block asked for. */
 .art-frame { width: 100%; }
 .art-h120 { height: 120px; }
 .art-h144 { height: 144px; }
@@ -914,7 +906,9 @@
 .art-h200 { height: 200px; }
 .art-h240 { height: 240px; }
 
-/* A small generated thumbnail that leads a list row. */
+/* A small generated thumbnail that leads a list row. The box is the pack's
+   own — a row's leading part is a size, not a component — and the picture
+   inside it is the library's image. */
 .li-thumb {
   width: 44px;
   height: 44px;
@@ -923,11 +917,4 @@
   overflow: hidden;
   border-radius: var(--mood-radii-block);
   border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-}
-
-.li-thumb .gen {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  border: none;
 }

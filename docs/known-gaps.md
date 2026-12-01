@@ -370,7 +370,7 @@ The component library is new, and the honest limits are these:
   reference point at anything, does a name point at something the reader can
   see, is an id written down twice, is the role a role, is there a control
   inside an `aria-hidden` tree, and does a role that has to be named have a
-  name — **1 191 measurements, 0 failures** over the eighty-four pages, and
+  name — **1 192 measurements, 0 failures** over the eighty-four pages, and
   `apps-a11y` asks the same of the sixty screens, **438 measurements, 0
   failures**. What is still missing is a screen reader: nobody has yet run one
   over the library, and the probe is not axe — it is six questions the markup

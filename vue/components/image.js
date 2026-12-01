@@ -12,6 +12,10 @@
 // picture of its own hands it over in the default slot, and the class goes on
 // it here.
 //
+// A picture that is drawn rather than loaded comes in the figure slot: an
+// inline vector, a chart, a drawing the host made. The frame cannot tell it
+// from a loaded picture, and neither does the wrapper.
+//
 // The placeholder and the error content are the two things that can stand in
 // for a picture. The placeholder is drawn by the stylesheet and carries no
 // text of its own; the error content is the caller's, and it is only shown
@@ -42,12 +46,18 @@ export const UMImage = defineComponent({
     error: { type: Boolean, default: false },
     size: { type: String, default: "md" },
     loading: { type: String, default: "eager" },
+    fluid: { type: Boolean, default: false },
+    surface: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
     return () => {
       const picture = slots.default ? slots.default() : [];
+      const figure = slots.figure ? slots.figure() : [];
       const errorContent = slots.error ? slots.error() : [];
       const placeholder = slots.placeholder ? slots.placeholder() : [];
+      // A picture that was drawn rather than loaded is a picture too, so the
+      // frame takes one or the other, never both.
+      const drawn = figure.length > 0;
 
       return h(
         "figure",
@@ -66,29 +76,42 @@ export const UMImage = defineComponent({
               : props.size === "lg"
                 ? "um-image--lg"
                 : null,
+            props.fluid ? "um-image--fluid" : null,
+            props.surface ? "um-image--surface" : null,
           ],
         },
         [
           h("div", { class: "um-image__frame" }, [
             // The picture is the caller's own img element; the class is added
             // here so the caller does not have to repeat it.
-            picture.length
-              ? cloneVNode(picture[0], {
-                  class: props.error
-                    ? "um-image__image um-image__image--error"
-                    : "um-image__image",
-                  ...(props.src && !picture[0].props?.src ? { src: props.src } : {}),
-                  ...(props.alt && !picture[0].props?.alt ? { alt: props.alt } : {}),
-                  ...(picture[0].props?.loading ? {} : { loading: props.loading }),
-                })
-              : h("img", {
-                  class: props.error ? "um-image__image um-image__image--error" : "um-image__image",
-                  src: props.src || undefined,
-                  alt: props.alt,
-                  // The native loading attribute: the browser decides when to
-                  // fetch the picture.
-                  loading: props.loading,
-                }),
+            drawn
+              ? null
+              : picture.length
+                ? cloneVNode(picture[0], {
+                    class: props.error
+                      ? "um-image__image um-image__image--error"
+                      : "um-image__image",
+                    ...(props.src && !picture[0].props?.src ? { src: props.src } : {}),
+                    ...(props.alt && !picture[0].props?.alt ? { alt: props.alt } : {}),
+                    ...(picture[0].props?.loading ? {} : { loading: props.loading }),
+                  })
+                : h("img", {
+                    class: props.error
+                      ? "um-image__image um-image__image--error"
+                      : "um-image__image",
+                    src: props.src || undefined,
+                    alt: props.alt,
+                    // The native loading attribute: the browser decides when to
+                    // fetch the picture.
+                    loading: props.loading,
+                  }),
+            // A picture that was drawn rather than loaded is a picture too: it
+            // goes in the figure part, and the frame treats it the same way.
+            // The part is written out either way — an empty one takes no
+            // space, and the stylesheet says so.
+            drawn
+              ? cloneVNode(figure[0], { class: "um-image__figure" })
+              : h("span", { class: "um-image__figure" }),
             h(
               "span",
               { class: "um-image__error", hidden: !hasContent(errorContent) },

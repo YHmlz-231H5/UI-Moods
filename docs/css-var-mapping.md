@@ -1047,7 +1047,50 @@ picture of a mood shows the mood's contrast.
 The mood layer now draws the same picture *legibly*: the derived variables of
 §3.0 carry the text, and a solid fill carries its own on-colour. The app
 packs measure **3 336 measurements, 0 failures**, and the specimen pages
-**45 179 measurements, 0 failures**.
+**45 344 measurements, 0 failures**.
+
+### The tenth instrument: the pictures
+
+The app packs are screens, and a screen is a picture. When the pictures were
+moved onto the component layer's `image`, the claim to be checked was not "can
+this be read" — the contrast probe had already answered that — but "is this the
+same screen as before". The two layers have to agree on the values they share
+before that question can even be asked, so that agreement was measured rather
+than assumed: over all thirty-two moods, `--um-bg-container` holds exactly
+`--mood-colors-panel`, `--um-border-base` holds `--mood-colors-border`,
+`--um-border-width` holds `--mood-borders-width` and `--um-radius-base` holds
+`--mood-radii-block`. **160 readings, 0 differ.**
+
+The picture itself was the last thing the app packs drew by hand. It is now
+the library's `image`: the frame that holds it, the shape and the rule around
+it and the fill under it belong to the component, and the drawing inside them
+is still the pack's own — the library ships no image assets, so every picture
+is drawn from the mood's tokens by `tools/lib/artwork.mjs`. Two runs make that
+work. `um-image--fluid` hands the frame its size from the place it stands in,
+which is what a picture that fills a card's cover needs; `um-image--surface`
+stands the frame on the container surface rather than on a recessed fill,
+because a drawing that is not opaque lets the fill show through it, and what a
+viewer sees under a picture is the picture's own paper. A picture that fills a
+card's cover takes neither — the card's own edge is the shape, and a rule
+inside it would draw a second one a pixel or two in.
+
+`tools/app-pixels.mjs` is the instrument that answered the question. It
+photographs all seventy-four app screens in one browser at one viewport, and
+it compares two sets of those photographs pixel by pixel.
+
+Seventy-two of the seventy-four screens came out of the migration **exactly as
+they were** — every pixel identical. The two that did not carry a standalone
+picture, and the difference is the library's box model: the frame measures
+itself from the outside in, so the rule around it is drawn *inside* the height
+the block asked for instead of outside it. The picture is two pixels narrower
+and two pixels shorter — one pixel of rule on each side — and the box, which
+used to stick out of its column by the width of that rule, no longer does.
+Everything under it moved up by two pixels, and that is the whole of it.
+
+The banner is the one picture that stayed the pack's own. It is a wash behind
+the banner's copy rather than a picture in a frame — the banner's own edge is
+its frame — so it is the pack's drawing, and the block says so in the
+migration table.
 
 ### The ninth instrument: the specimens
 

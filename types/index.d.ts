@@ -1248,7 +1248,7 @@ export interface EmptyProps {
 }
 
 /** Image · 图片 — A frame for a picture: it holds the space the picture will take, shows a placeholder while there is none, and decides how the picture fills that space. */
-export type ImageVariant = "cover" | "contain" | "none" | "scale-down" | "fill" | "rounded" | "circle" | "bordered";
+export type ImageVariant = "cover" | "contain" | "none" | "scale-down" | "fill" | "rounded" | "circle" | "bordered" | "fluid" | "surface";
 /** Image — the sizes it can be rendered at. */
 export type ImageSize = "sm" | "md" | "lg";
 export interface ImageProps {
@@ -1272,6 +1272,10 @@ export interface ImageProps {
   error?: boolean;
   /** How the browser loads the picture. It is the native loading attribute on the img, so the browser decides. */
   loading?: "eager" | "lazy";
+  /** Hands the frame its size from the place it stands in, rather than the height of a control. */
+  fluid?: boolean;
+  /** Stands the frame on the container surface rather than on a recessed fill, for a picture that is drawn rather than loaded. */
+  surface?: boolean;
 }
 
 /** Infinite Scroll · 无限滚动 — A feed the reader can scroll a long way through, and a sentinel at the end of it that says what comes next. The library cannot load anything: it provides the container, the skipped layout and the sentinel, and the host decides what to load. */

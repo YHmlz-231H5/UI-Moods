@@ -719,21 +719,28 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 59 584 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 136 864 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 59 584 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 648 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 017 rules, 0 failures |
+| `contrast` | do the colours read? | 59 616 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 137 088 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 59 616 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 652 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 022 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 325 boxes, 0 failures |
+| `rtl` | does the library still read from the right? | 4 329 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
-| `a11y` | does the markup hold together — do the names point at something that is there? | 1 191 measurements, 0 failures |
+| `a11y` | does the markup hold together — do the names point at something that is there? | 1 192 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
 | `apps-a11y` | does the markup on the sixty app screens hold together? | 438 measurements, 0 failures |
+
+Beside them sits one more instrument, which asks a different question: not
+"can this be read" but "is this the same picture as before".
+`node tools/app-pixels.mjs shot <dir>` photographs every app screen and
+`node tools/app-pixels.mjs diff <a> <b>` compares two sets of those
+photographs pixel by pixel — the net a migration onto the component layer is
+checked against.
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather
@@ -857,7 +864,7 @@ header was switched off, so the panel became a landmark with no name. The Vue
 check now looks for that — in every shape a wrapper can take, with each
 boolean switched off as well as on.
 
-The run today: **1 191 measurements, 0 failures**, over all 84 pages. The app
+The run today: **1 192 measurements, 0 failures**, over all 84 pages. The app
 packs are measured by the same instrument — `node tools/audit-render.mjs
 apps-a11y` reads the sixty screens themselves, **438 measurements, 0
 failures**.
@@ -1273,11 +1280,33 @@ component.
 
 The app packs' own classes for all of them are gone, and the shared screen
 stylesheet is **14 352 bytes shorter**. What is *inside* a row, a notice or a
-card stays the app pack's own — the picture, the glyph, the value and the tone
-it carries — because the library ships no images and no numbers. The score
+card stays the app pack's own — the glyph, the value and the tone it carries —
+because the library ships no glyphs and no numbers. A picture is the library's
+`image`: the frame that holds it, the shape and the rule around it and the
+fill under it are the component's, and the drawing inside them is the pack's
+own, because the library ships no image assets. The score
 ring is the same case: the ring is the library's now, and the number beside it
 and the word under it are still the pack's. So is the mark in front of a sheet's
 row: the library draws no glyphs, so the truck and the bolt are the pack's.
+
+### The pictures are compared pixel by pixel
+
+A screen is a picture, and "the reader sees the same thing" is a claim about
+pixels, not about markup. So the migration of the pictures was measured that
+way: `node tools/app-pixels.mjs shot <dir>` photographs all seventy-four app
+screens in one browser at one viewport, and `node tools/app-pixels.mjs diff
+<a> <b>` compares two sets of those photographs pixel by pixel.
+
+Seventy-two of the seventy-four screens came out of the migration **exactly
+as they were**. The two that did not are the screens that carry a standalone
+picture, and the difference is the library's box model: the picture's frame
+measures itself from the outside in, so the rule around it is drawn *inside*
+the height the block asked for instead of outside it. The picture is two pixels
+narrower and two pixels shorter — one pixel of rule on each side — and the
+box, which used to stick out of its column by the width of that rule, no
+longer does. Everything under it moved up by two pixels; that is the whole of
+it, and it is the difference between the pack's hand-rolled box and the
+library's.
 
 ## What is left
 

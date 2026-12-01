@@ -860,11 +860,11 @@
       "file": "components/image/manifest.json",
       "style": "components/image/style.css",
       "doc": "site/component/image.html",
-      "variants": 8,
+      "variants": 10,
       "sizes": 3,
       "states": 1,
-      "parts": 5,
-      "props": 9
+      "parts": 6,
+      "props": 11
     },
     {
       "id": "infinite-scroll",

@@ -694,6 +694,10 @@ export interface UMImageProps {
   size?: "sm" | "md" | "lg";
   /** How the browser loads the picture. It is the native loading attribute on the img, so the browser decides. */
   loading?: "eager" | "lazy";
+  /** Hands the frame its size from the place it stands in, rather than the height of a control. */
+  fluid?: boolean;
+  /** Stands the frame on the container surface rather than on a recessed fill, for a picture that is drawn rather than loaded. */
+  surface?: boolean;
 }
 
 export declare const UMImage: DefineComponent<UMImageProps>;

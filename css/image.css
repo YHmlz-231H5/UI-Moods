@@ -47,6 +47,18 @@
   object-fit: cover;
 }
 
+/* The figure is the picture when the picture is drawn rather than loaded: an
+   inline vector, a chart, a drawing the host made. It fills the frame the
+   way a loaded picture does, and the frame cannot tell the two apart. An
+   empty figure is no drawing at all, so it takes no space. */
+.um-image__figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.um-image__figure:empty { display: none; }
+
 /* The cover run is the base class on its own; the modifier paints the same
    rule, so the class list can name it. */
 .um-image--cover .um-image__image { object-fit: cover; }
@@ -64,6 +76,19 @@
 .um-image--bordered .um-image__frame {
   border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
 }
+
+/* The fluid run hands the frame its size from the place it stands in. The
+   other runs give the frame the height of a control, which is right for a
+   picture that sits in a row of controls and wrong for one that fills a
+   card's cover or a panel of its own. */
+.um-image--fluid { display: flex; }
+.um-image--fluid .um-image__frame { width: 100%; height: 100%; }
+
+/* The surface run stands the frame on the container surface rather than on a
+   recessed fill. It is for a picture that is drawn rather than loaded: one
+   that is not opaque lets the fill show through it, and what a viewer sees
+   under a picture is the picture's own paper. */
+.um-image--surface .um-image__frame { background: var(--um-bg-container); }
 
 /* The placeholder is the shape that says "there is a picture slot here". It
    is drawn from a border rather than from an image, so the library ships no
@@ -88,8 +113,9 @@
 /* The placeholder stands in for a picture that is not there: it is shown when
    the frame holds no picture, and hidden the moment a picture is there. A
    picture that failed is not a picture, so the broken one does not count
-   towards that either. */
-.um-image:not(:has(.um-image__image[src]:not(.um-image__image--error))) .um-image__placeholder {
+   towards that either. A picture that was drawn rather than loaded is a
+   picture, so it counts too. */
+.um-image:not(:has(.um-image__image[src]:not(.um-image__image--error))):not(:has(.um-image__figure)) .um-image__placeholder {
   display: flex;
 }
 
