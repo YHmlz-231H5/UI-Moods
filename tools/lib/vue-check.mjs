@@ -23,6 +23,10 @@
 //   5. Rendering the wrapper produces every part the manifest declares, and
 //      no part it does not. A part that is documented but never rendered is
 //      a part nobody can use.
+//   6. Every reference the wrapper writes points at an id the wrapper also
+//      writes. A wrapper that names itself with `aria-labelledby` but writes
+//      no element with that id names nothing at all — the browser drops the
+//      whole attribute — and the reader is left with an unnamed thing.
 //
 // Vue is a dev dependency. When it is not installed the check is skipped
 // rather than failed — the library itself does not need it.
@@ -57,6 +61,45 @@ function classList(html) {
   const out = new Set();
   for (const m of html.matchAll(/class="([^"]*)"/g)) {
     for (const c of m[1].split(/\s+/)) if (c) out.add(c);
+  }
+  return out;
+}
+
+/** The attributes that point at another element by its id. */
+const REFERENCE_ATTRS = new Set([
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-controls",
+  "aria-owns",
+  "aria-activedescendant",
+  "aria-errormessage",
+  "aria-details",
+  "aria-flowto",
+]);
+
+/** The ids a piece of HTML writes down. */
+function idsIn(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/\sid="([^"]*)"/g)) out.add(m[1]);
+  return out;
+}
+
+/**
+ * The references a piece of HTML makes, and what each one points at.
+ *
+ * `aria-labelledby` may hold several ids and `for` holds one, so every id in
+ * the value is a reference of its own.
+ */
+function referencesIn(html) {
+  const out = [];
+  for (const m of html.matchAll(/\s(aria-[a-z]+|for)="([^"]*)"/g)) {
+    const attr = m[1];
+    if (attr === "for") {
+      out.push({ attr, id: m[2] });
+      continue;
+    }
+    if (!REFERENCE_ATTRS.has(attr)) continue;
+    for (const id of m[2].trim().split(/\s+/).filter(Boolean)) out.push({ attr, id });
   }
   return out;
 }
@@ -244,6 +287,7 @@ export async function checkVueComponents(root, options = {}) {
     // this check if that value was never rendered — the progress's circle was
     // exactly that: a shape nothing had ever drawn.
     let html = "";
+    const renders = [];
     for (const props of renderProps(m)) {
       try {
         const app = vue.createSSRApp({
@@ -251,7 +295,9 @@ export async function checkVueComponents(root, options = {}) {
             return vue.h(component, { ...props });
           },
         });
-        html += await serverRenderer.renderToString(app);
+        const one = await serverRenderer.renderToString(app);
+        html += one;
+        renders.push({ props, html: one });
       } catch (e) {
         errors.push(`vue: ${expected} does not render — ${e.message}`);
         break;
@@ -305,6 +351,44 @@ export async function checkVueComponents(root, options = {}) {
         errors.push(`vue: ${expected} renders "${c}", which the manifest does not declare`);
       }
     }
+
+    // --- the references point at something that is there --------------------
+    //
+    // A wrapper that writes `aria-labelledby="x"` and no element with the id
+    // "x" names nothing at all: the browser drops the whole attribute, and
+    // the thing it was meant to name ends up with no name. The drawer was
+    // exactly that — with its header switched off it kept the reference and
+    // lost the title, and the panel became a landmark with no name.
+    //
+    // Each shape is looked at on its own, because a reference is often
+    // written in one shape and not in another: two renders of the same
+    // wrapper write the same ids, so a reference may not be looked for in
+    // the renders as a whole.
+    for (const props of referenceProps(m)) {
+      let one = "";
+      try {
+        const app = vue.createSSRApp({
+          render() {
+            return vue.h(component, { ...props });
+          },
+        });
+        one = await serverRenderer.renderToString(app);
+      } catch (e) {
+        errors.push(`vue: ${expected} does not render — ${e.message}`);
+        break;
+      }
+      const ids = idsIn(one);
+      for (const ref of referencesIn(one)) {
+        if (ids.has(ref.id)) continue;
+        const shape = Object.entries(props)
+          .map(([k, v]) => `${k}=${v}`)
+          .join(" ");
+        errors.push(
+          `vue: ${expected} writes ${ref.attr}="${ref.id}" but no element has that id` +
+            (shape ? ` (${shape})` : ""),
+        );
+      }
+    }
   }
 
   return { errors, warnings };
@@ -356,6 +440,25 @@ function renderProps(m) {
       if (base[name] === value) continue;
       out.push({ ...base, [name]: value });
     }
+  }
+  return out;
+}
+
+/**
+ * The shapes a component is rendered with for the reference check.
+ *
+ * The default set, and then the default set with every boolean switched off,
+ * one at a time. A reference is written in one shape and not in another:
+ * the drawer named itself with its own title, and lost the name the moment
+ * the header was switched off — so the shape that switches a thing off has
+ * to be looked at too.
+ */
+function referenceProps(m) {
+  const base = componentProps(m);
+  const out = [base];
+  for (const p of m.props ?? []) {
+    if (p.type !== "boolean") continue;
+    out.push({ ...base, [propName(p.name)]: false });
   }
   return out;
 }

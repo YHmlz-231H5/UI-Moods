@@ -185,8 +185,8 @@
   "a11y": {
     "role": "complementary",
     "keyboard": ["Tab", "Enter"],
-    "notes": "The panel is an <aside>, so it is a complementary landmark, and it names itself with aria-labelledby pointing at its own title — so a page with two drawers tells them apart. The title is a real heading, so the reader can jump to it. The panel is not modal: it does not take the focus, it does not make the page behind it inert, and it does not close itself, because all of that belongs to a dialog. The close button is a real button with a name; what it does is the host's, and the library only gives it a shape.",
-    "notesZh": "面板是 <aside>,所以它是一个补充地标,并且用 aria-labelledby 指向自己的标题给自己起名 —— 这样一页上有两个抽屉时,读屏分得清。标题是真正的标题元素,读者能跳到它。面板不是模态的:它不接管焦点,不让后面的页面失效,也不会自己关掉,因为这些都属于对话框。关闭按钮是一个有名字的真正按钮;它做什么归宿主管,库只给它一个样子。"
+    "notes": "The panel is an <aside>, so it is a complementary landmark, and it names itself with aria-labelledby pointing at its own title — so a page with two drawers tells them apart. The title is a real heading, so the reader can jump to it. The panel is not modal: it does not take the focus, it does not make the page behind it inert, and it does not close itself, because all of that belongs to a dialog. The close button is a real button with a name; what it does is the host's, and the library only gives it a shape. A panel with no header has no title to point at, so it is the host who names it — an aside with no name is a landmark the reader cannot tell apart from the page around it.",
+    "notesZh": "面板是 <aside>,所以它是一个补充地标,并且用 aria-labelledby 指向自己的标题给自己起名 —— 这样一页上有两个抽屉时,读屏分得清。标题是真正的标题元素,读者能跳到它。面板不是模态的:它不接管焦点,不让后面的页面失效,也不会自己关掉,因为这些都属于对话框。关闭按钮是一个有名字的真正按钮;它做什么归宿主管,库只给它一个样子。没有头部的面板没有标题可以指,所以得起名的是宿主 —— 一个没有名字的补充地标,读者分不出它和周围的页面。"
   },
   "examples": [
     {

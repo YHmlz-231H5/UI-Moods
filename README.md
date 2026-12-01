@@ -579,7 +579,8 @@ ui-moods/
 │                     # · audit-render · verify-themes · serve · scaffold
 │                     # · probe/ (the measuring instruments:
 │                     #   contrast · geometry · motion · package · validity
-│                     #   · state · rtl · apps · apps-keyboard)
+│                     #   · state · rtl · keyboard · a11y · apps
+│                     #   · apps-keyboard · apps-a11y)
 ├─ docs/              # mapping convention · checklist semantics · parity checklist
 │                     # · contribution guide · vue-components · known gaps
 ├─ AGENTS.md          # protocol for AI agents
@@ -693,9 +694,11 @@ The rendered library is measured in a headless browser by
 | `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
 | `rtl` | does the library still read from the right? | 4 325 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
+| `a11y` | does the markup hold together — do the names point at something that is there? | 1 191 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
+| `apps-a11y` | does the markup on the sixty app screens hold together? | 438 measurements, 0 failures |
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather
@@ -710,7 +713,7 @@ layer derives and why.
 
 ### The keyboard is measured too
 
-The other six probes look at the picture. The picture can be perfect while
+The other probes look at the picture. The picture can be perfect while
 the keyboard is useless: the colours are right, the boxes are where the
 markup asked for them, the selected star is brighter than the unselected one
 — and the focus ring is never painted, the button has no accessible name,
@@ -770,6 +773,55 @@ The fixes were measured, not asserted: the ring has a role of its own
 contract; thirteen components that painted no ring of their own have one; the
 virtual select's rows and the tabs' labels no longer claim a role the keyboard
 cannot reach; and every focusable thing the probe found is named.
+
+### The markup is measured too
+
+Reachability and naming are two questions. The markup itself is a third, and
+the worst of it is invisible to both: a name that points at nothing, an id
+written down twice, a role the reader's software has never heard of, a control
+the keyboard can walk into inside an `aria-hidden` tree.
+
+`node tools/audit-render.mjs a11y` asks the browser about the **markup** of
+every component's documentation page — the whole page, not one example at a
+time, because an id written down in two examples of the same component is one
+page with two elements of the same name. It asks six questions:
+
+1. **Does a reference point at anything?** `aria-labelledby`, `aria-describedby`,
+   `aria-controls`, `aria-owns`, `aria-activedescendant`, a label's `for` and a
+   table's `headers` all name another element by its id, and the browser drops
+   the whole attribute when the id is not there.
+2. **Does the name point at something the reader can see?** Only this one
+   reference is held to it: a name is computed from what is visible, so an
+   `aria-labelledby` that points at a hidden element gives an empty name. The
+   others are not names — an `aria-describedby` pointing at a tooltip that is
+   closed, an `aria-controls` pointing at a panel that is not open, a label's
+   `for` pointing at the radio hidden behind the stars it draws — and those are
+   how those things are written down.
+3. **Is an id written down twice?** The second one wins, so the first element
+   that pointed at it points at the wrong thing.
+4. **Is the role a role?** A role the reader's software does not know is
+   announced as no role at all.
+5. **Is there a control inside an `aria-hidden` tree?** It is focusable and
+   invisible to the reader at the same time.
+6. **Does a role that has to be named have a name?** A dialog, an alert
+   dialog, a progress bar and a meter are named by their author — their own
+   text is the content, not the name. A tooltip is the exception: ARIA lets a
+   tooltip be named by what it says.
+
+It found **6 failures** on its first run, and all six are fixed: two examples
+of the date picker wrote the same two ids, so the second month's grid was
+announced with the first month's name; and the four progress bars in the
+progress page had no name at all, because a progress bar cannot be named by
+its own text. The drawer had a fourth kind of failure, which a page probe
+cannot see: the Vue wrapper named the panel with its own title even when the
+header was switched off, so the panel became a landmark with no name. The Vue
+check now looks for that — in every shape a wrapper can take, with each
+boolean switched off as well as on.
+
+The run today: **1 191 measurements, 0 failures**, over all 84 pages. The app
+packs are measured by the same instrument — `node tools/audit-render.mjs
+apps-a11y` reads the sixty screens themselves, **438 measurements, 0
+failures**.
 
 ### The API is compared against Element Plus itself
 

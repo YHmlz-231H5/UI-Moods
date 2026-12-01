@@ -307,6 +307,14 @@ The component library is new, and the honest limits are these:
   example whether it is named, whether the keyboard can reach it and whether
   the reader can see where they are, and
   `node tools/audit-render.mjs apps-keyboard` asks the same three questions of
-  the seven hundred and eighty-nine controls on the sixty app screens — but
-  nobody has yet run a screen reader over the library, and there is no
-  automated axe-style check.
+  the seven hundred and eighty-nine controls on the sixty app screens. The
+  markup is measured too: `node tools/audit-render.mjs a11y` reads every
+  component's documentation page and asks six questions of it — does a
+  reference point at anything, does a name point at something the reader can
+  see, is an id written down twice, is the role a role, is there a control
+  inside an `aria-hidden` tree, and does a role that has to be named have a
+  name — **1 191 measurements, 0 failures** over the eighty-four pages, and
+  `apps-a11y` asks the same of the sixty screens, **438 measurements, 0
+  failures**. What is still missing is a screen reader: nobody has yet run one
+  over the library, and the probe is not axe — it is six questions the markup
+  can fail, not the whole of the rules a reader's software applies.

@@ -44,11 +44,21 @@ const PROBES = {
   state: { page: "state.html", title: "the states the reader sees" },
   rtl: { page: "rtl.html", title: "the reading direction" },
   keyboard: { page: "keyboard.html", title: "the keyboard" },
+  a11y: { page: "a11y.html", title: "the accessibility of the markup" },
   apps: { page: "apps.html", title: "app packs" },
   "apps-keyboard": {
     page: null,
     title: "the app packs, by keyboard",
     screens: true,
+    measure: "app-keyboard-measure.js",
+    fn: "measureAppKeyboard",
+  },
+  "apps-a11y": {
+    page: null,
+    title: "the app packs, by accessibility",
+    screens: true,
+    measure: "app-a11y-measure.js",
+    fn: "measureAppA11y",
   },
   moods: { page: "moods.html", title: "the specimens" },
 };
@@ -366,10 +376,15 @@ async function measureScreens(client, base, screens, budgetMs) {
   /** The controls that change when focused but paint no shape to see. */
   const noIndicator = [];
   let measurements = 0;
-  let focusables = 0;
-  let focusVisible = 0;
-  let named = 0;
+  // The keyboard numbers are the keyboard probe's to report: a probe that asks
+  // a different question has no count to give, and a zero would read as a
+  // claim.
+  let focusables = null;
+  let focusVisible = null;
+  let named = null;
   let keyboard = false;
+
+  const probe = PROBES[which];
 
   for (const s of screens) {
     await sendWithRetry(client, "Page.navigate", {
@@ -384,7 +399,7 @@ async function measureScreens(client, base, screens, budgetMs) {
     await pressTab(client);
 
     const evaluated = await sendWithRetry(client, "Runtime.evaluate", {
-      expression: `import("/probe/app-keyboard-measure.js").then((m) => m.measureAppKeyboard(${JSON.stringify(s.app)}, ${JSON.stringify(s.screen)}))`,
+      expression: `import("/probe/${probe.measure}").then((m) => m.${probe.fn}(${JSON.stringify(s.app)}, ${JSON.stringify(s.screen)}))`,
       awaitPromise: true,
       returnByValue: true,
       timeout: budgetMs,
@@ -398,9 +413,11 @@ async function measureScreens(client, base, screens, budgetMs) {
 
     const r = evaluated.result.value;
     measurements += r.measurements;
-    focusables += r.focusables;
-    focusVisible += r.focusVisible;
-    named += r.named;
+    if (typeof r.focusables === "number") {
+      focusables = (focusables ?? 0) + r.focusables;
+      focusVisible = (focusVisible ?? 0) + (r.focusVisible ?? 0);
+      named = (named ?? 0) + (r.named ?? 0);
+    }
     keyboard = keyboard || r.keyboard;
     rows.push(...r.rows);
     for (const n of r.noIndicator ?? []) {
@@ -411,9 +428,10 @@ async function measureScreens(client, base, screens, budgetMs) {
   return {
     measurements,
     failures: rows.length,
-    focusables,
-    focusVisible,
-    named,
+    // The keyboard numbers are left out entirely when the probe did not
+    // count them: a line that says "null" is a line about the probe, not
+    // about the library.
+    ...(focusables === null ? {} : { focusables, focusVisible, named }),
     keyboard,
     screens: screens.length,
     noIndicator,

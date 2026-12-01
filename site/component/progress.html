@@ -187,27 +187,27 @@
         <div class="example__title">With a label · 带文字</div>
         <div class="example__desc">The label is a separate element, so it can be left out. The role and the aria values belong on the container, not on the bar.</div>
         <div class="example__demo">
-<div class="um-progress" style="--um-progress-value:68" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+<div class="um-progress" style="--um-progress-value:68" role="progressbar" aria-labelledby="um-progress-label-plan" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
   <div class="um-progress__track"><div class="um-progress__bar"></div></div>
-  <span class="um-progress__label">68% of the plan limit</span>
+  <span class="um-progress__label" id="um-progress-label-plan">68% of the plan limit</span>
 </div>
         </div>
-        <pre class="example__code">&lt;div class=&quot;um-progress&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+        <pre class="example__code">&lt;div class=&quot;um-progress&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-labelledby=&quot;um-progress-label-plan&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
   &lt;div class=&quot;um-progress__track&quot;&gt;&lt;div class=&quot;um-progress__bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;span class=&quot;um-progress__label&quot;&gt;68% of the plan limit&lt;/span&gt;
+  &lt;span class=&quot;um-progress__label&quot; id=&quot;um-progress-label-plan&quot;&gt;68% of the plan limit&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
 <div class="example">
         <div class="example__title">The percentage inside · 百分比在内</div>
         <div class="example__desc">The percentage is written inside the bar. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more. The word is centred in the fill, so it belongs to the fill wherever the fill ends.</div>
         <div class="example__demo">
-<div class="um-progress um-progress--text-inside" style="--um-progress-value:68" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+<div class="um-progress um-progress--text-inside" style="--um-progress-value:68" role="progressbar" aria-label="68% of the plan limit" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
   <div class="um-progress__track">
     <div class="um-progress__bar"><span class="um-progress__label">68%</span></div>
   </div>
 </div>
         </div>
-        <pre class="example__code">&lt;div class=&quot;um-progress um-progress--text-inside&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+        <pre class="example__code">&lt;div class=&quot;um-progress um-progress--text-inside&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-label=&quot;68% of the plan limit&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
   &lt;div class=&quot;um-progress__track&quot;&gt;
     &lt;div class=&quot;um-progress__bar&quot;&gt;&lt;span class=&quot;um-progress__label&quot;&gt;68%&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -218,10 +218,10 @@
         <div class="example__desc">The same groove drawn as a circle. The value is the angle of the sweep rather than the width of a bar, so one number fills both shapes. The band is cut out of the sweep with a mask, so the middle of the ring is a hole and not a patch of the page's colour, and the ring can stand on any surface.</div>
         <div class="example__demo">
 <div style="display: flex; gap: 24px; align-items: center">
-  <div class="um-progress um-progress--circle" style="--um-progress-value:68" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+  <div class="um-progress um-progress--circle" style="--um-progress-value:68" role="progressbar" aria-label="68% of the plan limit" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
     <div class="um-progress__track"><div class="um-progress__bar"></div></div>
   </div>
-  <div class="um-progress um-progress--circle um-progress--text-inside" style="--um-progress-value:68" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+  <div class="um-progress um-progress--circle um-progress--text-inside" style="--um-progress-value:68" role="progressbar" aria-label="68% of the plan limit" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
     <div class="um-progress__track">
       <div class="um-progress__bar"><span class="um-progress__label">68%</span></div>
     </div>
@@ -229,10 +229,10 @@
 </div>
         </div>
         <pre class="example__code">&lt;div style=&quot;display: flex; gap: 24px; align-items: center&quot;&gt;
-  &lt;div class=&quot;um-progress um-progress--circle&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;um-progress um-progress--circle&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-label=&quot;68% of the plan limit&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
     &lt;div class=&quot;um-progress__track&quot;&gt;&lt;div class=&quot;um-progress__bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;um-progress um-progress--circle um-progress--text-inside&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;um-progress um-progress--circle um-progress--text-inside&quot; style=&quot;--um-progress-value:68&quot; role=&quot;progressbar&quot; aria-label=&quot;68% of the plan limit&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
     &lt;div class=&quot;um-progress__track&quot;&gt;
       &lt;div class=&quot;um-progress__bar&quot;&gt;&lt;span class=&quot;um-progress__label&quot;&gt;68%&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
@@ -285,7 +285,7 @@
 
       <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>progressbar</code></p>
-        <p>A progress bar is read, not operated: it is not focusable. Put role=&quot;progressbar&quot; on the container with aria-valuenow, aria-valuemin and aria-valuemax, and the value is announced when it changes. The painted bar carries no value of its own, so the ARIA attributes are the whole contract — and the ring carries none either: the sweep is a picture of the number, not the number.</p>
+        <p>A progress bar is read, not operated: it is not focusable. Put role=&quot;progressbar&quot; on the container with aria-valuenow, aria-valuemin and aria-valuemax, and the value is announced when it changes. The painted bar carries no value of its own, so the ARIA attributes are the whole contract. A progress bar is not a role that may be named by its own text, so the host has to name it: aria-label, or aria-labelledby pointing at the label under the bar. The ring carries no value either: the sweep is a picture of the number, not the number.</p>
 
     </main>
   </div>

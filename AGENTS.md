@@ -121,9 +121,11 @@ language in every mood, and it is the only path whose contrast is measured.
    current run is **59 584 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
-   browser laid out are the boxes the markup asked for — and the word `apps`
-   measures the app packs (those numbers are the moods' own contrast debt,
-   not the component layer's, and they are tracked in `docs/known-gaps.md`).
+   browser laid out are the boxes the markup asked for — the word `a11y`
+   measures the *markup* (whether a name points at something that is there),
+   and the word `apps` measures the app packs (those numbers are the moods'
+   own contrast debt, not the component layer's, and they are tracked in
+   `docs/known-gaps.md`).
 
 10. If you paint a **disabled** control, say so in the markup, not only in the
     stylesheet. A `<button disabled>` and an `aria-disabled="true"` are states
@@ -304,6 +306,12 @@ language in every mood, and it is the only path whose contrast is measured.
       mode in the very document a reader would meet. A control on a screen
       that has no name is the pack's own word missing, not the library's: the
       library ships no words.
+    - `node tools/audit-render.mjs a11y` asks six questions of the **markup**
+      of every component's documentation page: does a reference point at
+      anything, does a name point at something the reader can see, is an id
+      written down twice, is the role a role, is there a control inside an
+      `aria-hidden` tree, and does a role that has to be named have a name.
+      `apps-a11y` asks the same of the sixty app screens.
 
 20. If you change **an app pack's blocks**, the block table has to change with
     it. The app packs are the reference library, and they are being moved onto
@@ -426,6 +434,29 @@ switcher over all 32 themes.
   card's title. A rule that matched every `h2` on the site reached into the
   examples and gave those titles the page's margins and the page's rule above
   them, so the picture showed a component no host would ever draw.
+- The **markup** is measured too. `node tools/audit-render.mjs a11y` reads
+  every component's documentation page — the whole page, not one example at a
+  time — and asks six questions of it: does a reference point at anything, does
+  a name point at something the reader can see, is an id written down twice,
+  is the role a role, is there a control inside an `aria-hidden` tree, and does
+  a role that has to be named have a name. The current run is **1 191
+  measurements with zero failures**; `apps-a11y` asks the same of the sixty
+  app screens, **438 measurements with zero failures**.
+- Only `aria-labelledby` is held to a **visible** target. A name is computed
+  from what the reader can see, so a name that points at a hidden element is
+  an empty name. The other references are not names — an `aria-describedby`
+  pointing at a tooltip that is closed, an `aria-controls` pointing at a panel
+  that is not open, a label's `for` pointing at the radio hidden behind the
+  stars it draws — and they only have to point at something that is there.
+- A **role that has to be named** is named by its author: a dialog, an alert
+  dialog, a progress bar and a meter take their name from `aria-label` or
+  `aria-labelledby`, because their own text is the content and not the name. A
+  tooltip is the exception — ARIA lets a tooltip be named by what it says.
+- Every **reference** a wrapper writes has to point at an id the same wrapper
+  writes. The Vue check renders every shape a wrapper can take — with each
+  boolean switched off as well as on — and fails when one of them does not: a
+  panel that names itself with a title it did not render is a landmark with no
+  name.
 - The **shape** is the mood's own, picked by what the thing is: an input takes
   the input radius, a button the button radius, a panel the block radius, a
   card the card radius, a pill the badge radius. In the component layer those

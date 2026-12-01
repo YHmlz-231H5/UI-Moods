@@ -53,7 +53,9 @@ export const UMDrawer = defineComponent({
             props.sheet ? "um-drawer--sheet" : null,
           ],
           hidden: !shown,
-          "aria-labelledby": titleId,
+          // A panel with no header has no title to point at, so it is not
+          // named here: the host gives it a name of its own.
+          "aria-labelledby": props.withHeader ? titleId : null,
         },
         [
           props.withHeader
