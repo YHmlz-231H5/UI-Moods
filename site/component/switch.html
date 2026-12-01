@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Switch <span class="meta">开关</span></h1>
+      <h1 class="site-title">Switch <span class="meta">开关</span></h1>
       <p class="lede">A binary setting that takes effect the moment it is flipped. The visible switch is drawn by the library; the control underneath it is a real checkbox.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The track and the thumb are two nested spans, and the thumb moves with a transform rather than a position, so flipping the switch never moves anything around it. The disabled state dims the track with opacity and takes the derived disabled text colour for the label: a track has no text of its own, so only the shape can be dimmed.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">States · 状态</div>
         <div class="example__desc">On, off and locked. The state is the input's own checked attribute, so the markup a browser reads is the same one the stylesheet reads.</div>
@@ -203,7 +203,7 @@
   &lt;span class=&quot;um-switch__track&quot;&gt;&lt;span class=&quot;um-switch__thumb&quot;&gt;&lt;/span&gt;&lt;/span&gt;
 &lt;/label&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -223,7 +223,7 @@
       <tr><td><code>.um-switch--inline-prompt</code></td><td>Inline prompt</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -237,7 +237,7 @@
       <tr><td><span class="api__name"><code>inline-prompt</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the state inside the track instead of on a thumb beside it. The active and inactive slots are what it writes.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -248,7 +248,7 @@
       <tr><td><span class="api__name"><code>inactive-action</code></span></td><td>The mark beside the switch while it is off: what the switch will do. It sits on the page rather than on the track, so it takes the body colour.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -256,7 +256,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the switch is flipped, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>checkbox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The switch is a real &lt;input type=&quot;checkbox&quot;&gt; inside a &lt;label&gt;, and the drawn parts are spans. The checked state is the browser's :checked, so the switch submits with the form, is announced as a checkbox and needs no JavaScript. The input is hidden visually rather than removed from the accessibility tree, so it keeps its place in the tab order and its label.</p>

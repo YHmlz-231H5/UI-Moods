@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Table <span class="meta">表格</span></h1>
+      <h1 class="site-title">Table <span class="meta">表格</span></h1>
       <p class="lede">Rows of records in columns. It is a real table, so the column names travel with the cells and a screen reader can read a row across.</p>
       <p class="meta">
         <span class="tag">table, thead, tbody, tr, th, td, div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The frame belongs to the wrapper and the lines to the cells, so the outside edge is one line everywhere and the inner lines meet it instead of doubling it. The stripe and the header fill are two different fills on purpose: the stripe has to stay behind the text without pulling the eye off it. A column that stays put is pinned with `position: sticky`, and a pinned cell has to carry a background of its own — a transparent one would show the rows sliding under it — so the pinned cell takes the fill of the row it is in.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A table · 一张表</div>
         <div class="example__desc">The header row takes the light fill and the lines under the rows take the lighter border. The frame belongs to the wrapper, so the outer edge is one line all the way round.</div>
@@ -375,7 +375,7 @@
   &lt;/table&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -415,7 +415,7 @@
       <tr><td><code>.um-table__cell--sort-desc</code></td><td>Sorted descending</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -436,7 +436,7 @@
       <tr><td><span class="api__name"><code>sortable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the table has a column that can be sorted. The header cell of that column carries um-table__cell--sortable as well, and it is the one that carries the mark; sorting the rows is the host's script. It adds um-table--sortable.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -449,7 +449,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>table</code></p>
         <p>A real table with a thead and a tbody, so the column names are announced with every cell and the reader can move across a row. Put scope=&quot;col&quot; on the header cells. The wrapper scrolls sideways when the columns are too many to squeeze; a scrollable region has to be reachable by keyboard, so give the wrapper tabindex=&quot;0&quot; and a name.</p>
 

@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Breadcrumb <span class="meta">面包屑</span></h1>
+      <h1 class="site-title">Breadcrumb <span class="meta">面包屑</span></h1>
       <p class="lede">The path to the page you are on, as a list of links. The separators between the steps are drawn by the stylesheet, not written into the markup as characters.</p>
       <p class="meta">
         <span class="tag">nav, ol, li, a</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The separator is drawn from two borders rather than written as a character. A text separator has to be typed into every markup — `›`, `/` or `»` — and the choice then sits in the document instead of in the theme, where the line weight and the colour are decided. Drawing it means the chevron takes the theme's border colour, and the same stylesheet can offer a second separator without a second character.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">The path from the root to the page you are on. Only the steps after the first carry a separator, and the last one is not a link.</div>
@@ -225,7 +225,7 @@
   &lt;/ol&gt;
 &lt;/nav&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -238,7 +238,7 @@
       <tr><td><code>[aria-current=&quot;page&quot;]</code></td><td>Current page</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -246,7 +246,7 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td><code>Breadcrumb</code></td><td>The accessible name of the nav element. Every breadcrumb on a page needs its own, or the screen reader announces them all as the same thing.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -254,7 +254,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>navigation</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code></p>
         <p>The trail is a &lt;nav&gt; with an aria-label, so a screen reader can jump past it, and an &lt;ol&gt;, so the steps are announced in order. The last step carries aria-current=&quot;page&quot; and is a &lt;span&gt;: it is where the reader already is, so making it a link would offer a trip back to the current page. The separators are empty elements with aria-hidden, because a chevron is a shape and has nothing to say.</p>

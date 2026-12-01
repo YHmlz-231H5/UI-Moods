@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Timeline <span class="meta">时间线</span></h1>
+      <h1 class="site-title">Timeline <span class="meta">时间线</span></h1>
       <p class="lede">What happened, in order. An ordered list with a rail down one side and a dot at each entry, so the order is in the structure and not only in the picture.</p>
       <p class="meta">
         <span class="tag">ol, li, span, div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The tone modifier hangs off the item rather than off the base class, so the manifest's modifier prefix is `um-timeline__item--`: one timeline usually carries a success, a warning and a plain entry at once, and a tone on the whole list could only say one thing. The rail is positioned against the item, not against the text, so it stays under the dots when the text beside it wraps.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A timeline · 一条时间线</div>
         <div class="example__desc">The rail is drawn by the tail and the dot by the node. The last entry has no rail below it.</div>
@@ -265,7 +265,7 @@
   &lt;/li&gt;
 &lt;/ol&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -289,7 +289,7 @@
       <tr><td><code>.um-timeline__item--hide-timestamp</code></td><td>No timestamp</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -303,7 +303,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the node. The medium size is the base class on its own.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -313,7 +313,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>
         <p>The timeline is an ol, so the reader is told how many entries there are and can step through them. The node and the rail carry no information the text does not already carry: mark them aria-hidden, and the entry is read as one line of text.</p>
 

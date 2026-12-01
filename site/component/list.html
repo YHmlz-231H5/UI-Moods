@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>List <span class="meta">列表</span></h1>
+      <h1 class="site-title">List <span class="meta">列表</span></h1>
       <p class="lede">A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about.</p>
       <p class="meta">
         <span class="tag">ul, li, div, span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The row is the primitive: a leading part, a body and a trailing part. Whatever a row is about, the parts are the same, so a list of anything reads the same way. The list is a real ul and the rows are real li, so the reader is told how many rows there are. The rule between two rows is drawn by the row below it, so a list of one has no stray line above it. Element Plus has no list component at all. Arco Design's has a header and a footer, a loading state, a grid, a pagination and a virtual scroll: the header and the footer are this library's card, and the rest of it is not carried.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A run of rows · 一排行</div>
         <div class="example__desc">The plain form. The rule between two rows is drawn by the row below it, so a list of one has no stray line above it. The leading part holds the library's own avatar: it holds whatever the host puts in it.</div>
@@ -264,6 +264,56 @@
 &lt;/ul&gt;</pre>
       </div>
 <div class="example">
+        <div class="example__title">Inside a panel · 在面板里</div>
+        <div class="example__desc">The inset form. The rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own — here a card. The rule between two rows runs the whole width of the panel, because the rule is drawn on the row and the row's own padding sits inside it.</div>
+        <div class="example__demo">
+<div class="um-card um-card--shadow-never">
+  <ul class="um-list um-list--inset">
+    <li class="um-list__item">
+      <div class="um-list__body">
+        <span class="um-list__title">Standard delivery</span>
+        <span class="um-list__description">Free · arrives on the 13th</span>
+      </div>
+    </li>
+    <li class="um-list__item">
+      <div class="um-list__body">
+        <span class="um-list__title">Next day</span>
+        <span class="um-list__description">Fifteen yuan</span>
+      </div>
+    </li>
+    <li class="um-list__item">
+      <div class="um-list__body">
+        <span class="um-list__title">Collect in store</span>
+        <span class="um-list__description">Twenty yuan off</span>
+      </div>
+    </li>
+  </ul>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-card um-card--shadow-never&quot;&gt;
+  &lt;ul class=&quot;um-list um-list--inset&quot;&gt;
+    &lt;li class=&quot;um-list__item&quot;&gt;
+      &lt;div class=&quot;um-list__body&quot;&gt;
+        &lt;span class=&quot;um-list__title&quot;&gt;Standard delivery&lt;/span&gt;
+        &lt;span class=&quot;um-list__description&quot;&gt;Free · arrives on the 13th&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;um-list__item&quot;&gt;
+      &lt;div class=&quot;um-list__body&quot;&gt;
+        &lt;span class=&quot;um-list__title&quot;&gt;Next day&lt;/span&gt;
+        &lt;span class=&quot;um-list__description&quot;&gt;Fifteen yuan&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;um-list__item&quot;&gt;
+      &lt;div class=&quot;um-list__body&quot;&gt;
+        &lt;span class=&quot;um-list__title&quot;&gt;Collect in store&lt;/span&gt;
+        &lt;span class=&quot;um-list__description&quot;&gt;Twenty yuan off&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+      </div>
+<div class="example">
         <div class="example__title">Without a divider · 不分隔</div>
         <div class="example__desc">The rows are not divided by a rule. The divider is on by default, so taking it away is the thing that needs saying.</div>
         <div class="example__demo">
@@ -309,13 +359,14 @@
   &lt;/li&gt;
 &lt;/ul&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-list</code></td><td>The base class. Every instance carries it.</td></tr>
       <tr><td><code>um-list--plain</code></td><td>Plain</td></tr>
       <tr><td><code>um-list--bordered</code></td><td>Bordered</td></tr>
+      <tr><td><code>um-list--inset</code></td><td>Inset</td></tr>
       <tr><td><code>um-list--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-list--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-list--lg</code></td><td>Size: lg</td></tr>
@@ -329,17 +380,17 @@
       <tr><td><code>.um-list--hoverable</code></td><td>Hoverable</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
-      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | bordered</code></td><td><code>plain</code></td><td>Whether the list is framed. The plain run is the base class on its own; the bordered run adds um-list--bordered.</td></tr>
+      <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | inset | bordered</code></td><td><code>plain</code></td><td>How the list sits on the page. The plain run is the base class on its own: the rows sit straight on the page with no frame around them. The inset run adds um-list--inset: the rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own. The bordered run adds um-list--bordered: the list gets a frame and a surface of its own.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How much room a row takes. The medium size is the base class on its own.</td></tr>
       <tr><td><span class="api__name"><code>split</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether a rule divides the rows. It is on by default — the base class on its own — and turning it off adds um-list--no-split.</td></tr>
       <tr><td><span class="api__name"><code>hoverable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether a row takes the light fill while the pointer is on it. It is off by default: a row that highlights under the pointer says the row can be acted on, and a row that cannot be should not say so.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -351,7 +402,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>
         <p>The list is a real ul and each row a real li, so a screen reader is told how many rows there are and can step from one to the next. The parts of a row are ordinary elements: the leading part is often a picture or an avatar, and a mark that only repeats what the title already says should carry aria-hidden, so the row is read once and not twice. A row that is a link is a link: put the &lt;a&gt; in the body and let it fill the row, rather than making the row itself clickable, because a row that is not a control cannot be reached with the keyboard.</p>
 

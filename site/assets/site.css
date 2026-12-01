@@ -152,25 +152,28 @@ body {
 }
 
 /* --- typography ------------------------------------------------------------ */
-.site-main h1 {
+/* The site's own headings are styled by their class, not by the element.
+
+   An example on this site is a picture of a component and not a part of
+   the page, and a component has headings of its own — a drawer's title, a
+   card's title. A rule that matched every h2 on the site would reach
+   into the examples and give those titles the page's margins and the
+   page's rule above them, so the picture would show a component that no
+   host would ever draw. The class keeps the page's typography on the
+   page. */
+.site-title {
   margin: 0 0 var(--um-space-xs);
   color: var(--um-text-primary);
   font-size: var(--um-font-size-display);
   font-weight: var(--um-font-weight-bold);
   line-height: 1.2;
 }
-.site-main h2 {
+.site-heading {
   margin: var(--um-space-xl) 0 var(--um-space-sm);
   padding-top: var(--um-space-sm);
   border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
   color: var(--um-text-primary);
   font-size: var(--um-font-size-title);
-  font-weight: var(--um-font-weight-bold);
-}
-.site-main h3 {
-  margin: var(--um-space-lg) 0 var(--um-space-xs);
-  color: var(--um-text-primary);
-  font-size: var(--um-font-size-body);
   font-weight: var(--um-font-weight-bold);
 }
 .site-main p { margin: 0 0 var(--um-space-sm); }

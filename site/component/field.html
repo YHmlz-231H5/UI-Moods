@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Field <span class="meta">表单项</span></h1>
+      <h1 class="site-title">Field <span class="meta">表单项</span></h1>
       <p class="lede">The scaffolding around a control: a label, the control itself, and a line of text that says what to do next. It owns the spacing, so a form does not have to.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The field is a wrapper rather than a class you put on the control, because the control has to stay the element the platform knows about — a real input, a real select. The error modifier is the only state the field owns; the label and the message are muted roles, not a second theming system. The required asterisk is the one thing the field draws on the label, and it follows the control: a control that says it is required gets one, unless the form has asked for it to be left off.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Layout · 布局</div>
         <div class="example__desc">A label, a control and a message. The field owns the gaps between them, so nothing here needs a margin of its own.</div>
@@ -201,7 +201,7 @@
   &lt;span class=&quot;um-field__message&quot;&gt;Checking that name is free.&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -221,7 +221,7 @@
       <tr><td><code>.um-field--hide-required-asterisk</code></td><td>Hide required asterisk</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -233,7 +233,7 @@
       <tr><td><span class="api__name"><code>hide-required-asterisk</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Takes the asterisk after the label away. The asterisk follows the control — a control that says it is required gets one — so this is the way to say that the form does not want it.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -244,7 +244,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The field is a plain container; the accessibility work is done by the label and the control. Use a real &lt;label for&gt; that points at the control's id, and aria-describedby when the message carries something the user needs to hear. The library paints the error state but does not announce it — that is the host's job.</p>
 
     </main>

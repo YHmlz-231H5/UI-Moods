@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Color Picker Panel <span class="meta">颜色选择面板</span></h1>
+      <h1 class="site-title">Color Picker Panel <span class="meta">颜色选择面板</span></h1>
       <p class="lede">The panel a colour picker drops: the colours the host has predefined, a choice among the theme's own named colours, and the hexadecimal value written out. Every swatch is a real radio, so the choice is in the tab order and the browser announces it.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The colours of the predefine row are data, not theme values: they arrive as a custom property the host sets, so the library itself carries no colour literal — a colour picker without the caller's colours is not a colour picker. The preview chip is the same: the host writes the chosen colour into it, because the library has no colour maths and cannot follow a radio by itself. The theme row is not a colour wheel: it is the theme's own named colours, each painted with its own role in its graphic form, because a swatch's colour is the meaning and no text speaks for it.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">The three parts · 三部分</div>
         <div class="example__desc">The host's five colours, the theme's five named colours, and the value written out. Each swatch is a label around a real radio, so clicking it picks that colour and the keyboard can reach it too. The preview chip shows the colour that is chosen.</div>
@@ -391,7 +391,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -418,7 +418,7 @@
       <tr><td><code>.um-color-picker-panel--show-alpha</code></td><td>Show alpha</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -433,14 +433,14 @@
       <tr><td><span class="api__name"><code>alpha</code></span></td><td><code>number</code></td><td><code>100</code></td><td>The opacity the slider shows, from 0 to 100. It is the slider's own value: the library has no colour maths, so the host composes the colour it wants from this and the value.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>footer</code></span></td><td>The row under the swatches, where a host puts whatever acts on the colour.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -449,7 +449,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when a colour is picked, carrying the colour that was picked. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Space</code></p>
         <p>The swatches are real radios, in two groups, so the arrow keys move between the colours of one group and the browser announces the picked one. Every radio names itself, because a swatch is a painted colour and a painted colour carries no text. The hexadecimal field is a real input, so it needs a name of its own. The colour the reader picks is data, not a theme value: nothing in the library can promise that an arbitrary colour reads against an arbitrary surface, which is why the picked swatch is marked by a ring around it rather than by the colour itself.</p>

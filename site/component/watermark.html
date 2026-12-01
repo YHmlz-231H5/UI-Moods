@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Watermark <span class="meta">水印</span></h1>
+      <h1 class="site-title">Watermark <span class="meta">水印</span></h1>
       <p class="lede">A layer of the same word, repeated across a box, to say that what is underneath is a copy. The word is real text in the markup, tiled by the browser rather than baked into a picture.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The tile is real text, and the repetition is in the markup: a gradient paints bands and not glyphs, and a word baked into an SVG would need a font the library does not ship — and could not be translated. So the host writes the tiles out and the layer flows them into a lattice, which is the same thing a picture would have done, except that the word stays a word. The word is painted in the placeholder role, which is the only role the contract has for text that is deliberately faint; a role of its own would be better, and is worth adding to the contract.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A word repeated across a box. The tiles are written out in the markup and the layer flows them into a lattice; the content sits above them.</div>
@@ -321,7 +321,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -336,7 +336,7 @@
       <tr><td><code>um-watermark__content</code></td><td>Content</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -347,7 +347,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How far apart the tiles sit.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -355,7 +355,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The watermark is decoration and says nothing the content does not already say, so the layer is hidden from the reader with aria-hidden and takes no pointer events. The word is real text rather than a picture, so it is still selectable by a reader who wants to copy it — and it can be translated, which a baked-in picture could not be. Put the word in the content too, if the reader has to know it: a watermark nobody can read is not a notice.</p>
 
     </main>

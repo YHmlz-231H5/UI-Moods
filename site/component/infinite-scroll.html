@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Infinite Scroll <span class="meta">无限滚动</span></h1>
+      <h1 class="site-title">Infinite Scroll <span class="meta">无限滚动</span></h1>
       <p class="lede">A feed the reader can scroll a long way through, and a sentinel at the end of it that says what comes next. The library cannot load anything: it provides the container, the skipped layout and the sentinel, and the host decides what to load.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The library cannot load anything, so the honest division of labour is this: the library provides the container, the skipped layout and the sentinel that says where the reader is, and the host decides what to load. The sentinel's state is a class the markup carries, so the host can change it without the library knowing anything about the data. The items are skipped the way the virtualized components skip their rows, which is the same effect an infinite scroll has in practice: the cost of the list is what is near the viewport. Measured in Chrome 158 on the forty-four items of the example, sixteen of them were skipped and twenty-eight were laid out, and the placeholder is the item's own content height, so the feed measures the same length with the virtualisation on as with it off.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Loading · 加载中</div>
         <div class="example__desc">Forty-four entries in a box that is shorter than they are, and the ring at the end that says more is coming. The entries the reader cannot see are not laid out: the browser gives them a placeholder size instead.</div>
@@ -491,7 +491,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -513,7 +513,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -527,7 +527,7 @@
     </table>
 
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Page Up</code> <code>Page Down</code> <code>Home</code> <code>End</code></p>
         <p>The sentinel carries role=&quot;status&quot;, so the moment it changes is announced: the words on it say whether more is coming, whether the last item has arrived or whether there is nothing more. The ring beside the words is a picture of waiting rather than a message, so it is marked aria-hidden and the caption carries the meaning. The scrolling box is a real element with overflow on it and a tabindex, so it can be reached with Tab and scrolled with the arrow keys, the page keys and Home and End — the browser's own scrolling, not a script. The library loads nothing: the host decides what to put in the feed, and this component only says where the reader has reached.</p>

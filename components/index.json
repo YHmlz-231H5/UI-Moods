@@ -894,7 +894,7 @@
       "file": "components/list/manifest.json",
       "style": "components/list/style.css",
       "doc": "site/component/list.html",
-      "variants": 2,
+      "variants": 3,
       "sizes": 3,
       "states": 2,
       "parts": 6,
@@ -1302,11 +1302,11 @@
       "file": "components/drawer/manifest.json",
       "style": "components/drawer/style.css",
       "doc": "site/component/drawer.html",
-      "variants": 4,
+      "variants": 5,
       "sizes": 3,
       "states": 1,
       "parts": 5,
-      "props": 7
+      "props": 8
     },
     {
       "id": "loading",

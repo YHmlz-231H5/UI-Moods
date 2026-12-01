@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Pagination <span class="meta">分页</span></h1>
+      <h1 class="site-title">Pagination <span class="meta">分页</span></h1>
       <p class="lede">The pages of a long list, with the previous and next arrows at either end and the current page filled in. The arrows are chevrons drawn from two borders.</p>
       <p class="meta">
         <span class="tag">nav, ul, li, a, button, input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The arrows are chevrons drawn from two borders, and they take `currentColor`, so an arrow is disabled by the same rule as the label beside it. A text arrow would have to be a character in the markup, and the library would have to choose which one — `‹`, `«` or an image — and the choice would then sit in the document instead of in the theme.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">Five pages, the first one open. The previous arrow is a disabled button, because there is no page before the first one.</div>
@@ -265,7 +265,7 @@
   &lt;/span&gt;
 &lt;/nav&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -287,7 +287,7 @@
       <tr><td><code>.um-pagination--layout-total</code></td><td>Total and pager</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -300,21 +300,21 @@
       <tr><td><span class="api__name"><code>layout</code></span></td><td><code>enum = full | pager | total</code></td><td><code>full</code></td><td>Which parts of the pager are drawn and in what order. The full layout is the base class on its own; the pager-only layout adds um-pagination--layout-pager and the total layout adds um-pagination--layout-total.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>What the page the reader is on says. Without it the page says its number.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>update:currentPage</code></span></td><td>Fires when another page is picked, carrying its number. This is the event `v-model:current-page` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>navigation</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code></p>
         <p>The pager is a &lt;nav&gt; with an aria-label, so a screen reader can jump past it. The current page carries aria-current=&quot;page&quot;, which is what tells the reader where they are without relying on the fill. The two arrows are &lt;button&gt;s rather than links, because an arrow at the end of the run has to be disableable and a link cannot be disabled.</p>

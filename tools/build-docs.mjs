@@ -89,7 +89,7 @@ function table(headers, rows) {
  */
 function section(title, html) {
   if (!html) return "";
-  return `      <h2>${esc(title)}</h2>\n${html}`;
+  return `      <h2 class="site-heading">${esc(title)}</h2>\n${html}`;
 }
 
 function sidebar(activeId) {
@@ -174,13 +174,13 @@ const cards = CATEGORIES.map((c) => {
       </a>`,
     )
     .join("\n      ");
-  return `<h2 id="${c.id}">${esc(c.name)} · ${esc(c.nameZh)} <span class="meta">${items.length}</span></h2>
+  return `<h2 class="site-heading" id="${c.id}">${esc(c.name)} · ${esc(c.nameZh)} <span class="meta">${items.length}</span></h2>
     <div class="grid">
       ${cells}
     </div>`;
 }).join("\n");
 
-const overviewBody = `      <h1>Component Library</h1>
+const overviewBody = `      <h1 class="site-title">Component Library</h1>
       <p class="lede">
         One component implementation, ${themesIndex.themes.length} skins. Every value on this
         page comes from <code>--um-*</code> variables; which values those hold is decided
@@ -249,7 +249,7 @@ ${ex.markup}
     .filter(Boolean)
     .join("\n        ");
 
-  const body = `      <h1>${esc(m.name)}${m.nameZh ? ` <span class="meta">${esc(m.nameZh)}</span>` : ""}</h1>
+  const body = `      <h1 class="site-title">${esc(m.name)}${m.nameZh ? ` <span class="meta">${esc(m.nameZh)}</span>` : ""}</h1>
       <p class="lede">${esc(m.summary)}</p>
       <p class="meta">
         <span class="tag">${esc(m.element)}</span>
@@ -257,13 +257,13 @@ ${ex.markup}
         ${m.since ? `<span class="tag">since ${esc(m.since)}</span>` : ""}
       </p>
 ${m.notes ? `      <div class="note">${esc(m.notes)}</div>\n` : ""}
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 ${examples}
 ${section("Classes", table(["Class", "Meaning"], classCells(m)))}
 ${section("Props", table(["Name", "Type", "Default", "Description"], propRows))}
 ${section("Slots", table(["Name", "Description"], slotRows))}
 ${section("Events", table(["Name", "Description"], eventRows))}
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
 ${a11yBlock ? `      ${a11yBlock}\n` : "      <p class=\"meta\">No specific requirements beyond the native element's.</p>\n"}`;
 
   const outDir = join(siteDir, "component");

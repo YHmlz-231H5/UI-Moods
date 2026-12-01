@@ -932,17 +932,32 @@ const BLOCKS = {
   fab: (b) =>
     `<button type="button" class="um-button um-button--primary um-button--circle um-button--lg um-button--floating fab" aria-label="${esc(b.label ?? "新建")}">${icon(b.icon ?? "plus")}</button>`,
 
-  sheet: (b) =>
-    `<div class="sheet"><div class="sh-handle"></div>` +
-    (b.title ? `<div class="sh-title">${esc(b.title)}</div>` : "") +
-    (b.items ?? [])
+  // The sheet is the library's drawer in its sheet form: the panel measures
+  // itself, it is framed and rounded on every side, and it carries the grip
+  // the library draws at the top of it. The title is the drawer's title, and
+  // the rows are the library's list — what is in them is the pack's own,
+  // because the library ships no glyphs and no words.
+  sheet: (b, ctx) => {
+    const id = uid("um-sheet", ctx);
+    const head = b.title
+      ? `<div class="um-drawer__header"><h2 class="um-drawer__title" id="${id}-title">${esc(b.title)}</h2></div>`
+      : "";
+    const items = (b.items ?? [])
       .map(
         (it) =>
-          `<div class="sh-item${it.danger ? " danger" : ""}">${icon(it.icon ?? "chevronRight")}` +
-          `<span>${esc(it.label ?? "")}</span></div>`,
+          `<li class="um-list__item${it.danger ? " sh-danger" : ""}">` +
+          `<span class="um-list__leading sh-icon">${icon(it.icon ?? "chevronRight")}</span>` +
+          `<span class="um-list__body">${esc(it.label ?? "")}</span></li>`,
       )
-      .join("") +
-    `</div>`,
+      .join("");
+    return (
+      `<aside class="um-drawer um-drawer--sheet um-drawer--inline"` +
+      (b.title ? ` aria-labelledby="${id}-title"` : "") +
+      `>${head}` +
+      `<div class="um-drawer__body"><ul class="um-list um-list--inset">${items}</ul></div>` +
+      `</aside>`
+    );
+  },
 
   /* --- misc --- */
 

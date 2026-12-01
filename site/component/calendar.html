@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Calendar <span class="meta">日历</span></h1>
+      <h1 class="site-title">Calendar <span class="meta">日历</span></h1>
       <p class="lede">One month laid out as a seven-column grid. It draws the month and marks the days; which month to show is the host's business, because a grid cannot know which months exist.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The calendar has no navigation of its own. A month is a grid of days, and a grid cannot know which months exist, so the host owns the month and the host owns the buttons that change it; what the calendar gives the host is a grid it can drop into any panel. The three markers are kept apart on purpose: today is a filled circle with a number on it, so it is a surface with text and takes the brand's on-colour; selected is a ring with nothing on it, so it is a shape and takes the graphic form of the brand colour; disabled is a number that takes the derived disabled colour. The weekday names are written out rather than derived, because a month may start on Monday or on Sunday and a host may name the columns in its own language.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A month · 一个月</div>
         <div class="example__desc">November 2026. The 28th is today, the 20th is the day that was picked, and the 5th and the 6th cannot be picked. The empty cells at the front of the first week are the days of October the month does not have.</div>
@@ -573,7 +573,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -598,7 +598,7 @@
       <tr><td><code>.um-calendar__cell--range-end</code></td><td>End of the range</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -613,7 +613,7 @@
       <tr><td><span class="api__name"><code>range</code></span></td><td><code>array</code></td><td>—</td><td>The range the grid draws, as the two days that end it: the first and the last. The days between them are one run, and the two ends are marked. While a range is given the single selected day is not marked as well — the range says what has been chosen.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -622,7 +622,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>grid</code></p>
         <p>The panel is the grid: the weekday names are a row of column headers and the weeks are rows of grid cells, so the browser says which column a day belongs to and a reader can walk the week across. The day numbers are real text, so the grid can be read without seeing it. A day that cannot be picked carries aria-disabled, so the reader is told that day is unavailable; the other two markers are classes and not attributes, so the reader is not told which day is today or which one is selected: the host has to say that in the markup or in the text around the grid.</p>
 

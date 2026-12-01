@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Tooltip <span class="meta">文字提示</span></h1>
+      <h1 class="site-title">Tooltip <span class="meta">文字提示</span></h1>
       <p class="lede">A short note that appears when the reader points at a word or tabs to it. The bubble is drawn by the stylesheet and placed with absolute positioning; the trigger is a real button, so the keyboard opens it as well as the pointer.</p>
       <p class="meta">
         <span class="tag">button, span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The arrow is a square turned on its corner, with its two lower edges carrying the bubble's border colour and its fill taken from the bubble's own surface. That is what makes the point read as part of the bubble instead of a shape glued to it — the border line stops at the arrow and picks up on the other side.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A button with a note under it. The bubble is written after the trigger and points at it with aria-describedby.</div>
@@ -211,7 +211,7 @@
   &lt;span class=&quot;um-tooltip__content&quot; id=&quot;um-tooltip-link-note&quot; role=&quot;tooltip&quot;&gt;How a failed run is put back in order, step by step.&lt;span class=&quot;um-tooltip__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
 &lt;/span&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -232,7 +232,7 @@
       <tr><td><code>.um-tooltip--dark</code></td><td>Dark effect</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -245,7 +245,7 @@
       <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark</code></td><td><code>light</code></td><td>How the bubble is filled. The light run is the base class on its own — the bubble sits on the overlay surface; the dark run fills it with the mood's strong text colour, puts the words on it in the plain surface and adds um-tooltip--dark.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -254,7 +254,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>tooltip</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
         <p>The trigger is a real &lt;button&gt; or &lt;a&gt;, so it is in the tab order and the browser announces it; the bubble is a plain span with role=&quot;tooltip&quot;, and the trigger points at it with aria-describedby so the reader hears the note as a description of the trigger. The bubble opens on focus as well as on hover, so the keyboard reaches everything the pointer reaches. A CSS-only tooltip cannot be dismissed with Escape — the bubble closes when the focus leaves the trigger.</p>

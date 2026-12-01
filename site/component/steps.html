@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Steps <span class="meta">步骤条</span></h1>
+      <h1 class="site-title">Steps <span class="meta">步骤条</span></h1>
       <p class="lede">The order of a job, one step per entry, with the step you are on picked out and the steps already done marked as finished.</p>
       <p class="meta">
         <span class="tag">ol, li, span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The status is a class on the step rather than a variant on the whole component, because a run of steps is a mix of states: one step done, the next one running, the rest waiting. A component-level variant would paint every step the same. The line is kept neutral in every state, so the only coloured thing on the bar is the step it belongs to.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Horizontal · 横向</div>
         <div class="example__desc">The usual run: one step is done, one is being worked on, one is waiting. The status is a class on the item, so the three can be different.</div>
@@ -269,7 +269,7 @@
   &lt;/li&gt;
 &lt;/ol&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -293,7 +293,7 @@
       <tr><td><code>.um-steps--finish-danger</code></td><td>Finished in danger</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -306,7 +306,7 @@
       <tr><td><span class="api__name"><code>finish-status</code></span></td><td><code>enum = success | error | danger</code></td><td><code>success</code></td><td>The status the steps that are behind the reader take. A step that is behind the reader is one that comes before the step being worked on; the wrapper marks it with um-steps__item--finished, and the class it adds here says what colour that mark takes. A step that carries a status of its own keeps it.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -317,7 +317,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>
         <p>The steps are an &lt;ol&gt;, so they are announced in order and the reader hears how many there are. The status is a class on the item and not an attribute, which means the state is not announced — a finished step sounds like a waiting one. The number in the icon is the text the screen reader reads, so it has to say where the step stands, or the class has to be carried into the markup as well.</p>
 

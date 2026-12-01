@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Descriptions <span class="meta">描述列表</span></h1>
+      <h1 class="site-title">Descriptions <span class="meta">描述列表</span></h1>
       <p class="lede">The facts about one thing, as label and value pairs. It is a definition list, so a screen reader announces each label before the value it belongs to.</p>
       <p class="meta">
         <span class="tag">dl, div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">Two things a class name cannot carry are carried by custom properties instead: `--um-descriptions-columns`, the number of pairs per row, and `--um-descriptions-label-width`, the width of the label column. Both are measurements, and a class is a name rather than a number. The rows form sets the label width to `auto` itself, because in a grouped list the label takes the width its own words need and the value stands at the end of the row.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Pairs · 键值对</div>
         <div class="example__desc">The plain form: the pairs sit on the page with no frame. The label column is a fixed width, so the values line up under each other.</div>
@@ -289,7 +289,7 @@
   &lt;/div&gt;
 &lt;/dl&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -310,7 +310,7 @@
       <tr><td><code>.um-descriptions--align-end</code></td><td>Aligned to the end</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -322,7 +322,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the pairs. The medium size is the base class on its own.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -334,7 +334,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The list is a real dl, and each pair is a div holding a dt and a dd. A screen reader then reads the label and its value as a term and its definition, and lets the reader step from pair to pair — a grid of divs cannot do that. The div wrapper is part of the HTML standard: a dl may hold div groups.</p>
 
     </main>

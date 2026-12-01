@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Splitter <span class="meta">分割面板</span></h1>
+      <h1 class="site-title">Splitter <span class="meta">分割面板</span></h1>
       <p class="lede">Two panes with a divider between them. The divider is a line with a grip on it, and the grip says which way the thing can be moved. Moving it is the host's job: the library draws the shape and stops there.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The divider is a hairline and the thing to grab is a strip around it, not the other way round: a line one pixel wide is a line, and a line is not something a reader can aim at. The splitter owns one surface — the container's — and the panes paint nothing, so the text in a pane sits on a colour the contract has measured. The grip takes the muted-shape role rather than a border colour, because in the clay mood the border role is literally the page colour, which is a grip nobody can find.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Side by side · 左右两块</div>
         <div class="example__desc">Two panes and a divider between them. The divider is a hairline with a grip on it, and the grip is what says the thing between the panes can be moved. Only the modifier class changes the layout.</div>
@@ -213,7 +213,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -231,7 +231,7 @@
       <tr><td><code>.um-splitter--collapsible</code></td><td>Collapsible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -240,7 +240,7 @@
       <tr><td><span class="api__name"><code>collapsible</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the panes can be folded away. It adds um-splitter--collapsible, which says so on the divider: the grip takes the brand colour, because it is the control that moves. The library has no script, so the control that folds a pane is the host's, and the two fold controls go into the start-collapsible and end-collapsible slots.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -252,7 +252,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>separator</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code></p>
         <p>The divider is a separator, and it says which way it runs through aria-orientation. It is reachable with Tab, because a divider the reader cannot reach is a divider the reader cannot find. The library does not move it: there is no JavaScript here, so the size of the two panes is fixed by the markup, and a host that wants to drag it has to set aria-valuenow, aria-valuemin and aria-valuemax on the bar as well, so that the position is announced rather than only seen. The grip is a shape with no label, so it is hidden from the reader; the bar's own role says what it is.</p>

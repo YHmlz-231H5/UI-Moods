@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Card <span class="meta">卡片</span></h1>
+      <h1 class="site-title">Card <span class="meta">卡片</span></h1>
       <p class="lede">A surface that groups one thing: a title, a body, a footer. Its border, radius, shadow and fill all come from the mood, so one card reads correctly in all thirty-two of them.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The frosted variant is a mood capability, not a card colour: it applies the theme's backdrop filter and changes nothing else. A mood without one declares `none`, so the hook is invisible there.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A card · 一张卡</div>
         <div class="example__desc">Header, body and footer are optional on their own, but the order is fixed: header, then body, then footer. The title is a heading, so the page keeps its outline.</div>
@@ -233,7 +233,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -251,7 +251,7 @@
       <tr><td><code>.um-card--shadow-hover</code></td><td>Shadow on hover</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -261,7 +261,7 @@
       <tr><td><span class="api__name"><code>shadow</code></span></td><td><code>enum = always | hover | never</code></td><td><code>always</code></td><td>When the card shows its shadow. The always run is the base class on its own.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -275,7 +275,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The card is a plain container and carries no role. Put a real heading in `.um-card__title` — the class sets the size, so the document outline stays right. If the whole card is meant to be clickable, put a link inside it instead of making the card a button: a clickable div is not focusable and is not announced as a control.</p>
 
     </main>

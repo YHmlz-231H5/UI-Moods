@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Link <span class="meta">链接</span></h1>
+      <h1 class="site-title">Link <span class="meta">链接</span></h1>
       <p class="lede">A link, in one of the semantic colours. It is text, so it takes the text form of the colour and reads at 4.5:1 on the page, on an overlay and inside a container.</p>
       <p class="meta">
         <span class="tag">a</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The link takes the text form of the colour, never the raw one: the raw brand colour is a fill colour, and on the brutal theme it is a bright yellow that clears 4.5:1 as a background and nothing at all as writing. The underline is a variant rather than a rule on the base class, because a page may want a link that is underlined at rest and a link that only underlines under the pointer, and the two are not the same thing.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">The types · 各种类型</div>
         <div class="example__desc">Each type takes the text form of its colour, so the link reads as text on the page, on an overlay and inside a container — the raw colour is a fill colour and is not guaranteed to read as writing.</div>
@@ -189,7 +189,7 @@
         <pre class="example__code">&lt;a class=&quot;um-link um-link--primary um-link--underline&quot; href=&quot;#&quot;&gt;Always underlined&lt;/a&gt;
 &lt;a class=&quot;um-link um-link--danger um-link--underline&quot; href=&quot;#&quot;&gt;Danger, underlined&lt;/a&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -208,7 +208,7 @@
       <tr><td><code>[aria-disabled=&quot;true&quot;]</code></td><td>Disabled</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -219,21 +219,21 @@
       <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Makes the link inert. It adds aria-disabled, and the wrapper refuses to follow it.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The words of the link.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>click</code></span></td><td>The link was followed. It is not emitted while the link is disabled.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>link</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code></p>
         <p>A real &lt;a href&gt;, so it is in the tab order, it is announced as a link and it can be opened in a new tab from the browser's own menu. A disabled link uses aria-disabled rather than a class alone: it keeps its place in the tab order and is still announced, which is what a reader who cannot follow it needs to know. The stylesheet makes it inert to the pointer; a keyboard reader still reaches it, so the page has to refuse the activation — the Vue wrapper does that, and plain HTML has to do it in the link's own handler.</p>

@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Virtualized Table <span class="meta">虚拟表格</span></h1>
+      <h1 class="site-title">Virtualized Table <span class="meta">虚拟表格</span></h1>
       <p class="lede">A long table the browser is not asked to lay out in full. The rows far from the viewport are skipped and given a placeholder size, so the cost of the list is what is near it.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The rows are a grid of divs rather than a &lt;table&gt;, and that is what makes the skip possible: a browser will not skip the layout of a table row, because a row is sized by its table. Measured in Chrome 158 on a 200-row table, content-visibility: auto on the &lt;tr&gt; left the table at exactly the height it had without the rule — every row still at its own 30px — while the same rule on a grid of divs left 165 of the 200 rows at their placeholder size. Put on the &lt;td&gt;s it broke the table instead: the rows collapsed from 30px to 9px and the total height changed while the reader scrolled. The header and the rows share one column template, so the names travel with the cells whatever the column count is.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A virtualized table · 一张虚拟表格</div>
         <div class="example__desc">Forty-eight rows in a box that is shorter than they are. The header stays where it is while the body scrolls, and the rows the reader cannot see are not laid out: the browser gives them a placeholder size instead, and lays them out when they come near.</div>
@@ -1203,7 +1203,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -1227,7 +1227,7 @@
       <tr><td><code>.um-virtual-table--fixed</code></td><td>Fixed first column</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -1241,7 +1241,7 @@
       <tr><td><span class="api__name"><code>fixed</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the first column stays where it is while the rest of the row scrolls sideways. The cell brings its own surface, so the cells that scroll under it do not show through it. It adds um-virtual-table--fixed.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -1255,7 +1255,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>grid</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Page Up</code> <code>Page Down</code> <code>Home</code> <code>End</code></p>
         <p>The table is an ARIA grid of divs: role=&quot;grid&quot; on the scrolling box, role=&quot;row&quot; on each row and role=&quot;gridcell&quot; on each cell, so a screen reader reads a row across and announces the column name with every cell — the same thing a real table does. It is a grid of divs rather than a real &lt;table&gt; for a measured reason: Chrome will not skip the layout of a table row, because a row is sized by its table, so content-visibility: auto on a &lt;tr&gt; changed nothing at all in a 200-row table, and on the &lt;td&gt;s it broke the row heights. The scrolling box is a real element with overflow on it and a tabindex, so it can be reached with Tab and scrolled with the arrow keys, the page keys and Home and End — the browser's own scrolling, not a script.</p>

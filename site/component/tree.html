@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Tree <span class="meta">树</span></h1>
+      <h1 class="site-title">Tree <span class="meta">树</span></h1>
       <p class="lede">Things inside things. Every branch is a disclosure, so the browser opens and closes it and the state survives a reload.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">A branch is a disclosure and not a menu: the browser owns the open state, so the branch stays open across a reload and the reader gets the collapsed and expanded announcement for free. The level below is indented rather than drawn over the label, so a long name has the whole width of the level to itself. The arrow is drawn from two borders, so it takes the label's own colour and a branch that is dimmed dims with it.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A tree · 一棵树</div>
         <div class="example__desc">Three levels. The levels are held apart by indentation alone, and the arrow says which branch holds something.</div>
@@ -313,7 +313,7 @@
   &lt;/details&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -341,7 +341,7 @@
       <tr><td><code>.um-tree--show-checkbox</code></td><td>Show checkbox</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -357,7 +357,7 @@
       <tr><td><span class="api__name"><code>show-checkbox</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether every branch carries the box the reader ticks. It adds um-tree--show-checkbox.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -366,7 +366,7 @@
       <tr><td><span class="api__name"><code>empty</code></span></td><td>What the level below says when there is nothing in it. Without it the level below is empty.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -374,7 +374,7 @@
       <tr><td><span class="api__name"><code>check</code></span></td><td>Fires when a tick box is ticked or unticked. It is the browser's own event on the input — the library installs no listener.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
         <p>Every branch is a real &lt;details&gt; and every label is a real &lt;summary&gt;, so the browser announces each label as a disclosure button and says whether its branch is open. The keyboard is the browser's own: Tab reaches the labels, Enter or Space opens the branch. The arrow is drawn from borders, so it carries no text — the state is announced by the browser, not by the mark. The tree role is not used on purpose: it promises tree items and arrow-key navigation, and a tree of disclosures does not deliver either.</p>

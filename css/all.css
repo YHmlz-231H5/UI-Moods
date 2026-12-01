@@ -8139,6 +8139,18 @@
   padding-inline: var(--um-space-sm);
 }
 
+/* The inset form: the rows are set in from the edge of the panel they
+   stand in, and the frame around them is the panel's own.
+
+   It is the form a list takes inside another panel — a sheet, a panel of
+   choices — where the rule between two rows runs the whole width of that
+   panel while the words are held off its edge. The rule is drawn on the
+   row, so it runs the full width and the row's own padding sits inside
+   it: the same arrangement the framed list has, without the frame. */
+.um-list--inset .um-list__item {
+  padding-inline: var(--um-space-sm);
+}
+
 /* The rows are not divided by a rule. The divider is on by default — it is
    the base class on its own — so this class is what takes it away. */
 .um-list--no-split .um-list__item + .um-list__item {
@@ -12270,6 +12282,68 @@
    always there instead of one that slides in and out. */
 .um-drawer--inline {
   position: static;
+}
+
+/* The sheet form: a panel that measures itself.
+
+   A drawer is told how big it is — a flap of a fixed width or a fixed
+   height, hung off the edge of the page. A sheet is not told: it holds a
+   title and a few rows, and how many rows it holds is the host's
+   business. So the sheet takes the width and the height of what is in it.
+
+   It is framed on every side and rounded, because a sheet that stands in
+   the layout is a panel of choices and not a flap of furniture, and the
+   frame is what says so. */
+.um-drawer--sheet {
+  width: auto;
+  height: auto;
+  max-height: 100%;
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-large);
+}
+
+/* A sheet that comes up from the bottom edge is attached to that edge, so
+   its own edge is squared and the free one — the top — is the one that is
+   rounded. */
+.um-drawer--bottom.um-drawer--sheet {
+  border-block-end: 0;
+  border-radius: var(--um-radius-large) var(--um-radius-large) 0 0;
+}
+
+/* The grip is the little bar at the top of a sheet. It says the panel can
+   be taken by the hand and moved, and it is the only part of the sheet
+   that says so: the library cannot drag anything, so it draws the grip and
+   leaves the moving to the host.
+
+   The panel draws it rather than the host writing it, because a sheet
+   without a grip does not read as a sheet — and a host that forgot to
+   write one would have got a panel instead.
+
+   It takes the border role, because the grip is a mark and not a control:
+   there is nothing to press and nothing to read. */
+.um-drawer--sheet::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: calc(var(--um-space-lg) + var(--um-space-sm) * 0.5);
+  height: 4px;
+  margin: 8px 0 4px;
+  border-radius: var(--um-radius-round);
+  background: var(--um-border-base);
+}
+
+/* A sheet's header is a strip of its own rather than the drawer's: the
+   title sits close under the grip, and the rule under it separates the
+   title from the rows instead of closing the head of a panel. */
+.um-drawer--sheet .um-drawer__header {
+  padding: var(--um-space-xs) var(--um-space-sm);
+}
+
+/* The rows of a sheet run to its edges, and the rule between two of them
+   runs the whole width of the sheet — so the body adds no padding of its
+   own, and the rows are set in by the list they stand in. */
+.um-drawer--sheet .um-drawer__body {
+  padding: 0;
 }
 
 .um-drawer__header {

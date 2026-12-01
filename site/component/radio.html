@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Radio <span class="meta">单选框</span></h1>
+      <h1 class="site-title">Radio <span class="meta">单选框</span></h1>
       <p class="lede">A round control for choosing exactly one option out of a set. Radios that share a name form a group, and the browser owns the exclusivity.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The dot is a pseudo-element inside the circle that scales from zero to one, so the circle itself never changes size and the rows of a group stay aligned. The group is not a class: it is the shared name, which is why the browser can move the selection with the arrow keys without any JavaScript from us.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A group · 一组</div>
         <div class="example__desc">Radios that share a name are one group: the browser lets exactly one of them be checked, and the arrow keys move the selection inside the group.</div>
@@ -189,7 +189,7 @@
   &lt;span class=&quot;um-radio__label&quot;&gt;Lifetime&lt;/span&gt;
 &lt;/label&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -205,7 +205,7 @@
       <tr><td><code>.um-radio--border</code></td><td>Bordered</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -218,7 +218,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the circle and its text. The medium one is the base class on its own.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -226,7 +226,7 @@
       <tr><td><span class="api__name"><code>default</code></span></td><td>The text beside the circle. It is the name Element Plus gives the same content.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -234,7 +234,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the selection moves to this option, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>radio</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code> <code>Arrow keys</code></p>
         <p>The circle is a real &lt;input type=&quot;radio&quot;&gt; inside a &lt;label&gt;, and the drawn parts are spans. A group is a set of radios that share a name: the browser keeps exactly one of them checked, and the arrow keys move the selection inside the group while Tab moves between groups. The input is hidden visually rather than removed from the accessibility tree, so it keeps its place in the tab order and its label.</p>

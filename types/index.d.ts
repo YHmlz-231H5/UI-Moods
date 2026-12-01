@@ -1294,7 +1294,7 @@ export interface InfiniteScrollProps {
 }
 
 /** List · 列表 — A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about. */
-export type ListVariant = "plain" | "bordered";
+export type ListVariant = "plain" | "bordered" | "inset";
 /** List — the sizes it can be rendered at. */
 export type ListSize = "sm" | "md" | "lg";
 export interface ListProps {
@@ -1820,7 +1820,7 @@ export interface DialogProps {
 }
 
 /** Drawer · 抽屉 — A panel that slides out from the edge of the page: a side panel with a title, a body and a row of actions. It is held against the edge with fixed positioning, so it stays put while the page moves behind it. */
-export type DrawerVariant = "left" | "top" | "bottom" | "inline";
+export type DrawerVariant = "left" | "top" | "bottom" | "inline" | "sheet";
 /** Drawer — the sizes it can be rendered at. */
 export type DrawerSize = "sm" | "md" | "lg";
 export interface DrawerProps {
@@ -1832,6 +1832,8 @@ export interface DrawerProps {
   direction?: "right" | "left" | "top" | "bottom";
   /** Whether the panel is part of the layout instead of floating over it. It adds um-drawer--inline. */
   inline?: boolean;
+  /** Whether the panel is a sheet: it measures itself instead of taking a size it was told, it is framed and rounded on every side, and it carries the grip at the top. It adds um-drawer--sheet. */
+  sheet?: boolean;
   /** The heading of the panel. */
   title?: string;
   /** Whether the panel is on the page. A drawer that was not asked for is hidden rather than painted over the page. */

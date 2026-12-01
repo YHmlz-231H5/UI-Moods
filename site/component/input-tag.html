@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Input Tag <span class="meta">标签输入</span></h1>
+      <h1 class="site-title">Input Tag <span class="meta">标签输入</span></h1>
       <p class="lede">A field that holds the tags already chosen, and an empty place to type the next one. Removing a tag needs a script; the shapes of the tag and of its remove button do not.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">Adding a tag and taking one away both need a script, so this component is mostly the two shapes: the tag and its remove button. The field paints the surface and the input inside it paints none — two translucent layers would be a colour no role names. The variant tints the tags of the whole field rather than of one tag, because in CSS the modifier class sits on the root; a per-tag tone needs the host to write the tag's own class. The tag effect is a second modifier on the same root, so the two compose: one says which colour the tag carries, the other says which surface it sits on.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">Three chosen tags and the empty place to type the next one. The remove mark is drawn from two borders rather than written as a character.</div>
@@ -385,7 +385,7 @@
   &lt;input class=&quot;um-input-tag__input&quot; type=&quot;text&quot; placeholder=&quot;Add a tag&quot; aria-label=&quot;Add a tag&quot;&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -415,7 +415,7 @@
       <tr><td><code>.um-input-tag--collapse-tags</code></td><td>Collapse tags</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -433,7 +433,7 @@
       <tr><td><span class="api__name"><code>collapse-tags</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -443,7 +443,7 @@
       <tr><td><span class="api__name"><code>tag</code></span></td><td>The words of one tag. The wrapper writes three tags of its own when the caller has not written any, and this slot is what fills them; the caller's own tags carry their own words.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -452,7 +452,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The empty part of the field is a real text input, so the keyboard and the autofill behave the way the reader expects. Each remove button is a real button with its own accessible name — &quot;Remove Frontend&quot;, not &quot;Remove&quot; — because a reader who hears ten of them in a row needs to know which is which. Give the input an accessible name: an aria-label, or a visible label above the field.</p>
 

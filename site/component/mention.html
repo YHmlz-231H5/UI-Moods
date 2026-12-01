@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Mention <span class="meta">提及</span></h1>
+      <h1 class="site-title">Mention <span class="meta">提及</span></h1>
       <p class="lede">A field with a list of people under it. The reader types, the host decides which names to offer, and each name is a button that carries an avatar slot and an @name.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">Element Plus opens the list when the reader types an @ and closes it when they stop; here the list is a container and the host decides whether it is on the page. The input is a real input inside a borderless field, so the field and the text read as one control rather than as a field with something stuck to it. The field paints the surface and the input paints none — two translucent layers would be a colour no role names.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A field and the names under it. Each name is a button with an avatar slot in front of it.</div>
@@ -281,7 +281,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -314,7 +314,7 @@
       <tr><td><code>.um-mention--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -336,7 +336,7 @@
       <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The count sits under the field at the end of the line, the way a word limit reads.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -347,7 +347,7 @@
       <tr><td><span class="api__name"><code>loading</code></span></td><td>The mark that says the names are on their way. It is drawn when the slot is empty and the caller's own when it is not.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -358,7 +358,7 @@
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the clear button. The value goes with it, so the field is empty afterwards.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The field is a real text input, so the keyboard, the autofill and the screen reader all behave the way the reader expects. The names in the list are real buttons, so each one can be reached with the keyboard and pressed with Space — the library installs no listener and asks for no script. Give the input an accessible name: an aria-label, or a visible label above it. The list is not a listbox here: nothing tracks which name is active, so it is an ordinary list of buttons, and the reader reaches them by tabbing.</p>
 

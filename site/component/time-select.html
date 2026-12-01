@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Time Select <span class="meta">时间选择器</span></h1>
+      <h1 class="site-title">Time Select <span class="meta">时间选择器</span></h1>
       <p class="lede">A choice of time of day, as a native &lt;select&gt;. The option list is the platform's own, so the reader gets the system's own picker and its keyboard behaviour; the library draws the field and the arrow around it.</p>
       <p class="meta">
         <span class="tag">select</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The times in the list are the host's data, not the library's: a class cannot carry half an hour, so the granularity is written into the markup as the options themselves. What the library draws is the field and the chevron — the platform's arrow is dropped because it does not follow the theme, while the option list is left exactly as the platform draws it, because a popup the reader already knows is worth more than one painted in the mood's colours.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Half-hour steps · 半小时一档</div>
         <div class="example__desc">A select of half-hourly times. The platform's arrow is gone and the library draws its own, because the platform's arrow does not follow the theme; the list that opens is still the platform's.</div>
@@ -221,7 +221,7 @@
   &lt;span class=&quot;um-time-select__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -243,7 +243,7 @@
       <tr><td><code>.um-time-select--effect-plain</code></td><td>Plain effect</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -262,7 +262,7 @@
       </tbody>
     </table>
 
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -271,7 +271,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>combobox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Enter</code> <code>Escape</code></p>
         <p>The control is a real &lt;select&gt;, so the browser announces it as a combobox, the arrow keys walk the options and the reader's own popup opens it. Give it a real &lt;label for&gt; or an aria-label. The chevron beside it is drawn from two borders and carries no text — it says there is a list, and the browser says what is in it.</p>

@@ -192,7 +192,12 @@ for (const id of ids) {
   }
   for (const value of propertyValues(css, "border-radius")) {
     const bare = value.replace(/var\(--um-[a-z0-9-]+\)/g, "").trim();
-    if (bare && bare !== "0" && bare !== "50%") {
+    // A corner's roundness is a role's value or nothing at all: `0` squares
+    // a corner, `50%` makes a circle. A shape with one rounded side and
+    // three square ones — a sheet that hangs off the bottom of the page and
+    // is rounded only where it is free — is still the role's value: the
+    // zeros say which corners, and the role says how round.
+    if (bare && bare !== "50%" && !/^0(?:\s+0)*$/.test(bare)) {
       problems.push(`border-radius: ${value}; use var(--um-radius-*)`);
     }
   }

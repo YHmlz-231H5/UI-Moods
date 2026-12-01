@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Dropdown <span class="meta">下拉菜单</span></h1>
+      <h1 class="site-title">Dropdown <span class="meta">下拉菜单</span></h1>
       <p class="lede">A row of actions that stays out of the way until it is wanted. The trigger is a &lt;summary&gt;, so the panel opens and closes with the browser's own disclosure behaviour.</p>
       <p class="meta">
         <span class="tag">details, summary, button</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The panel is hidden with `display: none` and shown again by `[open]`, rather than left to the browser's rendering of a closed &lt;details&gt;. The browser hides a closed details with a slot, which is not guaranteed to catch a child that has been taken out of the flow — and this panel is absolutely positioned, so it has been. Two lines of CSS buy a guarantee that the closed panel is really gone.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A trigger with three actions and a divider. The panel lines up with the left edge of the trigger.</div>
@@ -213,7 +213,7 @@
   &lt;/div&gt;
 &lt;/details&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -243,7 +243,7 @@
       <tr><td><code>.um-dropdown--split-button</code></td><td>Split button</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -258,7 +258,7 @@
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = default | primary | text | success | warning | danger | info</code></td><td><code>default</code></td><td>The tone of the trigger. The solid tones fill it with their own colour and take the foreground derived for that fill; the text tone drops both the fill and the frame.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -267,14 +267,14 @@
       <tr><td><span class="api__name"><code>dropdown</code></span></td><td>The items in the panel. This is Element Plus's name for the same place; either one of them fills the panel.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>toggle</code></span></td><td>Fires when the panel opens or closes. It is the browser's own event on the &lt;details&gt; — the library installs no listener.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>button</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code> <code>Escape</code></p>
         <p>The trigger is a &lt;summary&gt;, so the browser announces it as a disclosure button and says whether the panel is open. The panel is hidden with `display: none` rather than left to the browser's closed-details rendering, because an absolutely positioned child is the one case where the two are not guaranteed to agree. The items are buttons, so they are in the tab order and can be pressed; a menu of links would be a list of &lt;a&gt;s instead.</p>

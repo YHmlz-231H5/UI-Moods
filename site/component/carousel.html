@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Carousel <span class="meta">轮播图</span></h1>
+      <h1 class="site-title">Carousel <span class="meta">轮播图</span></h1>
       <p class="lede">Slides the reader scrolls through, with a button at each end of a slide that moves to the neighbouring one. The track is a real scroller, so the browser does the scrolling and the snapping.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The buttons are links, and that is the only way a stylesheet can move a scroller. A checked radio or an open details can change what the page looks like, but no rule in CSS can move a scroll container: the browser scrolls a scroller when a fragment names something inside it, and that is all. So the buttons point at the id of a slide and the browser does the scrolling and the snapping, and the slide they arrive at is the one the fragment names, which is how the current slide is marked. The buttons live in the slide they belong to, so the previous and the next button always point at that slide's neighbours — with a static row of buttons outside the slides, there would be no way to say &quot;the slide before this one&quot; without script. The track is a real scroller, so it is given a tabindex and a name.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Slides · 轮播</div>
         <div class="example__desc">Three slides, edge to edge. Each slide carries its own buttons, so the buttons always point at that slide's neighbours; the first slide's previous button wraps around to the last one. The pictures stand in for real ones.</div>
@@ -301,7 +301,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -325,7 +325,7 @@
       <tr><td><code>.um-carousel--indicator-none</code></td><td>No indicator</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -339,7 +339,7 @@
       <tr><td><span class="api__name"><code>indicator-position</code></span></td><td><code>enum = outside | none</code></td><td><code>outside</code></td><td>Where the indicator is. There are no dots here: the caption under the slide is the indicator, because it is the thing that says which slide the reader is on. The outside run is the base class on its own — the caption sits under the slide, outside it; the none run takes the mark off the caption and adds um-carousel--indicator-none.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -347,7 +347,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Home</code> <code>End</code></p>
         <p>The track is a real scroller, so give it tabindex=&quot;0&quot; and a name: a scrollable region that the keyboard cannot reach is not operable. The buttons are real links with names, so the reader hears &quot;Next slide&quot; rather than a picture of an arrow. The arrow itself is drawn from borders and is hidden from the reader, so the name on the link is what carries it. A slide that is moved to is marked by the fragment in the address, which the browser also records in its history — so the back button walks back through the slides.</p>

@@ -13,13 +13,13 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **33** |
+| **已是组件层的块类型** | **34** |
 | 待迁移(组件层有对应件) | 0 |
-| 应用包自己的块类型 | 15 |
-| **已迁移的块实例** | **653 / 776** |
+| 应用包自己的块类型 | 14 |
+| **已迁移的块实例** | **660 / 776** |
 | 待迁移的块实例 | 0 |
-| 应用包自己画的类 | 119 |
-| 组件层的类(应用包已经用上的) | 156 |
+| 应用包自己画的类 | 117 |
+| 组件层的类(应用包已经用上的) | 163 |
 
 ## 已迁移
 
@@ -42,6 +42,7 @@
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
 - `prices` → `card` + `descriptions`(8 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The tone of a row — the muted lines and the line that carries the total — is the pack's own, because which row matters is the host's decision
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
+- `sheet` → `drawer` + `list`(7 次)—— the panel is the library's drawer in its sheet form: it measures itself instead of taking a size it was told, it is framed and rounded on every side, and it carries the grip at the top. The rows are the library's list in its inset form — set in from the edges of the sheet, with the rule between two of them running the whole width of it. The mark in front of a row and the tone one row carries are the pack's own, because the library ships no glyphs
 - `avatars` → `avatar`(6 次)—— each face is the library's avatar, in the brand fill and in the grouped form that tells a row from a crowd. The row they stand in is the app's own
 - `field` → `field`(6 次)—— the label, the control and the line of help text are the library's field, and the control inside it is the library's own input, textarea or select — a real element the reader can type into. The pack's state classes went with the rules that read them: the library's field says the same two things under other names
 - `tabs` → `tabs`(6 次)—— the strip is the library's tabs: the header is a group of radios and the indicator under the picked tab is drawn by the stylesheet. The pack's was a row of spans that only looked like one
@@ -75,7 +76,6 @@
 | `bars` | 10 | a bar chart. The library ships no charts: a chart is data, and drawing it is the host's |
 | `calendar` | 7 | a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's |
 | `map` | 7 | a picture of a place with a pin on it. The library ships no maps |
-| `sheet` | 7 | a panel that rises from the bottom with a handle on it. It is the phone's own drawer, and the library's drawer is a page's |
 | `donut` | 6 | a ring chart, drawn from an SVG arc. The library ships no charts |
 | `artwork` | 3 | a generated picture. The library ships no images: every picture is drawn from the mood's own tokens, by the app pack's own artwork generator |
 | `chat` | 3 | a column of bubbles. It is a conversation, and there is no conversation in the library |

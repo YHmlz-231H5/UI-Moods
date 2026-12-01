@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Cascader <span class="meta">级联选择器</span></h1>
+      <h1 class="site-title">Cascader <span class="meta">级联选择器</span></h1>
       <p class="lede">Options in levels, opened one level at a time. Every level is a disclosure, so the browser does the opening and the closing and the state survives a reload.</p>
       <p class="meta">
         <span class="tag">details, summary</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">A level is a disclosure, not a menu: the browser owns the open state, so the branch stays open across a reload and the reader gets the &quot;collapsed&quot; and &quot;expanded&quot; announcement for free. The level below is hidden with `display: none` and shown again by `[open]`, because in the flyout run the panel is taken out of the flow and the browser's own hiding is not guaranteed to catch that. The mark that says there is a level below is drawn from two borders, so it takes the option's own colour.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Inline · 内联</div>
         <div class="example__desc">Three levels. Opening an option opens the level below it under the option, and a rule marks where the branch begins. Only the modifier class would change this.</div>
@@ -381,7 +381,7 @@
   &lt;/details&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -426,7 +426,7 @@
       <tr><td><code>.um-cascader__option--selected</code></td><td>Selected</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -448,7 +448,7 @@
       <tr><td><span class="api__name"><code>show-all-levels</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the chip shows every level of the chosen path, the way Element Plus shows it. It is on by default; the plain class list is the shorter form, where the chip shows the level that was picked. It adds um-cascader--show-all-levels.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -462,7 +462,7 @@
       <tr><td><span class="api__name"><code>empty</code></span></td><td>What a level says when it holds no option at all.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -471,7 +471,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the reader picks an option, carrying the path up to that level. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
         <p>Every level is a real &lt;details&gt; and every option is a real &lt;summary&gt;, so the browser announces each option as a disclosure button and says whether its level is open. The keyboard is the browser's own: Tab reaches the options, Enter or Space opens the level below. The arrow is drawn from borders, so it carries no text — the level below is announced by the browser, not by the mark. A library with no JavaScript cannot work out the chosen path, so in plain markup the path a reader has picked is the host's to write; a host that binds the value gets the option on that path marked as chosen, and the chip to show it.</p>

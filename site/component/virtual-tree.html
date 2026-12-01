@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Virtualized Tree <span class="meta">虚拟树</span></h1>
+      <h1 class="site-title">Virtualized Tree <span class="meta">虚拟树</span></h1>
       <p class="lede">A tree so large that the browser is asked to lay out only the branches near the reader. Every branch is still a disclosure, so the browser opens and closes it and the state survives a reload.</p>
       <p class="meta">
         <span class="tag">div, details, summary</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The skip happens on the branches themselves: each branch's children carry content-visibility: auto, so a branch far from the viewport costs a placeholder size instead of a layout. Skipping the level they sit in instead was measured and rejected: it reserves one branch's height for the whole level, so the list the reader can scroll comes to 2519px against a true 3680px and never catches up — 2906px after scrolling to the end. Skipping each child reserves its own height, so the level keeps its length: 3539px against the same 3680px, and 66 of the 72 branches were skipped. The placeholder is the label's own height, composed from the theme's gap rather than written as a number, so it is the same size as the branch it stands in for in every mood; the auto keyword in contain-intrinsic-size makes it the size the branch really had the last time it was laid out. The cost of that is the one every CSS-native virtualisation pays: the list is in the document, so the browser skips the layout and not the markup.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A virtualized tree · 一棵虚拟树</div>
         <div class="example__desc">Four levels and forty-eight leaves in a box that is shorter than they are. The levels are held apart by indentation alone. A level far from the viewport is not laid out: the browser gives it a placeholder size until it comes near.</div>
@@ -2237,7 +2237,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -2266,7 +2266,7 @@
       <tr><td><code>.um-virtual-tree--show-checkbox</code></td><td>Show checkbox</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -2281,7 +2281,7 @@
       <tr><td><span class="api__name"><code>show-checkbox</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether every branch carries the box the reader ticks. It adds um-virtual-tree--show-checkbox.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -2289,7 +2289,7 @@
       <tr><td><span class="api__name"><code>empty</code></span></td><td>What the tree says when it holds nothing at all.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -2297,7 +2297,7 @@
       <tr><td><span class="api__name"><code>check</code></span></td><td>Fires when a tick box is ticked or unticked. It is the browser's own event on the input — the library installs no listener.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
         <p>Every branch is a real &lt;details&gt; and every label is a real &lt;summary&gt;, so the browser announces each label as a disclosure button and says whether its branch is open. The keyboard is the browser's own: Tab reaches the labels, Enter or Space opens the branch. The arrow is drawn from borders, so it carries no text — the state is announced by the browser, not by the mark. The tree role is not used on purpose: it promises tree items and arrow-key navigation, and a tree of disclosures does not deliver either. The scrolling box is a real element with overflow on it and a tabindex, so it can be reached with Tab and scrolled with the arrow keys, the page keys and Home and End.</p>

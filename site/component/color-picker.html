@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Color Picker <span class="meta">颜色选择器</span></h1>
+      <h1 class="site-title">Color Picker <span class="meta">颜色选择器</span></h1>
       <p class="lede">A colour in three parts: the platform's own colour button, a row of palette chips the reader can pick from, and the hexadecimal value written out. The chips are a real radio group, so the choice is in the tab order and the browser announces it.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The colour of a chip is data, not a theme value: it arrives as a custom property the host sets, which is why the library paints the frame around the chip and the ring that marks it, and leaves the colour itself alone. The platform's own colour button is left where the browser puts it, because it is the only way to reach a colour that is not in the palette without a script.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">The three parts · 三块</div>
         <div class="example__desc">The platform's colour button, five chips and the hexadecimal value. Each chip is a label around a real radio, so clicking the chip picks its colour and the keyboard can reach it too.</div>
@@ -287,7 +287,7 @@
   &lt;input class=&quot;um-color-picker__hex&quot; type=&quot;text&quot; value=&quot;#7048e8&quot; maxlength=&quot;7&quot; spellcheck=&quot;false&quot; aria-label=&quot;Hexadecimal value&quot; disabled /&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -312,7 +312,7 @@
       <tr><td><code>.um-color-picker--show-alpha</code></td><td>Show alpha</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -331,7 +331,7 @@
       </tbody>
     </table>
 
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -342,7 +342,7 @@
       <tr><td><span class="api__name"><code>alpha</code></span></td><td>Fires when the opacity slider moves, carrying the new number. The library does no colour maths, so it reports the opacity and leaves the colour to the host.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Space</code></p>
         <p>The chips are real radios, so the palette is a radio group: the arrow keys move between the colours and the browser announces the picked one. Each radio names itself, because a chip is a painted colour and a painted colour carries no text. The platform's colour button and the hexadecimal field are real inputs, so each of them needs a name of its own. The colour the reader picks is data, not a theme value: nothing in the library can promise that an arbitrary colour will read against an arbitrary surface, which is why the picked chip is marked by a ring around it rather than by the colour itself.</p>

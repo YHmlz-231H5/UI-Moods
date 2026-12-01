@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Container <span class="meta">容器</span></h1>
+      <h1 class="site-title">Container <span class="meta">容器</span></h1>
       <p class="lede">A fixed width, centred block of content. The width is a step of the type size rather than a number of pixels, so a mood with larger type gets a larger container.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The width is written in em, not in pixels: a container is a measure of text, and a measure that does not follow the type size stops being a measure the moment a mood changes its type. The padding is inside the width, so the text a reader reaches is the same distance from the edge at every tier.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">The width tiers · 宽度档</div>
         <div class="example__desc">Each tier is a step of the type size, so the container grows with the text instead of staying the same number of pixels in every mood. The medium tier is the default and needs no modifier class.</div>
@@ -201,7 +201,7 @@
   &lt;p&gt;This container is as wide as the page it is in.&lt;/p&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -214,7 +214,7 @@
       <tr><td><code>um-container--full</code></td><td>Size: full</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -222,7 +222,7 @@
       <tr><td><span class="api__name"><code>centered</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the container is centred in its parent. When it is not, it adds um-container--left.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -230,7 +230,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The container is a div and adds nothing to the accessibility tree: it is a width, not a thing. It draws no frame of its own, so the content inside it is read as it is and the reader is not told about a box that has no name.</p>
 
     </main>

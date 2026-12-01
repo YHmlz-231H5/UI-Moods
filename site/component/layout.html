@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Layout <span class="meta">布局</span></h1>
+      <h1 class="site-title">Layout <span class="meta">布局</span></h1>
       <p class="lede">The skeleton of a page: a header, a side column, the content and a footer. It draws the rules that separate them and leaves the surfaces to the page behind it.</p>
       <p class="meta">
         <span class="tag">div, header, aside, main, footer</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The layout paints no surface of its own. A frame that owns a surface paints it and the thing inside the frame paints nothing, and the layout has no business owning the page's background — the page behind it does. The regions are separated with rules instead, so the skeleton reads as a skeleton and the page keeps one background all the way down.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Header, side column, content, footer · 页头、侧栏、内容、页脚</div>
         <div class="example__desc">The usual arrangement. The regions are separated by rules rather than by fills, so the page behind the layout keeps one surface instead of carrying a stack of translucent ones.</div>
@@ -275,7 +275,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -296,7 +296,7 @@
       <tr><td><code>.um-layout--push</code></td><td>Pushed along</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -307,7 +307,7 @@
       <tr><td><span class="api__name"><code>push</code></span></td><td><code>number</code></td><td><code>0</code></td><td>How far the layout is pushed along its row, away from the start, counted in steps of the mood's own spacing. A number cannot be a class, so it travels as the custom property the stylesheet reads; the class says that the layout is pushed at all.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -318,7 +318,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The parts are the landmarks themselves: a &lt;header&gt;, an &lt;aside&gt;, a &lt;main&gt; and a &lt;footer&gt;. A screen reader can jump from one landmark to the next, which is the fastest way through a long page. There is one &lt;main&gt; per page, so the content of the layout is the main landmark and nothing else may claim it. Label the aside and the header when there is more than one of either.</p>
 
     </main>

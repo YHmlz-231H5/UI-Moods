@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Space <span class="meta">间距</span></h1>
+      <h1 class="site-title">Space <span class="meta">间距</span></h1>
       <p class="lede">A run of things with the same space between them. The space is one gap on the container, not a margin on each child, so the last child carries no trailing space and the run wraps without a gap of its own.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The space is a gap and not a margin on each child. A margin would have to be cancelled on the first and the last child to come out even, and the cancellation is the part that is always forgotten; a gap is between two things by definition, so the ends are clean by construction. The item exists so that a child can shrink — without it a long name in a narrow row pushes the whole run wider than the box it sits in.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Horizontal · 横向</div>
         <div class="example__desc">A row of labels with one gap between them. The gap belongs to the container, so the row wraps without a gap of its own when it runs out of room.</div>
@@ -189,7 +189,7 @@
   &lt;span class=&quot;um-space__item&quot;&gt;Archive&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -204,7 +204,7 @@
       <tr><td><code>.um-space--fill</code></td><td>Fill</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -214,7 +214,7 @@
       <tr><td><span class="api__name"><code>fill</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the items share the width of the run between them. It adds um-space--fill.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -222,7 +222,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The container carries no role: it is a layout, and a layout that announced itself would only get in the way of the things inside it. The space between the items is a gap, so nothing about the reading order changes — the items are read in the order they are written, which is the order a screen reader walks the document in anyway. The component paints no surface of its own, so whatever the items sit on is still whatever the page put there.</p>
 
     </main>

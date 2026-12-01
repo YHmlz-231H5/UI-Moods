@@ -600,6 +600,8 @@ export interface UMDrawerProps {
   size?: "sm" | "md" | "lg";
   /** Whether the panel is part of the layout instead of floating over it. It adds um-drawer--inline. */
   inline?: boolean;
+  /** Whether the panel is a sheet: it measures itself instead of taking a size it was told, it is framed and rounded on every side, and it carries the grip at the top. It adds um-drawer--sheet. */
+  sheet?: boolean;
   /** The heading of the panel. */
   title?: string;
   /** Whether the panel is on the page. A drawer that was not asked for is hidden rather than painted over the page. */
@@ -864,8 +866,8 @@ export declare const UMLink: DefineComponent<UMLinkProps>;
 
 /** List · 列表 — A run of rows. Each row has a leading part, a body and a trailing part, so a list of anything reads the same way — whatever the row is about. */
 export interface UMListProps {
-  /** Whether the list is framed. The plain run is the base class on its own; the bordered run adds um-list--bordered. */
-  variant?: "plain" | "bordered";
+  /** How the list sits on the page. The plain run is the base class on its own: the rows sit straight on the page with no frame around them. The inset run adds um-list--inset: the rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own. The bordered run adds um-list--bordered: the list gets a frame and a surface of its own. */
+  variant?: "plain" | "inset" | "bordered";
   /** How much room a row takes. The medium size is the base class on its own. */
   size?: "sm" | "md" | "lg";
   /** Whether a rule divides the rows. It is on by default — the base class on its own — and turning it off adds um-list--no-split. */

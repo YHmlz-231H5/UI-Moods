@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Badge <span class="meta">徽标</span></h1>
+      <h1 class="site-title">Badge <span class="meta">徽标</span></h1>
       <p class="lede">A small marker that counts or names a state, attached to something else. It comes in a solid fill and a soft tint, so a page can let what matters come forward and the rest recede.</p>
       <p class="meta">
         <span class="tag">span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The soft badge deliberately carries no border. A border one step off its own fill sits at 1.06:1 in brutal and 1.97:1 in the brightest mood, so it reads as a smear rather than an edge — and it would differ from theme to theme. The tag is the outlined member of the family; the badge is the filled one.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Variants · 变体</div>
         <div class="example__desc">The base class on its own is the neutral badge — a recessed fill in the mood's regular text colour. The five solid variants fill with the theme's own colour and take its matching on-colour, derived to reach 4.5:1.</div>
@@ -197,7 +197,7 @@
         <pre class="example__code">&lt;span class=&quot;um-badge um-badge--primary&quot;&gt;&lt;span class=&quot;um-badge__dot&quot;&gt;&lt;/span&gt;Live&lt;/span&gt;
 &lt;span class=&quot;um-badge um-badge--soft-success&quot;&gt;&lt;span class=&quot;um-badge__dot&quot;&gt;&lt;/span&gt;Synced&lt;/span&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -218,7 +218,7 @@
       <tr><td><code>.um-badge--is-dot</code></td><td>Dot only</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -230,7 +230,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md</code></td><td><code>md</code></td><td>The size of the badge. The medium size is the base class on its own; the small size adds um-badge--sm, for a count that stands on a glyph.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -239,7 +239,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The badge is text inside a plain &lt;span&gt;, so it is read where it sits and it is never focusable. When the count changes on its own, put the badge in a live region — role=&quot;status&quot; — or the change is silent for anyone who cannot see it. A badge that only repeats what the label beside it already says can be marked aria-hidden instead.</p>
 
     </main>

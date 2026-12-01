@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Loading <span class="meta">加载中</span></h1>
+      <h1 class="site-title">Loading <span class="meta">加载中</span></h1>
       <p class="lede">A ring that turns while the library waits for something. The ring is two borders with one side left out, and the turn is a keyframe, so it needs neither a timer nor a script.</p>
       <p class="meta">
         <span class="tag">span, div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The ring is two borders with the top side left out, and the gap in the ring is that missing side — so the shape is drawn, not fetched. The keyframe it turns with is the one the loading button already uses, because it is the same ring turning the same way; and it only turns at all when the reader has not asked for less motion, which the library never overrides.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Spinner · 转轮</div>
         <div class="example__desc">The ring on its own. It is a shape the stylesheet draws, so there is no icon to load and nothing to install.</div>
@@ -221,7 +221,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -240,7 +240,7 @@
       <tr><td><code>.um-loading--lock</code></td><td>Locked</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -252,7 +252,7 @@
       <tr><td><span class="api__name"><code>lock</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the page is held still while the loading is there. It adds um-loading--lock, and the page that holds a locked loading does not scroll. There is no script here, so this is the whole of what a lock can do.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -260,7 +260,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>status</code></p>
         <p>The ring is a picture of waiting, not a message: mark it aria-hidden and let the caption carry the words. When the indicator appears without the reader having asked for it, put role=&quot;status&quot; on the wrapper so the caption is announced; an indicator that was already on the page when it loaded does not need one. The ring turns only when the reader has not asked for less motion.</p>
 

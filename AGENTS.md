@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **59 168 measurements with zero failures**, and a change that
+   current run is **59 584 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — and the word `apps`
@@ -237,7 +237,7 @@ language in every mood, and it is the only path whose contrast is measured.
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
     reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 288 boxes read in two directions, zero failures**.
+    current run is **4 325 boxes read in two directions, zero failures**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -415,6 +415,17 @@ switcher over all 32 themes.
 - Radii must resolve to `var(--mood-radii-*)`. A raw `border-radius: 12px` in
   a mood's own UI is a token violation even when `12px` happens to be a legal
   layout metric.
+- A `border-radius` in the **component layer** is a role's value or nothing:
+  `0` squares a corner and `50%` makes a circle, and a shape that is rounded
+  on one side and square on the other three — a sheet that hangs off the
+  bottom of the page and is rounded only where it is free — is still the
+  role's value. The zeros say which corners; the role says how round.
+- The **documentation site** styles its own headings by class, not by the
+  element. An example on the site is a picture of a component and not a part of
+  the page, and a component has headings of its own — a drawer's title, a
+  card's title. A rule that matched every `h2` on the site reached into the
+  examples and gave those titles the page's margins and the page's rule above
+  them, so the picture showed a component no host would ever draw.
 - The **shape** is the mood's own, picked by what the thing is: an input takes
   the input radius, a button the button radius, a panel the block radius, a
   card the card radius, a pill the badge radius. In the component layer those

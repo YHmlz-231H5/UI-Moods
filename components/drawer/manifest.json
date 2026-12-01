@@ -37,6 +37,12 @@
       "name": "In the layout",
       "nameZh": "随布局",
       "note": "The panel is part of the layout instead of floating over it, for a side panel that is always there. It is the modifier um-drawer--inline."
+    },
+    {
+      "id": "sheet",
+      "name": "Sheet",
+      "nameZh": "底部面板",
+      "note": "The panel measures itself: it takes the width and the height of what is in it instead of a size it was told, it is framed and rounded on every side, and it carries the grip at the top. It is the modifier um-drawer--sheet."
     }
   ],
   "sizes": [
@@ -109,6 +115,14 @@
       "default": "false",
       "description": "Whether the panel is part of the layout instead of floating over it. It adds um-drawer--inline.",
       "descriptionZh": "面板是布局的一部分,还是浮在页面上。它加上 um-drawer--inline。"
+    },
+    {
+      "name": "sheet",
+      "type": "boolean",
+      "default": "false",
+      "since": "1.1.0",
+      "description": "Whether the panel is a sheet: it measures itself instead of taking a size it was told, it is framed and rounded on every side, and it carries the grip at the top. It adds um-drawer--sheet.",
+      "descriptionZh": "面板是不是一张底部面板:它自己量自己的尺寸,而不是照别人给的尺寸来;四边有框有圆角;顶部有一条抓手。它加上 um-drawer--sheet。"
     },
     {
       "name": "title",
@@ -192,6 +206,14 @@
       "markup": "<aside class=\"um-drawer um-drawer--left um-drawer--inline\" aria-labelledby=\"um-drawer-left-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-left-title\">From the left</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>The rule moves to the right side, because that is the edge the panel hangs from.</p>\n  </div>\n</aside>\n<aside class=\"um-drawer um-drawer--top um-drawer--inline\" aria-labelledby=\"um-drawer-top-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-top-title\">From the top</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>A panel that comes from the top measures down instead of across.</p>\n  </div>\n</aside>\n<aside class=\"um-drawer um-drawer--bottom um-drawer--inline\" aria-labelledby=\"um-drawer-bottom-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-bottom-title\">From the bottom</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>And one that comes from the bottom measures down as well.</p>\n  </div>\n</aside>"
     },
     {
+      "id": "sheet",
+      "title": "A sheet",
+      "titleZh": "一张底部面板",
+      "description": "A sheet measures itself: it takes the height of the rows it holds rather than a size it was told, and it carries the grip at the top. The rows are a list in its inset form, set in from the edges of the sheet, and the rule between two of them runs the whole width of the sheet.",
+      "descriptionZh": "底部面板自己量自己的尺寸:它有多高取决于它装了几行,而不是别人告诉它;顶部有一条抓手。各行是内缩形态的列表,和面板的边之间留着一段距离,行与行之间的线从面板的一头通到另一头。",
+      "markup": "<aside class=\"um-drawer um-drawer--sheet um-drawer--inline\" style=\"max-width: 420px\" aria-labelledby=\"um-drawer-sheet-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-sheet-title\">Delivery</h2>\n  </div>\n  <div class=\"um-drawer__body\">\n    <ul class=\"um-list um-list--inset\">\n      <li class=\"um-list__item\">\n        <span class=\"um-list__leading\"><span class=\"um-icon um-icon--chevron-right\" aria-hidden=\"true\"></span></span>\n        <div class=\"um-list__body\">\n          <span class=\"um-list__title\">Standard delivery</span>\n          <span class=\"um-list__description\">Free · arrives on the 13th</span>\n        </div>\n      </li>\n      <li class=\"um-list__item\">\n        <span class=\"um-list__leading\"><span class=\"um-icon um-icon--chevron-right\" aria-hidden=\"true\"></span></span>\n        <div class=\"um-list__body\">\n          <span class=\"um-list__title\">Next day</span>\n          <span class=\"um-list__description\">Fifteen yuan</span>\n        </div>\n      </li>\n      <li class=\"um-list__item\">\n        <span class=\"um-list__leading\"><span class=\"um-icon um-icon--chevron-right\" aria-hidden=\"true\"></span></span>\n        <div class=\"um-list__body\">\n          <span class=\"um-list__title\">Collect in store</span>\n          <span class=\"um-list__description\">Twenty yuan off</span>\n        </div>\n      </li>\n    </ul>\n  </div>\n</aside>"
+    },
+    {
       "id": "sizes",
       "title": "Sizes",
       "titleZh": "尺寸",
@@ -200,6 +222,6 @@
       "markup": "<aside class=\"um-drawer um-drawer--sm um-drawer--inline\" aria-labelledby=\"um-drawer-small-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-small-title\">Small</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>A narrow panel.</p>\n  </div>\n</aside>\n<aside class=\"um-drawer um-drawer--inline\" aria-labelledby=\"um-drawer-medium-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-medium-title\">Medium</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>The default panel.</p>\n  </div>\n</aside>\n<aside class=\"um-drawer um-drawer--lg um-drawer--inline\" aria-labelledby=\"um-drawer-large-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-large-title\">Large</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>A wide panel.</p>\n  </div>\n</aside>"
     }
   ],
-  "notes": "The panel paints one surface and nothing inside it paints another: a header, a body and a footer are separated by rules rather than by fills, so the surface the reader sees is the surface the contract describes. There is no mask behind the panel, for the same reason the dialog has none: the contract has no role for a scrim, and a second translucent layer over the page is a colour no role names. What stands between the panel and the page is the shadow and the rule on its free edge.",
-  "notesZh": "面板只画一层表面,里面不再画第二层:头部、正文和底部之间靠线分开,而不是靠底色,所以读者看到的那层表面,就是契约里说的那一层。面板背后没有遮罩,和对话框没有遮罩是同一个原因:契约里没有给遮罩留角色,而盖在页面上的第二层半透明表面,是任何一个角色都没命名的颜色。面板和页面之间靠的是阴影,和它那条空着的边上的线。"
+  "notes": "The panel paints one surface and nothing inside it paints another: a header, a body and a footer are separated by rules rather than by fills, so the surface the reader sees is the surface the contract describes. There is no mask behind the panel, for the same reason the dialog has none: the contract has no role for a scrim, and a second translucent layer over the page is a colour no role names. What stands between the panel and the page is the shadow and the rule on its free edge. The sheet form is the one that measures itself: a drawer is told how big it is and a sheet is not, because how many rows a sheet carries is the host's business. It is framed and rounded on every side, and it carries the grip at the top — the library cannot drag anything, so it draws the grip and leaves the moving to the host.",
+  "notesZh": "面板只画一层表面,里面不再画第二层:头部、正文和底部之间靠线分开,而不是靠底色,所以读者看到的那层表面,就是契约里说的那一层。面板背后没有遮罩,和对话框没有遮罩是同一个原因:契约里没有给遮罩留角色,而盖在页面上的第二层半透明表面,是任何一个角色都没命名的颜色。面板和页面之间靠的是阴影,和它那条空着的边上的线。底部面板是那个自己量自己的形态:抽屉是被告知尺寸的,底部面板不是 —— 它装几行是宿主的事。它四边有框有圆角,顶部有一条抓手:库拖不动任何东西,所以它画出抓手,把移动这件事留给宿主。"
 }

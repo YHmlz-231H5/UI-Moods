@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Notification <span class="meta">通知</span></h1>
+      <h1 class="site-title">Notification <span class="meta">通知</span></h1>
       <p class="lede">A card that reports something the reader did not ask about — a deployment finished, a certificate was renewed. It is wider than a message, and it carries a heading of its own.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The card is laid out with a grid, so the status disc sits beside the heading and the body runs under the heading rather than under the disc. The width is written in em: a notification is a measure of text, and a measure that does not follow the type size stops being a measure the moment a mood changes its type.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Variants · 变体</div>
         <div class="example__desc">Four states. The disc carries the state colour and the state's mark; the heading and the body keep the mood's own text colours.</div>
@@ -253,7 +253,7 @@
   &lt;button type=&quot;button&quot; class=&quot;um-notification__close&quot; aria-label=&quot;Dismiss&quot;&gt;&lt;/button&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -272,7 +272,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -283,7 +283,7 @@
       <tr><td><span class="api__name"><code>show-close</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the card carries a close button. This is Element Plus's name for `closable`; either one of them asks for the button.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -292,7 +292,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The card is a plain container, so it carries no role of its own. A notification that arrives without the reader asking for it needs a live region: give it role=&quot;status&quot;, or role=&quot;alert&quot; when the news is urgent. The status disc is decorative — the heading already says what happened — so hide it with aria-hidden. Put the heading in a real heading element, so the reader can navigate by it.</p>
 

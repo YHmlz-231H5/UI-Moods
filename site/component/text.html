@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Text <span class="meta">文本</span></h1>
+      <h1 class="site-title">Text <span class="meta">文本</span></h1>
       <p class="lede">A run of inline text in one of the library's colours. It is the smallest atom of the type system: no box, no border, only the words and the colour they are written in. The blocks a page is written in are the typography component; this is the coloured run inside one of them.</p>
       <p class="meta">
         <span class="tag">span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The variant changes the colour of the run and nothing else; the size changes the type and nothing else; the tag is the host's to choose. The colour types take the -text form of a brand colour and never the fill form, because a fill colour used as writing can sit under 4.5:1 on a page. The placeholder colour is the one role here that is not held to the reading bar — it is contracted at 2.5:1, because a placeholder is a hint and not content, and the library would rather say that plainly than paint it darker than the mood meant it to be.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Types · 类型</div>
         <div class="example__desc">The eight colour types. The base class on its own is the regular text, and the regular modifier says the same thing — the first line is here to show that the two agree.</div>
@@ -201,7 +201,7 @@
   &lt;span class=&quot;um-text um-text--truncate&quot;&gt;The reconciliation finished with no differences and the log was kept for thirty days.&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -221,7 +221,7 @@
       <tr><td><code>.um-text--clamp</code></td><td>Clamped</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -233,7 +233,7 @@
       <tr><td><span class="api__name"><code>tag</code></span></td><td><code>enum = span | div | p</code></td><td><code>span</code></td><td>Which element the run is written as.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -241,7 +241,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The run adds nothing to what the reader's own screen reader already says: it is type, and type is read as it is written. The one thing here that changes the document is the tag, and the tag is the host's to choose — a run that reads as a heading has to be marked up as a heading, or it stays invisible to someone navigating by heading. The placeholder colour is the one exception to the 4.5:1 bar, and it is a deliberate one: a placeholder is a hint and not content, so the role is contracted at 2.5:1 and the field it sits in is expected to carry a visible label.</p>
 
     </main>

@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Icon <span class="meta">图标</span></h1>
+      <h1 class="site-title">Icon <span class="meta">图标</span></h1>
       <p class="lede">The handful of marks a page needs most, drawn in CSS out of borders and pseudo-elements. The library ships no icon font, so every glyph here is a shape.</p>
       <p class="meta">
         <span class="tag">span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The glyphs are drawn, not typed. A character would have to be in the markup, and a font would have to be loaded, and both put the shape of the mark in the document instead of in the theme — where the weight, the colour and the size are decided. Drawn here, the same seven marks work in every mood, and a mark that sits in a button takes the button's own colour.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">The marks · 这些记号</div>
         <div class="example__desc">Every mark in the set, each drawn from borders and pseudo-elements. They take the colour of the text they sit in, because an icon that chose its own colour would be a second visual system.</div>
@@ -197,7 +197,7 @@
 &lt;span class=&quot;um-icon um-icon--dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
 &lt;span&gt;Running&lt;/span&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -214,7 +214,7 @@
       <tr><td><code>um-icon--lg</code></td><td>Size: lg</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -223,7 +223,7 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td>—</td><td>The name of the mark, for the case where the icon carries meaning on its own. An icon with a label is announced as an image; an icon without one is hidden from the screen reader.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -231,7 +231,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>img</code></p>
         <p>An icon is a shape and says nothing by itself, so it is hidden from the screen reader by default. When it is the only thing in a button, that button needs an accessible name of its own. When the icon is the message — a close mark that stands for “dismiss” — give it a label: the wrapper then exposes it as role=&quot;img&quot; with that name, and the shape is announced instead of skipped.</p>
 

@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Tag <span class="meta">标签</span></h1>
+      <h1 class="site-title">Tag <span class="meta">标签</span></h1>
       <p class="lede">A label for one piece of data — a category, a state, a filter. The outlined member of the chip family, so it can sit beside a filled badge without either of them winning. In its checkable form it is a chip you can tick.</p>
       <p class="meta">
         <span class="tag">span, label, input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The tag is the outlined member of the soft-chip family. Its border is a derived brand colour (`color-*-text`) rather than a tint of the fill: a tint would sit at about 1.2:1 against the fill, which reads as a smear rather than an edge. `color-*-text` is guaranteed to read on the page, the overlay and the container, so the outline survives every theme. The checkable run is the one form of the tag that is a control: it is a real label around a real checkbox, so the state is the browser's `:checked` and the value submits with the form.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Variants · 变体</div>
         <div class="example__desc">The base class on its own is the neutral tag: the theme's default border on the plain surface. The four variants tint the fill and outline it with the derived brand colour.</div>
@@ -207,7 +207,7 @@
   Coming soon
 &lt;/label&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -232,7 +232,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -249,14 +249,14 @@
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The value a checkable tag submits while it is ticked.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The label of the tag.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -265,7 +265,7 @@
       <tr><td><span class="api__name"><code>update:checked</code></span></td><td>Fires when a checkable tag is ticked or unticked, carrying the state it is in now. This is the event `v-model:checked` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The tag is text inside a plain &lt;span&gt;: it is read where it sits and it is never focusable. If the tag is meant to be clicked or removed, use a real &lt;button&gt; or &lt;a&gt; and keep the class on it — a clickable span is not focusable and is not announced as a control. A checkable tag is the exception the library makes: it is a real &lt;label&gt; around a real &lt;input type=&quot;checkbox&quot;&gt;, so the browser keeps the state, the value submits with the form, the keyboard reaches it and the screen reader announces it as a checkbox. The input is hidden visually rather than removed from the accessibility tree.</p>
 
     </main>

@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Backtop <span class="meta">回到顶部</span></h1>
+      <h1 class="site-title">Backtop <span class="meta">回到顶部</span></h1>
       <p class="lede">A round button that takes the reader back to the top of the page. It is a link to a fragment, so it works with the keyboard alone and needs no scroll listener to appear — it is simply there.</p>
       <p class="meta">
         <span class="tag">a, span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The button does not appear and disappear as the page scrolls. That would need a scroll listener, and a library with no JavaScript cannot have one — so the button is simply always there, and the page that wants it out of the way until the reader has scrolled is a page that writes the class itself. The arrow is drawn from two borders rather than shipped as a glyph, so it takes the theme's border colour and border weight and the library loads no icon font. The corner the button sits in is the physical right-hand one: a corner of the screen is a place rather than a side of the text, so it stays where it is in a right-to-left reader too — which is why the offset is written physically and not with an inline inset.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">The button floats over the page in the corner, the way a back-to-top button has to: a link that scrolls away with the content is not a back-to-top link. The arrow is drawn from two borders, so it takes the button's own colour.</div>
@@ -191,7 +191,7 @@
   &lt;span class=&quot;um-backtop__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
 &lt;/a&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -205,7 +205,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -217,7 +217,7 @@
       <tr><td><span class="api__name"><code>right</code></span></td><td><code>string</code></td><td><code>var(--um-space-lg)</code></td><td>How far the button sits from the right edge of the viewport. It is a physical offset and not the inline end: the button lives in a corner of the screen, and a corner does not move when the reader's direction does. It is a length and not a number of pixels, so the offset can be a measure of the mood's own spacing.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -225,7 +225,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code></p>
         <p>The button is an &lt;a href=&quot;#top&quot;&gt;: it is a link to a place on the page, so it is in the tab order, the browser announces it as a link, and it works with the keyboard alone. The arrow is aria-hidden and the link carries an aria-label, because a shape has nothing to say and the label is what names the control. The link points at a fragment, so the page needs an element with that id — a back-to-top link with no target goes nowhere, which is a property of the page rather than of the component.</p>
 

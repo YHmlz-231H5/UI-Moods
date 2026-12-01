@@ -216,7 +216,12 @@ export function checkComponentLibrary(root) {
   // --- 4. no raw radius or font size --------------------------------------
   for (const value of propertyValues(css, "border-radius")) {
     const bare = value.replace(/var\(--um-[a-z0-9-]+\)/g, "").trim();
-    if (bare && bare !== "0" && bare !== "50%") {
+    // The same rule the single-component check keeps: a corner's roundness
+    // is a role's value or nothing at all. `0` squares a corner and `50%`
+    // makes a circle, so a shape that is rounded on one side and square on
+    // the other three is still the role's value — the zeros say which
+    // corners, and the role says how round.
+    if (bare && bare !== "50%" && !/^0(?:\s+0)*$/.test(bare)) {
       note(`components/um-components.css has border-radius: ${value}; use var(--um-radius-*)`);
     }
   }

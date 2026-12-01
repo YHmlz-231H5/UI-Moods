@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Checkbox <span class="meta">复选框</span></h1>
+      <h1 class="site-title">Checkbox <span class="meta">复选框</span></h1>
       <p class="lede">A box that either is ticked or is not, for choosing one or many things out of a list. The tick is a shape drawn in CSS, not a character.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The tick is drawn with two borders — a rotated box with only its right and bottom edges — so it is a shape and not a glyph: no icon font, no emoji, and it scales with the box it sits in. The indeterminate state replaces it with a single horizontal border. Both are the same pseudo-element, so there is only one thing to animate.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">States · 状态</div>
         <div class="example__desc">Ticked, unticked and locked. The state is the input's own checked attribute, so the markup a browser reads is the same one the stylesheet reads.</div>
@@ -205,7 +205,7 @@
   &lt;span class=&quot;um-checkbox__label&quot;&gt;Some children only&lt;/span&gt;
 &lt;/label&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -222,7 +222,7 @@
       <tr><td><code>.um-checkbox--border</code></td><td>Bordered</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -236,7 +236,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the box and its text. The medium one is the base class on its own.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -244,7 +244,7 @@
       <tr><td><span class="api__name"><code>default</code></span></td><td>The text beside the box. It is the name Element Plus gives the same content.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -252,7 +252,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the box is ticked or unticked, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>checkbox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The box is a real &lt;input type=&quot;checkbox&quot;&gt; inside a &lt;label&gt;, and the drawn parts are spans. Ticking it is the browser's :checked, so the value submits with the form and the state is announced without JavaScript. The input is hidden visually rather than removed from the accessibility tree, so it keeps its place in the tab order and its label.</p>

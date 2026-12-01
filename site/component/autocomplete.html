@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Autocomplete <span class="meta">自动补全</span></h1>
+      <h1 class="site-title">Autocomplete <span class="meta">自动补全</span></h1>
       <p class="lede">A text field that offers values while the reader types. The suggestions live in a native &lt;datalist&gt;, so the browser filters them, the arrow keys walk them and the popup opens without a line of script.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The suggestions are a &lt;datalist&gt; and not a disclosure: a &lt;details&gt; panel would let the library paint every row of the list, but it would not filter, it would not follow the caret, and the reader would have to open and close it by hand. The &lt;datalist&gt; gives up the paint of the popup — the frame around it belongs to the reader's system — and buys filtering, the arrow keys and the combobox announcement for nothing. The list is static markup, so what it holds is the host's data and the library never fetches it.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A field with suggestions · 带建议的字段</div>
         <div class="example__desc">The suggestions are a &lt;datalist&gt;, so the browser filters them as the reader types. The field names itself for the reader; the library draws no label of its own.</div>
@@ -235,7 +235,7 @@
   &lt;/datalist&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -269,7 +269,7 @@
       <tr><td><code>.um-autocomplete--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -294,7 +294,7 @@
       <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -306,7 +306,7 @@
       <tr><td><span class="api__name"><code>loading</code></span></td><td>The mark that says the suggestions are on their way. It is drawn when the slot is empty and the caller's own when it is not.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -319,7 +319,7 @@
       <tr><td><span class="api__name"><code>select</code></span></td><td>Fires when the committed value is one of the suggestions — that is, when the reader has picked a suggestion rather than typed something else.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>combobox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>ArrowDown</code> <code>ArrowUp</code> <code>Enter</code> <code>Escape</code></p>
         <p>The field is a real &lt;input type=&quot;text&quot;&gt; with a real &lt;datalist&gt; behind it, so in the browsers that support one the field is announced as a combobox and the arrow keys walk the suggestions. Give the field a real &lt;label for&gt; or an aria-label: the suggestion list is a data source, not a label. The library installs no listener, so it cannot write a chosen suggestion back into the field — the browser does that where it can, and the host does it where it cannot.</p>

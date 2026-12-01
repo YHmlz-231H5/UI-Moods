@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Divider <span class="meta">分割线</span></h1>
+      <h1 class="site-title">Divider <span class="meta">分割线</span></h1>
       <p class="lede">A rule between two things. It can carry a label in the middle, drop the rules and keep the label, or stand up as a vertical rule.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The base divider draws its two rules with pseudo-elements, so the label in the middle is ordinary content — the divider never positions it with anything else. The vertical form hides those pseudo-elements and paints its own rule instead.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Horizontal · 横线</div>
         <div class="example__desc">Two rules with the label between them. The label is the divider's content, so it is read as part of the page.</div>
@@ -185,7 +185,7 @@
   &lt;span&gt;Right&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -199,7 +199,7 @@
       <tr><td><code>.um-divider--content-end</code></td><td>Content at the end</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -208,7 +208,7 @@
       <tr><td><span class="api__name"><code>content-position</code></span></td><td><code>enum = start | center | end</code></td><td><code>center</code></td><td>Where the label sits on the rule. The middle is the base class on its own; the start and the end add um-divider--content-start and um-divider--content-end.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -216,7 +216,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>separator</code></p>
         <p>The divider is a rule, not a control: nothing on it is focusable and there is nothing to activate. Give it role=&quot;separator&quot; so the division is in the accessibility tree, and aria-orientation=&quot;vertical&quot; on the vertical form. A separator does not take its name from its content, so the label between the two rules is still read as ordinary text.</p>
 

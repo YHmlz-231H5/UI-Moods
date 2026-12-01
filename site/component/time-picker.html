@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Time Picker <span class="meta">时间选择器</span></h1>
+      <h1 class="site-title">Time Picker <span class="meta">时间选择器</span></h1>
       <p class="lede">A field for a time of day. It is a real &lt;input type=&quot;time&quot;&gt; inside a box the library draws, so the browser validates the hour, the arrow keys walk the segments and the reader's own clock opens it.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The picker is the browser's own, and the library does not take it away: hiding the native indicator would remove the only way to open the clock without JavaScript. The drawn clock beside the time is decoration, so it is hidden from the screen reader and the field needs a label of its own. The indicator's colour follows the reader's system rather than the mood, because the contract has no role for &quot;this mood is a dark one&quot; and a wrong colour was not an option.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Single time · 单个时刻</div>
         <div class="example__desc">One time in one field. The clock is the library's own decoration; the button that opens the picker is the browser's, on the other side of the time.</div>
@@ -199,7 +199,7 @@
   &lt;input class=&quot;um-time-picker__input&quot; type=&quot;time&quot; id=&quot;um-time-picker-window&quot; aria-label=&quot;Time&quot; name=&quot;um-time-picker-window&quot; value=&quot;18:30&quot; min=&quot;09:00&quot; max=&quot;17:00&quot; step=&quot;900&quot; required /&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -219,7 +219,7 @@
       <tr><td><code>.um-time-picker--clearable</code></td><td>Clearable</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -238,14 +238,14 @@
       <tr><td><span class="api__name"><code>clearable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the field carries the mark that clears the time. It adds um-time-picker--clearable.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>icon</code></span></td><td>The clock face. It is decorative and drawn by the library, so it takes no text of its own.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -255,7 +255,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>textbox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Enter</code></p>
         <p>The field is a real &lt;input type=&quot;time&quot;&gt;, so the browser validates it, the arrow keys walk through the hours and the minutes and a screen reader announces it as a time field with its own segments. Give it a real &lt;label for&gt; or an aria-label — the drawn clock is decorative and carries no text. The button that opens the picker is the browser's own and is left where the browser puts it; the library's clock is decoration beside it, not a second control.</p>

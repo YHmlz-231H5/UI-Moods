@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Popconfirm <span class="meta">气泡确认</span></h1>
+      <h1 class="site-title">Popconfirm <span class="meta">气泡确认</span></h1>
       <p class="lede">A bubble that asks before it acts. It hangs off a trigger, and it holds a question and the two real buttons that answer it: confirm and cancel.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The bubble is hidden with `display: none` and shown again by the ticked checkbox, rather than by opacity or by visibility: a bubble that is merely transparent is still in the tab order, and its two buttons would still be reachable while it is not there. The arrow is a square turned on its corner, and the two edges that form the point carry the bubble's border colour, so the border line stops at the arrow and picks up again on the other side of it.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A trigger and a bubble. The checkbox is invisible and one pixel wide; the label is what the reader sees and clicks.</div>
@@ -339,7 +339,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -368,7 +368,7 @@
       <tr><td><code>.um-popconfirm--hide-icon</code></td><td>No icon</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -387,7 +387,7 @@
       <tr><td><span class="api__name"><code>cancel-button-type</code></span></td><td><code>enum = default | primary | success | warning | danger | info | text</code></td><td><code>default</code></td><td>The type of the answer that backs out. The default type is the neutral shape, so the eye goes to the answer that is being asked for; the other five are a fill of their own.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -399,7 +399,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>dialog</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The open state is a real checkbox, so the browser owns it: the label ticks the box, and ticking the box again closes the bubble. The checkbox is the control that takes the focus, so the focus ring is drawn around the trigger it belongs to. The bubble is not modal: it does not trap the focus, and Escape does not close it — a CSS-only library has no key handling to add — so the reader closes it with the same trigger they opened it with. The two answers are real buttons, so both are in the tab order and both can be pressed with the keyboard.</p>

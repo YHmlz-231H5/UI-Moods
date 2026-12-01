@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Tour <span class="meta">引导</span></h1>
+      <h1 class="site-title">Tour <span class="meta">引导</span></h1>
       <p class="lede">A walkthrough that points at one thing on the page and says what to do with it. The ring is the thing being pointed at, the card is what the tour says, and the dots are how far along the walkthrough is. Moving from one step to the next is the host's job.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The root is the target, not the card: the ring is drawn around the thing the walkthrough points at, and the card hangs off it. The card is the only floating surface here — the ring is transparent, so the page behind it is still the page. The arrow is the card's own surface reaching past the card's edge, so it is one colour rather than two: a triangle in a second colour would have to be a colour the vocabulary does not name. The dots are shapes that carry the meaning on their own, so they take the graphic form of the brand colour rather than the fill form.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A card below the target · 卡片在目标下方</div>
         <div class="example__desc">The ring is drawn around the thing the walkthrough points at, and the card hangs below it with the arrow pointing back up. The dots say how far along the walkthrough is: the one that is filled in is the step it is on.</div>
@@ -229,7 +229,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -255,7 +255,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -267,7 +267,7 @@
       <tr><td><span class="api__name"><code>total</code></span></td><td><code>number</code></td><td><code>3</code></td><td>How many steps the walkthrough has. It is how many dots there are.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -277,7 +277,7 @@
       <tr><td><span class="api__name"><code>action</code></span></td><td>The label of the button that moves the walkthrough on.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -285,7 +285,7 @@
       <tr><td><span class="api__name"><code>update:step</code></span></td><td>Fires when the action moves the walkthrough on, carrying the step it moved to. The last step stays where it is. This is the event `v-model:step` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
         <p>The card is a plain group of text with one real button in it, so the reader reaches the button with Tab and presses it with space or enter — the browser's own. The ring around the target is a shape and carries no text: what the walkthrough is about is said by the card, not by the circle, so the ring is hidden from the reader. The dots are the same — they carry no text, so the row of them is what the host labels with the step it is on. There is no scrim here: dimming the page needs a colour the vocabulary does not name, and the library does not invent one. A host that wants the walkthrough to move the reader's attention has to move the focus and announce the step itself.</p>

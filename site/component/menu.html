@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Menu <span class="meta">菜单</span></h1>
+      <h1 class="site-title">Menu <span class="meta">菜单</span></h1>
       <p class="lede">A list of places to go, with groups that fold away. The groups are &lt;details&gt; elements, so the browser opens and closes them and keeps them open across a reload.</p>
       <p class="meta">
         <span class="tag">ul, li, details, summary, a</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The icon slot is deliberately empty. The library ships no icon font and no image, so the slot is a sized empty span the host fills with whatever it already uses — an inline SVG, a sprite, a character. It carries the space either way, so adding a glyph does not move the text.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Vertical · 纵向</div>
         <div class="example__desc">A vertical menu with one group. The group is a &lt;details&gt;, so the browser owns the open and closed state and the marker is drawn by the stylesheet.</div>
@@ -309,7 +309,7 @@
   &lt;/li&gt;
 &lt;/ul&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -331,7 +331,7 @@
       <tr><td><code>.um-menu--menu-trigger-hover</code></td><td>Hover trigger</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -346,7 +346,7 @@
       <tr><td><span class="api__name"><code>menu-trigger</code></span></td><td><code>enum = click | hover</code></td><td><code>click</code></td><td>How a group opens. The click trigger is the base class on its own, and the group opens when its title is pressed, because the group is a &lt;details&gt; and the browser owns that. The hover trigger adds um-menu--menu-trigger-hover, and the group also opens while the pointer is on it or while the focus is inside it.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -355,7 +355,7 @@
       <tr><td><span class="api__name"><code>title</code></span></td><td>The title of the group. It goes in the group's summary, beside the marker.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -364,7 +364,7 @@
       <tr><td><span class="api__name"><code>select</code></span></td><td>Fires when an entry is pressed. It carries the text of the entry and the event itself.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>
         <p>The menu is a &lt;ul&gt; of &lt;li&gt;s, so the entries are announced as a list and the reader hears how many there are. A group is a &lt;details&gt; with a &lt;summary&gt;, so it opens with Enter or Space and the browser says whether it is open or closed. The icon slot is aria-hidden: it is empty in the markup, and whatever the host puts there is decoration beside a label that is already read out.</p>

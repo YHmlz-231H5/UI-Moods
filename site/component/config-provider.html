@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Config Provider <span class="meta">全局配置</span></h1>
+      <h1 class="site-title">Config Provider <span class="meta">全局配置</span></h1>
       <p class="lede">Element Plus's config provider is a Vue context: it hands the global size, the z-index, the locale and the namespace down to everything beneath it. A CSS-only library has no context to hand anything down, so this one is an attribute contract instead — a wrapper element carrying data-um-size and data-um-radius, and the library's own CSS answering to them. It sets the density and the radius mode of its subtree, and it says plainly that it cannot do the rest: there is no locale for it to set and no z-index for it to hand out.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The density is collapsed onto a rung the provider does not itself override. A custom property cannot be shrunk by re-declaring it in terms of itself — that is a cycle, and the browser throws the value away — so the small rule points the two rungs above it at the small one and leaves the small one alone, and the large rule walks the chain upwards and leaves the large one alone. The circle radius is left alone for the same reason a circle is round in every mood, and the pill radius is left alone because a pill is a shape the host asked for rather than a box. The provider does not pretend to be a context: it cannot set a locale, it has no namespace to prepend, and there is no z-index for it to hand out. It cannot carry a theme override for another component either: Element Plus's button, dialog and link props are theme overrides, and a theme override here would mean restating the other component's own rules or remapping the shared token roles — and neither is the provider's to do.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Density · 密度</div>
         <div class="example__desc">Three providers, each with a button, a tag and a field in it. The control scale has collapsed onto a different rung in each one, so the button, the field and the type around them are all smaller or larger. The provider that says md is the default, and it is the one the page would have looked like anyway.</div>
@@ -229,14 +229,14 @@
   &lt;span class=&quot;um-tag um-tag--success&quot;&gt;Synced&lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-config-provider</code></td><td>The base class. Every instance carries it.</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -244,7 +244,7 @@
       <tr><td><span class="api__name"><code>radius</code></span></td><td><code>enum = soft | square</code></td><td><code>soft</code></td><td>The radius mode of the subtree. square collapses the box radii onto a flat edge; soft is the default, and it changes nothing.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -252,7 +252,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The provider carries no role of its own: it is a plain wrapper, and the elements inside it keep the roles they already had. The density is a visual change, and it changes nothing an assistive technology reads — the same sentence is announced in the same place whether the controls around it are small or large. A smaller control is still a control, and the focus ring around it is still the theme's own.</p>
 
     </main>

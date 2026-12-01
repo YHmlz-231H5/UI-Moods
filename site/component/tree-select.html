@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Tree Select <span class="meta">树选择器</span></h1>
+      <h1 class="site-title">Tree Select <span class="meta">树选择器</span></h1>
       <p class="lede">A tree you pick a leaf from. The branches are disclosures, so the browser opens and closes them, and the leaf that is picked is a real radio, so the browser keeps exactly one of them picked.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">A branch is a disclosure and a leaf is a radio, and the two answer different questions: the disclosure says what is inside, the radio says what is chosen. The circle is drawn by this component rather than borrowed from the radio component, because a class the stylesheet does not declare paints nothing — and the drawn mark is the same one the radio draws, so the two look alike. The arrow takes the room the circle takes on a leaf, so a branch name and a leaf name start at the same place.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A tree to pick from · 一棵可以挑的树</div>
         <div class="example__desc">One branch, open, with a leaf under it. The leaf that is picked is a real radio, so the pick is the browser's and not a class. The levels are held apart by indentation alone.</div>
@@ -245,7 +245,7 @@
   &lt;/details&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -298,7 +298,7 @@
       <tr><td><code>.um-tree-select--tag-effect-plain</code></td><td>Tag effect plain</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -328,7 +328,7 @@
       <tr><td><span class="api__name"><code>tag-effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the chips are painted: a tint, a solid fill or an outline with no fill. The tint is the one the library draws, so it needs no modifier; the solid fill adds um-tree-select--tag-effect-dark and the outline adds um-tree-select--tag-effect-plain.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -344,7 +344,7 @@
       <tr><td><span class="api__name"><code>loading</code></span></td><td>What the tree says while the data is on its way.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -355,7 +355,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code> <code>Arrow keys</code></p>
         <p>Every branch is a real &lt;details&gt; and every branch name is a real &lt;summary&gt;, so the browser announces each one as a disclosure button and says whether it is open. The leaves are real radios that share one name, so the browser keeps exactly one of them picked, the arrow keys move the pick inside the group and Tab moves between groups. The input is hidden visually rather than removed from the accessibility tree, so it keeps its place in the tab order and its label. The row knows it is picked because it holds the input: :has() is the only way CSS can ask an element what its child is doing.</p>

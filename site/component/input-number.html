@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Input Number <span class="meta">数字输入框</span></h1>
+      <h1 class="site-title">Input Number <span class="meta">数字输入框</span></h1>
       <p class="lede">A field for a number, with a pair of buttons that step it up and down. The buttons are real buttons, so they are in the tab order and the browser announces them; the browser's own spin buttons are taken away so there is only one pair.</p>
       <p class="meta">
         <span class="tag">input, button, div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The browser's own spin buttons are removed and the custom pair takes their place, because two pairs on the same corner is one pair too many. The buttons draw their marks from CSS rather than shipping glyphs, which is why each one needs an aria-label: a drawn mark carries no text, and a button with no name is a button the reader cannot tell apart from its neighbour.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A number field with the pair of buttons on the right. Each button names itself, because its mark is drawn and carries no text.</div>
@@ -285,7 +285,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -307,7 +307,7 @@
       <tr><td><code>.um-input-number--align-end</code></td><td>Align end</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -324,7 +324,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = small | medium | large</code></td><td><code>medium</code></td><td>The height of the field. The medium size is the base class on its own, so it needs no modifier class.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -332,7 +332,7 @@
       <tr><td><span class="api__name"><code>suffix</code></span></td><td>The mark behind the number.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -340,7 +340,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>spinbutton</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>ArrowUp</code> <code>ArrowDown</code></p>
         <p>The field is a real &lt;input type=&quot;number&quot;&gt;, so the browser validates it, the arrow keys change it and a screen reader announces it as a spin button. The two buttons are real buttons, so they are in the tab order and can be pressed — but they draw their marks from CSS, so they carry no text of their own and each needs an aria-label saying which way it goes. The focus ring is on the field and on each button separately, because one ring around the whole box would say the wrong thing about what is focused.</p>

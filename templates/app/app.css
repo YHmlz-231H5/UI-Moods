@@ -646,42 +646,14 @@
 .fab { align-self: flex-end; }
 .fab svg { width: 22px; height: 22px; }
 
-.sheet {
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-card);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
+/* The sheet is the library's drawer now: the panel, the grip at the top of
+   it, its title and the rows between them are all the library's. What is
+   left here is what the library does not ship — the mark in front of a
+   row, and the tone one row carries — because the library ships no glyphs
+   and no semantics of its own. */
 
-.sheet .sh-handle {
-  width: 34px;
-  height: 4px;
-  border-radius: var(--mood-radii-badge);
-  background: var(--mood-colors-border);
-  margin: 8px auto 4px;
-}
-
-.sheet .sh-title {
-  padding: 8px 14px 10px;
-  font-size: var(--mood-typography-title-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
-}
-
-.sheet .sh-item {
-  padding: 12px 14px;
-  border-top: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  font-size: var(--mood-typography-body-size);
-  color: var(--mood-colors-text);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.sheet .sh-item svg { width: 17px; height: 17px; color: var(--mood-colors-text-secondary); }
-.sheet .sh-item.danger { color: var(--mood-colors-danger-text); }
+.um-drawer--sheet .sh-icon svg { width: 17px; height: 17px; color: var(--mood-colors-text-secondary); }
+.um-drawer--sheet .sh-danger { color: var(--mood-colors-danger-text); }
 
 /* ------------------------------------------------------------ key value */
 

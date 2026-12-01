@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>PageHeader <span class="meta">页头</span></h1>
+      <h1 class="site-title">PageHeader <span class="meta">页头</span></h1>
       <p class="lede">The title of a page, the line that says what the page is about, and the actions that belong to it. The title is a real heading at the level the page asks for, so the document outline stays right however the header is styled.</p>
       <p class="meta">
         <span class="tag">header, div, h1, p</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The title's level and its size are two different things, and this component keeps them apart: the class sets the size, the element sets the level. A header that is always an &lt;h1&gt; is wrong on every page that has a title of its own above it, and a header whose level follows its size is wrong on every page whose outline is not a list of font sizes.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A title, a subtitle and the actions that belong to the page. The buttons arrive without a class of their own, and the actions area gives them a shape; a button that brings its own class keeps it.</div>
@@ -225,7 +225,7 @@
   &lt;/div&gt;
 &lt;/header&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -242,7 +242,7 @@
       <tr><td><code>um-page-header__main</code></td><td>Main</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -253,7 +253,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the header is. The middle size is the band — the base class on its own — and the two ends of the ladder are a heading inside a page and the title a page opens with.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -267,7 +267,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code></p>
         <p>The header is a &lt;header&gt; element, so it is the banner landmark of the section it sits in, and the reader hears it as such. A page that carries several of these — the small form, one per section — should use a &lt;div&gt; instead: a page has one banner, not one per section, and a reader who is told 'banner' three times is told nothing. The title is a real heading at the level the page asks for — the class sets the size, the element sets the level — so the reader can jump to it and the outline of the document stays true. The actions come after the title in the source, which is the order they are read in: what the page is, then what can be done to it.</p>
 

@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Image <span class="meta">图片</span></h1>
+      <h1 class="site-title">Image <span class="meta">图片</span></h1>
       <p class="lede">A frame for a picture: it holds the space the picture will take, shows a placeholder while there is none, and decides how the picture fills that space.</p>
       <p class="meta">
         <span class="tag">figure</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The frame owns the shape and the fill behind the picture, and the picture owns only how it fills the frame. The caption is under the frame rather than over it, because a band of colour on top of a picture is a colour no role names and its contrast cannot be measured against anything. The placeholder is drawn from borders in the muted-shape role: it is a shape with no label, so it has to clear 3:1 against the page on its own. A picture that failed is not a picture, so the broken one is taken out of the frame and the placeholder stands in for it.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A picture · 一张图片</div>
         <div class="example__desc">The picture is cropped to the frame, and the caption sits under the frame rather than on top of it: a caption band over a picture would be a colour no role names. The frame is the medium size.</div>
@@ -217,7 +217,7 @@
   &lt;figcaption class=&quot;um-image__caption&quot;&gt;The build that passed&lt;/figcaption&gt;
 &lt;/figure&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -241,7 +241,7 @@
       <tr><td><code>.um-image__image--error</code></td><td>Error</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -256,7 +256,7 @@
       <tr><td><span class="api__name"><code>loading</code></span></td><td><code>enum = eager | lazy</code></td><td><code>eager</code></td><td>How the browser loads the picture. It is the native loading attribute on the img, so the browser decides.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -266,7 +266,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>figure</code></p>
         <p>The picture is a real &lt;img&gt; with an alt, so the reader gets the text instead of the picture when the picture is the content, and nothing at all when the picture is only decoration. The placeholder is a shape and carries no text, so it is hidden from the reader. The caption is a real &lt;figcaption&gt;, so it is announced with the picture.</p>
 

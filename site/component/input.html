@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Input / Textarea / Select <span class="meta">输入框 / 文本域 / 选择器</span></h1>
+      <h1 class="site-title">Input / Textarea / Select <span class="meta">输入框 / 文本域 / 选择器</span></h1>
       <p class="lede">The three text controls a form is mostly made of: a single-line input, a multi-line textarea and a native select. One stylesheet gives all three the same border, focus ring and disabled treatment, so a form reads as one form.</p>
       <p class="meta">
         <span class="tag">input, textarea, select</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The three controls are three classes, not three variants: um-textarea and um-select carry no modifier, so the family is told apart by the class you write rather than by a modifier you add. The textarea is three control-heights tall and resizes vertically. The select drops the platform arrow and draws its own, because the platform arrow does not follow the theme.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">The three controls · 三种控件</div>
         <div class="example__desc">One class each: um-input for a single line, um-textarea for several, um-select for a choice. They are not variants of one another — they are three classes that share one stylesheet.</div>
@@ -235,7 +235,7 @@
         <pre class="example__code">&lt;input class=&quot;um-input um-input--filled&quot; type=&quot;text&quot; placeholder=&quot;Filled&quot; aria-label=&quot;Filled&quot; /&gt;
 &lt;input class=&quot;um-input um-input--dark&quot; type=&quot;text&quot; placeholder=&quot;Dark&quot; aria-label=&quot;Dark&quot; /&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -262,7 +262,7 @@
       <tr><td><code>.um-input--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -282,7 +282,7 @@
       <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -293,7 +293,7 @@
       <tr><td><span class="api__name"><code>append</code></span></td><td>The content at the end of the field, away from the text.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -305,7 +305,7 @@
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the button that empties the field. The library installs no listener — the field is emptied by the host that owns the value.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>Every control keeps its native element, so the roles, the keyboard behaviour and the form submission all come from the platform: textbox for the input and the textarea, combobox for the select. The select's arrow is drawn with two CSS gradients instead of the native one, because the native arrow ignores the theme; the option list is still the platform's. A disabled control uses the real disabled attribute, so it is skipped by the tab order.</p>
 
     </main>

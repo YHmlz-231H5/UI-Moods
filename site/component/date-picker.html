@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Date Picker <span class="meta">日期选择器</span></h1>
+      <h1 class="site-title">Date Picker <span class="meta">日期选择器</span></h1>
       <p class="lede">A field for a date. It is a real &lt;input type=&quot;date&quot;&gt; inside a box the library draws, so the browser validates the date, the arrow keys walk through it and the reader's own calendar opens it.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The picker is the browser's own, and the library does not take it away: hiding the native indicator would remove the only way to open the calendar without JavaScript. The drawn glyph beside the date is decoration, so it is hidden from the screen reader and the field needs a label of its own. The indicator's colour follows the reader's system rather than the mood, because the contract has no role for &quot;this mood is a dark one&quot; and a wrong colour was not an option.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Single date · 单个日期</div>
         <div class="example__desc">One date in one field. The calendar glyph is the library's own decoration; the button that opens the picker is the browser's, on the other side of the date.</div>
@@ -217,7 +217,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -237,7 +237,7 @@
       <tr><td><code>.um-date-picker--clearable</code></td><td>Clearable</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -255,7 +255,7 @@
       <tr><td><span class="api__name"><code>clearable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts a button at the end of the field that empties it. The button is a real one, so it is in the tab order and it can be pressed with the keyboard.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -263,7 +263,7 @@
       <tr><td><span class="api__name"><code>range-separator</code></span></td><td>The mark between the two dates of a range. The rule steps aside for it, so the host's own mark is what is read between the two dates.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -273,7 +273,7 @@
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the button that empties the field. The library installs no listener — the date is the host's, and so is what an empty field means.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>textbox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Enter</code></p>
         <p>The field is a real &lt;input type=&quot;date&quot;&gt;, so the browser validates it, the arrow keys walk through the parts of the date and a screen reader announces it as a date field with its own segments. Give it a real &lt;label for&gt; or an aria-label — the drawn calendar glyph is decorative and carries no text. The button that opens the picker is the browser's own and is left where the browser puts it; the library's glyph is decoration beside it, not a second control.</p>

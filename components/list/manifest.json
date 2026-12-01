@@ -15,7 +15,8 @@
   },
   "variants": [
     { "id": "plain", "name": "Plain", "nameZh": "无边框", "state": "ghost", "note": "The rows sit straight on the page with no frame around them. The base class on its own is already this, so the modifier is only needed to name the state." },
-    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "The list gets a frame and a surface of its own, and the rows sit inside it. The surface is the flattened one rather than a translucent fill, because a translucent fill lets the colour behind it through and the rows would come out a step lighter than the contract says." }
+    { "id": "bordered", "name": "Bordered", "nameZh": "带边框", "state": "outline", "note": "The list gets a frame and a surface of its own, and the rows sit inside it. The surface is the flattened one rather than a translucent fill, because a translucent fill lets the colour behind it through and the rows would come out a step lighter than the contract says." },
+    { "id": "inset", "name": "Inset", "nameZh": "内缩", "state": "ghost", "note": "The rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own. It is the form a list takes inside another panel — a sheet, a panel of choices — where the rule between two rows runs the whole width of the panel and the words are held off its edge." }
   ],
   "sizes": [
     { "id": "sm", "name": "Small", "nameZh": "小", "note": "The row is padded tightly and the title takes the caption size." },
@@ -35,7 +36,7 @@
     { "id": "meta", "name": "Meta", "nameZh": "元信息", "note": "The trailing part: the time, the count, the actions. It stands at the end of the row, and it is a row of its own — so it can hold more than one thing, a value and a mark, a count and a chevron." }
   ],
   "props": [
-    { "name": "variant", "type": "enum", "values": ["plain", "bordered"], "default": "plain", "description": "Whether the list is framed. The plain run is the base class on its own; the bordered run adds um-list--bordered.", "descriptionZh": "这份列表要不要加框。无边框就是只写基类;带边框再加上 um-list--bordered。" },
+    { "name": "variant", "type": "enum", "values": ["plain", "inset", "bordered"], "default": "plain", "description": "How the list sits on the page. The plain run is the base class on its own: the rows sit straight on the page with no frame around them. The inset run adds um-list--inset: the rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own. The bordered run adds um-list--bordered: the list gets a frame and a surface of its own.", "descriptionZh": "这份列表怎么放在页面上。无边框就是只写基类:各行直接排在页面上,外面没有框。内缩再加上 um-list--inset:各行往里让开,外面那道框是它所在面板自己的框。带边框再加上 um-list--bordered:列表有自己的外框和底色。" },
     { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "How much room a row takes. The medium size is the base class on its own.", "descriptionZh": "每一行占多少地方。中号就是只写基类。" },
     { "name": "split", "type": "boolean", "default": "true", "description": "Whether a rule divides the rows. It is on by default — the base class on its own — and turning it off adds um-list--no-split.", "descriptionZh": "各行之间要不要有一道线。默认是有的 —— 只写基类就有 —— 关掉它要加上 um-list--no-split。" },
     { "name": "hoverable", "type": "boolean", "default": "false", "since": "1.1.0", "description": "Whether a row takes the light fill while the pointer is on it. It is off by default: a row that highlights under the pointer says the row can be acted on, and a row that cannot be should not say so.", "descriptionZh": "指针停在某一行上时,这一行要不要变成浅色底。默认是不变:会跟着指针高亮的行,是在说这一行可以操作,而不能操作的行不该这么说。" }
@@ -70,6 +71,14 @@
       "description": "The framed form: the list gets a border and a surface of its own, and the rows sit inside it. The rows are not padded at the sides, so the rule runs the whole width of the frame.",
       "descriptionZh": "带边框的形态:列表有自己的外框和底色,各行排在里面。行的两侧不留白,所以那道线从外框的一头通到另一头。",
       "markup": "<ul class=\"um-list um-list--bordered\">\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">North Europe</span>\n      <span class=\"um-list__description\">18 nodes · all reporting</span>\n    </div>\n    <span class=\"um-list__meta\">healthy</span>\n  </li>\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">South America</span>\n      <span class=\"um-list__description\">9 nodes · 2 not reporting</span>\n    </div>\n    <span class=\"um-list__meta\">degraded</span>\n  </li>\n  <li class=\"um-list__item\">\n    <div class=\"um-list__body\">\n      <span class=\"um-list__title\">East Asia</span>\n      <span class=\"um-list__description\">24 nodes · all reporting</span>\n    </div>\n    <span class=\"um-list__meta\">healthy</span>\n  </li>\n</ul>"
+    },
+    {
+      "id": "inset",
+      "title": "Inside a panel",
+      "titleZh": "在面板里",
+      "description": "The inset form. The rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own — here a card. The rule between two rows runs the whole width of the panel, because the rule is drawn on the row and the row's own padding sits inside it.",
+      "descriptionZh": "内缩的形态。各行往里让开,外面那道框是它所在面板自己的框 —— 这里是一张卡片。两行之间的线从面板的一头通到另一头,因为线是画在行上的,行自己的留白在它里面。",
+      "markup": "<div class=\"um-card um-card--shadow-never\">\n  <ul class=\"um-list um-list--inset\">\n    <li class=\"um-list__item\">\n      <div class=\"um-list__body\">\n        <span class=\"um-list__title\">Standard delivery</span>\n        <span class=\"um-list__description\">Free · arrives on the 13th</span>\n      </div>\n    </li>\n    <li class=\"um-list__item\">\n      <div class=\"um-list__body\">\n        <span class=\"um-list__title\">Next day</span>\n        <span class=\"um-list__description\">Fifteen yuan</span>\n      </div>\n    </li>\n    <li class=\"um-list__item\">\n      <div class=\"um-list__body\">\n        <span class=\"um-list__title\">Collect in store</span>\n        <span class=\"um-list__description\">Twenty yuan off</span>\n      </div>\n    </li>\n  </ul>\n</div>"
     },
     {
       "id": "no-divider",

@@ -12,8 +12,8 @@
 
 import { defineComponent, cloneVNode, h } from "vue";
 
-/** The two forms the list can take; the plain one is the base class. */
-const VARIANTS = ["plain", "bordered"];
+/** The three forms the list can take; the plain one is the base class. */
+const VARIANTS = ["plain", "inset", "bordered"];
 
 /** The sizes the list can take; the medium one is the base class. */
 const SIZES = ["sm", "md", "lg"];

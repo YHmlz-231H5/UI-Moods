@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Slider <span class="meta">滑块</span></h1>
+      <h1 class="site-title">Slider <span class="meta">滑块</span></h1>
       <p class="lede">A number picked by sliding along a track. It is a native range input, so the drag, the steps and the value are the platform's.</p>
       <p class="meta">
         <span class="tag">input</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The track is drawn twice, once for the WebKit pseudo-element and once for the Firefox one, and the thumb the same way. That duplication is the price of styling a native control: there is no single standard pseudo-element for either, so both engines get the same geometry instead of one of them getting the default.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A range · 取值范围</div>
         <div class="example__desc">The bounds and the step are plain attributes. Whatever the browser shows for the value — the tooltip on some platforms — is not painted by the library, because that popup belongs to the platform.</div>
@@ -169,7 +169,7 @@
         </div>
         <pre class="example__code">&lt;input class=&quot;um-slider&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;60&quot; disabled /&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -182,7 +182,7 @@
       <tr><td><code>.um-slider--show-stops</code></td><td>Show stops</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -198,7 +198,7 @@
       </tbody>
     </table>
 
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -207,7 +207,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>slider</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Home</code> <code>End</code> <code>Page Up</code> <code>Page Down</code></p>
         <p>A real &lt;input type=&quot;range&quot;&gt;: the browser owns the drag, the arrow keys, Home and End, and the announcement of the value. The track and the thumb are painted through the vendor pseudo-elements, so the control has no child elements and no markup of its own to keep in sync.</p>

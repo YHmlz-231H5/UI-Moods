@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Transfer <span class="meta">穿梭框</span></h1>
+      <h1 class="site-title">Transfer <span class="meta">穿梭框</span></h1>
       <p class="lede">Two lists side by side with a button between them: what is available on one side, what has been chosen on the other. The whole thing is a form, so the move is a submission.</p>
       <p class="meta">
         <span class="tag">form, input, button, ul</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The move is a submission, not an animation. The buttons are real submit buttons that carry their direction in their value, and the ticked options are the form's own fields, so a host that receives the post can move them and write the two lists back. The library draws the two panels, the rows and the arrows; the arrows are shapes made of borders, so they take the button's colour and need no glyph of its own.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Horizontal · 横向</div>
         <div class="example__desc">The two panels side by side. The move buttons are real submit buttons, so the form posts what is ticked and in which direction; the host that receives it does the moving.</div>
@@ -351,7 +351,7 @@
   &lt;/section&gt;
 &lt;/form&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -383,7 +383,7 @@
       <tr><td><code>.um-transfer--virtual-scroll</code></td><td>Virtual scroll</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -398,7 +398,7 @@
       <tr><td><span class="api__name"><code>virtual-scroll</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the rows far from the reader are left out of the layout. The browser is told how tall such a row is, so the scrollbar is right without every row being built. It adds um-transfer--virtual-scroll.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -411,7 +411,7 @@
       <tr><td><span class="api__name"><code>right-empty</code></span></td><td>What the panel on the right says when it holds no option at all.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -419,7 +419,7 @@
       <tr><td><span class="api__name"><code>submit</code></span></td><td>Fires when the form is submitted, which is how a move happens: the buttons carry the direction in their value and the ticked items in the form's own fields.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code> <code>Enter</code></p>
         <p>Every option is a real &lt;input type=&quot;checkbox&quot;&gt; inside a &lt;label&gt;, so ticking it is the browser's :checked and the value submits with the form. The two move buttons are real buttons, so they are in the tab order and can be pressed — but their arrows are drawn from borders, so each one needs an aria-label saying which way it moves. The move itself is a submission: the library has no JavaScript, so the host that receives the form does the moving and writes the two lists back.</p>

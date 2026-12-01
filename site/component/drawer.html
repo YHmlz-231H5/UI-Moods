@@ -143,16 +143,16 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Drawer <span class="meta">抽屉</span></h1>
+      <h1 class="site-title">Drawer <span class="meta">抽屉</span></h1>
       <p class="lede">A panel that slides out from the edge of the page: a side panel with a title, a body and a row of actions. It is held against the edge with fixed positioning, so it stays put while the page moves behind it.</p>
       <p class="meta">
         <span class="tag">aside, h2, div, button</span>
         <span class="tag">feedback</span>
         <span class="tag">since 1.1.0</span>
       </p>
-      <div class="note">The panel paints one surface and nothing inside it paints another: a header, a body and a footer are separated by rules rather than by fills, so the surface the reader sees is the surface the contract describes. There is no mask behind the panel, for the same reason the dialog has none: the contract has no role for a scrim, and a second translucent layer over the page is a colour no role names. What stands between the panel and the page is the shadow and the rule on its free edge.</div>
+      <div class="note">The panel paints one surface and nothing inside it paints another: a header, a body and a footer are separated by rules rather than by fills, so the surface the reader sees is the surface the contract describes. There is no mask behind the panel, for the same reason the dialog has none: the contract has no role for a scrim, and a second translucent layer over the page is a colour no role names. What stands between the panel and the page is the shadow and the rule on its free edge. The sheet form is the one that measures itself: a drawer is told how big it is and a sheet is not, because how many rows a sheet carries is the host's business. It is framed and rounded on every side, and it carries the grip at the top — the library cannot drag anything, so it draws the grip and leaves the moving to the host.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A panel on the right edge of the page, with a title, a body and a row of actions. It is fixed to the viewport, so the page moves behind it rather than under it.</div>
@@ -246,6 +246,72 @@
 &lt;/aside&gt;</pre>
       </div>
 <div class="example">
+        <div class="example__title">A sheet · 一张底部面板</div>
+        <div class="example__desc">A sheet measures itself: it takes the height of the rows it holds rather than a size it was told, and it carries the grip at the top. The rows are a list in its inset form, set in from the edges of the sheet, and the rule between two of them runs the whole width of the sheet.</div>
+        <div class="example__demo">
+<aside class="um-drawer um-drawer--sheet um-drawer--inline" style="max-width: 420px" aria-labelledby="um-drawer-sheet-title">
+  <div class="um-drawer__header">
+    <h2 class="um-drawer__title" id="um-drawer-sheet-title">Delivery</h2>
+  </div>
+  <div class="um-drawer__body">
+    <ul class="um-list um-list--inset">
+      <li class="um-list__item">
+        <span class="um-list__leading"><span class="um-icon um-icon--chevron-right" aria-hidden="true"></span></span>
+        <div class="um-list__body">
+          <span class="um-list__title">Standard delivery</span>
+          <span class="um-list__description">Free · arrives on the 13th</span>
+        </div>
+      </li>
+      <li class="um-list__item">
+        <span class="um-list__leading"><span class="um-icon um-icon--chevron-right" aria-hidden="true"></span></span>
+        <div class="um-list__body">
+          <span class="um-list__title">Next day</span>
+          <span class="um-list__description">Fifteen yuan</span>
+        </div>
+      </li>
+      <li class="um-list__item">
+        <span class="um-list__leading"><span class="um-icon um-icon--chevron-right" aria-hidden="true"></span></span>
+        <div class="um-list__body">
+          <span class="um-list__title">Collect in store</span>
+          <span class="um-list__description">Twenty yuan off</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</aside>
+        </div>
+        <pre class="example__code">&lt;aside class=&quot;um-drawer um-drawer--sheet um-drawer--inline&quot; style=&quot;max-width: 420px&quot; aria-labelledby=&quot;um-drawer-sheet-title&quot;&gt;
+  &lt;div class=&quot;um-drawer__header&quot;&gt;
+    &lt;h2 class=&quot;um-drawer__title&quot; id=&quot;um-drawer-sheet-title&quot;&gt;Delivery&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;um-drawer__body&quot;&gt;
+    &lt;ul class=&quot;um-list um-list--inset&quot;&gt;
+      &lt;li class=&quot;um-list__item&quot;&gt;
+        &lt;span class=&quot;um-list__leading&quot;&gt;&lt;span class=&quot;um-icon um-icon--chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div class=&quot;um-list__body&quot;&gt;
+          &lt;span class=&quot;um-list__title&quot;&gt;Standard delivery&lt;/span&gt;
+          &lt;span class=&quot;um-list__description&quot;&gt;Free · arrives on the 13th&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;um-list__item&quot;&gt;
+        &lt;span class=&quot;um-list__leading&quot;&gt;&lt;span class=&quot;um-icon um-icon--chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div class=&quot;um-list__body&quot;&gt;
+          &lt;span class=&quot;um-list__title&quot;&gt;Next day&lt;/span&gt;
+          &lt;span class=&quot;um-list__description&quot;&gt;Fifteen yuan&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;um-list__item&quot;&gt;
+        &lt;span class=&quot;um-list__leading&quot;&gt;&lt;span class=&quot;um-icon um-icon--chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div class=&quot;um-list__body&quot;&gt;
+          &lt;span class=&quot;um-list__title&quot;&gt;Collect in store&lt;/span&gt;
+          &lt;span class=&quot;um-list__description&quot;&gt;Twenty yuan off&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;</pre>
+      </div>
+<div class="example">
         <div class="example__title">Sizes · 尺寸</div>
         <div class="example__desc">Three widths. The middle one is the base class on its own, because the base class is already the medium panel.</div>
         <div class="example__demo">
@@ -305,7 +371,7 @@
   &lt;/div&gt;
 &lt;/aside&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -314,6 +380,7 @@
       <tr><td><code>um-drawer--top</code></td><td>From the top</td></tr>
       <tr><td><code>um-drawer--bottom</code></td><td>From the bottom</td></tr>
       <tr><td><code>um-drawer--inline</code></td><td>In the layout</td></tr>
+      <tr><td><code>um-drawer--sheet</code></td><td>Sheet</td></tr>
       <tr><td><code>um-drawer--sm</code></td><td>Size: sm</td></tr>
       <tr><td><code>um-drawer--md</code></td><td>Size: md</td></tr>
       <tr><td><code>um-drawer--lg</code></td><td>Size: lg</td></tr>
@@ -325,20 +392,21 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>direction</code></span></td><td><code>enum = right | left | top | bottom</code></td><td><code>right</code></td><td>Which edge the panel slides out from. The right edge is the base class on its own; the other three add um-drawer--left, um-drawer--top or um-drawer--bottom.</td></tr>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How wide the panel is. A panel that comes from the side measures across; one that comes from the top or the bottom measures down. The size is a measure of the panel's own type, so it grows with the mood's text.</td></tr>
       <tr><td><span class="api__name"><code>inline</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the panel is part of the layout instead of floating over it. It adds um-drawer--inline.</td></tr>
+      <tr><td><span class="api__name"><code>sheet</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the panel is a sheet: it measures itself instead of taking a size it was told, it is framed and rounded on every side, and it carries the grip at the top. It adds um-drawer--sheet.</td></tr>
       <tr><td><span class="api__name"><code>title</code></span></td><td><code>string</code></td><td>—</td><td>The heading of the panel.</td></tr>
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>boolean</code></td><td>—</td><td>Whether the panel is on the page. A drawer that was not asked for is hidden rather than painted over the page.</td></tr>
       <tr><td><span class="api__name"><code>show-close</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the panel carries a close button in its header.</td></tr>
       <tr><td><span class="api__name"><code>with-header</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the panel has a header at all. Without one there is no title and no close button.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -348,7 +416,7 @@
       <tr><td><span class="api__name"><code>footer</code></span></td><td>The actions in the footer.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -357,7 +425,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the panel appears or is taken away, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>complementary</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code></p>
         <p>The panel is an &lt;aside&gt;, so it is a complementary landmark, and it names itself with aria-labelledby pointing at its own title — so a page with two drawers tells them apart. The title is a real heading, so the reader can jump to it. The panel is not modal: it does not take the focus, it does not make the page behind it inert, and it does not close itself, because all of that belongs to a dialog. The close button is a real button with a name; what it does is the host's, and the library only gives it a shape.</p>

@@ -119,6 +119,18 @@
   padding-inline: var(--um-space-sm);
 }
 
+/* The inset form: the rows are set in from the edge of the panel they
+   stand in, and the frame around them is the panel's own.
+
+   It is the form a list takes inside another panel — a sheet, a panel of
+   choices — where the rule between two rows runs the whole width of that
+   panel while the words are held off its edge. The rule is drawn on the
+   row, so it runs the full width and the row's own padding sits inside
+   it: the same arrangement the framed list has, without the frame. */
+.um-list--inset .um-list__item {
+  padding-inline: var(--um-space-sm);
+}
+
 /* The rows are not divided by a rule. The divider is on by default — it is
    the base class on its own — so this class is what takes it away. */
 .um-list--no-split .um-list__item + .um-list__item {

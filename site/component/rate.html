@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Rate <span class="meta">评分</span></h1>
+      <h1 class="site-title">Rate <span class="meta">评分</span></h1>
       <p class="lede">A row of stars the reader sets by choosing one. The stars are real radio buttons under a drawn shape, so the value is the browser's own value and the group is the browser's own group.</p>
       <p class="meta">
         <span class="tag">input, label, span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">How many stars are filled is read off the checked radio with `:has()`, and the stylesheet carries one rule per star — CSS cannot compare two positions, and a custom property is not substituted inside a selector, so the count has to be written into the selector itself. The stylesheet stops at five. The star itself is a polygon cut out of a square: the library ships no icon font, and a filled star and an empty star are the same shape in two colours, which a glyph font would have had to ship twice.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">Five stars with the third one chosen. Every radio carries its own name, because the label beside it is a drawn shape with no text in it.</div>
@@ -307,7 +307,7 @@
   &lt;label class=&quot;um-rate__item&quot; for=&quot;um-rate-large-2&quot;&gt;&lt;span class=&quot;um-rate__icon&quot;&gt;&lt;/span&gt;&lt;span class=&quot;um-rate__active&quot;&gt;&lt;/span&gt;&lt;/label&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -332,7 +332,7 @@
       <tr><td><code>.um-rate--show-text</code></td><td>Show text</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -348,7 +348,7 @@
       </tbody>
     </table>
 
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -356,7 +356,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>radiogroup</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>ArrowLeft</code> <code>ArrowRight</code></p>
         <p>The stars are five real radio buttons in one group, so the browser announces the group, moves between the stars with the arrow keys and keeps the chosen one. Each radio needs an accessible name of its own — the label beside it carries no text, because the star is a drawn shape — so give every radio an aria-label such as &quot;3 out of 5&quot;. The drawn star is a picture and is hidden from the accessibility tree by the radio's own name; the focus ring goes on the item, because a clipped element cannot show an outline. In the read-only form the radios are gone from the tree, so the group needs a name of its own: role=&quot;group&quot; with an aria-label carrying the score, and the words beside the stars are read as the group's content.</p>

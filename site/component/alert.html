@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Alert <span class="meta">警告</span></h1>
+      <h1 class="site-title">Alert <span class="meta">警告</span></h1>
       <p class="lede">A message that stays in the page and says what the reader has to know: the run failed, the quota is nearly gone, the sync is through. The variant colours the border and the mark, not the text.</p>
       <p class="meta">
         <span class="tag">div</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The variant colours the border, the mark chip, the disc in front of the body and the icon, and nothing else. The words keep the mood's own text colours — the title in the strong one, the line under it in the secondary one — so an alert never changes the reading colour of the paragraph it interrupts. The icon takes the variant's graphic colour rather than its fill colour, because it is a shape that carries its meaning on its own.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Variants · 变体</div>
         <div class="example__desc">Each variant colours the border and the mark chip. The title, the description and the mark's own text all come from the mood's regular text colours.</div>
@@ -321,7 +321,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -345,7 +345,7 @@
       <tr><td><code>.um-alert--effect-plain</code></td><td>Plain effect</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -356,7 +356,7 @@
       <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the panel itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the variant's own colour, so the words on it take the foreground derived for that fill. The plain run drops the fill altogether.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -366,14 +366,14 @@
       <tr><td><span class="api__name"><code>glyph</code></span></td><td>The host's own mark, standing in the disc in front of the body. The library draws the disc; the mark inside it is the host's.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>close</code></span></td><td>Fires when the reader presses the close button. The library installs no listener — the host decides what closing means, and the alert itself stays on the page until the host takes it away.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>The alert is a plain container, so it carries no role of its own. When it appears without the user asking for it, give it role=&quot;alert&quot; (urgent) or role=&quot;status&quot; (informational) so it is announced; an alert that was already on the page when it loaded does not need one. The mark chip is a label, so hide it with aria-hidden when the title already says the same thing.</p>
 
     </main>

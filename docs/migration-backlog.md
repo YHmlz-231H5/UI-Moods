@@ -12,9 +12,9 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 15 |
-| 应用包样式表的规则 | 164 条,19810 字节 |
-| 还留在应用包身上的 CSS | 11469 字节 |
+| 还没搬的块类型 | 14 |
+| 应用包样式表的规则 | 160 条,18995 字节 |
+| 还留在应用包身上的 CSS | 10405 字节 |
 
 ## 按次数排
 
@@ -23,7 +23,6 @@
 | `statusbar` | own | 60 | 3 | 438 |
 | `banner` | own | 13 | 10 | 1415 |
 | `bars` | own | 10 | 15 | 1746 |
-| `sheet` | own | 7 | 7 | 1064 |
 | `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 3 | 721 |
 | `donut` | own | 6 | 8 | 1048 |
@@ -92,22 +91,6 @@
 | `.chart-legend .lg.ok i` | 62 | 是 |
 | `.chart-legend .lg.warn i` | 66 | 是 |
 | `.chart-legend .lg.danger i` | 70 | 是 |
-
-### `sheet` —— own(7 次,1064 字节)
-
-> a panel that rises from the bottom with a handle on it. It is the phone's own drawer, and the library's drawer is a page's
-
-画的类:`danger` `sh-handle` `sh-item` `sh-title` `sheet`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.chart-legend .lg.danger i` | 70 | 是 |
-| `.sheet` | 247 |  |
-| `.sheet .sh-handle` | 160 |  |
-| `.sheet .sh-title` | 157 |  |
-| `.sheet .sh-item` | 270 |  |
-| `.sheet .sh-item svg` | 94 |  |
-| `.sheet .sh-item.danger` | 66 | 是 |
 
 ### `calendar` —— own(7 次,796 字节)
 

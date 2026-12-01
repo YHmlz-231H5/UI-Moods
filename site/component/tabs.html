@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Tabs <span class="meta">标签页</span></h1>
+      <h1 class="site-title">Tabs <span class="meta">标签页</span></h1>
       <p class="lede">One row of tabs over several panels of content. The tabs are radio inputs, so the browser keeps the selection, the focus and the arrow keys without a line of script.</p>
       <p class="meta">
         <span class="tag">input, label, section</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The tabs are radio inputs, and each radio sits inside the label of its own tab, so the browser sees one group of radios and holds it as a single stop in the tab order: Tab lands on the group, the arrow keys move along it, and the browser keeps exactly one radio picked. The stylesheet pairs the Nth radio with the Nth panel by position, so the panels are &lt;section&gt;s after the bar of tabs — `nth-of-type` has to count them apart from the &lt;div&gt; that holds the header. Four panels are wired out of the box; a fifth needs one more selector in this file, not a line of JavaScript. The close mark and the add mark are the one thing the stylesheet cannot do on its own: drawing them is the library's job, but closing a tab means taking a radio and a panel out of the document and adding one means writing a new pair, and that is the host's script. The marks are real buttons, so the keyboard reaches them and the host's own listener does the rest.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">Three tabs over three panels. Each radio sits inside the label of its own tab, so the bar of tabs is one group of radios and the browser keeps exactly one of them picked. The stylesheet pairs the Nth radio with the Nth panel by position.</div>
@@ -481,7 +481,7 @@
   &lt;section class=&quot;um-tabs__panel&quot;&gt;What happened, in order.&lt;/section&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -506,7 +506,7 @@
       <tr><td><code>.um-tabs--addable</code></td><td>Addable</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -521,7 +521,7 @@
       <tr><td><span class="api__name"><code>addable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the bar of tabs carries the mark that adds a tab. The mark stands at the end of the row, and it is a real button, so the keyboard reaches it; writing the new radio and the new panel is the host's script. It adds um-tabs--addable.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -530,7 +530,7 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td>The label of one tab. It is called once per tab with its index, the way the panel slot is.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -540,7 +540,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when another tab is picked, carrying the number of the tab that is now on screen. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>radiogroup</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Space</code></p>
         <p>The header is a radio group and the control under each tab is a radio input. The radio is the only thing in the markup that can carry the selection, and it carries it natively: the browser announces the picked tab as checked and the reader knows which one is open. That is also why the header says radiogroup and not tablist — a tablist promises tabs, and a tab has to say aria-selected, which cannot be written without JavaScript and would be stale the moment the reader picked another tab. The panels say group for the same reason: there is no tab to own a tab panel. What the reader gets is a group of radios with one of them checked, which is exactly what the widget is. The close mark and the add mark, when the bar carries them, are real buttons inside the bar: the keyboard reaches them and the browser announces them as buttons. What they do to the document is the host's script.</p>

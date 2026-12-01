@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Dialog <span class="meta">对话框</span></h1>
+      <h1 class="site-title">Dialog <span class="meta">对话框</span></h1>
       <p class="lede">A panel that asks the reader something, written as a &lt;dialog&gt;. It is shown the way a dialog is shown without JavaScript — open in the markup — and it is closed the way the browser closes one: the close button submits the form around it, and the form's method is dialog.</p>
       <p class="meta">
         <span class="tag">dialog, form, h2, div, button</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The close button is the browser's own, not a handler of the library's. A &lt;form method=&quot;dialog&quot;&gt; inside the dialog turns a submit into a close, so the button needs no listener and the component needs no JavaScript at all — which also means the button keeps working when the host opens the panel with showModal(). What the library does not paint is the mask: the backdrop of a modal dialog belongs to the browser, and the static form has none, because there is no role in the contract for a scrim and a second translucent layer over the page is a colour no role names.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A panel with a title, a body and two actions. The close button is a submit button inside a form whose method is dialog, so it closes the panel the way the browser closes one — and the cross is drawn from two borders, so it needs no icon font.</div>
@@ -297,7 +297,7 @@
   &lt;/form&gt;
 &lt;/dialog&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -319,7 +319,7 @@
       <tr><td><code>.um-dialog--fullscreen</code></td><td>Fullscreen</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -334,7 +334,7 @@
       <tr><td><span class="api__name"><code>show-close</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the panel carries a close button in its header.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -345,7 +345,7 @@
       <tr><td><span class="api__name"><code>actions</code></span></td><td>The actions in the footer.</td></tr>
       </tbody>
     </table>
-      <h2>Events</h2>
+      <h2 class="site-heading">Events</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -354,7 +354,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the panel opens or closes, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>dialog</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Escape</code></p>
         <p>The panel is a &lt;dialog&gt;, so the browser knows it is a dialog, and the dialog points at its title with aria-labelledby so the reader hears what the panel is about instead of a bare &quot;dialog&quot;. The close button is a real button inside a form whose method is dialog: submitting it is the browser's own way of closing a dialog, so the library installs no listener and handles no key. A static dialog is not modal — it does not take the focus, it does not make the page behind it inert, and Escape does not close it, because all three of those belong to showModal(), and that is JavaScript. Put the panel in the flow where the reader expects it, and give the host a way to open it.</p>

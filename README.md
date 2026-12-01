@@ -685,13 +685,13 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 59 168 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 135 616 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 59 168 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 611 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 011 rules, 0 failures |
+| `contrast` | do the colours read? | 59 584 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 136 864 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 59 584 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 648 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 017 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 288 boxes, 0 failures |
+| `rtl` | does the library still read from the right? | 4 325 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
@@ -865,8 +865,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **33 of 48 block types on the component layer** — 653 of the 776 block
-instances — with **none left planned** and 15 the app pack's own.
+today: **34 of 48 block types on the component layer** — 660 of the 776 block
+instances — with **none left planned** and 14 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -1064,12 +1064,42 @@ fixed fifty-eight, and the band is half the mood's tightest gap where the
 pack's was a fixed seven. The ends of the sweep are square where the pack's
 arc was round, because a gradient has no cap to round.
 
+The nineteenth is the sheet, and the library had to learn a form to carry it. The
+pack's sheet was a panel that rises from the bottom with a handle on it, and the
+library's drawer is a page's: it is told how big it is, and it hangs off the edge
+of the screen. So the drawer grew a **sheet** form — a panel that measures itself,
+framed and rounded on every side, with the grip at the top drawn by the panel
+itself, because a sheet without a grip does not read as a sheet and a host that
+forgot to write one would have got a panel instead. The rows in it are the
+library's list, in a form the library did not have either: the **inset** run,
+where the rows are set in from the edge of the panel they stand in and the frame
+around them is that panel's own — so the rule between two rows runs the whole
+width of the sheet, the way the pack's did.
+
+Measured over the seven screens that carry a sheet: the panel is the same width,
+the same radius and the same surface in all of them, the title is the same size
+and the same weight, the words in the rows are the same colour, and the last
+row's tone is the same tone. What changed is the box. The panel is six pixels
+taller, the rows stand two to four pixels further in, the rules between them are
+the library's lighter rule rather than the mood's border, and the panel has the
+library's shadow, which the pack's did not. The grip is the mood's own spacing
+rather than a fixed thirty-four pixels: thirty-two in four moods and thirty-seven
+in three.
+
+The documentation pages were leaking their own typography into the examples while
+that was being measured. A rule that matched every `h2` on the site reached into
+a component's title and gave it the page's margins and the page's rule above it —
+so a picture of a drawer showed a drawer no host would ever draw. The site's own
+headings are styled by their class now, and a picture of a component shows the
+component.
+
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **13 872 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **14 352 bytes shorter**. What is *inside* a row, a notice or a
 card stays the app pack's own — the picture, the glyph, the value and the tone
 it carries — because the library ships no images and no numbers. The score
 ring is the same case: the ring is the library's now, and the number beside it
-and the word under it are still the pack's.
+and the word under it are still the pack's. So is the mark in front of a sheet's
+row: the library draws no glyphs, so the truck and the bolt are the pack's.
 
 ## What is left
 
@@ -1090,7 +1120,10 @@ went with them. Under them sit the banner (thirteen, 1 415 bytes) and the
 charts — the bar chart and the donut — which are the app pack's
 own on purpose: a chart is data, and drawing it is the host's. The score ring
 went with the last batch: it is a progress bar drawn as a ring, and it is the
-library's.
+library's. So did the sheet: it is a drawer that measures itself, and the seven
+that carried it gave up 1 064 bytes of hand-written CSS — the panel, the grip,
+the title and the rules between the rows are the library's now, and the mark in
+front of a row is still the pack's, because the library draws no glyphs.
 
 ## Current moods
 

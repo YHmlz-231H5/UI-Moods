@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Anchor <span class="meta">锚点</span></h1>
+      <h1 class="site-title">Anchor <span class="meta">锚点</span></h1>
       <p class="lede">A column of links to the sections of the page, with a rule down the side so the reader can see that they are a list of places rather than a list of links. The section being read is marked with aria-current, because CSS cannot work out what is on screen.</p>
       <p class="meta">
         <span class="tag">nav, ul, li, a</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The rule is drawn on the entries rather than on the list, so it runs through the gaps between them instead of stopping at every word. That is why the column has no gap of its own: the space between two entries is the padding of the entry below. The current entry is marked with aria-current rather than with a class the page toggles, because the marking is information about the page, not about the style — and a screen reader can act on it.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">Basic · 基础用法</div>
         <div class="example__desc">A column of sections with a rule down the side. The entry for the section being read carries aria-current, so it is the one that takes the brand colour — the stylesheet cannot know which section is on screen, so the page says.</div>
@@ -217,7 +217,7 @@
   &lt;/ul&gt;
 &lt;/nav&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -230,7 +230,7 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -238,7 +238,7 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td><code>Anchor</code></td><td>The accessible name of the nav element. Every anchor on a page needs its own, or the screen reader announces them all as the same thing.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -247,7 +247,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p><strong>Role:</strong> <code>navigation</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code></p>
         <p>The column is a &lt;nav&gt; with an aria-label, so a screen reader can jump past it and knows what it navigates, and an &lt;ul&gt;, so the entries are announced as a list and the reader hears how many there are. The entries are links to fragments, so they are in the tab order and can be followed with Enter. The entry for the section being read carries aria-current=&quot;location&quot; — the value that means &quot;this is where you are inside a set of things&quot; — and it is the only one that takes the brand colour. No stylesheet can work out which section is on screen, so the host marks it; that is the one thing an anchor needs the page to know.</p>

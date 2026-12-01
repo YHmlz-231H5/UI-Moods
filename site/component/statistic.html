@@ -143,7 +143,7 @@
       </div>
     </nav>
     <main class="site-main">
-      <h1>Statistic <span class="meta">统计数值</span></h1>
+      <h1 class="site-title">Statistic <span class="meta">统计数值</span></h1>
       <p class="lede">One number with the name of what it counts. The number is the largest thing on the block and everything else is sized around it.</p>
       <p class="meta">
         <span class="tag">div, span</span>
@@ -152,7 +152,7 @@
       </p>
       <div class="note">The value takes the display size and the prefix and the suffix take the title size, so the eye lands on the number first and the unit is read beside it. The digits are set in equal-width figures: a row of statistics has to line up, and proportional digits move the number sideways every time the value changes.</div>
 
-      <h2>Examples</h2>
+      <h2 class="site-heading">Examples</h2>
 <div class="example">
         <div class="example__title">A statistic · 一个统计值</div>
         <div class="example__desc">The title says what is counted and the number is the largest thing in the block. The digits are equal width, so a column of these lines up.</div>
@@ -257,7 +257,7 @@
   &lt;/span&gt;
 &lt;/div&gt;</pre>
       </div>
-      <h2>Classes</h2>
+      <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -275,7 +275,7 @@
       <tr><td><code>um-statistic__suffix</code></td><td>Suffix</td></tr>
       </tbody>
     </table>
-      <h2>Props</h2>
+      <h2 class="site-heading">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -285,7 +285,7 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the figure is. The middle size is the number a dashboard leads with, and the base class is already that size.</td></tr>
       </tbody>
     </table>
-      <h2>Slots</h2>
+      <h2 class="site-heading">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -295,7 +295,7 @@
       </tbody>
     </table>
 
-      <h2>Accessibility</h2>
+      <h2 class="site-heading">Accessibility</h2>
       <p>A statistic is read, not operated: nothing in it is focusable. The number is text, so it is announced as it is written. When the number is shortened for the eye — `9.9K` — the reader needs the full value, so put it in an aria-label on the content element; a screen reader cannot expand an abbreviation it does not know.</p>
 
     </main>
