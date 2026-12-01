@@ -1279,7 +1279,9 @@ headings are styled by their class now, and a picture of a component shows the
 component.
 
 The app packs' own classes for all of them are gone, and the shared screen
-stylesheet is **14 352 bytes shorter**. What is *inside* a row, a notice or a
+stylesheet is **14 062 bytes shorter** than it was before the app packs stood
+on the component layer (44 228 → 30 166 bytes). What is *inside* a row, a
+notice or a
 card stays the app pack's own — the glyph, the value and the tone it carries —
 because the library ships no glyphs and no numbers. A picture is the library's
 `image`: the frame that holds it, the shape and the rule around it and the
