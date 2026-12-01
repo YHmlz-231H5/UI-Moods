@@ -506,6 +506,18 @@ switcher over all 32 themes.
   canvas interpolates a gradient in straight alpha and a stylesheet in
   premultiplied alpha, and the two pictures differ by up to sixty units on the
   semi-transparent gradients the moods are made of.
+- **A gradient the browser interpolates in another space is refused, not
+  approximated.** A gradient whose stops are written in the modern colour
+  spelling — `color(srgb r g b / a)`, which is what `color-mix()` becomes —
+  is interpolated by Chrome in Oklab, while one whose stops are all legacy is
+  interpolated in sRGB. Both were fitted against the browser's pixels; the
+  modern one is not reproduced to the same tolerance yet, so the probe
+  declines it and the words on it are counted as unmeasurable. A word that
+  cannot be read is said so; a word read wrongly would not be.
+- **A repair is measured before it is proposed.** When a failure has more
+  than one honest fix, every candidate is run through the same probe on the
+  same pages, and the choice is made from those numbers and from pictures —
+  not from an opinion about which one looks better.
 - After implementing, self-check against the mood's `checklist.yaml`. If
   `ui-moods validate` is available, run it. For subjective items, state your
   trade-off in one sentence.

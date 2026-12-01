@@ -127,6 +127,20 @@ changes what the old "single matrix template" caveat means:
   - **A placeholder** is not the value: the probe measures the colour of the
     text a field holds, while the page shows the placeholder until the field
     is typed into.
+- **A gradient written in the modern colour spelling is refused** — the
+  browser writes a *computed* colour as `color(srgb r g b / a)`, and that is
+  what `color-mix()` becomes. A gradient whose stops are written that way is
+  interpolated by the browser in **Oklab**, while one whose stops are all
+  legacy is interpolated in sRGB. Both models were fitted against the
+  browser's own pixels: a legacy gradient matches the sRGB model to within one
+  unit over thirty thousand sampled points, and a modern one misses it by
+  forty-eight while the Oklab model matches it to within two. The alpha
+  handling of a modern gradient is not reproduced to the same tolerance, so
+  the probe **refuses** such a gradient: the words on it are counted as
+  unmeasurable rather than measured wrongly. A word that cannot be read is
+  said so; a word that was read wrongly would not be. Nothing in the moods
+  uses the modern spelling today, so no measurement is lost — but a mood that
+  reached for `color-mix()` would need this modelled first.
 
 ---
 

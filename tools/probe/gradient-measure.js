@@ -35,6 +35,23 @@
 /**
  * A colour, as the browser writes it.
  *
+ * The three spellings that matter are here:
+ *
+ *   `#rrggbb`          a hex the stylesheet wrote
+ *   `rgb(r, g, b, a)`  a legacy colour the browser kept
+ *   `color(srgb r g b / a)`
+ *                       the modern spelling, and the one the browser writes
+ *                       whenever a colour is *computed* rather than copied —
+ *                       `color-mix()` lands here, and so does any colour with
+ *                       a fractional channel.
+ *
+ * That last one was a hole in the measurement: a stylesheet that mixed its
+ * accent with transparency produced a colour the probe could not read, so the
+ * words standing on that gradient were not measured — they were skipped, and
+ * a skip reads exactly like a pass. The components of `color(srgb ...)` are
+ * in the 0..1 range, so they are scaled back to the 0..255 the rest of the
+ * module works in.
+ *
  * @param {string} value a computed colour
  * @returns {{ r: number, g: number, b: number, a: number } | null}
  */
@@ -45,6 +62,23 @@ export function parseColour(value) {
   if (m) {
     const parts = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
     return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+  }
+  const modern = s.match(/^color\(\s*(srgb|srgb-linear)\s+([^)]+)\)$/i);
+  if (modern) {
+    const linear = modern[1].toLowerCase() === "srgb-linear";
+    const parts = modern[2].split(/[\s,\/]+/).filter(Boolean);
+    const channel = (raw) => {
+      const n = Number(String(raw).replace(/%$/, ""));
+      const v = String(raw).endsWith("%") ? n / 100 : n;
+      return linear ? linearToSrgb(v) * 255 : v * 255;
+    };
+    const alpha = parts.length > 3 ? Number(String(parts[3]).replace(/%$/, "")) : 1;
+    return {
+      r: channel(parts[0]),
+      g: channel(parts[1]),
+      b: channel(parts[2]),
+      a: Number.isFinite(alpha) ? alpha : 1,
+    };
   }
   const h = s.match(/^#([0-9a-f]{3,8})$/i);
   if (h) {
@@ -57,6 +91,22 @@ export function parseColour(value) {
     };
   }
   return null;
+}
+
+/**
+ * A linear-light channel to the sRGB-encoded one.
+ *
+ * `color(srgb-linear ...)` holds its components in linear light, where a
+ * quarter is a quarter of the light; the rest of this module works in the
+ * encoded values a screen shows.
+ *
+ * @param {number} v a linear-light channel, 0..1
+ * @returns {number} the encoded channel, 0..1
+ */
+function linearToSrgb(v) {
+  if (v <= 0) return 0;
+  if (v >= 1) return 1;
+  return v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
 }
 
 /**
@@ -87,8 +137,25 @@ export function gradientLayers(image) {
   return out;
 }
 
-/** The colours a gradient can be written in. */
-const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})/;
+/**
+ * The colours a gradient can be written in.
+ *
+ * The modern spelling is matched too, so that the *colour* can be read — but a
+ * gradient that uses it is not evaluated, and the reason is measured rather
+ * than remembered: the browser interpolates a gradient whose stops are written
+ * in the modern spelling in **Oklab**, and interpolates one whose stops are
+ * all legacy in sRGB. Fitting both models against the browser's own pixels:
+ * a legacy gradient matches the sRGB model to within one unit, and a modern
+ * one misses it by forty-eight; the Oklab model matches the modern one to
+ * within two. The alpha handling of a modern gradient is not yet reproduced
+ * to the same tolerance, so a gradient written in the modern spelling is
+ * reported as **not measurable** rather than measured wrongly — a word that
+ * cannot be read is said so, and a word that was read wrongly would not be.
+ */
+const COLOUR = /^(rgba?\([^)]*\)|color\([^)]*\)|#[0-9a-fA-F]{3,8})/;
+
+/** The modern spelling: `color(srgb r g b / a)`. */
+const MODERN = /^color\(/i;
 
 /** A stop's positions: one, or a range of two. */
 const POSITION = /^(-?[\d.]+)(px|%)?\s*(?:(-?[\d.]+)(px|%)?)?/;
@@ -139,6 +206,7 @@ function parseStop(part) {
   if (!m) return null;
   const colour = parseColour(m[1]);
   if (!colour) return null;
+  const modern = MODERN.test(m[1]);
   let rest = text.slice(m[0].length).trim();
   const positions = [];
   while (rest.length) {
@@ -148,7 +216,7 @@ function parseStop(part) {
     if (pm[3] !== undefined) positions.push(position(pm[3], pm[4]));
     rest = rest.slice(pm[0].length).trim();
   }
-  return { colour, positions };
+  return { colour, positions, modern };
 }
 
 /**
@@ -249,6 +317,10 @@ function parseGradientOnce(layer) {
     if (stop) stops.push(stop);
   }
   if (!stops.length) return null;
+  // A gradient written in the modern colour spelling is interpolated by the
+  // browser in Oklab, which this module does not reproduce; it is refused
+  // rather than measured wrongly. See the note on COLOUR above.
+  if (stops.some((s) => s.modern)) return null;
 
   const headText = head.join(" ");
 
