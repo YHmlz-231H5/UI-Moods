@@ -44,7 +44,7 @@ injected as `--mood-components-*` (see §3.1).
 ## 3.0 Derived variables — declared by nobody
 
 Some variables are not in `tokens.json` at all, because they are **derived**
-rather than declared. There are six today:
+rather than declared. There are seven today:
 
 | variable | what it is |
 | --- | --- |
@@ -54,6 +54,7 @@ rather than declared. There are six today:
 | `--mood-colors-warn-text` | the warn colour, as text |
 | `--mood-colors-danger-text` | the danger colour, as text |
 | `--mood-colors-surface-flat` | the surface, flattened over the page — the same colour, in one layer |
+| `--mood-colors-panel-flat` | the panel, flattened over the page — the same colour, in one layer |
 
 A mood owns a muted colour chosen for looks, and in twenty of the thirty-two
 moods that colour is below 4.5:1 as text — it is a tint, not a reading
@@ -94,6 +95,31 @@ container paints a *flattened* surface: `--mood-colors-surface-flat` is the
 surface the reader sees, in one layer, and the stack stops there. It is the
 component layer's `surface-panel` role, brought to the mood layer — the
 library paints the flattened colour for the same reason.
+
+### A card that holds a word paints one layer
+
+Flattening is also what keeps a word readable where a **decoration** is
+painted underneath it. The hero's accent glow is a radial gradient over the
+visual, and the frosted card, the chips beside it and the player's bar are
+translucent fills over that gradient — so a secondary word on them was
+standing on the *glow*, not on the card. Nineteen of those words could not be
+read: the glass card's title in aurora read 1.18:1 against the glow behind
+it, the chips 3.59:1, the player's time 3.37:1.
+
+A card that holds a word therefore paints the **flattened** colour of its own
+surface — `--mood-colors-surface-flat` for the frosted card,
+`--mood-colors-panel-flat` for the chips and the player's bar — in one layer.
+The glow cannot come through, and the word stands on the card again.
+
+The alternative was measured, not argued about: fourteen repairs were run
+through the specimen probe on all thirty-two moods, and only this one reaches
+zero failures. Quieting the glow leaves fifteen to eighteen failures; moving
+it leaves thirty-three; painting the card in its *own* flattened colour
+leaves none. Leaving the card partly translucent is worse than leaving it
+alone — at fifteen per cent the glow still puts the caption under the line.
+
+The cost is one thing, and it is the thing the glass moods are named for: the
+glow no longer shows through the card. It still shows around it.
 
 The four moods whose surfaces are translucent pay for this: their secondary
 text moves a few steps lighter than the mood's own muted colour, because the

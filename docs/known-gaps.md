@@ -88,13 +88,17 @@ changes what the old "single matrix template" caveat means:
   does not run them.
 - **The specimens are measured now** — `tools/probe/moods.html` loads all 32
   specimen pages and measures what the browser painted, with the same module
-  the app probe uses: **45 344 measurements, 19 failures**. The first run
+  the app probe uses: **45 344 measurements, 0 failures**. The first run
   reported 4 402, which is how the three-deep translucent stacks in the frosted
   moods were found — a caption that read on the page and vanished inside a
-  card. The nineteen that are left are the glass card's title, the chips on the
-  hero and the player's time: the accent glow comes through the translucent
-  card and the secondary text that sits on it does not read. What is outside
-  the measurement: the same one that is outside the app probe's, a meaningful
+  card. The last nineteen were the glass card's title, the chips on the hero
+  and the player's time: the accent glow comes through the translucent card and
+  the secondary text that sits on it did not read. A card that holds a word now
+  paints the flattened colour of its own surface, in one layer, so the glow
+  cannot reach the word — the same rule the component layer already applies.
+  Fourteen repairs were measured before that one was chosen; see
+  [css-var-mapping.md §3.0](css-var-mapping.md). What is outside the
+  measurement: the same one that is outside the app probe's, a meaningful
   *shape* in the mood layer is not held to the 3:1 bar.
 - **A gradient is measured now, and it is measured where the word is** — the
   probe used to skip a word that stood on a gradient and count it as

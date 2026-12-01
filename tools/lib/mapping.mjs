@@ -2,7 +2,7 @@
 // Single source of truth for build-specimen and validate.
 // Convention documented in docs/css-var-mapping.md §1–§3.
 
-import { flatten, mixUntil, toHex } from "./ramp.mjs";
+import { flatten, flattenStack, mixUntil, toHex } from "./ramp.mjs";
 import { parseColor } from "./state-colors.mjs";
 
 export const MAPPED_GROUPS = [
@@ -174,18 +174,37 @@ export function derivedVars(tokens) {
     if (textValue) out.push([`--mood-colors-${name}-text`, textValue]);
   }
 
-  // The flattened surface. A translucent fill over the page is a colour the
-  // reader sees but no token names, and a second translucent fill over that
-  // is another one — so the stack under a card is three layers deep in the
-  // frosted moods. A container that paints the *flattened* colour shows the
-  // reader exactly the same pixels and stops the stack at one layer.
+  // The flattened surface and the flattened panel. A translucent fill over the
+  // page is a colour the reader sees but no token names, and a second
+  // translucent fill over that is another one — so the stack under a card is
+  // three layers deep in the frosted moods. A container that paints the
+  // *flattened* colour shows the reader exactly the same pixels and stops the
+  // stack at one layer.
   //
   // This is the component layer's `surface-panel` role, brought to the mood
   // layer: the library paints the flattened colour for the same reason.
-  const surface = colors.surface ? parseColor(colors.surface) : null;
-  if (surface) {
-    out.push(["--mood-colors-surface-flat", toHex(flatten(surface, backdrop))]);
-  }
+  //
+  // It is also what keeps a word readable where a decoration is painted
+  // underneath it. The hero's accent glow is a radial gradient over the
+  // visual, and a translucent card lets it through — so a secondary word on
+  // that card was standing on the glow, not on the card, and nineteen of
+  // them could not be read. Painting the card in one layer stops the glow
+  // from reaching the word at all.
+  //
+  // A mood may declare a transparent surface — luxury does — and a
+  // transparent layer contributes nothing, so the flattened colour of a
+  // transparent surface is the page itself.
+  const flattened = (raw) => {
+    if (!raw) return null;
+    // `flattenStack` returns the flattened colour as a hex, and it knows that
+    // a transparent layer contributes nothing.
+    const flat = flattenStack([raw], backdrop);
+    return flat && flat.startsWith("#") ? flat : null;
+  };
+  const surfaceFlat = flattened(colors.surface);
+  if (surfaceFlat) out.push(["--mood-colors-surface-flat", surfaceFlat]);
+  const panelFlat = flattened(colors.panel);
+  if (panelFlat) out.push(["--mood-colors-panel-flat", panelFlat]);
 
   return out;
 }

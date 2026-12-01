@@ -500,6 +500,14 @@ switcher over all 32 themes.
   the edge of the card it is in is standing on the page there, not on the
   card. A box that *scrolls* is not a limit: the reader scrolls, and then the
   word is inside it.
+- **A card that holds a word paints one layer.** A translucent fill over a
+  decoration is a background the token layer cannot reason about: the accent
+  glow comes through, and the secondary word on the card is standing on the
+  glow rather than on the card. A card that carries text paints the
+  **flattened** colour of its own surface — `--mood-colors-surface-flat` or
+  `--mood-colors-panel-flat` — so the stack under it stops at one layer and
+  the decoration cannot reach the word. This is the component layer's
+  `surface-panel` rule; the mood layer follows it for the same reason.
 - The gradient evaluation is **checked against the browser's own pixels**:
   ten gradient forms, thirty thousand sampled points, and the module's answer
   has to match the pixel Chrome painted. A canvas is not a substitute — a

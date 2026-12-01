@@ -106,6 +106,7 @@
       --mood-colors-warn-text: #ffb800;
       --mood-colors-danger-text: #ff4f95;
       --mood-colors-surface-flat: #1b1b23;
+      --mood-colors-panel-flat: #14141b;
     }
     </style>
   <style>
@@ -662,7 +663,7 @@
   .s-m-glass {
     position: absolute; left: 22px; right: 22px; top: 26px; padding: 14px;
     border-radius: var(--mood-radii-block);
-    background: var(--mood-colors-surface);
+    background: var(--mood-colors-surface-flat);
     border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
     box-shadow: var(--mood-shadows-card);
   }
@@ -672,7 +673,7 @@
   .s-m-chip-row { position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; gap: 8px; }
   .s-m-chip {
     flex: 1; padding: 8px 10px; border-radius: var(--mood-radii-input);
-    background: var(--mood-colors-panel);
+    background: var(--mood-colors-panel-flat);
     border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
     font-size: 11px; color: var(--mood-colors-text-secondary);
   }
@@ -2373,7 +2374,7 @@
     position: absolute; left: 0; right: 0; bottom: 0;
     display: flex; align-items: center; gap: 12px;
     padding: 10px 14px;
-    background: var(--mood-colors-panel);
+    background: var(--mood-colors-panel-flat);
     border-top: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
   }
   .s-player-time { font-size: 11px; color: var(--mood-colors-text-secondary); font-variant-numeric: tabular-nums; }

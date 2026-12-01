@@ -730,7 +730,7 @@ The rendered library is measured in a headless browser by
 | `a11y` | does the markup hold together — do the names point at something that is there? | 1 191 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
-| `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 19 failures |
+| `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
 | `apps-a11y` | does the markup on the sixty app screens hold together? | 438 measurements, 0 failures |
@@ -742,8 +742,9 @@ than a ritual.
 The last two measure the **mood layer** — the specimens and the app packs,
 which are painted with a mood's own tokens rather than with the library's
 roles. `moods` found 4 402 unreadable spots on its first run and `apps`
-1 106; the app packs are at zero now, and the specimens have nineteen left —
-the words that stand on a glow through a translucent card. See
+1 106; **both are at zero now**. The last nineteen were the words that stood on
+an accent glow through a translucent card — a card that holds a word now paints
+its own flattened colour, in one layer, so the glow cannot reach the word. See
 [docs/css-var-mapping.md §3.0](docs/css-var-mapping.md) for what the mood
 layer derives and why, and
 [docs/known-gaps.md](docs/known-gaps.md) for the gaps that are still outside
@@ -927,13 +928,26 @@ height, need forty-two — so the time hung below the block and stood on the
 page instead of on the block's own colour. In twenty-two of the thirty-two
 moods that made the time unreadable, and in three more it made the title of
 the block unreadable. The line height that fits is `(36 − 8) / 21 = 1.33`, and
-the time now stays on one line the way the title above it does. That is
-nineteen failures gone, and the ones that are left are the finding worth
-having: **twenty spots where a word stands on a bright glow through a
-translucent card** — the glass card's title, the chips on the hero, the
-player's time. The accent glow comes through the card, and the secondary text
-that sits on it does not read: in aurora the glass card's title reads 1.18:1
-against the glow behind it.
+the time now stays on one line the way the title above it does.
+
+That left nineteen, and they were one defect: **a word standing on a bright
+glow through a translucent card** — the glass card's title, the chips on the
+hero, the player's time. The accent glow is a decoration painted first; the card
+is translucent and lets it through; the secondary text on it is dim by design.
+In aurora the glass card's title read 1.18:1 against the glow behind it.
+
+There was more than one honest repair, so every one was measured instead of
+argued about: fourteen candidates, each run through the same probe on the same
+thirty-two moods. Quieting the glow leaves fifteen to eighteen failures,
+moving it leaves thirty-three, painting the card partly opaque leaves *more*
+than leaving it alone. The one that clears all nineteen is the one the
+component layer already applies — **a container paints the flattened colour of
+its own surface, in one layer** — so the glow cannot reach the word at all. The
+cost is the thing the glass moods are named for: the glow no longer shows
+through the card. It still shows around it.
+
+**`moods` is at zero.** So is `apps`. Every word on all thirty-two specimens
+and all sixty app screens reads.
 
 ### The API is compared against Element Plus itself
 
