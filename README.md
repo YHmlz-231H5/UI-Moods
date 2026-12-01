@@ -608,7 +608,8 @@ ui-moods/
 │                     # · probe/ (the measuring instruments:
 │                     #   contrast · geometry · motion · package · validity
 │                     #   · state · rtl · keyboard · a11y · frames
-│                     #   · switcher · apps · apps-keyboard · apps-a11y)
+│                     #   · switcher · moods · apps · apps-keyboard
+│                     #   · apps-a11y · mood-measure · gradient-measure)
 ├─ docs/              # mapping convention · checklist semantics · parity checklist
 │                     # · contribution guide · vue-components · known gaps
 ├─ AGENTS.md          # protocol for AI agents
@@ -729,7 +730,7 @@ The rendered library is measured in a headless browser by
 | `a11y` | does the markup hold together — do the names point at something that is there? | 1 191 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
-| `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
+| `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 19 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
 | `apps-a11y` | does the markup on the sixty app screens hold together? | 438 measurements, 0 failures |
@@ -741,9 +742,12 @@ than a ritual.
 The last two measure the **mood layer** — the specimens and the app packs,
 which are painted with a mood's own tokens rather than with the library's
 roles. `moods` found 4 402 unreadable spots on its first run and `apps`
-1 106; both are at zero now. See
+1 106; the app packs are at zero now, and the specimens have nineteen left —
+the words that stand on a glow through a translucent card. See
 [docs/css-var-mapping.md §3.0](docs/css-var-mapping.md) for what the mood
-layer derives and why.
+layer derives and why, and
+[docs/known-gaps.md](docs/known-gaps.md) for the gaps that are still outside
+the measurement.
 
 ### The keyboard is measured too
 
@@ -856,6 +860,80 @@ The run today: **1 191 measurements, 0 failures**, over all 84 pages. The app
 packs are measured by the same instrument — `node tools/audit-render.mjs
 apps-a11y` reads the sixty screens themselves, **438 measurements, 0
 failures**.
+
+### The colour behind a word is measured too
+
+A gradient is not a colour. The probe that reads the specimens could not name
+the colour a word was standing on when that colour was a gradient, so it
+skipped the word and counted it as unmeasurable — two hundred and twenty-nine
+words on the thirty-two specimens, six hundred and forty places: a hero's
+title on its own gradient, a card's caption, a stat's label. Nobody had ever
+measured them. A library can be perfect everywhere else and unreadable in
+exactly those places, and every other instrument would say it was fine.
+
+The first attempt was to paint the gradient again into a canvas and read the
+pixel back, on the grounds that the browser is the one that paints
+gradients. It is, and that was the problem: **a canvas does not paint a
+gradient the way a stylesheet paints one.** A stylesheet interpolates a
+gradient in premultiplied alpha — the colour travels with the alpha, so a
+gradient that fades out keeps its hue — while the canvas interpolates the same
+stops in straight alpha. For opaque gradients the two pictures agree to
+within one unit; for the semi-transparent ones, which is what the moods are
+made of, they differ by up to sixty. The numbers were plausible and they were
+wrong.
+
+So the gradient is evaluated the way the specification says: one parameter,
+from 0 at its centre to 1 at its edge — the distance along the line for a
+linear gradient, the distance from the centre for a radial one — the stops sit
+on that parameter, and the colours between them are interpolated in
+premultiplied alpha. The geometry is worked out here: the line's direction and
+length, the radial's centre and radius. The browser's ellipse was measured
+rather than remembered — it is √2 times the farthest corner's own offsets,
+which puts that corner at forty-five degrees in the ellipse's space.
+
+The proof is the browser's own pixels. Ten gradient forms — opaque and
+semi-transparent, linear and radial, repeating with range stops — were
+sampled at three thousand points each, and the module's answer was compared
+with the pixel Chrome actually painted: **30 000 points, no disagreement
+beyond one unit**. Then end to end, on the specimens themselves: the page is
+loaded, the words are made invisible without taking their backgrounds with
+them, the page is screenshotted, and the PNG is decoded and read. The probe's
+number and the browser's pixel agree.
+
+What that found was two things about the probe and one about the specimens.
+
+The probe was using a box's background for points that lay **outside** that
+box: a word that runs past the edge of the card it is in is standing on the
+page, not on the card. It was also measuring the **line box** rather than the
+letters — a line box is taller than the words in it, and a word whose line
+box hangs over the edge of a coloured block was reported as standing on the
+page when it was standing on the block. Both were found by the pixel check,
+and both are fixed: the letters' own extent is measured from the browser's
+font metrics, and the browser paints backgrounds over whole pixels, so the
+probe asks the same question the painter answers.
+
+The specimens were being measured at a phone's width, and at that width they
+come apart: the navigation does not wrap, the hero's second column collapses
+to fifteen pixels, and the calendar's event blocks are too narrow for their
+own text. The probe was measuring wreckage. The specimens are now measured at
+the narrowest width at which the page holds together, and the narrow-width
+breakage is written down in
+[docs/known-gaps.md](docs/known-gaps.md) rather than left to be discovered
+again.
+
+And the measurement found a real one: the calendar's event blocks are
+thirty-six pixels tall and hold two lines of type that, at the page's own line
+height, need forty-two — so the time hung below the block and stood on the
+page instead of on the block's own colour. In twenty-two of the thirty-two
+moods that made the time unreadable, and in three more it made the title of
+the block unreadable. The line height that fits is `(36 − 8) / 21 = 1.33`, and
+the time now stays on one line the way the title above it does. That is
+nineteen failures gone, and the ones that are left are the finding worth
+having: **twenty spots where a word stands on a bright glow through a
+translucent card** — the glass card's title, the chips on the hero, the
+player's time. The accent glow comes through the card, and the secondary text
+that sits on it does not read: in aurora the glass card's title reads 1.18:1
+against the glow behind it.
 
 ### The API is compared against Element Plus itself
 

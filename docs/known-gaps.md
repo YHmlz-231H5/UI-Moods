@@ -88,13 +88,45 @@ changes what the old "single matrix template" caveat means:
   does not run them.
 - **The specimens are measured now** — `tools/probe/moods.html` loads all 32
   specimen pages and measures what the browser painted, with the same module
-  the app probe uses: **45 179 measurements, 0 failures**. The first run
+  the app probe uses: **45 344 measurements, 19 failures**. The first run
   reported 4 402, which is how the three-deep translucent stacks in the frosted
   moods were found — a caption that read on the page and vanished inside a
-  card. What is outside the measurement: the same one that is outside the app
-  probe's, a meaningful *shape* in the mood layer is not held to the 3:1 bar,
-  and the specimens' gradients are reported as unmeasurable rather than
-  guessed at.
+  card. The nineteen that are left are the glass card's title, the chips on the
+  hero and the player's time: the accent glow comes through the translucent
+  card and the secondary text that sits on it does not read. What is outside
+  the measurement: the same one that is outside the app probe's, a meaningful
+  *shape* in the mood layer is not held to the 3:1 bar.
+- **A gradient is measured now, and it is measured where the word is** — the
+  probe used to skip a word that stood on a gradient and count it as
+  unmeasurable, which was 229 words on the thirty-two specimens and 640 places
+  that nobody had ever measured. The gradient is evaluated the way a
+  stylesheet evaluates it (premultiplied alpha, one parameter from the
+  centre to the edge), and the evaluation was checked against the browser's own
+  pixels: ten gradient forms, thirty thousand sampled points, no disagreement
+  beyond one unit. What is still outside it: a gradient given another
+  `background-size` or `background-position` is not evaluated, and the three
+  model gaps below are still outside it.
+- **The specimens come apart at a phone's width** — at 420 pixels the
+  navigation does not wrap (the page is 663 to 764 pixels wide depending on
+  the mood), the hero's second column collapses to fifteen pixels, and the
+  calendar's columns are forty pixels wide. The page is a desktop page: its
+  sections are laid out for a wide screen and nothing in the shell collapses
+  them. The specimen probe therefore measures at 768 pixels, the narrowest
+  width at which the page holds together, so that what is measured is the
+  design rather than the wreckage. **This is not fixed** — it is a decision
+  about what the specimen is for, and the answer changes the markup.
+- **Three model gaps in the mood probe** — the probe composes the colours it
+  can see in the markup, and three things it cannot see are still outside it:
+  - **An element with an `opacity`** is painted as a group: the browser blends
+    the whole element, background and text together, with that alpha. The
+    probe reads the element's background at full strength.
+  - **A sibling painted over the word** — the hero's lattice sits over the
+    visual's gradient and under the glass card, and the probe walks the
+    ancestors, not the siblings. Where the lattice's lines cross a word, the
+    probe reads the colour without them.
+  - **A placeholder** is not the value: the probe measures the colour of the
+    text a field holds, while the page shows the placeholder until the field
+    is typed into.
 
 ---
 

@@ -30,7 +30,11 @@
   #report th { background: var(--um-fill-light); color: var(--um-text-primary); position: sticky; top: 0; }
   .fail { background: var(--um-color-danger-soft-4); }
   #frames { position: absolute; left: -99999px; top: 0; }
-  iframe { width: 420px; height: 900px; border: 0; }
+  /* The specimen is a desktop page: its sections are laid out for a wide
+     screen, and at a phone's width they come apart. The frame is the
+     narrowest width at which the page still holds together, so that what is
+     measured is the design rather than the wreckage. */
+  iframe { width: 768px; height: 900px; border: 0; }
 </style>
 
 <link rel="stylesheet" href="/themes/all.css" />

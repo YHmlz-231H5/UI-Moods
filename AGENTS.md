@@ -487,6 +487,25 @@ switcher over all 32 themes.
 - Theme parameters must not leak outside their scope. Page structure may be
   extended (icons, empty states, charts, etc.), but visual parameters must
   stay within the tokens, or values explicitly justified in the task prompt.
+- **A gradient is measured where the word is.** The mood probe evaluates a
+  gradient the way a stylesheet evaluates it — premultiplied alpha, one
+  parameter from the centre to the edge — and reads the colour at the places
+  the word occupies, because the same word on the light end and the dark end
+  of a gradient does not have the same background. Two things follow from it:
+  the colour behind a word is the colour of the **pixels the letters are in**,
+  not of the line box they sit in; and a background is painted over **whole
+  pixels**, so a box that starts a fraction of a pixel above the line still
+  paints the pixel the word stands in.
+- **The word's own box is the limit of its background.** A word that runs past
+  the edge of the card it is in is standing on the page there, not on the
+  card. A box that *scrolls* is not a limit: the reader scrolls, and then the
+  word is inside it.
+- The gradient evaluation is **checked against the browser's own pixels**:
+  ten gradient forms, thirty thousand sampled points, and the module's answer
+  has to match the pixel Chrome painted. A canvas is not a substitute — a
+  canvas interpolates a gradient in straight alpha and a stylesheet in
+  premultiplied alpha, and the two pictures differ by up to sixty units on the
+  semi-transparent gradients the moods are made of.
 - After implementing, self-check against the mood's `checklist.yaml`. If
   `ui-moods validate` is available, run it. For subjective items, state your
   trade-off in one sentence.
