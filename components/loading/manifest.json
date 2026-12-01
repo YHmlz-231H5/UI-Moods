@@ -167,6 +167,7 @@
       "titleZh": "整页遮罩",
       "description": "The overlay covers the page with a veil and centres a panel on it. The panel is what carries the message, so the ring on its own stays decorative.",
       "descriptionZh": "遮罩用一层帷幕盖住页面,再把面板摆在中间。承载消息的是面板,所以圆环本身仍然只是装饰。",
+      "frame": true,
       "markup": "<div class=\"um-loading um-loading--overlay\" role=\"status\">\n  <div class=\"um-loading__panel\">\n    <span class=\"um-loading__spinner\" aria-hidden=\"true\"></span>\n    <span class=\"um-loading__text\">Saving the deployment</span>\n  </div>\n</div>"
     }
   ],

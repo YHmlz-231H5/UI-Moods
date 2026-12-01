@@ -117,6 +117,7 @@
       "titleZh": "基础用法",
       "description": "The button floats over the page in the corner, the way a back-to-top button has to: a link that scrolls away with the content is not a back-to-top link. The arrow is drawn from two borders, so it takes the button's own colour.",
       "descriptionZh": "按钮浮在页面角落里 —— 回到顶部的按钮就该这样:跟着内容一起滚走的链接不算回到顶部的链接。箭头是用两条边框画出来的,所以它用的是按钮自己的颜色。",
+      "frame": true,
       "markup": "<a class=\"um-backtop\" href=\"#top\" aria-label=\"Back to top\">\n  <span class=\"um-backtop__icon\" aria-hidden=\"true\"></span>\n</a>"
     },
     {

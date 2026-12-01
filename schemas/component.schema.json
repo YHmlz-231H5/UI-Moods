@@ -199,7 +199,11 @@
           "titleZh": { "type": "string" },
           "description": { "type": "string" },
           "descriptionZh": { "type": "string" },
-          "markup": { "type": "string", "description": "The HTML shown on the page." }
+          "markup": { "type": "string", "description": "The HTML shown on the page." },
+          "frame": {
+            "type": "boolean",
+            "description": "The example shows something that is drawn over the page — a drawer, a mask, a button that floats in a corner — so it is shown inside a frame that stands for the screen it would be over. The frame is the containing block for it, so the picture stays a picture instead of landing on top of the page that is showing it."
+          }
         }
       }
     },

@@ -195,6 +195,7 @@
       "titleZh": "基础用法",
       "description": "A panel on the right edge of the page, with a title, a body and a row of actions. It is fixed to the viewport, so the page moves behind it rather than under it.",
       "descriptionZh": "贴在页面右边的一块面板,带标题、正文和一排操作。它固定在视口上,所以页面是在它后面动,而不是从它下面钻过去。",
+      "frame": true,
       "markup": "<aside class=\"um-drawer\" aria-labelledby=\"um-drawer-title\">\n  <div class=\"um-drawer__header\">\n    <h2 class=\"um-drawer__title\" id=\"um-drawer-title\">Filters</h2>\n    <button class=\"um-drawer__close\" type=\"button\" aria-label=\"Close\"></button>\n  </div>\n  <div class=\"um-drawer__body\">\n    <p>Only the builds that failed in the last hour.</p>\n  </div>\n  <div class=\"um-drawer__footer\">\n    <button type=\"button\">Reset</button>\n    <button type=\"button\">Apply</button>\n  </div>\n</aside>"
     },
     {

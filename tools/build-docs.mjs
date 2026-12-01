@@ -213,7 +213,7 @@ for (const m of manifests) {
       (ex) => `<div class="example">
         <div class="example__title">${esc(ex.title)}${ex.titleZh ? ` · ${esc(ex.titleZh)}` : ""}</div>
         ${ex.description || ex.descriptionZh ? `<div class="example__desc">${esc(ex.description ?? ex.descriptionZh)}</div>` : ""}
-        <div class="example__demo">
+        <div class="example__demo${ex.frame ? " example__demo--frame" : ""}">
 ${ex.markup}
         </div>
         <pre class="example__code">${esc(ex.markup.trim())}</pre>

@@ -45,6 +45,7 @@ const PROBES = {
   rtl: { page: "rtl.html", title: "the reading direction" },
   keyboard: { page: "keyboard.html", title: "the keyboard" },
   a11y: { page: "a11y.html", title: "the accessibility of the markup" },
+  frames: { page: "frames.html", title: "the pictures stay pictures" },
   apps: { page: "apps.html", title: "app packs" },
   "apps-keyboard": {
     page: null,

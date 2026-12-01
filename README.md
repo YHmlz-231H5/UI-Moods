@@ -478,6 +478,21 @@ agreement for the wrappers: it mounts every wrapper with
 `@vue/server-renderer` and compares the rendered markup with the manifest —
 the props, the classes, the parts.
 
+An example may also say that it is a **frame** — that it shows something drawn
+over the page: a drawer, a mask, a button that floats in a corner. Those are
+drawn fixed, against the viewport, and a picture that lands on the page that is
+showing it is not a picture. Measured, the drawer's example covered the
+right-hand side of the site and 18 816 square pixels of the header — the theme
+picker with it — and the loading mask covered the whole viewport, all
+1 152 000 square pixels of it, header included. The frame becomes the
+containing block for what is fixed, so the overlay is drawn inside the picture
+it belongs to, and the frame is given the height of the screen it would have
+been over. Three examples are framed today: the drawer, the mask and the
+button that floats. Every one of them now stays inside its own frame, with
+**0 square pixels** outside it — and `node tools/audit-render.mjs frames`
+asks that of every component's page, so a new component that is drawn over
+the page cannot land on the site without the probe saying so.
+
 ### Where it is going
 
 `docs/component-parity.md` holds the full checklist against Element Plus: 7
@@ -579,7 +594,7 @@ ui-moods/
 │                     # · audit-render · verify-themes · serve · scaffold
 │                     # · probe/ (the measuring instruments:
 │                     #   contrast · geometry · motion · package · validity
-│                     #   · state · rtl · keyboard · a11y · apps
+│                     #   · state · rtl · keyboard · a11y · frames · apps
 │                     #   · apps-keyboard · apps-a11y)
 ├─ docs/              # mapping convention · checklist semantics · parity checklist
 │                     # · contribution guide · vue-components · known gaps
@@ -695,6 +710,7 @@ The rendered library is measured in a headless browser by
 | `rtl` | does the library still read from the right? | 4 325 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
 | `a11y` | does the markup hold together — do the names point at something that is there? | 1 191 measurements, 0 failures |
+| `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 179 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |

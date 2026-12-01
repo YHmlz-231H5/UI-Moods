@@ -123,9 +123,10 @@ language in every mood, and it is the only path whose contrast is measured.
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — the word `a11y`
    measures the *markup* (whether a name points at something that is there),
-   and the word `apps` measures the app packs (those numbers are the moods'
-   own contrast debt, not the component layer's, and they are tracked in
-   `docs/known-gaps.md`).
+   the word `frames` measures the *pictures* (whether an overlay stays inside
+   the example it belongs to), and the word `apps` measures the app packs
+   (those numbers are the moods' own contrast debt, not the component layer's,
+   and they are tracked in `docs/known-gaps.md`).
 
 10. If you paint a **disabled** control, say so in the markup, not only in the
     stylesheet. A `<button disabled>` and an `aria-disabled="true"` are states
@@ -434,6 +435,14 @@ switcher over all 32 themes.
   card's title. A rule that matched every `h2` on the site reached into the
   examples and gave those titles the page's margins and the page's rule above
   them, so the picture showed a component no host would ever draw.
+- An example that shows something drawn **over** the page is shown inside a
+  frame, and the frame is the containing block for what is fixed. A drawer, a
+  mask and a button that floats in a corner are drawn fixed, against the
+  viewport, and without the frame they land on the page that is showing them:
+  the drawer's example covered the right-hand side of the site and the mask
+  covered all of it. An example that says so carries `"frame": true` in its
+  manifest, and the site gives that box the height of the screen the overlay
+  would have been over.
 - The **markup** is measured too. `node tools/audit-render.mjs a11y` reads
   every component's documentation page — the whole page, not one example at a
   time — and asks six questions of it: does a reference point at anything, does

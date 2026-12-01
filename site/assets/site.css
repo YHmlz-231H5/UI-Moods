@@ -210,6 +210,18 @@ code {
   border-radius: var(--um-radius-large);
   background: var(--um-bg-overlay);
 }
+/* An example that shows something drawn *over* the page — a drawer, a mask, a
+   button that floats in a corner — is drawn fixed, against the viewport, and
+   would land on top of the page that is showing it: the drawer covered the
+   right-hand side of the site and the mask covered all of it. The frame
+   becomes the containing block for what is fixed, so the overlay is drawn
+   inside the picture it belongs to, and the frame is given the height of the
+   screen it would have been over. */
+.example__demo--frame {
+  position: relative;
+  contain: paint;
+  min-height: 320px;
+}
 .example__code {
   margin: var(--um-space-sm) 0 0;
   padding: var(--um-space-sm);
