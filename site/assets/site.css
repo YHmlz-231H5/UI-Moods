@@ -138,11 +138,18 @@ body {
   text-decoration: none;
 }
 .site-sidebar__list a:hover { background: var(--um-fill-light); color: var(--um-color-primary-text); }
+/* The current page wears the library's own selected-row pair — the same
+   soft-8 fill and on-soft ink every selected tab, row and soft badge uses.
+   The previous soft-4 fill with primary-text ink was not a contracted
+   combination: it measured 1.64:1 in swiss and 2.48:1 in aurora, and the
+   Chinese name inside it, which took the page's secondary ink, measured
+   1.02:1 in blueprint. */
 .site-sidebar__list a[aria-current="page"] {
-  background: var(--um-color-primary-soft-4);
-  color: var(--um-color-primary-text);
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
   font-weight: var(--um-font-weight-medium);
 }
+.site-sidebar__list a[aria-current="page"] .meta { color: inherit; }
 
 .site-main {
   flex: 1;
@@ -190,7 +197,12 @@ code {
   padding: 1px 5px;
   border-radius: var(--um-radius-small);
   background: var(--um-fill-light);
-  color: var(--um-color-primary-strong);
+  /* The brand colour *as text*, not the brand colour moved toward the text
+     colour. The strong role is a fill — it is the hover of a solid button —
+     and putting a fill on a light chip measured 2.94:1 in pastel. The text
+     role is derived to read on the page, and it reads on the light fill too:
+     4.68:1 worst over the thirty-two moods. */
+  color: var(--um-color-primary-text);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: var(--um-font-size-caption);
 }
@@ -304,10 +316,15 @@ code {
   border-left: var(--um-border-width) var(--um-border-style) var(--um-color-primary);
   border-radius: var(--um-radius-small);
   background: var(--um-color-primary-soft-8);
-  color: var(--um-text-regular);
+  /* The library's own soft-primary pair: the on-soft ink on the soft fill,
+     the same two roles a soft badge wears. The body ink was measured against
+     this fill and reached 4.41:1 in the blueprint mood, and the brand colour
+     as text is only guaranteed 3:1 here — so the emphasised word is
+     emphasised by its weight, not by its colour. */
+  color: var(--um-color-primary-on-soft);
   font-size: var(--um-font-size-caption);
 }
-.note strong { color: var(--um-color-primary-text); }
+.note strong { font-weight: var(--um-font-weight-bold); }
 
 /* --- narrow screens -------------------------------------------------------- */
 @media (max-width: 860px) {

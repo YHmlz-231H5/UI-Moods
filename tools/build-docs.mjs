@@ -99,7 +99,7 @@ function sidebar(activeId) {
     const links = items
       .map(
         (m) =>
-          `<li><a href="${m.id === activeId ? "" : `../component/${m.id}.html`}"${m.id === activeId ? ' aria-current="page"' : ""}>${esc(m.name)}${m.nameZh ? ` <span class="meta">${esc(m.nameZh)}</span>` : ""}</a></li>`,
+          `<li><a href="../component/${m.id}.html"${m.id === activeId ? ' aria-current="page"' : ""}>${esc(m.name)}${m.nameZh ? ` <span class="meta">${esc(m.nameZh)}</span>` : ""}</a></li>`,
       )
       .join("\n          ");
     return `<div class="site-sidebar__group">

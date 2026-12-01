@@ -13,8 +13,8 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 还没搬的块类型 | 13 |
-| 应用包样式表的规则 | 156 条,18755 字节 |
-| 还留在应用包身上的 CSS | 9621 字节 |
+| 应用包样式表的规则 | 157 条,18879 字节 |
+| 还留在应用包身上的 CSS | 9745 字节 |
 
 ## 按次数排
 
@@ -29,7 +29,7 @@
 | `chat` | own | 3 | 5 | 736 |
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 552 |
-| `kanban` | own | 1 | 6 | 991 |
+| `kanban` | own | 1 | 7 | 1115 |
 | `tree` | own | 1 | 6 | 605 |
 | `footer` | own | 0 | 5 | 697 |
 | `spacer` | own | 0 | 0 | 0 |
@@ -168,7 +168,7 @@
 | `.code .c-str` | 52 |  |
 | `.code .c-cmt` | 59 |  |
 
-### `kanban` —— own(1 次,991 字节)
+### `kanban` —— own(1 次,1115 字节)
 
 > a board of columns of cards. It is a layout of the app's own, and there is no board in the library
 
@@ -176,6 +176,8 @@
 
 | 选择器 | 字节 | 共用 |
 | --- | --- | --- |
+| `.carousel:focus-visible,
+.kanban:focus-visible` | 124 | 是 |
 | `.kanban` | 59 |  |
 | `.kanban .kb-col` | 298 |  |
 | `.kb-head` | 171 |  |

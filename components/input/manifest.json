@@ -90,7 +90,7 @@
       "titleZh": "状态",
       "description": "A disabled control paints a flat surface and takes the derived disabled text colour rather than being dimmed with opacity, so what is written in it can still be measured.",
       "descriptionZh": "禁用的控件铺一层扁平底色,文字用派生出来的禁用色,而不是用 opacity 变淡 —— 这样里面写的内容依然可以被测量。",
-      "markup": "<input class=\"um-input\" type=\"text\" placeholder=\"Disabled\" disabled />\n<textarea class=\"um-textarea\" rows=\"3\" placeholder=\"Disabled\" disabled></textarea>\n<select class=\"um-select\" disabled>\n  <option>Disabled</option>\n</select>"
+      "markup": "<input class=\"um-input\" type=\"text\" placeholder=\"Disabled\" disabled />\n<textarea class=\"um-textarea\" rows=\"3\" placeholder=\"Disabled\" disabled></textarea>\n<select class=\"um-select\" aria-label=\"Selection\" disabled>\n  <option>Disabled</option>\n</select>"
     },
     {
       "id": "field",

@@ -758,8 +758,13 @@ const BLOCKS = {
   // The slides are the library's cards. The frame that holds them and moves
   // them along is still the pack's own: it is a scroll strip, and the
   // library's carousel moves its slides by anchor.
+  //
+  // The strip scrolls sideways, so it has to be reachable: a region a reader
+  // cannot focus is a region a reader cannot scroll. tabindex makes it one
+  // stop in the tab order, and role plus a name says what it is when the
+  // reader arrives there.
   carousel: (b) =>
-    `<div class="carousel">${(b.items ?? [])
+    `<div class="carousel" role="region" tabindex="0" aria-label="${escapeAttr(b.title ?? "横向卡片")}">${(b.items ?? [])
       .map(
         (it) =>
           `<div class="slide"><div class="um-card"><div class="um-card__cover">` +
@@ -855,8 +860,10 @@ const BLOCKS = {
       )
       .join("")}</ol>`,
 
+  // The board scrolls sideways too, so it is reachable the same way the
+  // carousel is: one stop in the tab order, and a name when the reader lands.
   kanban: (b) =>
-    `<div class="kanban">${(b.columns ?? [])
+    `<div class="kanban" role="region" tabindex="0" aria-label="${escapeAttr(b.title ?? "看板")}">${(b.columns ?? [])
       .map(
         (col) =>
           `<div class="kb-col"><div class="kb-head">${esc(col.head ?? "")}</div>` +

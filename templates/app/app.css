@@ -578,6 +578,16 @@
   scroll-snap-type: x mandatory;
 }
 
+/* The strip scrolls sideways, so it is a stop in the tab order, and a stop in
+   the tab order has to show where it is. The ring goes inside, because a ring
+   outside a scrolling box is cut off by the frame that holds it — the same
+   reason the library's own carousel track draws its ring inside. */
+.carousel:focus-visible,
+.kanban:focus-visible {
+  outline: 2px solid var(--mood-colors-focus);
+  outline-offset: -2px;
+}
+
 .carousel .slide {
   flex-shrink: 0;
   width: 262px;

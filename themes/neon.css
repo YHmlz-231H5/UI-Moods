@@ -84,17 +84,17 @@
   --um-color-info-soft-8: #242430;
   --um-color-info-on-soft: #8b8ba7;
   --um-color-info-strong: #ffffff;
-  --um-text-secondary: #8b8ba7;
+  --um-surface-panel: #1b1b23;
+  --um-surface-table-header: #2d2d34;
+  --um-text-secondary: #9393ad;
   --um-surface-input: #24242b;
   --um-fill-light: #101018;
   --um-fill-lighter: #0d0d15;
-  --um-text-placeholder: #606073;
+  --um-text-placeholder: #606071;
   --um-surface-control: #1d1d25;
-  --um-text-disabled: #525263;
+  --um-text-disabled: #525262;
   --um-surface-control-blank: #2d2d34;
   --um-surface-input-blank: #33333a;
-  --um-surface-panel: #1b1b23;
-  --um-surface-table-header: #2d2d34;
   --um-border-light: #23232b;
   --um-border-lighter: #1a1a21;
   --um-border-extra-light: #12121a;
@@ -113,5 +113,5 @@
   --um-color-warning-graphic: #ffb800;
   --um-color-danger-graphic: #ff0066;
   --um-color-info-graphic: #8b8ba7;
-  --um-shape-muted: #626277;
+  --um-shape-muted: #626275;
 }

@@ -375,10 +375,10 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **58 688 measurements, zero failures**. A second
+  browser actually painted: **59 616 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
-  fourth measures the *published* package: the same 58 688 measurements against
+  fourth measures the *published* package: the same 59 616 measurements against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
 - **Motion is a reader's choice.** 367 of the library's elements move when the
@@ -727,13 +727,13 @@ The rendered library is measured in a headless browser by
 | `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
 | `rtl` | does the library still read from the right? | 4 329 boxes, 0 failures |
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
-| `a11y` | does the markup hold together — do the names point at something that is there? | 1 192 measurements, 0 failures |
+| `a11y` | does the markup hold together — do the names point at something that is there? | 1 194 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
-| `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 578 measurements, 0 failures |
-| `apps-a11y` | does the markup on the sixty app screens hold together? | 438 measurements, 0 failures |
+| `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 602 measurements, 0 failures |
+| `apps-a11y` | does the markup on the sixty app screens hold together? | 450 measurements, 0 failures |
 
 Beside them sits one more instrument, which asks a different question: not
 "can this be read" but "is this the same picture as before".
@@ -741,6 +741,25 @@ Beside them sits one more instrument, which asks a different question: not
 `node tools/app-pixels.mjs diff <a> <b>` compares two sets of those
 photographs pixel by pixel — the net a migration onto the component layer is
 checked against.
+
+And a third, which asks a question the probes above were not built to ask:
+`node tools/axe-audit.mjs` runs **axe-core** over every page the repository
+serves — the eighty-four component pages, the site's own overview, the
+thirty-two specimens and the sixty app screens, plus the site's chrome in all
+thirty-two moods. The probes ask six questions about the markup and get the
+answers right; axe asks several hundred, and the difference is not a number.
+It found a chip on the brand fill whose label was **1.37:1** — the page named
+a variable that no mood declares, so the browser dropped the declaration and
+the word fell back to the colour it inherited. It found **thirty-four faint
+words on every specimen**, faded with `opacity` to 3.83:1 where the mood's own
+secondary-text role reads at 4.55:1. It found the secondary-text role's
+contract naming three surfaces while the library paints that role on more than
+that, which put it at **3.07:1 in four of the frosted moods**. The findings
+that are design rather than defect — a watermark that reads at 4.5:1 is not a
+watermark — are written down in `schemas/axe-allowlist.json`, with the reason
+next to the rule, and the audit prints how many nodes each of them accounted
+for. An entry that accepted nothing is reported as stale, because an
+allowlist that describes a problem that is no longer there is a bug in itself.
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather
@@ -811,7 +830,7 @@ It found **16 controls with no name** on the first run: thirteen search fields
 and three floating buttons, all of them the pack's own words rather than the
 library's. The search field's name says what the control is and its
 placeholder still says what to look for in it; the floating button carries the
-word the screen's own action carries. The run today: **789 controls the
+word the screen's own action carries. The run today: **801 controls the
 keyboard can reach, 789 that say what they are, 789 that show the focus.**
 
 The fixes were measured, not asserted: the ring has a role of its own
@@ -864,9 +883,9 @@ header was switched off, so the panel became a landmark with no name. The Vue
 check now looks for that — in every shape a wrapper can take, with each
 boolean switched off as well as on.
 
-The run today: **1 192 measurements, 0 failures**, over all 84 pages. The app
+The run today: **1 194 measurements, 0 failures**, over all 84 pages. The app
 packs are measured by the same instrument — `node tools/audit-render.mjs
-apps-a11y` reads the sixty screens themselves, **438 measurements, 0
+apps-a11y` reads the sixty screens themselves, **450 measurements, 0
 failures**.
 
 ### The colour behind a word is measured too

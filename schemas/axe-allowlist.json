@@ -1,0 +1,17 @@
+{
+  "note": "The accessibility audit's accepted findings. axe-core asks several hundred questions, and a few of the answers are not defects but design: a watermark that reads at 4.5:1 is not a watermark, and a placeholder that reads at 4.5:1 is not a placeholder. Each entry says which rule, which element, and why the finding is accepted. An entry that no longer applies is a bug in this file, not a passing audit — so the audit prints how many nodes each entry accounted for.",
+  "entries": [
+    {
+      "rule": "color-contrast",
+      "selectors": [".um-watermark__text"],
+      "reason": "A watermark is decoration. It carries no meaning for a reader to miss, and the layer that holds it is aria-hidden, so no assistive technology reads it either. WCAG 1.4.3 exempts text that is purely decorative. Making it read at 4.5:1 would turn a watermark into a heading.",
+      "reasonZh": "水印是装饰。它不承载读者需要读到的意思,装着它的那层是 aria-hidden 的,读屏也读不到。WCAG 1.4.3 把纯装饰的文字排除在外。让它到 4.5:1,水印就变成标题了。"
+    },
+    {
+      "rule": "color-contrast",
+      "selectors": [".um-text--placeholder"],
+      "reason": "The placeholder role is contracted at 2.5:1, not 4.5:1: a placeholder is a hint, and WCAG exempts it when the field carries a visible label. The page is showing what the role's colour looks like, so the sample is as faint as the role is.",
+      "reasonZh": "placeholder 这个角色的契约是 2.5:1 而不是 4.5:1:占位符只是提示,字段有可见标签时 WCAG 就把它排除在外。这一页是在展示这个角色长什么样,所以样品跟角色一样淡。"
+    }
+  ]
+}

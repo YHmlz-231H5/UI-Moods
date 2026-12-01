@@ -84,6 +84,8 @@
   --um-color-info-soft-8: #131f16;
   --um-color-info-on-soft: #5f8e6a;
   --um-color-info-strong: #4a7a55;
+  --um-surface-panel: #0b120e;
+  --um-surface-table-header: #080c09;
   --um-text-secondary: #588763;
   --um-surface-input: #0b120e;
   --um-fill-light: #070a08;
@@ -93,8 +95,6 @@
   --um-text-disabled: #324c38;
   --um-surface-control-blank: #0b120e;
   --um-surface-input-blank: #0b120e;
-  --um-surface-panel: #0b120e;
-  --um-surface-table-header: #080c09;
   --um-border-light: #132f1b;
   --um-border-lighter: #0d2013;
   --um-border-extra-light: #09140c;

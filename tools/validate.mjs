@@ -231,6 +231,35 @@ function checkHeadIsClean(html, label, errors) {
   }
 }
 
+/**
+ * Every `var(--mood-*)` in a page has to name a variable the page declares.
+ *
+ * A name that does not exist is not an error the browser reports: the
+ * declaration is dropped at computed-value time and the colour falls back to
+ * whatever the element inherited. That is how the app packs' index cards came
+ * to put a chip's label on the brand fill in the page's body colour — and in
+ * fourteen moods that label was unreadable. Nothing in the page said so.
+ *
+ * The name may be camelCase (`--mood-colors-onAccent`), so the scan reads a
+ * name as `[a-zA-Z0-9-]+`. A scan that only reads lowercase names skips the
+ * broken one, which is the whole failure.
+ *
+ * @param {string} css the page's own CSS
+ * @param {Set<string>} declared the variables the page's token block defines
+ * @param {string} where the page's name, for the message
+ * @param {string[]} errors the list to push onto
+ */
+function checkMoodVarUsage(css, declared, where, errors) {
+  for (const m of css.matchAll(/var\((--mood-[a-zA-Z0-9-]+)(\s*,)?/g)) {
+    const hasFallback = Boolean(m[2]);
+    if (hasFallback && !FALLBACK_ALLOWED.has(m[1])) {
+      errors.push(`${where} uses fallback on ${m[1]}, which is not in the fallback allowlist`);
+    } else if (!hasFallback && !declared.has(m[1])) {
+      errors.push(`${where} uses undefined ${m[1]} (declare the token or add a fallback)`);
+    }
+  }
+}
+
 function checkSpecimen(tokens, html, errors) {
   if (/<script/i.test(html)) {
     errors.push("specimen contains <script>, which is forbidden");
@@ -246,7 +275,7 @@ function checkSpecimen(tokens, html, errors) {
   // token block must mirror tokens exactly
   const expected = expectedVars(tokens);
   const actual = new Set();
-  for (const m of tokenBlock.matchAll(/--mood-[a-z0-9-]+/g)) actual.add(m[0]);
+  for (const m of tokenBlock.matchAll(/--mood-[a-zA-Z0-9-]+/g)) actual.add(m[0]);
   for (const v of expected) {
     if (!actual.has(v)) errors.push(`specimen token block is missing ${v}`);
   }
@@ -259,14 +288,7 @@ function checkSpecimen(tokens, html, errors) {
   // - any other fallback usage is an error (it could mask a missing token);
   // - non-fallback usages must be declared in the token block.
   const css = cssOnly(body);
-  for (const m of css.matchAll(/var\((--mood-[a-z0-9-]+)(?:,|\s*\))/g)) {
-    const hasFallback = m[0].includes(",");
-    if (hasFallback && !FALLBACK_ALLOWED.has(m[1])) {
-      errors.push(`specimen uses fallback on ${m[1]}, which is not in the fallback allowlist`);
-    } else if (!hasFallback && !actual.has(m[1])) {
-      errors.push(`specimen uses undefined ${m[1]} (declare the token or add a fallback)`);
-    }
-  }
+  checkMoodVarUsage(css, actual, "specimen", errors);
 
   // color literals outside the token block
   const colorRe = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
@@ -540,6 +562,13 @@ function validateApp(id) {
         continue;
       }
       const css = cssOnly(body);
+      // The screens paint the mood's own tokens, so every var(--mood-*) they
+      // use has to be one the screen's own token block declares. The packs
+      // were never checked for this, and one screen carried a name that no
+      // mood declared.
+      const declared = new Set();
+      for (const m of tokenBlock.matchAll(/--mood-[a-zA-Z0-9-]+/g)) declared.add(m[0]);
+      checkMoodVarUsage(css, declared, `screens/${screen.id}.html`, errors);
       const colorRe = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
       for (const m of css.matchAll(colorRe)) {
         errors.push(`screens/${screen.id}.html has color literal "${m[0]}" outside the token block`);

@@ -174,6 +174,19 @@ export function derivedVars(tokens) {
     if (textValue) out.push([`--mood-colors-${name}-text`, textValue]);
   }
 
+  // The focus ring. A ring is a graphic, so WCAG's bar is 3:1 rather than the
+  // 4.5:1 of text — but the raw accent is a bright yellow on the brutal
+  // mood's light page, and a ring nobody can see is a control they are lost
+  // in. The component layer derives the same move for its own `focus-ring`
+  // role; the app packs' own controls need it under the same rule.
+  if (colors.accent) {
+    const ring = mixUntil(
+      { base: colors.accent, toward: text, against, target: 3.05, mode: "atleast" },
+      backdrop,
+    );
+    if (ring) out.push(["--mood-colors-focus", ring]);
+  }
+
   // The flattened surface and the flattened panel. A translucent fill over the
   // page is a colour the reader sees but no token names, and a second
   // translucent fill over that is another one — so the stack under a card is

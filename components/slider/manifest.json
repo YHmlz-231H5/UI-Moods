@@ -61,7 +61,7 @@
       "titleZh": "禁用",
       "description": "A disabled slider uses the real disabled attribute, so it is skipped by the tab order rather than only looking disabled.",
       "descriptionZh": "禁用的滑块用的是原生 disabled 属性,所以它是被 Tab 顺序跳过,而不只是看起来禁用了。",
-      "markup": "<input class=\"um-slider\" type=\"range\" min=\"0\" max=\"100\" value=\"60\" disabled />"
+      "markup": "<input class=\"um-slider\" type=\"range\" aria-label=\"Value\" min=\"0\" max=\"100\" value=\"60\" disabled />"
     }
   ],
   "notes": "The track is drawn twice, once for the WebKit pseudo-element and once for the Firefox one, and the thumb the same way. That duplication is the price of styling a native control: there is no single standard pseudo-element for either, so both engines get the same geometry instead of one of them getting the default.",

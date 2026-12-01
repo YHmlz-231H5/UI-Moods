@@ -88,6 +88,8 @@
   --um-color-info-soft-8: #f0e0e7;
   --um-color-info-on-soft: #7a5c71;
   --um-color-info-strong: #a68599;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffe9f2;
   --um-text-secondary: #816378;
   --um-surface-input: #ffffff;
   --um-fill-light: #ffedf4;
@@ -97,8 +99,6 @@
   --um-text-disabled: #bda3b3;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffe9f2;
   --um-border-light: #ffd8e7;
   --um-border-lighter: #ffe3ee;
   --um-border-extra-light: #ffebf3;
@@ -199,6 +199,8 @@
   --um-color-info-soft-8: #d2c8bb;
   --um-color-info-on-soft: #605344;
   --um-color-info-strong: #2c241c;
+  --um-surface-panel: #fffaf3;
+  --um-surface-table-header: #f4eee4;
   --um-text-secondary: #706150;
   --um-surface-input: #fffaf3;
   --um-fill-light: #efe8de;
@@ -208,8 +210,6 @@
   --um-text-disabled: #a99e90;
   --um-surface-control-blank: #fffaf3;
   --um-surface-input-blank: #fffaf3;
-  --um-surface-panel: #fffaf3;
-  --um-surface-table-header: #f4eee4;
   --um-border-light: #ded2c1;
   --um-border-lighter: #e2d8c8;
   --um-border-extra-light: #e5dcce;
@@ -311,17 +311,17 @@
   --um-color-info-soft-8: #1e2d3a;
   --um-color-info-on-soft: #7f9fb0;
   --um-color-info-strong: #ffffff;
-  --um-text-secondary: #7f9fb0;
+  --um-surface-panel: #112533;
+  --um-surface-table-header: #283a47;
+  --um-text-secondary: #88a6b6;
   --um-surface-input: #1d303d;
   --um-fill-light: #0d1823;
   --um-fill-lighter: #0a151f;
-  --um-text-placeholder: #546e7d;
+  --um-text-placeholder: #556d7c;
   --um-surface-control: #1e2832;
-  --um-text-disabled: #4a5e6b;
+  --um-text-disabled: #4c5e6b;
   --um-surface-control-blank: #273a47;
   --um-surface-input-blank: #264150;
-  --um-surface-panel: #112533;
-  --um-surface-table-header: #283a47;
   --um-border-light: #1d2731;
   --um-border-lighter: #141e29;
   --um-border-extra-light: #0d1822;
@@ -340,7 +340,7 @@
   --um-color-warning-graphic: #fcd34d;
   --um-color-danger-graphic: #fb7185;
   --um-color-info-graphic: #7f9fb0;
-  --um-shape-muted: #526a79;
+  --um-shape-muted: #546a78;
 }
 
 /* ui-moods theme · bauhaus · Bauhaus (包豪斯)
@@ -422,6 +422,8 @@
   --um-color-info-soft-8: #d7d3cc;
   --um-color-info-on-soft: #5b5b5b;
   --um-color-info-strong: #000000;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #6b6b6b;
   --um-surface-input: #ffffff;
   --um-fill-light: #faf8f4;
@@ -431,8 +433,6 @@
   --um-text-disabled: #a9a9a9;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #676562;
   --um-border-lighter: #9c9994;
   --um-border-extra-light: #c7c3bc;
@@ -532,6 +532,8 @@
   --um-color-info-soft-8: #21517e;
   --um-color-info-on-soft: #aac3da;
   --um-color-info-strong: #eef6ff;
+  --um-surface-panel: #0c447a;
+  --um-surface-table-header: #0a3560;
   --um-text-secondary: #95b4ce;
   --um-surface-input: #0c447a;
   --um-fill-light: #0a3866;
@@ -541,8 +543,6 @@
   --um-text-disabled: #507597;
   --um-surface-control-blank: #0c447a;
   --um-surface-input-blank: #0c447a;
-  --um-surface-panel: #0c447a;
-  --um-surface-table-header: #0a3560;
   --um-border-light: #2d5d8f;
   --um-border-lighter: #205082;
   --um-border-extra-light: #154778;
@@ -644,6 +644,8 @@
   --um-color-info-soft-8: #d5d5d5;
   --um-color-info-on-soft: #5c5c5c;
   --um-color-info-strong: #000000;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #5f5f5f;
   --um-surface-input: #ffffff;
   --um-fill-light: #fafafa;
@@ -653,8 +655,6 @@
   --um-text-disabled: #adadad;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #555555;
   --um-border-lighter: #919191;
   --um-border-extra-light: #c2c2c2;
@@ -754,6 +754,8 @@
   --um-color-info-soft-8: #c9beb3;
   --um-color-info-on-soft: #564d43;
   --um-color-info-strong: #8a7c6e;
+  --um-surface-panel: #efe7dc;
+  --um-surface-table-header: #e6ddd2;
   --um-text-secondary: #62574c;
   --um-surface-input: #efe7dc;
   --um-fill-light: #e1d7cc;
@@ -763,8 +765,6 @@
   --um-text-disabled: #9b9186;
   --um-surface-control-blank: #efe7dc;
   --um-surface-input-blank: #efe7dc;
-  --um-surface-panel: #efe7dc;
-  --um-surface-table-header: #e6ddd2;
   --um-border-light: transparent;
   --um-border-lighter: transparent;
   --um-border-extra-light: transparent;
@@ -866,6 +866,8 @@
   --um-color-info-soft-8: #d8dbe3;
   --um-color-info-on-soft: #576074;
   --um-color-info-strong: #101828;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #667085;
   --um-surface-input: #ffffff;
   --um-fill-light: #fbfbfd;
@@ -875,8 +877,6 @@
   --um-text-disabled: #abb0bc;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #eaecf1;
   --um-border-lighter: #eef0f4;
   --um-border-extra-light: #f1f3f7;
@@ -977,6 +977,8 @@
   --um-color-info-soft-8: #1e2328;
   --um-color-info-on-soft: #7f8a96;
   --um-color-info-strong: #6b7785;
+  --um-surface-panel: #171c24;
+  --um-surface-table-header: #12161c;
   --um-text-secondary: #7a8591;
   --um-surface-input: #171c24;
   --um-fill-light: #0f1318;
@@ -986,8 +988,6 @@
   --um-text-disabled: #464e57;
   --um-surface-control-blank: #171c24;
   --um-surface-input-blank: #171c24;
-  --um-surface-panel: #171c24;
-  --um-surface-table-header: #12161c;
   --um-border-light: #1a1f27;
   --um-border-lighter: #14181f;
   --um-border-extra-light: #101318;
@@ -1088,6 +1088,8 @@
   --um-color-info-soft-8: #dbe2db;
   --um-color-info-on-soft: #58675d;
   --um-color-info-strong: #7b8b80;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #65746a;
   --um-surface-input: #ffffff;
   --um-fill-light: #fafcfa;
@@ -1097,8 +1099,6 @@
   --um-text-disabled: #a9b1ac;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #e4eee4;
   --um-border-lighter: #eaf2e9;
   --um-border-extra-light: #eef5ee;
@@ -1199,6 +1199,8 @@
   --um-color-info-soft-8: #e4e4e4;
   --um-color-info-on-soft: #656565;
   --um-color-info-strong: #757575;
+  --um-surface-panel: #f6f6f6;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #707070;
   --um-surface-input: #f6f6f6;
   --um-fill-light: #ffffff;
@@ -1208,8 +1210,6 @@
   --um-text-disabled: #b0b0b0;
   --um-surface-control-blank: #f6f6f6;
   --um-surface-input-blank: #f6f6f6;
-  --um-surface-panel: #f6f6f6;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #eeeeee;
   --um-border-lighter: #f5f5f5;
   --um-border-extra-light: #fafafa;
@@ -1310,6 +1310,8 @@
   --um-color-info-soft-8: #242a33;
   --um-color-info-on-soft: #8392aa;
   --um-color-info-strong: #ffffff;
+  --um-surface-panel: #1a2029;
+  --um-surface-table-header: #141920;
   --um-text-secondary: #7e8da6;
   --um-surface-input: #1a2029;
   --um-fill-light: #12161c;
@@ -1319,8 +1321,6 @@
   --um-text-disabled: #46505f;
   --um-surface-control-blank: #1a2029;
   --um-surface-input-blank: #1a2029;
-  --um-surface-panel: #1a2029;
-  --um-surface-table-header: #141920;
   --um-border-light: #1e2025;
   --um-border-lighter: #181b1f;
   --um-border-extra-light: #13161b;
@@ -1421,6 +1421,8 @@
   --um-color-info-soft-8: #e9dfd7;
   --um-color-info-on-soft: #756053;
   --um-color-info-strong: #90796a;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #846e60;
   --um-surface-input: #ffffff;
   --um-fill-light: #fffcfa;
@@ -1430,8 +1432,6 @@
   --um-text-disabled: #bbafa8;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #f5e8da;
   --um-border-lighter: #f9eee3;
   --um-border-extra-light: #fcf3eb;
@@ -1531,6 +1531,8 @@
   --um-color-info-soft-8: #d7ddce;
   --um-color-info-on-soft: #58644f;
   --um-color-info-strong: #7d8a72;
+  --um-surface-panel: #fbfdf5;
+  --um-surface-table-header: #e3ead7;
   --um-text-secondary: #5f6b56;
   --um-surface-input: #fbfdf5;
   --um-fill-light: #e7eddd;
@@ -1540,8 +1542,6 @@
   --um-text-disabled: #9ea894;
   --um-surface-control-blank: #fbfdf5;
   --um-surface-input-blank: #fbfdf5;
-  --um-surface-panel: #fbfdf5;
-  --um-surface-table-header: #e3ead7;
   --um-border-light: #d9e2c9;
   --um-border-lighter: #e1e8d4;
   --um-border-extra-light: #e7eddc;
@@ -1643,6 +1643,8 @@
   --um-color-info-soft-8: #21212b;
   --um-color-info-on-soft: #8686a1;
   --um-color-info-strong: #737392;
+  --um-surface-panel: #1c1c2a;
+  --um-surface-table-header: #15151f;
   --um-text-secondary: #83839f;
   --um-surface-input: #1c1c2a;
   --um-fill-light: #12121a;
@@ -1652,8 +1654,6 @@
   --um-text-disabled: #4c4c5f;
   --um-surface-control-blank: #1c1c2a;
   --um-surface-input-blank: #1c1c2a;
-  --um-surface-panel: #1c1c2a;
-  --um-surface-table-header: #15151f;
   --um-border-light: #20202f;
   --um-border-lighter: #191924;
   --um-border-extra-light: #13131b;
@@ -1754,17 +1754,17 @@
   --um-color-info-soft-8: #2b2d44;
   --um-color-info-on-soft: #9aa0c8;
   --um-color-info-strong: #ffffff;
-  --um-text-secondary: #9aa0c8;
+  --um-surface-panel: #313142;
+  --um-surface-table-header: #50515f;
+  --um-text-secondary: #c1c5dd;
   --um-surface-input: #414251;
   --um-fill-light: #1b1b2e;
   --um-fill-lighter: #151628;
-  --um-text-placeholder: #7b7f9e;
+  --um-text-placeholder: #7d8093;
   --um-surface-control: #343545;
-  --um-text-disabled: #6b6f8c;
+  --um-text-disabled: #6e7083;
   --um-surface-control-blank: #50515f;
   --um-surface-input-blank: #5c5c69;
-  --um-surface-panel: #313142;
-  --um-surface-table-header: #50515f;
   --um-border-light: #2b2c3d;
   --um-border-lighter: #202133;
   --um-border-extra-light: #18192b;
@@ -1783,7 +1783,7 @@
   --um-color-warning-graphic: #fbbf24;
   --um-color-danger-graphic: #fb7185;
   --um-color-info-graphic: #9aa0c8;
-  --um-shape-muted: #686c8d;
+  --um-shape-muted: #6c6e84;
 }
 
 /* ui-moods theme · instrument · Instrument (仪表)
@@ -1864,6 +1864,8 @@
   --um-color-info-soft-8: #20262b;
   --um-color-info-on-soft: #7f8e9a;
   --um-color-info-strong: #e6eef4;
+  --um-surface-panel: #0f1317;
+  --um-surface-table-header: #12161a;
   --um-text-secondary: #738290;
   --um-surface-input: #0f1317;
   --um-fill-light: #101418;
@@ -1873,8 +1875,6 @@
   --um-text-disabled: #414a53;
   --um-surface-control-blank: #0f1317;
   --um-surface-input-blank: #0f1317;
-  --um-surface-panel: #0f1317;
-  --um-surface-table-header: #12161a;
   --um-border-light: #1c252b;
   --um-border-lighter: #171d22;
   --um-border-extra-light: #12171b;
@@ -1975,6 +1975,8 @@
   --um-color-info-soft-8: #dedee3;
   --um-color-info-on-soft: #626265;
   --um-color-info-strong: #838387;
+  --um-surface-panel: #fbfbfd;
+  --um-surface-table-header: #e9e9ee;
   --um-text-secondary: #68686c;
   --um-surface-input: #f9f9fa;
   --um-fill-light: #ededf2;
@@ -1984,8 +1986,6 @@
   --um-text-disabled: #a6a6aa;
   --um-surface-control-blank: #f9f9fa;
   --um-surface-input-blank: #fdfdfe;
-  --um-surface-panel: #fbfbfd;
-  --um-surface-table-header: #e9e9ee;
   --um-border-light: #e4e4e9;
   --um-border-lighter: #e9e9ee;
   --um-border-extra-light: #eeeef3;
@@ -2086,6 +2086,8 @@
   --um-color-info-soft-8: #e0dedb;
   --um-color-info-on-soft: #626261;
   --um-color-info-strong: #838382;
+  --um-surface-panel: #f6f4f0;
+  --um-surface-table-header: #faf9f6;
   --um-text-secondary: #6f6f6e;
   --um-surface-input: #faf9f6;
   --um-fill-light: #f8f7f4;
@@ -2095,8 +2097,6 @@
   --um-text-disabled: #afaead;
   --um-surface-control-blank: #faf9f6;
   --um-surface-input-blank: #faf9f6;
-  --um-surface-panel: #f6f4f0;
-  --um-surface-table-header: #faf9f6;
   --um-border-light: #e6e2da;
   --um-border-lighter: #ece9e2;
   --um-border-extra-light: #f1eee9;
@@ -2198,6 +2198,8 @@
   --um-color-info-soft-8: #d6e1e3;
   --um-color-info-on-soft: #49686e;
   --um-color-info-strong: #6d8b90;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #57757b;
   --um-surface-input: #ffffff;
   --um-fill-light: #f9fcfc;
@@ -2207,8 +2209,6 @@
   --um-text-disabled: #a3b3b6;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #ddebed;
   --um-border-lighter: #e4f0f1;
   --um-border-extra-light: #eaf3f5;
@@ -2309,6 +2309,8 @@
   --um-color-info-soft-8: #e8e8e8;
   --um-color-info-on-soft: #686868;
   --um-color-info-strong: #767676;
+  --um-surface-panel: #f5f5f5;
+  --um-surface-table-header: #fafafa;
   --um-text-secondary: #6f6f6f;
   --um-surface-input: #f5f5f5;
   --um-fill-light: #fcfcfc;
@@ -2318,8 +2320,6 @@
   --um-text-disabled: #afafaf;
   --um-surface-control-blank: #f5f5f5;
   --um-surface-input-blank: #f5f5f5;
-  --um-surface-panel: #f5f5f5;
-  --um-surface-table-header: #fafafa;
   --um-border-light: #ededed;
   --um-border-lighter: #f4f4f4;
   --um-border-extra-light: #fafafa;
@@ -2420,17 +2420,17 @@
   --um-color-info-soft-8: #242430;
   --um-color-info-on-soft: #8b8ba7;
   --um-color-info-strong: #ffffff;
-  --um-text-secondary: #8b8ba7;
+  --um-surface-panel: #1b1b23;
+  --um-surface-table-header: #2d2d34;
+  --um-text-secondary: #9393ad;
   --um-surface-input: #24242b;
   --um-fill-light: #101018;
   --um-fill-lighter: #0d0d15;
-  --um-text-placeholder: #606073;
+  --um-text-placeholder: #606071;
   --um-surface-control: #1d1d25;
-  --um-text-disabled: #525263;
+  --um-text-disabled: #525262;
   --um-surface-control-blank: #2d2d34;
   --um-surface-input-blank: #33333a;
-  --um-surface-panel: #1b1b23;
-  --um-surface-table-header: #2d2d34;
   --um-border-light: #23232b;
   --um-border-lighter: #1a1a21;
   --um-border-extra-light: #12121a;
@@ -2449,7 +2449,7 @@
   --um-color-warning-graphic: #ffb800;
   --um-color-danger-graphic: #ff0066;
   --um-color-info-graphic: #8b8ba7;
-  --um-shape-muted: #626277;
+  --um-shape-muted: #626275;
 }
 
 /* ui-moods theme · night · Night (夜航)
@@ -2531,6 +2531,8 @@
   --um-color-info-soft-8: #191f28;
   --um-color-info-on-soft: #73889f;
   --um-color-info-strong: #e8f0ff;
+  --um-surface-panel: #0a101d;
+  --um-surface-table-header: #0a101c;
   --um-text-secondary: #6a8098;
   --um-surface-input: #0b1321;
   --um-fill-light: #080c15;
@@ -2540,8 +2542,6 @@
   --um-text-disabled: #3b495b;
   --um-surface-control-blank: #0b1322;
   --um-surface-input-blank: #0c1423;
-  --um-surface-panel: #0a101d;
-  --um-surface-table-header: #0a101c;
   --um-border-light: #121d2d;
   --um-border-lighter: #0d1520;
   --um-border-extra-light: #090e16;
@@ -2642,6 +2642,8 @@
   --um-color-info-soft-8: #e1e1df;
   --um-color-info-on-soft: #646460;
   --um-color-info-strong: #80807c;
+  --um-surface-panel: #f1f1ee;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #6d6d6a;
   --um-surface-input: #f1f1ee;
   --um-fill-light: #fcfcfb;
@@ -2651,8 +2653,6 @@
   --um-text-disabled: #acacaa;
   --um-surface-control-blank: #f1f1ee;
   --um-surface-input-blank: #f1f1ee;
-  --um-surface-panel: #f1f1ee;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #e9e9e5;
   --um-border-lighter: #efefeb;
   --um-border-extra-light: #f3f3f0;
@@ -2753,6 +2753,8 @@
   --um-color-info-soft-8: #e7e1e6;
   --um-color-info-on-soft: #676274;
   --um-color-info-strong: #918b9e;
+  --um-surface-panel: #f7eef5;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #706a7d;
   --um-surface-input: #f7eef5;
   --um-fill-light: #fefbfc;
@@ -2762,8 +2764,6 @@
   --um-text-disabled: #adaab5;
   --um-surface-control-blank: #f7eef5;
   --um-surface-input-blank: #f7eef5;
-  --um-surface-panel: #f7eef5;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #efe7ec;
   --um-border-lighter: #f5edf1;
   --um-border-extra-light: #f9f1f4;
@@ -2864,6 +2864,8 @@
   --um-color-info-soft-8: #dfcfb0;
   --um-color-info-on-soft: #65574b;
   --um-color-info-strong: #8a7a6a;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #fbf3e2;
   --um-text-secondary: #726456;
   --um-surface-input: #ffffff;
   --um-fill-light: #f8edd5;
@@ -2873,8 +2875,6 @@
   --um-text-disabled: #ada192;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #fbf3e2;
   --um-border-light: #cab593;
   --um-border-lighter: #dac7a5;
   --um-border-extra-light: #e7d5b3;
@@ -2975,6 +2975,8 @@
   --um-color-info-soft-8: #ebdfe2;
   --um-color-info-on-soft: #775e67;
   --um-color-info-strong: #a2858f;
+  --um-surface-panel: #fbe9ee;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #7d646d;
   --um-surface-input: #fbe9ee;
   --um-fill-light: #fefbfc;
@@ -2984,8 +2986,6 @@
   --um-text-disabled: #b4a5aa;
   --um-surface-control-blank: #fbe9ee;
   --um-surface-input-blank: #fbe9ee;
-  --um-surface-panel: #fbe9ee;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #f5e2e8;
   --um-border-lighter: #f8e9ee;
   --um-border-extra-light: #faeff2;
@@ -3086,6 +3086,8 @@
   --um-color-info-soft-8: #e4e4e4;
   --um-color-info-on-soft: #656565;
   --um-color-info-strong: #757575;
+  --um-surface-panel: #f4f4f4;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #6f6f6f;
   --um-surface-input: #f4f4f4;
   --um-fill-light: #ffffff;
@@ -3095,8 +3097,6 @@
   --um-text-disabled: #aeaeae;
   --um-surface-control-blank: #f4f4f4;
   --um-surface-input-blank: #f4f4f4;
-  --um-surface-panel: #f4f4f4;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #e6e6e6;
   --um-border-lighter: #f0f0f0;
   --um-border-extra-light: #f7f7f7;
@@ -3197,6 +3197,8 @@
   --um-color-info-soft-8: #d7e4ed;
   --um-color-info-on-soft: #4c687f;
   --um-color-info-strong: #7492aa;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #567289;
   --um-surface-input: #ffffff;
   --um-fill-light: #f8fbfd;
@@ -3206,8 +3208,6 @@
   --um-text-disabled: #a2b1be;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #deecf5;
   --um-border-lighter: #e4f0f7;
   --um-border-extra-light: #e9f3f9;
@@ -3308,17 +3308,17 @@
   --um-color-info-soft-8: #413260;
   --um-color-info-on-soft: #a79ecc;
   --um-color-info-strong: #ffffff;
-  --um-text-secondary: #9d92c6;
+  --um-surface-panel: #402456;
+  --um-surface-table-header: #563d69;
+  --um-text-secondary: #b9b2d6;
   --um-surface-input: #4c3160;
   --um-fill-light: #33234e;
   --um-fill-lighter: #2f1f4a;
-  --um-text-placeholder: #8171a3;
+  --um-text-placeholder: #83729b;
   --um-surface-control: #44365c;
-  --um-text-disabled: #706390;
+  --um-text-disabled: #6f6489;
   --um-surface-control-blank: #573d69;
   --um-surface-input-blank: #5e386c;
-  --um-surface-panel: #402456;
-  --um-surface-table-header: #563d69;
   --um-border-light: #44365d;
   --um-border-lighter: #3a2b54;
   --um-border-extra-light: #33234e;
@@ -3337,7 +3337,7 @@
   --um-color-warning-graphic: #fff95a;
   --um-color-danger-graphic: #ff2e63;
   --um-color-info-graphic: #9a8fc4;
-  --um-shape-muted: #7e72a4;
+  --um-shape-muted: #7f749b;
 }
 
 /* ui-moods theme · verdant · Verdant (磷光)
@@ -3419,6 +3419,8 @@
   --um-color-info-soft-8: #131f16;
   --um-color-info-on-soft: #5f8e6a;
   --um-color-info-strong: #4a7a55;
+  --um-surface-panel: #0b120e;
+  --um-surface-table-header: #080c09;
   --um-text-secondary: #588763;
   --um-surface-input: #0b120e;
   --um-fill-light: #070a08;
@@ -3428,8 +3430,6 @@
   --um-text-disabled: #324c38;
   --um-surface-control-blank: #0b120e;
   --um-surface-input-blank: #0b120e;
-  --um-surface-panel: #0b120e;
-  --um-surface-table-header: #080c09;
   --um-border-light: #132f1b;
   --um-border-lighter: #0d2013;
   --um-border-extra-light: #09140c;
@@ -3530,6 +3530,8 @@
   --um-color-info-soft-8: #d0d7e8;
   --um-color-info-on-soft: #5b5b78;
   --um-color-info-strong: #0b0b18;
+  --um-surface-panel: #ffffff;
+  --um-surface-table-header: #ffffff;
   --um-text-secondary: #6a6a8a;
   --um-surface-input: #ffffff;
   --um-fill-light: #f6faff;
@@ -3539,8 +3541,6 @@
   --um-text-disabled: #aaaabc;
   --um-surface-control-blank: #ffffff;
   --um-surface-input-blank: #ffffff;
-  --um-surface-panel: #ffffff;
-  --um-surface-table-header: #ffffff;
   --um-border-light: #c9d5ff;
   --um-border-lighter: #d5e0ff;
   --um-border-extra-light: #dfe9ff;
@@ -3641,17 +3641,17 @@
   --um-color-info-soft-8: #1e2d3a;
   --um-color-info-on-soft: #7f9fb0;
   --um-color-info-strong: #ffffff;
-  --um-text-secondary: #7f9fb0;
+  --um-surface-panel: #112533;
+  --um-surface-table-header: #283a47;
+  --um-text-secondary: #88a6b6;
   --um-surface-input: #1d303d;
   --um-fill-light: #0d1823;
   --um-fill-lighter: #0a151f;
-  --um-text-placeholder: #546e7d;
+  --um-text-placeholder: #556d7c;
   --um-surface-control: #1e2832;
-  --um-text-disabled: #4a5e6b;
+  --um-text-disabled: #4c5e6b;
   --um-surface-control-blank: #273a47;
   --um-surface-input-blank: #264150;
-  --um-surface-panel: #112533;
-  --um-surface-table-header: #283a47;
   --um-border-light: #1d2731;
   --um-border-lighter: #141e29;
   --um-border-extra-light: #0d1822;
@@ -3670,5 +3670,5 @@
   --um-color-warning-graphic: #fcd34d;
   --um-color-danger-graphic: #fb7185;
   --um-color-info-graphic: #7f9fb0;
-  --um-shape-muted: #526a79;
+  --um-shape-muted: #546a78;
 }

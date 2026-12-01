@@ -234,7 +234,7 @@ function buildApp(appId, opts = {}) {
       padding: 2px 8px;
       border-radius: var(--mood-radii-badge);
       background: var(--mood-colors-accent);
-      color: var(--mood-colors-onAccent);
+      color: var(--mood-colors-on-accent-solid);
       font-size: var(--mood-typography-label-size);
       font-weight: 500;
     }

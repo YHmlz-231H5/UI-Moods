@@ -108,6 +108,7 @@
     "audit-contrast": "node tools/audit-contrast.mjs",
     "audit-scrim": "node tools/audit-scrim.mjs",
     "audit-render": "node tools/audit-render.mjs",
+    "audit-axe": "node tools/axe-audit.mjs",
     "audit-render:apps": "node tools/audit-render.mjs apps",
     "audit-render:apps-keyboard": "node tools/audit-render.mjs apps-keyboard",
     "audit-render:a11y": "node tools/audit-render.mjs a11y",
@@ -140,6 +141,7 @@
   "devDependencies": {
     "@arco-design/web-vue": "2.59.0",
     "@vue/server-renderer": "^3.5.46",
+    "axe-core": "^4.14.1",
     "element-plus": "2.14.9",
     "typescript": "^5.6.3",
     "vue": "^3.5.46"

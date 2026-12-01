@@ -122,11 +122,15 @@
     .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
     .swatch { width: 72px; }
     .chip { height: 44px; border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); border-radius: var(--mood-radii-input); margin-bottom: 6px; }
-    .swatch .name { font-size: 10px; opacity: 0.75; }
-    .swatch .hex { font-size: 10px; opacity: 0.45; }
+    /* Faint text is a role, not an opacity. `--mood-colors-text-secondary` is
+       the mood's muted colour moved toward its text colour until it reads on
+       every surface it can land on; fading it a further 55% with `opacity`
+       puts it back under the bar in every one of the thirty-two moods. */
+    .swatch .name { font-size: 10px; color: var(--mood-colors-text); }
+    .swatch .hex { font-size: 10px; color: var(--mood-colors-text-secondary); }
     .type-stack { display: flex; flex-direction: column; gap: 10px; }
     .type-row { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: baseline; }
-    .type-row .spec { font-size: 10px; opacity: 0.45; }
+    .type-row .spec { font-size: 10px; color: var(--mood-colors-text-secondary); }
     .type-row .display { font-size: var(--mood-typography-display-size); color: var(--mood-colors-text-strong); }
     .type-row .title { font-size: var(--mood-typography-title-size); color: var(--mood-colors-text-strong); font-weight: 600; }
     .logo-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }

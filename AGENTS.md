@@ -470,9 +470,49 @@ switcher over all 32 themes.
   time — and asks six questions of it: does a reference point at anything, does
   a name point at something the reader can see, is an id written down twice,
   is the role a role, is there a control inside an `aria-hidden` tree, and does
-  a role that has to be named have a name. The current run is **1 191
+  a role that has to be named have a name. The current run is **1 194
   measurements with zero failures**; `apps-a11y` asks the same of the sixty
-  app screens, **438 measurements with zero failures**.
+  app screens, **450 measurements with zero failures**.
+- The six questions above are the questions the markup can fail. **axe-core asks
+  several hundred**, and the difference is not a number:
+  `node tools/axe-audit.mjs` runs it over the eighty-four component pages, the
+  site's overview, the thirty-two specimens, the sixty app screens and the
+  site's chrome in all thirty-two moods — 223 pages. The current run is
+  **0 violations beyond 34 accepted findings**, and the accepted findings are
+  design rather than defect (a watermark that reads at 4.5:1 is not a watermark;
+  a placeholder is a hint). Each one is written down in
+  `schemas/axe-allowlist.json` with the reason next to the rule, and the audit
+  prints how many nodes each accepted, so an entry that has stopped applying is
+  reported as stale.
+- A `var(--mood-*)` that **names nothing** is the quietest defect there is:
+  the browser drops the declaration at computed-value time and the colour falls
+  back to whatever the element inherited. The app packs' index cards painted a
+  chip with `var(--mood-colors-onAccent)` — a name no mood declares, because
+  the mood layer writes `--mood-colors-on-accent` — so the chip's label read
+  at **1.37:1** on the brand fill. `validate` has a rule for this and its
+  pattern only read lowercase names, so the camelCase one went under it: a
+  name is `[a-zA-Z0-9-]+`, and the rule is pointed at the app screens too now,
+  not only at the specimens.
+- **Faint text is a role, not an `opacity`.** The browser paints an element
+  with an opacity as a group — the element's background and its text together,
+  at that alpha — so `opacity: 0.45` on a word puts it under the bar in every
+  mood. The specimens faded their metadata that way and it measured 3.83:1
+  against the muted colour's own 4.55:1. Use the derived role:
+  `--mood-colors-text-secondary` in the mood layer, `var(--um-text-secondary)`
+  in the component layer, and let the role carry the faintness.
+- A role's **contract must name every surface the library paints it on**.
+  `text-secondary` was derived against the page, a floating overlay and a
+  container, and the library also uses it inside a card, on a bordered panel
+  and in a table's header — where it landed between 3.07:1 and 4.44:1 in the
+  four frosted moods. The fix is in the contract, not in the components: the
+  role now names `surface-panel` and `surface-table-header` as well, and four
+  of the thirty-two moods moved their muted colour while twenty-eight did not
+  move at all.
+- A region that **scrolls sideways** is a region a reader who never touches a
+  mouse cannot scroll: it needs `tabindex="0"`, a role and a name, and a focus
+  ring. The mood layer had to grow a focus colour for the app packs' own
+  controls — `--mood-colors-focus`, derived under the same rule the component
+  layer's `focus-ring` role uses.
 - Only `aria-labelledby` is held to a **visible** target. A name is computed
   from what the reader can see, so a name that points at a hidden element is
   an empty name. The other references are not names — an `aria-describedby`

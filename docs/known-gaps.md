@@ -290,7 +290,7 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 58 688 measurements, zero failures. A host that puts the library
+  32 moods: 59 616 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
@@ -303,7 +303,7 @@ The component library is new, and the honest limits are these:
 - **The package is checked, but it is not published** — the tarball is
   correct: 208 public names resolve through the `exports` map, the Vue package
   imports through those names and renders, and the split stylesheet in `css/`
-  measures the same 58 688 times with the same zero failures as the whole
+  measures the same 59 616 times with the same zero failures as the whole
   sheet. What has not happened is `npm publish`; until it does, the library is
   consumed from the repository or from a local `npm install ./path`.
 - **Motion is reduced, not removed** — when a reader has asked for reduced
@@ -365,14 +365,59 @@ The component library is new, and the honest limits are these:
   example whether it is named, whether the keyboard can reach it and whether
   the reader can see where they are, and
   `node tools/audit-render.mjs apps-keyboard` asks the same three questions of
-  the seven hundred and eighty-nine controls on the sixty app screens. The
+  the eight hundred and one controls on the sixty app screens. The
   markup is measured too: `node tools/audit-render.mjs a11y` reads every
   component's documentation page and asks six questions of it — does a
   reference point at anything, does a name point at something the reader can
   see, is an id written down twice, is the role a role, is there a control
   inside an `aria-hidden` tree, and does a role that has to be named have a
-  name — **1 192 measurements, 0 failures** over the eighty-four pages, and
-  `apps-a11y` asks the same of the sixty screens, **438 measurements, 0
-  failures**. What is still missing is a screen reader: nobody has yet run one
-  over the library, and the probe is not axe — it is six questions the markup
-  can fail, not the whole of the rules a reader's software applies.
+  name — **1 194 measurements, 0 failures** over the eighty-four pages, and
+  `apps-a11y` asks the same of the sixty screens, **450 measurements, 0
+  failures**.
+- **The audit is axe-core now, and the six questions were not enough** — the
+  probes above ask the questions the markup can fail. axe asks several
+  hundred, and it found what they could not:
+  - **A chip whose label was 1.37:1** — the app packs' index cards painted the
+    category chip with `var(--mood-colors-onAccent)`, a name no mood declares.
+    The browser dropped the declaration at computed-value time and the word
+    fell back to the colour it inherited, so the chip read as body text on the
+    brand fill. `validate` had a rule for exactly this — a `var(--mood-*)` has
+    to name a variable the page declares — and its pattern only read lowercase
+    names, so a camelCase one slipped under it. The rule reads a name as
+    `[a-zA-Z0-9-]+` now, and the app packs are checked by it too: the rule
+    existed for the specimens and nobody had pointed it at the screens.
+  - **Thirty-four faint words on every specimen** — the specimens faded their
+    metadata with `opacity: 0.45`, which put a hex code at 3.83:1 in all
+    thirty-two moods. The mood layer already has a role for supporting text
+    that reads at 4.55:1; the specimens were hand-fading a colour that the
+    role had already derived. The same family was in eight other places: the
+    trust row, the "not included" feature lines, the calendar's days from the
+    neighbouring months, the navigation's counters, the type specimen's meta
+    line.
+  - **The secondary-text role's contract named three surfaces, and the library
+    paints it on more** — `text-secondary` was derived against the page, a
+    floating overlay and a container. It is also used inside a card, inside a
+    table's header and on a bordered panel, and on those surfaces it landed
+    between **3.07:1 and 4.44:1** in the four frosted moods. The role's
+    contract is the defect, not the components that use the role: the contract
+    now names `surface-panel` and `surface-table-header` as well, and four of
+    the thirty-two moods moved their muted colour — by eight to thirty-nine
+    steps out of 255 — while the other twenty-eight did not move at all.
+  - **The documentation site's own chrome was not on a contracted
+    combination** — the sidebar's current page wore a soft brand tint with the
+    brand colour as text, which is not a pair the contract covers; it measured
+    2.48:1 in aurora and 1.64:1 in swiss. The code chips wore a *fill* role as
+    text, which measured 2.94:1 in pastel. Both are now on contracted pairs.
+  - **A scroll strip that the keyboard could not reach** — the app packs'
+    carousel and kanban scroll sideways, and nothing said so to the reader.
+    They are focusable now, named, and they wear a focus ring — and the mood
+    layer had to grow a focus colour for it, derived under the same rule the
+    component layer's own `focus-ring` role uses.
+  The findings that are design rather than defect — a watermark that reads at
+  4.5:1 is not a watermark, and a placeholder is a hint — are written down in
+  `schemas/axe-allowlist.json` with the reason next to the rule, and the
+  audit prints how many nodes each one accounted for, so an entry that has
+  stopped applying is reported as stale.
+  What is still missing is a screen reader: nobody has yet run one over the
+  library. axe checks the rules a machine can check; what a reader's software
+  says, in what order, and how loudly, is still unmeasured.

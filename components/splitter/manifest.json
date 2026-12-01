@@ -48,8 +48,8 @@
   "a11y": {
     "role": "separator",
     "keyboard": ["Tab"],
-    "notes": "The divider is a separator, and it says which way it runs through aria-orientation. It is reachable with Tab, because a divider the reader cannot reach is a divider the reader cannot find. The library does not move it: there is no JavaScript here, so the size of the two panes is fixed by the markup, and a host that wants to drag it has to set aria-valuenow, aria-valuemin and aria-valuemax on the bar as well, so that the position is announced rather than only seen. The grip is a shape with no label, so it is hidden from the reader; the bar's own role says what it is.",
-    "notesZh": "分隔条是一个 separator,它靠 aria-orientation 说明自己横着还是竖着。它能被 Tab 走到 —— 走不到的分隔条就是读者找不到的分隔条。库不去挪它:这里没有 JavaScript,所以两块面板的大小是标记定死的;要靠拖动的宿主还得在分隔条上写上 aria-valuenow、aria-valuemin 和 aria-valuemax,好让这个位置被播报出来,而不是只被看见。那个把手是一个没有标签的形状,所以对读屏藏起来;分隔条自己的角色说明了它是什么。"
+    "notes": "The divider is a separator, and it says which way it runs through aria-orientation. It is reachable with Tab, because a divider the reader cannot reach is a divider the reader cannot find. A separator you can focus is a widget rather than a rule, so it also has to say where it is: the example carries aria-valuenow, aria-valuemin and aria-valuemax, and a host that lets the reader move the divider keeps them in step with it. The library does not move it — there is no JavaScript here, so the size of the two panes is fixed by the markup and the value is the midpoint of that fixed split. The grip is a shape with no label, so it is hidden from the reader; the bar's own role says what it is.",
+    "notesZh": "分隔条是一个 separator,它靠 aria-orientation 说明自己横着还是竖着。它能被 Tab 走到 —— 走不到的分隔条就是读者找不到的分隔条。能被聚焦的 separator 是个控件而不是一道线,所以它还得说自己在哪里:示例里带着 aria-valuenow、aria-valuemin 和 aria-valuemax,要让读者挪分隔条的宿主就把这三个值跟分隔条的位置对起来。库不去挪它 —— 这里没有 JavaScript,所以两块面板的大小是标记定死的,值就是那个定死的劈分的中点。那个把手是一个没有标签的形状,所以对读屏藏起来;分隔条自己的角色说明了它是什么。"
   },
   "examples": [
     {
@@ -58,7 +58,7 @@
       "titleZh": "左右两块",
       "description": "Two panes and a divider between them. The divider is a hairline with a grip on it, and the grip is what says the thing between the panes can be moved. Only the modifier class changes the layout.",
       "descriptionZh": "两块面板,中间一道分隔线。分隔线是一根细线加一个把手,而把手说的就是「这两块中间的东西能动」。换布局只改那个修饰类。",
-      "markup": "<div class=\"um-splitter um-splitter--horizontal\">\n  <div class=\"um-splitter__panel\">\n    <p>Filters</p>\n    <p>Everything filed under Inbox.</p>\n  </div>\n  <div class=\"um-splitter__bar\" role=\"separator\" aria-orientation=\"vertical\" tabindex=\"0\" aria-label=\"Splitter handle\">\n    <span class=\"um-splitter__handle\" aria-hidden=\"true\"></span>\n  </div>\n  <div class=\"um-splitter__panel\">\n    <p>Results</p>\n    <p>What the filters left.</p>\n  </div>\n</div>"
+      "markup": "<div class=\"um-splitter um-splitter--horizontal\">\n  <div class=\"um-splitter__panel\">\n    <p>Filters</p>\n    <p>Everything filed under Inbox.</p>\n  </div>\n  <div class=\"um-splitter__bar\" role=\"separator\" aria-orientation=\"vertical\" tabindex=\"0\" aria-label=\"Splitter handle\" aria-valuenow=\"50\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <span class=\"um-splitter__handle\" aria-hidden=\"true\"></span>\n  </div>\n  <div class=\"um-splitter__panel\">\n    <p>Results</p>\n    <p>What the filters left.</p>\n  </div>\n</div>"
     },
     {
       "id": "vertical",
@@ -66,7 +66,7 @@
       "titleZh": "上下两块",
       "description": "The same two panes stacked, with the divider running across between them. The grip turns on its side with the divider.",
       "descriptionZh": "同样的两块面板上下排着,分隔线横在中间。把手也跟着转了方向。",
-      "markup": "<div class=\"um-splitter um-splitter--vertical\">\n  <div class=\"um-splitter__panel\">\n    <p>Filters</p>\n  </div>\n  <div class=\"um-splitter__bar\" role=\"separator\" aria-orientation=\"horizontal\" tabindex=\"0\" aria-label=\"Splitter handle\">\n    <span class=\"um-splitter__handle\" aria-hidden=\"true\"></span>\n  </div>\n  <div class=\"um-splitter__panel\">\n    <p>Results</p>\n  </div>\n</div>"
+      "markup": "<div class=\"um-splitter um-splitter--vertical\">\n  <div class=\"um-splitter__panel\">\n    <p>Filters</p>\n  </div>\n  <div class=\"um-splitter__bar\" role=\"separator\" aria-orientation=\"horizontal\" tabindex=\"0\" aria-label=\"Splitter handle\" aria-valuenow=\"50\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <span class=\"um-splitter__handle\" aria-hidden=\"true\"></span>\n  </div>\n  <div class=\"um-splitter__panel\">\n    <p>Results</p>\n  </div>\n</div>"
     }
   ],
   "notes": "The divider is a hairline and the thing to grab is a strip around it, not the other way round: a line one pixel wide is a line, and a line is not something a reader can aim at. The splitter owns one surface — the container's — and the panes paint nothing, so the text in a pane sits on a colour the contract has measured. The grip takes the muted-shape role rather than a border colour, because in the clay mood the border role is literally the page colour, which is a grip nobody can find.",

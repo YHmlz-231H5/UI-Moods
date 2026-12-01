@@ -13,7 +13,7 @@
 .s-cal-cell { min-height: 88px; padding: 6px; border-right: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); background: var(--mood-colors-surface); }
 .s-cal-cell.out { background: var(--mood-colors-panel); }
 .s-cal-num { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--mood-colors-text); margin-bottom: 4px; }
-.s-cal-cell.out .s-cal-num { color: var(--mood-colors-text-secondary); opacity: 0.6; }
+.s-cal-cell.out .s-cal-num { color: var(--mood-colors-text-secondary); }
 .s-cal-today { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid); font-weight: 700; }
 .s-cal-ev { display: block; font-size: 10px; padding: 3px 6px; margin-bottom: 3px; border-radius: var(--mood-radii-badge); border-left: 2px solid var(--mood-colors-accent); background: var(--mood-colors-panel); color: var(--mood-colors-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-cal-ev.ok { border-left-color: var(--mood-colors-ok-text); }
@@ -26,7 +26,7 @@
 .s-cal-pop-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .s-cal-pop-grid span { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mood-colors-text-secondary); text-align: center; padding-bottom: 4px; }
 .s-cal-pd { display: flex; align-items: center; justify-content: center; height: 30px; font-size: 12px; border-radius: var(--mood-radii-button); color: var(--mood-colors-text); }
-.s-cal-pd.out { color: var(--mood-colors-text-secondary); opacity: 0.6; }
+.s-cal-pd.out { color: var(--mood-colors-text-secondary); }
 .s-cal-pd.today { border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-accent); color: var(--mood-colors-accent-text); }
 .s-cal-pd.on { background: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid); }
 .s-cal-pop-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); font-size: 11px; color: var(--mood-colors-text-secondary); }
@@ -62,8 +62,8 @@
       <div class="s-cal-head">
         <h3>November 2026</h3>
         <div class="s-cal-nav">
-          <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
-          <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+          <button type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+          <button type="button" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
           <button type="button">Today</button>
         </div>
         <div class="s-cal-views"><span>Month</span><span class="on">Agenda</span><span>Week</span></div>
@@ -126,8 +126,8 @@
       <div class="s-cal-pop-head">
         <b>November 2026</b>
         <div class="s-cal-nav">
-          <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
-          <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+          <button type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+          <button type="button" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div class="s-cal-pop-grid">

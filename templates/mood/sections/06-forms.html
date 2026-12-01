@@ -70,33 +70,33 @@
 
       <div class="s-grid-2">
         <div class="field s-field s-error">
-          <label>Workspace name</label>
-          <input type="text" value="N" readonly />
+          <label for="s06-workspace-name">Workspace name</label>
+          <input type="text" value="N" readonly id="s06-workspace-name"/>
           <span class="s-msg s-error">Use at least 4 characters — the name appears in every shared report.</span>
         </div>
         <div class="field s-field s-ok">
-          <label>Workspace ID</label>
-          <input type="text" value="nw-retail-8842" readonly />
+          <label for="s06-workspace-id">Workspace ID</label>
+          <input type="text" value="nw-retail-8842" readonly id="s06-workspace-id"/>
           <span class="s-msg s-ok">Verified — provisioned 14 Mar 2026.</span>
         </div>
       </div>
 
       <div class="s-grid-2">
         <div class="field s-field">
-          <label>Primary region</label>
-          <select><option>EU (Frankfurt)</option><option>US (Oregon)</option><option>AP (Singapore)</option></select>
+          <label for="s06-primary-region">Primary region</label>
+          <select id="s06-primary-region"><option>EU (Frankfurt)</option><option>US (Oregon)</option><option>AP (Singapore)</option></select>
           <span class="s-hint">Determines where raw data is stored at rest.</span>
         </div>
         <div class="field s-field">
-          <label>Default currency</label>
-          <select><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — Pound Sterling</option></select>
+          <label for="s06-default-currency">Default currency</label>
+          <select id="s06-default-currency"><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — Pound Sterling</option></select>
           <span class="s-hint">Applied to every dashboard in this workspace.</span>
         </div>
       </div>
 
       <div class="field s-field">
-        <label>Description</label>
-        <textarea readonly>Revenue, margin and retention metrics for the Northwind Retail group. Owners: Priya Raman (Analytics), Marco Silva (Finance).</textarea>
+        <label for="s06-description">Description</label>
+        <textarea readonly id="s06-description">Revenue, margin and retention metrics for the Northwind Retail group. Owners: Priya Raman (Analytics), Marco Silva (Finance).</textarea>
         <span class="s-hint">Shown in the workspace switcher. 240 characters remaining.</span>
       </div>
 

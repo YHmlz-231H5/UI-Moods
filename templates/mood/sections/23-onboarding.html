@@ -61,9 +61,9 @@
         <p>Beacon reads events from your own infrastructure. Nothing is copied until you confirm the schema below.</p>
 
         <div class="s-on-fields">
-          <div class="field"><label>Source type</label><select><option>Segment</option><option>Snowflake</option><option>Postgres</option><option>Stripe</option><option>Custom HTTP endpoint</option></select></div>
-          <div class="field"><label>Destination table</label><input value="northwind.events" readonly /></div>
-          <div class="field s-on-full"><label>Display name</label><input value="Cartwheel production" readonly /></div>
+          <div class="field"><label for="s23-source-type">Source type</label><select id="s23-source-type"><option>Segment</option><option>Snowflake</option><option>Postgres</option><option>Stripe</option><option>Custom HTTP endpoint</option></select></div>
+          <div class="field"><label for="s23-destination-table">Destination table</label><input value="northwind.events" readonly id="s23-destination-table"/></div>
+          <div class="field s-on-full"><label for="s23-display-name">Display name</label><input value="Cartwheel production" readonly id="s23-display-name"/></div>
         </div>
 
         <div class="s-on-sample">
@@ -88,8 +88,8 @@
       <h3>Welcome back</h3>
       <p>Sign in to the Cartwheel workspace.</p>
       <div class="s-on-fields">
-        <div class="field"><label>Work email</label><input value="rosa@cartwheel.io" readonly /></div>
-        <div class="field"><label>Password</label><input value="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" readonly /></div>
+        <div class="field"><label for="s23-work-email">Work email</label><input value="rosa@cartwheel.io" readonly id="s23-work-email"/></div>
+        <div class="field"><label for="s23-password">Password</label><input value="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" readonly id="s23-password"/></div>
       </div>
       <div class="s-on-row">
         <span class="s-on-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>Keep me signed in</span>

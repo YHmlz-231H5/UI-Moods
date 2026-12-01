@@ -41,7 +41,7 @@
 .s-ec-qty { display: flex; align-items: center; gap: 2px; border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); border-radius: var(--mood-radii-button); padding: 3px; background: var(--mood-colors-surface); }
 .s-ec-qty button { padding: 4px 12px; border: 0; background: none; color: var(--mood-colors-text); }
 .s-ec-qty span { min-width: 28px; text-align: center; font-size: 13px; font-weight: 600; color: var(--mood-colors-text-strong); }
-.s-ec-wish { display: inline-flex; align-items: center; justify-content: center; width: 40px; border-radius: var(--mood-radii-button); border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); background: var(--mood-colors-surface); color: var(--mood-colors-text-secondary); }
+.s-ec-wish { display: inline-flex; align-items: center; justify-content: center; width: 40px; padding: 0; font: inherit; border-radius: var(--mood-radii-button); border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); background: var(--mood-colors-surface); color: var(--mood-colors-text-secondary); }
 .s-ec-wish svg { width: 17px; height: 17px; }
 .s-ec-assure { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: var(--mood-colors-text-secondary); }
 .s-ec-assure li { display: flex; align-items: center; gap: 8px; }
@@ -138,9 +138,9 @@
           <button type="button" aria-label="Increase quantity">+</button>
         </div>
         <button type="button" class="primary">Add to cart &mdash; $945</button>
-        <div class="s-ec-wish" aria-label="Save to wishlist">
+        <button type="button" class="s-ec-wish" aria-label="Save to wishlist">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.7-7.5-9.6A4.4 4.4 0 0112 7.6a4.4 4.4 0 017.5 2.8C19.5 15.3 12 20 12 20z"/></svg>
-        </div>
+        </button>
       </div>
 
       <ul class="s-ec-assure">
