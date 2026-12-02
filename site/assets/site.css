@@ -234,6 +234,13 @@ code {
   contain: paint;
   min-height: 320px;
 }
+/* A card that hangs off its target — the tour's panel — leaves the box it was
+   drawn in and lands on whatever comes next: the code sample under the demo,
+   which it covered so completely that the sample could not be read at all. The
+   box is given the room to hold the card, so the card lands inside it. */
+.example__demo--hang {
+  min-height: 320px;
+}
 .example__code {
   margin: var(--um-space-sm) 0 0;
   padding: var(--um-space-sm);

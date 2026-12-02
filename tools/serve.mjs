@@ -44,6 +44,8 @@ function resolveFile(pathname) {
   } else if (
     pathname.startsWith("/moods/") ||
     pathname.startsWith("/apps/") ||
+    // The reports: the standalone pages a review reads in a browser.
+    pathname.startsWith("/reports/") ||
     // The component library, its theme packages and the documentation site
     // are served from the repository root, exactly as a consumer would link
     // them. `css/` is the same stylesheet cut into pieces — the shared layer

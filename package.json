@@ -110,6 +110,7 @@
     "audit-render": "node tools/audit-render.mjs",
     "audit-axe": "node tools/axe-audit.mjs",
     "audit-paint-model": "node tools/paint-model-audit.mjs",
+    "audit-pixel-contrast": "node tools/pixel-contrast-audit.mjs",
     "audit-render:apps": "node tools/audit-render.mjs apps",
     "audit-render:apps-keyboard": "node tools/audit-render.mjs apps-keyboard",
     "audit-render:a11y": "node tools/audit-render.mjs a11y",

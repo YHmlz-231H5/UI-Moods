@@ -502,9 +502,35 @@ switcher over all 32 themes.
   **0 violations beyond 34 accepted findings**, and the accepted findings are
   design rather than defect (a watermark that reads at 4.5:1 is not a watermark;
   a placeholder is a hint). Each one is written down in
-  `schemas/axe-allowlist.json` with the reason next to the rule, and the audit
+  `schemas/a11y-allowlist.json` with the reason next to the rule, and the audit
   prints how many nodes each accepted, so an entry that has stopped applying is
   reported as stale.
+- **A contrast probe that reads the cascade cannot see a sibling.** The probes
+  walk an element's ancestors, so they know every surface the library paints
+  itself — and they are blind to an absolutely positioned picture drawn over
+  the panel, because that picture is not in the ancestor chain.
+  `node tools/pixel-contrast-audit.mjs` photographs every page twice, once as
+  it is and once with every word made transparent; the difference between the
+  two pictures is the ink, and the pixels around the ink are the surface the
+  words really stand on. It found the app packs' banner — a generated picture
+  behind the words, washed with sixty percent of the brand fill, which took
+  the words from 7:1 down to **2.73:1** — and the map's own mark, an SVG with
+  no size of its own, which filled the map and lay over the label in the
+  label's own colour. When a decoration is painted over a fill, the fill's
+  contract does not hold underneath it: measure the painted pixels, not the
+  cascade.
+- **A surface is what the word mostly stands on, not the worst pixel beside
+  it.** Around the ink there is more than one colour: the surface itself, the
+  edge of a decoration, the shoulder of a glow leaking out of the pill next to
+  it. A dozen pixels of a glow's shoulder are not a surface — a reader does not
+  read a word against the edge of a decoration — so the pixels are gathered
+  into groups of near-identical colour, and a group counts as a surface when it
+  holds a real share of them. The word's own antialiasing is excluded the same
+  way: the two photographs differ by a single unit along a glyph's edge, and a
+  pixel that differs at all is the word, not what is under it. Before this, a
+  caption on a dark card measured **4.34:1** because twelve pixels of a
+  neighbour's glow were read as the card's colour; on the card's own colour it
+  is **4.55:1**.
 - A `var(--mood-*)` that **names nothing** is the quietest defect there is:
   the browser drops the declaration at computed-value time and the colour falls
   back to whatever the element inherited. The app packs' index cards painted a

@@ -43,7 +43,7 @@ const themeCount = args.includes("--themes")
 
 /* ------------------------------------------------------------ the allowlist */
 
-const allowlistPath = join(root, "schemas", "axe-allowlist.json");
+const allowlistPath = join(root, "schemas", "a11y-allowlist.json");
 const allowlist = existsSync(allowlistPath)
   ? JSON.parse(readFileSync(allowlistPath, "utf8"))
   : { entries: [] };
@@ -396,7 +396,7 @@ try {
 
 if (acceptedTally.size) {
   console.log("");
-  console.log("accepted findings (schemas/axe-allowlist.json):");
+  console.log("accepted findings (schemas/a11y-allowlist.json):");
   for (const [entry, count] of [...acceptedTally].sort((a, b) => b[1] - a[1])) {
     console.log(`  ${count} nodes  ${entry.rule} on ${entry.selectors.join(", ")}`);
   }

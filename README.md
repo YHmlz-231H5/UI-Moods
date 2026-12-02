@@ -756,7 +756,7 @@ secondary-text role reads at 4.55:1. It found the secondary-text role's
 contract naming three surfaces while the library paints that role on more than
 that, which put it at **3.07:1 in four of the frosted moods**. The findings
 that are design rather than defect — a watermark that reads at 4.5:1 is not a
-watermark — are written down in `schemas/axe-allowlist.json`, with the reason
+watermark — are written down in `schemas/a11y-allowlist.json`, with the reason
 next to the rule, and the audit prints how many nodes each of them accounted
 for. An entry that accepted nothing is reported as stale, because an
 allowlist that describes a problem that is no longer there is a bug in itself.
@@ -781,6 +781,43 @@ chain builder and paint model say what each of them should look like, and the
 camera says what they do look like. The two agree to within **1.75 of 255** on
 every channel, which is the rounding a browser does when it composites in
 eight bits. Ten cases, zero differences.
+
+And a fifth, which asks the question the cascade cannot answer:
+`node tools/pixel-contrast-audit.mjs`. Every other contrast probe in this
+repository reads the cascade: it walks an element's ancestors, collects their
+fills and their opacities, and divides the text's colour by the surface it
+lands on. That is right for every surface the library paints itself — and
+blind to one thing, a **sibling**. An absolutely positioned picture drawn
+over the panel is not in the text's ancestor chain, so the model never sees
+it, and the contrast it reports is the contrast of the text on the bare
+panel rather than on what is really under the words.
+
+So this one asks the camera. It photographs every page twice — once as it is,
+once with every word made transparent — and the difference between the two
+pictures is the ink. The pixels around the ink are the surface the words
+really stand on, and that is what it divides. It found the app packs'
+banner: a generated picture behind the words, washed with sixty percent of
+the brand fill, which lifted the fill away from the colour the words were
+contracted against — **2.73:1** where the fill's own contract promised 7:1.
+It found the map's own mark, an SVG with no size of its own, which filled the
+map and lay over the label in the label's own colour: where the two crossed,
+the words were gone.
+
+The pixels around the ink are not all one colour — the surface itself, the edge
+of a decoration, the shoulder of a glow leaking out of the pill next to it. A
+handful of pixels of a glow's shoulder are not a surface, so the pixels are
+gathered into groups of near-identical colour and a group counts as a surface
+when it holds a real share of them; the word's own antialiasing is left out
+the same way, because the two photographs differ by a single unit along a
+glyph's edge and a pixel that differs at all is the word. Without that, a
+caption on a dark card read **4.34:1** because twelve pixels of a neighbour's
+glow were taken for the card's colour; on the card's own colour it is
+**4.55:1**.
+
+The findings that are design rather than defect are written down in
+`schemas/a11y-allowlist.json`, the same file the axe audit reads, with the
+reason next to the rule; an inactive control is exempt by WCAG's own rule,
+and the audit says how many words it let go for that.
 
 The last two measure the **mood layer** — the specimens and the app packs,
 which are painted with a mood's own tokens rather than with the library's

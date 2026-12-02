@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>横幅方案 · 三选一</title>
+<link rel="stylesheet" href="../components/um-components.css" />
+<style>
+  body {
+    margin: 0;
+    padding: 32px 28px 64px;
+    background: #12151c;
+    color: #e7ebf3;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 40px 0 4px; color: #9fb0c9; font-weight: 600; letter-spacing: .04em; }
+  p.lead { margin: 0 0 8px; color: #b9c6d9; max-width: 62ch; font-size: 14px; }
+  em { color: #ffd479; font-style: normal; }
+  strong { color: #e7ebf3; }
+
+  /* the summary table: the numbers, all four moods, all four ways */
+  table.sum { border-collapse: collapse; margin: 16px 0 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.sum th, table.sum td { border: 1px solid #2a3040; padding: 6px 12px; text-align: right; }
+  table.sum th { background: #1b212c; color: #9fb0c9; font-weight: 600; text-align: center; }
+  table.sum td:first-child, table.sum th:first-child { text-align: left; color: #9fb0c9; }
+  table.sum td .ok { color: #6ee7a8; }
+  table.sum td .bad { color: #ff9d9d; }
+  table.sum td small { display: block; color: #7c8ba1; font-size: 11px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(300px, 1fr)); gap: 18px; margin-top: 14px; }
+  .cell { border: 1px solid #2a3040; border-radius: 14px; padding: 14px; background: #171b24; }
+  .cell h3 { margin: 0 0 4px; font-size: 14px; color: #e7ebf3; }
+  .cell p { margin: 0 0 10px; font-size: 12.5px; color: #94a3b8; }
+  .meters { display: flex; gap: 8px; margin-top: 9px; }
+  .meter { display: inline-block; padding: 2px 8px; border-radius: 999px;
+           font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .meter.ok { background: #10331f; color: #6ee7a8; }
+  .meter.bad { background: #3a1418; color: #ff9d9d; }
+
+  /* --- the banner itself: the pack's own, four ways ------------------- */
+  .ban { position: relative; overflow: hidden; border-radius: var(--mood-radii-card, 10px);
+         background: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid);
+         font-family: var(--mood-typography-family); font-size: var(--mood-typography-body-size); }
+  .ban .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ban .copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 5px; }
+  .ban .t { font-size: var(--mood-typography-title-size); font-weight: 700; }
+  .ban .s { font-size: var(--mood-typography-label-size); }
+
+  /* A: the picture gets its own band, the words stand on the fill below it */
+  .a { display: flex; flex-direction: column; }
+  .a .band { position: relative; height: 104px; overflow: hidden; }
+  .a .band .art { position: absolute; inset: 0; }
+  .a .copy { padding: 14px 16px 16px; }
+
+  /* B: the picture fills the panel, the words stand on a solid plate over it */
+  .b .plate { position: relative; z-index: 1; margin: 12px; padding: 12px 14px;
+              border-radius: var(--mood-radii-button, 8px); background: var(--mood-colors-accent); }
+
+  /* C: no picture at all — the words on the brand fill */
+  .c .copy { padding: 16px; }
+
+  /* D: today — the picture behind the words, washed with the brand fill.
+     The picture carries the panel colour under it and the brand colour over
+     it, exactly as the pack's own rule has it. */
+  .d .copy { padding: 16px; }
+  .d .art { z-index: 0; background: var(--mood-colors-panel); }
+  .d::after { content: ""; position: absolute; inset: 0; background: var(--mood-colors-accent); opacity: .6; }
+</style>
+</head>
+<body>
+<h1>横幅 · 三种能保证读得清的做法，加今天这一种</h1>
+<p class="lead">
+  今天横幅的字压在生成图上，中间还隔着一层 60% 的品牌色洗色。洗色把底色从品牌色抬亮，
+  而字的颜色是按<em>品牌色本身</em>算出来的 —— 两者一错开，字就读不出来了。
+  下面每一格都是同一套内容、同一批 mood，数字是相机拍出来的真实像素比出来的，不是算出来的。
+</p>
+<p class="lead">
+  A、B、C 三种做法都把字放在一块<strong>不透明</strong>的底上，所以对比度由底色说了算，库能替它打包票。
+  D 是今天的样子，数字是它现在的成绩。
+</p>
+
+<table class="sum">
+  <tr><th>mood</th><th>A · 图占上面一条</th><th>B · 字站实心板</th><th>C · 不要图</th><th>D · 今天这样</th></tr>
+  <tr><td>corporate</td>    <td data-sum="corporate-A"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
+    <td data-sum="corporate-B"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
+    <td data-sum="corporate-C"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
+    <td data-sum="corporate-D"><span class="bad">2.73</span> / <span class="bad">2.73</span><small>标题 / 副标题</small></td></tr>
+  <tr><td>y2k</td>    <td data-sum="y2k-A"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
+    <td data-sum="y2k-B"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
+    <td data-sum="y2k-C"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
+    <td data-sum="y2k-D"><span class="bad">2.83</span> / <span class="bad">2.83</span><small>标题 / 副标题</small></td></tr>
+  <tr><td>instrument</td>    <td data-sum="instrument-A"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
+    <td data-sum="instrument-B"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
+    <td data-sum="instrument-C"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
+    <td data-sum="instrument-D"><span class="bad">4.08</span> / <span class="bad">4.09</span><small>标题 / 副标题</small></td></tr>
+  <tr><td>vaporwave</td>    <td data-sum="vaporwave-A"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
+    <td data-sum="vaporwave-B"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
+    <td data-sum="vaporwave-C"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
+    <td data-sum="vaporwave-D"><span class="ok">6.36</span> / <span class="ok">6.37</span><small>标题 / 副标题</small></td></tr>
+</table>
+
+<section data-mood="corporate">
+  <h2>corporate</h2>
+  <div class="grid">
+    <div class="cell">
+      <h3>A · 图有自己的位置</h3>
+      <p>图占上面一条，下面是字。字脚下的底就是品牌色本身。</p>
+            <div class="ban a">
+        <div class="band"><svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg></div>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.99:1</span>
+        <span class="meter ok" data-meter-sub>5.99:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>B · 字站在实心板上</h3>
+      <p>图铺满整块，字压在一块同样品牌色的实心板上。</p>
+            <div class="ban b">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="plate copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.99:1</span>
+        <span class="meter ok" data-meter-sub>5.99:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>C · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.99:1</span>
+        <span class="meter ok" data-meter-sub>5.99:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>D · 今天这样（基线）</h3>
+      <p>图铺满，字压在图上，中间一层洗色。</p>
+            <div class="ban d">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter bad" data-meter-title>2.73:1</span>
+        <span class="meter bad" data-meter-sub>2.73:1</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-mood="y2k">
+  <h2>y2k</h2>
+  <div class="grid">
+    <div class="cell">
+      <h3>A · 图有自己的位置</h3>
+      <p>图占上面一条，下面是字。字脚下的底就是品牌色本身。</p>
+            <div class="ban a">
+        <div class="band"><svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg></div>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.85:1</span>
+        <span class="meter ok" data-meter-sub>5.85:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>B · 字站在实心板上</h3>
+      <p>图铺满整块，字压在一块同样品牌色的实心板上。</p>
+            <div class="ban b">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="plate copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.85:1</span>
+        <span class="meter ok" data-meter-sub>5.85:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>C · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.85:1</span>
+        <span class="meter ok" data-meter-sub>5.85:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>D · 今天这样（基线）</h3>
+      <p>图铺满，字压在图上，中间一层洗色。</p>
+            <div class="ban d">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter bad" data-meter-title>2.83:1</span>
+        <span class="meter bad" data-meter-sub>2.83:1</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-mood="instrument">
+  <h2>instrument</h2>
+  <div class="grid">
+    <div class="cell">
+      <h3>A · 图有自己的位置</h3>
+      <p>图占上面一条，下面是字。字脚下的底就是品牌色本身。</p>
+            <div class="ban a">
+        <div class="band"><svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg></div>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>9.27:1</span>
+        <span class="meter ok" data-meter-sub>9.27:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>B · 字站在实心板上</h3>
+      <p>图铺满整块，字压在一块同样品牌色的实心板上。</p>
+            <div class="ban b">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="plate copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>9.27:1</span>
+        <span class="meter ok" data-meter-sub>9.27:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>C · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>9.27:1</span>
+        <span class="meter ok" data-meter-sub>9.27:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>D · 今天这样（基线）</h3>
+      <p>图铺满，字压在图上，中间一层洗色。</p>
+            <div class="ban d">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter bad" data-meter-title>4.08:1</span>
+        <span class="meter bad" data-meter-sub>4.09:1</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-mood="vaporwave">
+  <h2>vaporwave</h2>
+  <div class="grid">
+    <div class="cell">
+      <h3>A · 图有自己的位置</h3>
+      <p>图占上面一条，下面是字。字脚下的底就是品牌色本身。</p>
+            <div class="ban a">
+        <div class="band"><svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg></div>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>6.30:1</span>
+        <span class="meter ok" data-meter-sub>6.30:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>B · 字站在实心板上</h3>
+      <p>图铺满整块，字压在一块同样品牌色的实心板上。</p>
+            <div class="ban b">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="plate copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>6.30:1</span>
+        <span class="meter ok" data-meter-sub>6.30:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>C · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>6.30:1</span>
+        <span class="meter ok" data-meter-sub>6.30:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>D · 今天这样（基线）</h3>
+      <p>图铺满，字压在图上，中间一层洗色。</p>
+            <div class="ban d">
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+      </div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>6.36:1</span>
+        <span class="meter ok" data-meter-sub>6.37:1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style id="mood-scopes">
+[data-mood="corporate"] {
+
+    
+      --mood-colors-bg: #f4f6fa;
+      --mood-colors-panel: #ffffff;
+      --mood-colors-surface: #ffffff;
+      --mood-colors-text: #344054;
+      --mood-colors-text-strong: #101828;
+      --mood-colors-muted: #667085;
+      --mood-colors-border: #e4e7ec;
+      --mood-colors-accent: #175cd3;
+      --mood-colors-on-accent: #ffffff;
+      --mood-colors-ok: #039855;
+      --mood-colors-warn: #dc6803;
+      --mood-colors-danger: #d92d20;
+      --mood-colors-on-accent-solid: #ffffff;
+      --mood-colors-on-ok-solid: #101828;
+      --mood-colors-on-warn-solid: #101828;
+      --mood-colors-on-danger-solid: #ffffff;
+      --mood-typography-family: Inter, SF Pro Text, system-ui, sans-serif;
+      --mood-typography-display-size: 32px;
+      --mood-typography-title-size: 16px;
+      --mood-typography-body-size: 14px;
+      --mood-typography-label-size: 12px;
+      --mood-radii-block: 8px;
+      --mood-radii-button: 8px;
+      --mood-radii-card: 12px;
+      --mood-radii-badge: 999px;
+      --mood-radii-input: 8px;
+      --mood-borders-width: 1px;
+      --mood-borders-style: solid;
+      --mood-effects-backdrop-filter: none;
+      --mood-effects-glow: none;
+      --mood-shadows-card: 0 1px 3px rgba(16,24,40,0.10);
+      --mood-shadows-button: 0 1px 2px rgba(16,24,40,0.08);
+      --mood-spacing-section: 24px;
+      --mood-spacing-block: 16px;
+      --mood-spacing-gap: 12px;
+      --mood-motion-duration: 0.2s;
+      --mood-motion-easing: ease;
+      --mood-components-button-primary-bg: var(--mood-colors-accent);
+      --mood-components-button-primary-fg: var(--mood-colors-on-accent);
+      --mood-components-button-primary-radius: var(--mood-radii-button);
+      --mood-components-button-danger-bg: var(--mood-colors-danger);
+      --mood-components-button-danger-fg: var(--mood-colors-on-accent);
+      --mood-components-button-danger-radius: var(--mood-radii-button);
+      --mood-components-card-bg: var(--mood-colors-surface);
+      --mood-components-card-radius: var(--mood-radii-card);
+      --mood-components-card-shadow: var(--mood-shadows-card);
+      --mood-components-badge-neutral-bg: var(--mood-colors-panel);
+      --mood-components-badge-neutral-fg: var(--mood-colors-text);
+      --mood-components-badge-neutral-border: var(--mood-colors-border);
+      --mood-components-badge-neutral-radius: var(--mood-radii-badge);
+      --mood-components-badge-accent-bg: var(--mood-colors-accent);
+      --mood-components-badge-accent-fg: var(--mood-colors-on-accent-solid);
+      --mood-components-badge-accent-border: var(--mood-colors-accent);
+      --mood-components-badge-accent-radius: var(--mood-radii-badge);
+      --mood-components-badge-ok-bg: var(--mood-colors-ok);
+      --mood-components-badge-ok-fg: var(--mood-colors-on-ok-solid);
+      --mood-components-badge-ok-border: var(--mood-colors-ok);
+      --mood-components-badge-ok-radius: var(--mood-radii-badge);
+      --mood-components-badge-warn-bg: var(--mood-colors-warn);
+      --mood-components-badge-warn-fg: var(--mood-colors-on-warn-solid);
+      --mood-components-badge-warn-border: var(--mood-colors-warn);
+      --mood-components-badge-warn-radius: var(--mood-radii-badge);
+      --mood-components-badge-danger-bg: var(--mood-colors-danger);
+      --mood-components-badge-danger-fg: var(--mood-colors-on-danger-solid);
+      --mood-components-badge-danger-border: var(--mood-colors-danger);
+      --mood-components-badge-danger-radius: var(--mood-radii-badge);
+      --mood-components-alert-neutral-bg: var(--mood-colors-panel);
+      --mood-components-alert-neutral-fg: var(--mood-colors-text);
+      --mood-components-alert-neutral-border: var(--mood-colors-border);
+      --mood-components-alert-accent-bg: var(--mood-colors-panel);
+      --mood-components-alert-accent-fg: var(--mood-colors-text);
+      --mood-components-alert-accent-border: var(--mood-colors-accent);
+      --mood-components-alert-ok-bg: var(--mood-colors-panel);
+      --mood-components-alert-ok-fg: var(--mood-colors-text);
+      --mood-components-alert-ok-border: var(--mood-colors-ok);
+      --mood-components-alert-warn-bg: var(--mood-colors-panel);
+      --mood-components-alert-warn-fg: var(--mood-colors-text);
+      --mood-components-alert-warn-border: var(--mood-colors-warn);
+      --mood-components-alert-danger-bg: var(--mood-colors-panel);
+      --mood-components-alert-danger-fg: var(--mood-colors-text);
+      --mood-components-alert-danger-border: var(--mood-colors-danger);
+      --mood-colors-text-secondary: #667085;
+      --mood-colors-accent-text: #175cd3;
+      --mood-colors-ok-text: #05814d;
+      --mood-colors-warn-text: #b1570b;
+      --mood-colors-danger-text: #d52d20;
+      --mood-colors-focus: #175cd3;
+      --mood-colors-surface-flat: #ffffff;
+      --mood-colors-panel-flat: #ffffff;
+      --mood-colors-text-disabled: #abb0bc;
+    
+}
+[data-mood="y2k"] {
+
+    
+      --mood-colors-bg: #e9f2ff;
+      --mood-colors-panel: #ffffff;
+      --mood-colors-surface: #ffffff;
+      --mood-colors-text: #1a1a2e;
+      --mood-colors-text-strong: #0b0b18;
+      --mood-colors-muted: #6a6a8a;
+      --mood-colors-border: #b8c6ff;
+      --mood-colors-accent: #7b2ff7;
+      --mood-colors-on-accent: #ffffff;
+      --mood-colors-ok: #00c853;
+      --mood-colors-warn: #ffd166;
+      --mood-colors-danger: #ff4d6d;
+      --mood-colors-on-accent-solid: #ffffff;
+      --mood-colors-on-ok-solid: #0b0b18;
+      --mood-colors-on-warn-solid: #0b0b18;
+      --mood-colors-on-danger-solid: #0b0b18;
+      --mood-typography-family: Verdana, Trebuchet MS, system-ui, sans-serif;
+      --mood-typography-display-size: 44px;
+      --mood-typography-title-size: 17px;
+      --mood-typography-body-size: 14px;
+      --mood-typography-label-size: 11px;
+      --mood-radii-block: 16px;
+      --mood-radii-button: 999px;
+      --mood-radii-card: 24px;
+      --mood-radii-badge: 999px;
+      --mood-radii-input: 999px;
+      --mood-borders-width: 1px;
+      --mood-borders-style: solid;
+      --mood-effects-backdrop-filter: blur(10px);
+      --mood-effects-glow: 0 0 24px rgba(123,47,247,0.28);
+      --mood-shadows-card: 0 8px 24px rgba(123,47,247,0.18);
+      --mood-shadows-button: 0 4px 12px rgba(123,47,247,0.22);
+      --mood-spacing-section: 30px;
+      --mood-spacing-block: 18px;
+      --mood-spacing-gap: 12px;
+      --mood-motion-duration: 0.3s;
+      --mood-motion-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --mood-components-button-primary-bg: var(--mood-colors-accent);
+      --mood-components-button-primary-fg: var(--mood-colors-on-accent);
+      --mood-components-button-primary-radius: var(--mood-radii-button);
+      --mood-components-button-danger-bg: var(--mood-colors-danger);
+      --mood-components-button-danger-fg: var(--mood-colors-on-accent);
+      --mood-components-button-danger-radius: var(--mood-radii-button);
+      --mood-components-card-bg: var(--mood-colors-surface);
+      --mood-components-card-radius: var(--mood-radii-card);
+      --mood-components-card-shadow: var(--mood-shadows-card);
+      --mood-components-card-backdrop-filter: var(--mood-effects-backdrop-filter);
+      --mood-components-badge-neutral-bg: var(--mood-colors-panel);
+      --mood-components-badge-neutral-fg: var(--mood-colors-text);
+      --mood-components-badge-neutral-border: var(--mood-colors-border);
+      --mood-components-badge-neutral-radius: var(--mood-radii-badge);
+      --mood-components-badge-accent-bg: var(--mood-colors-accent);
+      --mood-components-badge-accent-fg: var(--mood-colors-on-accent-solid);
+      --mood-components-badge-accent-border: var(--mood-colors-accent);
+      --mood-components-badge-accent-radius: var(--mood-radii-badge);
+      --mood-components-badge-ok-bg: var(--mood-colors-ok);
+      --mood-components-badge-ok-fg: var(--mood-colors-on-ok-solid);
+      --mood-components-badge-ok-border: var(--mood-colors-ok);
+      --mood-components-badge-ok-radius: var(--mood-radii-badge);
+      --mood-components-badge-warn-bg: var(--mood-colors-warn);
+      --mood-components-badge-warn-fg: var(--mood-colors-on-warn-solid);
+      --mood-components-badge-warn-border: var(--mood-colors-warn);
+      --mood-components-badge-warn-radius: var(--mood-radii-badge);
+      --mood-components-badge-danger-bg: var(--mood-colors-danger);
+      --mood-components-badge-danger-fg: var(--mood-colors-on-danger-solid);
+      --mood-components-badge-danger-border: var(--mood-colors-danger);
+      --mood-components-badge-danger-radius: var(--mood-radii-badge);
+      --mood-components-alert-neutral-bg: var(--mood-colors-panel);
+      --mood-components-alert-neutral-fg: var(--mood-colors-text);
+      --mood-components-alert-neutral-border: var(--mood-colors-border);
+      --mood-components-alert-accent-bg: var(--mood-colors-panel);
+      --mood-components-alert-accent-fg: var(--mood-colors-text);
+      --mood-components-alert-accent-border: var(--mood-colors-accent);
+      --mood-components-alert-ok-bg: var(--mood-colors-panel);
+      --mood-components-alert-ok-fg: var(--mood-colors-text);
+      --mood-components-alert-ok-border: var(--mood-colors-ok);
+      --mood-components-alert-warn-bg: var(--mood-colors-panel);
+      --mood-components-alert-warn-fg: var(--mood-colors-text);
+      --mood-components-alert-warn-border: var(--mood-colors-warn);
+      --mood-components-alert-danger-bg: var(--mood-colors-panel);
+      --mood-components-alert-danger-fg: var(--mood-colors-text);
+      --mood-components-alert-danger-border: var(--mood-colors-danger);
+      --mood-colors-text-secondary: #6a6a8a;
+      --mood-colors-accent-text: #7b2ff7;
+      --mood-colors-ok-text: #047e3c;
+      --mood-colors-warn-text: #806a3d;
+      --mood-colors-danger-text: #c03c57;
+      --mood-colors-focus: #7b2ff7;
+      --mood-colors-surface-flat: #ffffff;
+      --mood-colors-panel-flat: #ffffff;
+      --mood-colors-text-disabled: #aaaabc;
+    
+}
+[data-mood="instrument"] {
+
+    
+      --mood-colors-bg: #0e1114;
+      --mood-colors-panel: #12161a;
+      --mood-colors-surface: #0f1317;
+      --mood-colors-text: #b8c4ce;
+      --mood-colors-text-strong: #e6eef4;
+      --mood-colors-muted: #6a7a88;
+      --mood-colors-border: #243038;
+      --mood-colors-accent: #7eb8ff;
+      --mood-colors-on-accent: #0a1016;
+      --mood-colors-ok: #6ecf8e;
+      --mood-colors-warn: #e0b060;
+      --mood-colors-danger: #e07080;
+      --mood-colors-on-accent-solid: #0a1016;
+      --mood-colors-on-ok-solid: #0a1016;
+      --mood-colors-on-warn-solid: #0a1016;
+      --mood-colors-on-danger-solid: #0a1016;
+      --mood-typography-family: JetBrains Mono, ui-monospace, monospace;
+      --mood-typography-display-size: 36px;
+      --mood-typography-title-size: 14px;
+      --mood-typography-body-size: 12px;
+      --mood-typography-label-size: 10px;
+      --mood-radii-block: 2px;
+      --mood-radii-button: 0;
+      --mood-radii-card: 2px;
+      --mood-radii-badge: 0;
+      --mood-radii-input: 0;
+      --mood-borders-width: 1px;
+      --mood-borders-style: solid;
+      --mood-effects-backdrop-filter: none;
+      --mood-shadows-card: none;
+      --mood-shadows-button: none;
+      --mood-spacing-section: 28px;
+      --mood-spacing-block: 18px;
+      --mood-spacing-gap: 16px;
+      --mood-motion-duration: 0.15s;
+      --mood-motion-easing: ease;
+      --mood-components-button-primary-bg: var(--mood-colors-accent);
+      --mood-components-button-primary-fg: var(--mood-colors-on-accent);
+      --mood-components-button-primary-radius: var(--mood-radii-button);
+      --mood-components-button-danger-bg: transparent;
+      --mood-components-button-danger-fg: var(--mood-colors-danger);
+      --mood-components-button-danger-border: var(--mood-colors-danger);
+      --mood-components-card-bg: var(--mood-colors-surface);
+      --mood-components-card-radius: var(--mood-radii-card);
+      --mood-components-badge-neutral-bg: var(--mood-colors-panel);
+      --mood-components-badge-neutral-fg: var(--mood-colors-text);
+      --mood-components-badge-neutral-border: var(--mood-colors-border);
+      --mood-components-badge-neutral-radius: var(--mood-radii-badge);
+      --mood-components-badge-accent-bg: var(--mood-colors-accent);
+      --mood-components-badge-accent-fg: var(--mood-colors-on-accent-solid);
+      --mood-components-badge-accent-border: var(--mood-colors-accent);
+      --mood-components-badge-accent-radius: var(--mood-radii-badge);
+      --mood-components-badge-ok-bg: var(--mood-colors-ok);
+      --mood-components-badge-ok-fg: var(--mood-colors-on-ok-solid);
+      --mood-components-badge-ok-border: var(--mood-colors-ok);
+      --mood-components-badge-ok-radius: var(--mood-radii-badge);
+      --mood-components-badge-warn-bg: var(--mood-colors-warn);
+      --mood-components-badge-warn-fg: var(--mood-colors-on-warn-solid);
+      --mood-components-badge-warn-border: var(--mood-colors-warn);
+      --mood-components-badge-warn-radius: var(--mood-radii-badge);
+      --mood-components-badge-danger-bg: var(--mood-colors-danger);
+      --mood-components-badge-danger-fg: var(--mood-colors-on-danger-solid);
+      --mood-components-badge-danger-border: var(--mood-colors-danger);
+      --mood-components-badge-danger-radius: var(--mood-radii-badge);
+      --mood-components-alert-neutral-bg: var(--mood-colors-panel);
+      --mood-components-alert-neutral-fg: var(--mood-colors-text);
+      --mood-components-alert-neutral-border: var(--mood-colors-border);
+      --mood-components-alert-accent-bg: var(--mood-colors-panel);
+      --mood-components-alert-accent-fg: var(--mood-colors-text);
+      --mood-components-alert-accent-border: var(--mood-colors-accent);
+      --mood-components-alert-ok-bg: var(--mood-colors-panel);
+      --mood-components-alert-ok-fg: var(--mood-colors-text);
+      --mood-components-alert-ok-border: var(--mood-colors-ok);
+      --mood-components-alert-warn-bg: var(--mood-colors-panel);
+      --mood-components-alert-warn-fg: var(--mood-colors-text);
+      --mood-components-alert-warn-border: var(--mood-colors-warn);
+      --mood-components-alert-danger-bg: var(--mood-colors-panel);
+      --mood-components-alert-danger-fg: var(--mood-colors-text);
+      --mood-components-alert-danger-border: var(--mood-colors-danger);
+      --mood-colors-text-secondary: #738290;
+      --mood-colors-accent-text: #7eb8ff;
+      --mood-colors-ok-text: #6ecf8e;
+      --mood-colors-warn-text: #e0b060;
+      --mood-colors-danger-text: #e07080;
+      --mood-colors-focus: #7eb8ff;
+      --mood-colors-surface-flat: #0f1317;
+      --mood-colors-panel-flat: #12161a;
+      --mood-colors-text-disabled: #3f4851;
+    
+}
+[data-mood="vaporwave"] {
+
+    
+      --mood-colors-bg: #2b1b47;
+      --mood-colors-panel: rgba(255,255,255,0.06);
+      --mood-colors-surface: rgba(255,120,220,0.10);
+      --mood-colors-text: #d9d0ff;
+      --mood-colors-text-strong: #ffffff;
+      --mood-colors-muted: #9a8fc4;
+      --mood-colors-border: rgba(255,255,255,0.18);
+      --mood-colors-accent: #ff71ce;
+      --mood-colors-on-accent: #2b1b47;
+      --mood-colors-ok: #05d9e8;
+      --mood-colors-warn: #fff95a;
+      --mood-colors-danger: #ff2e63;
+      --mood-colors-on-accent-solid: #2b1b47;
+      --mood-colors-on-ok-solid: #2b1b47;
+      --mood-colors-on-warn-solid: #2b1b47;
+      --mood-colors-on-danger-solid: #24173c;
+      --mood-typography-family: VT323, Courier New, monospace;
+      --mood-typography-display-size: 46px;
+      --mood-typography-title-size: 16px;
+      --mood-typography-body-size: 14px;
+      --mood-typography-label-size: 11px;
+      --mood-radii-block: 8px;
+      --mood-radii-button: 6px;
+      --mood-radii-card: 12px;
+      --mood-radii-badge: 999px;
+      --mood-radii-input: 6px;
+      --mood-borders-width: 1px;
+      --mood-borders-style: solid;
+      --mood-effects-backdrop-filter: blur(10px);
+      --mood-effects-glow: 0 0 26px rgba(255,113,206,0.55);
+      --mood-shadows-card: 0 10px 36px rgba(20,5,50,0.6);
+      --mood-shadows-button: 0 0 18px rgba(255,113,206,0.4);
+      --mood-spacing-section: 28px;
+      --mood-spacing-block: 18px;
+      --mood-spacing-gap: 12px;
+      --mood-motion-duration: 0.3s;
+      --mood-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
+      --mood-components-button-primary-bg: var(--mood-colors-accent);
+      --mood-components-button-primary-fg: var(--mood-colors-on-accent);
+      --mood-components-button-primary-radius: var(--mood-radii-button);
+      --mood-components-button-danger-bg: transparent;
+      --mood-components-button-danger-fg: var(--mood-colors-danger);
+      --mood-components-button-danger-border: var(--mood-colors-danger);
+      --mood-components-card-bg: var(--mood-colors-surface);
+      --mood-components-card-radius: var(--mood-radii-card);
+      --mood-components-card-shadow: var(--mood-shadows-card);
+      --mood-components-card-backdrop-filter: var(--mood-effects-backdrop-filter);
+      --mood-components-badge-neutral-bg: var(--mood-colors-panel);
+      --mood-components-badge-neutral-fg: var(--mood-colors-text);
+      --mood-components-badge-neutral-border: var(--mood-colors-border);
+      --mood-components-badge-neutral-radius: var(--mood-radii-badge);
+      --mood-components-badge-accent-bg: var(--mood-colors-accent);
+      --mood-components-badge-accent-fg: var(--mood-colors-on-accent-solid);
+      --mood-components-badge-accent-border: var(--mood-colors-accent);
+      --mood-components-badge-accent-radius: var(--mood-radii-badge);
+      --mood-components-badge-ok-bg: var(--mood-colors-ok);
+      --mood-components-badge-ok-fg: var(--mood-colors-on-ok-solid);
+      --mood-components-badge-ok-border: var(--mood-colors-ok);
+      --mood-components-badge-ok-radius: var(--mood-radii-badge);
+      --mood-components-badge-warn-bg: var(--mood-colors-warn);
+      --mood-components-badge-warn-fg: var(--mood-colors-on-warn-solid);
+      --mood-components-badge-warn-border: var(--mood-colors-warn);
+      --mood-components-badge-warn-radius: var(--mood-radii-badge);
+      --mood-components-badge-danger-bg: var(--mood-colors-danger);
+      --mood-components-badge-danger-fg: var(--mood-colors-on-danger-solid);
+      --mood-components-badge-danger-border: var(--mood-colors-danger);
+      --mood-components-badge-danger-radius: var(--mood-radii-badge);
+      --mood-components-alert-neutral-bg: var(--mood-colors-panel);
+      --mood-components-alert-neutral-fg: var(--mood-colors-text);
+      --mood-components-alert-neutral-border: var(--mood-colors-border);
+      --mood-components-alert-accent-bg: var(--mood-colors-panel);
+      --mood-components-alert-accent-fg: var(--mood-colors-text);
+      --mood-components-alert-accent-border: var(--mood-colors-accent);
+      --mood-components-alert-ok-bg: var(--mood-colors-panel);
+      --mood-components-alert-ok-fg: var(--mood-colors-text);
+      --mood-components-alert-ok-border: var(--mood-colors-ok);
+      --mood-components-alert-warn-bg: var(--mood-colors-panel);
+      --mood-components-alert-warn-fg: var(--mood-colors-text);
+      --mood-components-alert-warn-border: var(--mood-colors-warn);
+      --mood-components-alert-danger-bg: var(--mood-colors-panel);
+      --mood-components-alert-danger-fg: var(--mood-colors-text);
+      --mood-components-alert-danger-border: var(--mood-colors-danger);
+      --mood-colors-text-secondary: #aba2ce;
+      --mood-colors-accent-text: #ff77d0;
+      --mood-colors-ok-text: #05d9e8;
+      --mood-colors-warn-text: #fff95a;
+      --mood-colors-danger-text: #ff80a0;
+      --mood-colors-focus: #ff71ce;
+      --mood-colors-surface-flat: #402456;
+      --mood-colors-panel-flat: #382952;
+      --mood-colors-text-disabled: #6a5585;
+    
+}
+</style>
+</body>
+</html>

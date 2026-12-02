@@ -156,8 +156,24 @@ export function derivedVars(tokens) {
   // rounding.
   const against = effectiveSurfaces(colors, backdrop);
 
+  // The headroom the secondary colour carries is not a round number chosen for
+  // comfort. It is the mood's own shadow, measured.
+  //
+  // A mood paints a shadow under every card, and the shoulder of that shadow
+  // lands on the page beside the card — so a caption that sits next to a card
+  // is not standing on the page colour, it is standing on the page colour with
+  // the shadow's shoulder over it. In the luxury mood the shadow is a soft
+  // `0 18px 50px rgba(20,20,15,0.06)` over a `#f6f4f0` page: at the caption's
+  // distance the page reads `#f2f0ec`, and a caption derived to sit at 4.55:1
+  // on the bare page was down to 4.42:1 where it actually stands.
+  //
+  // One and a half per cent of the page costs about a sixth of the ratio, so
+  // the derived colour carries a fifth above the bar: enough for the shadow
+  // the mood itself paints, and no more.
+  const SECONDARY_TARGET = 4.7;
+
   const value = mixUntil(
-    { base: muted, toward: text, against, target: 4.55, mode: "atleast" },
+    { base: muted, toward: text, against, target: SECONDARY_TARGET, mode: "atleast" },
     backdrop,
   );
   if (!value) return [];

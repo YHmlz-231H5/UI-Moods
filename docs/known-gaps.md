@@ -412,7 +412,7 @@ The component library is new, and the honest limits are these:
     component layer's own `focus-ring` role uses.
   The findings that are design rather than defect — a watermark that reads at
   4.5:1 is not a watermark, and a placeholder is a hint — are written down in
-  `schemas/axe-allowlist.json` with the reason next to the rule, and the
+  `schemas/a11y-allowlist.json` with the reason next to the rule, and the
   audit prints how many nodes each one accounted for, so an entry that has
   stopped applying is reported as stale.
   What is still missing is a screen reader: nobody has yet run one over the
@@ -445,3 +445,51 @@ The component library is new, and the honest limits are these:
     disabled controls covered the text and not the shapes. A disabled control
     is exempt from the contrast rules for the same reason either way, so the
     shapes now hold the same bar of their own (2:1) that the text does.
+
+- **The probes could not see a sibling either** — and this one was hiding a
+  design decision in the app packs. Every contrast probe in this repository
+  reads the cascade: it walks an element's ancestors, collects their fills and
+  their opacities, and divides the text's colour by the surface it lands on.
+  That is right for every surface the library paints itself, and blind to a
+  picture drawn over the panel — an absolutely positioned sibling is not in the
+  ancestor chain, so the model never sees it.
+  `node tools/pixel-contrast-audit.mjs` photographs every page twice, once as
+  it is and once with every word made transparent; the difference between the
+  two pictures is the ink, and the pixels around the ink are the surface the
+  words really stand on.
+  - What it found in the app packs: the **banner**. A generated picture fills
+    the banner, the words stand on it, and sixty percent of the brand fill is
+    washed over the picture on top — which lifts the fill away from the colour
+    the words were contracted against. They read at **2.73:1** where the fill's
+    own contract promised 7:1, in four of the thirteen banners that carry a
+    picture. A picture cannot stay under the words and keep the contract: a
+    decoration painted over a fill changes that fill, and the only contrast a
+    component layer can promise is one it promises on a surface it knows. The
+    three ways that keep the promise are drawn side by side, in the real
+    moods, in `reports/banner-options.html`.
+  - What it found in the app packs: the **map's own mark**, an SVG with no size
+    of its own, which filled the map it sat in — 356 pixels square, wider than
+    the map is tall — and lay over the label in the label's own colour, so
+    where the two crossed, the words were gone. The mark is 72 pixels now.
+  - What it found in the site: the **tour page's code sample**. The card the
+    walkthrough hangs below its target leaves the box it was drawn in and lands
+    on the sample underneath it; the sample's text stood on the card at
+    **1.18:1** and could not be read at all. The box is given the room to hold
+    the card now (`.example__demo--hang`), and the sample reads at 6.12:1.
+  - What it found in the **luxury** specimen: a caption that sat **4.42:1**
+    where it stood. The mood paints a soft `0 18px 50px rgba(20,20,15,0.06)`
+    under every card, and the shoulder of that shadow lands on the page beside
+    the card — so the caption was not standing on the page colour but on the
+    page colour with the shadow's shoulder over it, one and a half per cent
+    darker. The mood layer's secondary colour now carries a fifth above the
+    bar, which is what the mood's own shadow costs.
+  - And what it got wrong at first: the instrument read the **worst single
+    pixel** beside the words as the surface, so a caption on a dark card came
+    out at **4.34:1** — because twelve pixels of the glow leaking out of the
+    pill beside it were taken for the card's colour, and the caption's own
+    antialiasing was counted as surface too. A surface is what the word mostly
+    stands on: the pixels around the ink are now gathered into groups of
+    near-identical colour, a group counts as a surface when it holds a real
+    share of them, and a pixel that differs at all between the two
+    photographs is the word, not what is under it. On the card's own colour
+    the caption reads **4.55:1**.
