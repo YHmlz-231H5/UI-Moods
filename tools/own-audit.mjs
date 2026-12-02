@@ -28,6 +28,13 @@ if (args.includes("--json")) {
   const path = join(root, "docs", "migration-backlog.md");
   writeFileSync(path, report, "utf8");
   process.stdout.write(`wrote docs/migration-backlog.md\n`);
+  process.stdout.write(
+    `  stylesheet: ${comparison.rules} rules, ${comparison.packBytes} bytes — ` +
+      `pending ${comparison.pendingBytes}, leftover ${comparison.leftoverBytes}, ` +
+      `shell ${comparison.shellBytes}, dead ${comparison.deadBytes}` +
+      (comparison.closes ? "" : "   ← DOES NOT ADD UP") +
+      "\n",
+  );
   for (const r of comparison.remaining) {
     process.stdout.write(
       `  ${String(r.uses).padStart(3)} uses  ${String(r.bytes).padStart(5)} bytes  ` +

@@ -401,6 +401,10 @@ const BLOCKS = {
     return `<div class="stat-grid${b.cols === 3 ? " cols-3" : ""}">${cells}</div>`;
   },
 
+  // The chart is the pack's own: a chart is data, and drawing it is the
+  // host's. The frame around it is the library's — the same card every other
+  // card in a pack is, and the same typography for the title and the line
+  // under it — so a chart panel and a plain card are the same panel.
   bars: (b) => {
     const max = Math.max(...(b.items ?? []).map((i) => Number(i.value) || 0), 1);
     const cols = (b.items ?? [])
@@ -420,10 +424,10 @@ const BLOCKS = {
           .join("")}</div>`
       : "";
     return (
-      `<div class="chart-card">` +
-      `<div><div class="chart-title">${esc(b.title ?? "")}</div>` +
-      (b.sub ? `<div class="chart-sub">${esc(b.sub)}</div>` : "") + `</div>` +
-      `<div class="chart-bars">${cols}</div>${legend}</div>`
+      `<div class="um-card"><div class="um-card__body">` +
+      `<div><div class="um-typography um-typography__title">${esc(b.title ?? "")}</div>` +
+      (b.sub ? `<div class="um-typography um-typography__extra">${esc(b.sub)}</div>` : "") + `</div>` +
+      `<div class="chart-bars">${cols}</div>${legend}</div></div>`
     );
   },
 
@@ -450,11 +454,11 @@ const BLOCKS = {
       )
       .join("");
     return (
-      `<div class="chart-card">` +
-      `<div><div class="chart-title">${esc(b.title ?? "")}</div>` +
-      (b.sub ? `<div class="chart-sub">${esc(b.sub)}</div>` : "") + `</div>` +
+      `<div class="um-card"><div class="um-card__body">` +
+      `<div><div class="um-typography um-typography__title">${esc(b.title ?? "")}</div>` +
+      (b.sub ? `<div class="um-typography um-typography__extra">${esc(b.sub)}</div>` : "") + `</div>` +
       `<div class="chart-donut"><svg class="donut" width="80" height="80" viewBox="0 0 80 80">${arcs}</svg>` +
-      `<span class="dlegend">${legend}</span></div></div>`
+      `<span class="dlegend">${legend}</span></div></div></div>`
     );
   },
 

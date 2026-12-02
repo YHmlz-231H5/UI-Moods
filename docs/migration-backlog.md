@@ -12,9 +12,20 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 13 |
-| 应用包样式表的规则 | 157 条,18879 字节 |
-| 还留在应用包身上的 CSS | 9745 字节 |
+| 还没搬的块类型 | 11 |
+| 应用包样式表的规则 | 154 条,18343 字节 |
+
+## 样式表的字节去了哪
+
+样式表里的每一条规则都归一个人:还没搬的块、已经搬走但自己还画着的块、页面自己的壳,或者谁都不画的。四行加起来就是整个样式表 —— 所以这个数字不会因为某个块改了状态就自己变小。
+
+| 谁带着 | 字节 |
+| --- | --- |
+| 还没搬的块 | 6951 |
+| 已搬的块自己还留着的 | 10571 |
+| 页面自己的壳 | 652 |
+| 谁都不画的 | 169 |
+| **合计** | **18343** |
 
 ## 按次数排
 
@@ -22,10 +33,8 @@
 | --- | --- | --- | --- | --- |
 | `statusbar` | own | 60 | 3 | 438 |
 | `banner` | own | 13 | 7 | 1221 |
-| `bars` | own | 10 | 15 | 1746 |
 | `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 3 | 721 |
-| `donut` | own | 6 | 8 | 1048 |
 | `chat` | own | 3 | 5 | 736 |
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 552 |
@@ -64,30 +73,6 @@
 | `.banner .bn-sub` | 69 |  |
 | `.banner .bn-cta` | 276 |  |
 
-### `bars` —— own(10 次,1746 字节)
-
-> a bar chart. The library ships no charts: a chart is data, and drawing it is the host's
-
-画的类:`alt` `chart-bars` `chart-card` `chart-legend` `chart-sub` `chart-title` `col` `lg`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.chart-card` | 304 | 是 |
-| `.chart-title` | 127 | 是 |
-| `.chart-sub` | 108 | 是 |
-| `.chart-bars` | 88 |  |
-| `.chart-bars .col` | 156 |  |
-| `.chart-bars .col i` | 122 |  |
-| `.chart-bars .col.alt i` | 66 |  |
-| `.chart-bars .col em` | 138 |  |
-| `.chart-legend` | 68 |  |
-| `.chart-legend .lg` | 167 |  |
-| `.chart-legend .lg i` | 137 |  |
-| `.chart-legend .lg.alt i` | 67 |  |
-| `.chart-legend .lg.ok i` | 62 | 是 |
-| `.chart-legend .lg.warn i` | 66 | 是 |
-| `.chart-legend .lg.danger i` | 70 | 是 |
-
 ### `calendar` —— own(7 次,796 字节)
 
 > a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's
@@ -113,23 +98,6 @@
 | `.map` | 352 |  |
 | `.map .map-pin` | 319 |  |
 | `.map .map-pin svg` | 50 |  |
-
-### `donut` —— own(6 次,1048 字节)
-
-> a ring chart, drawn from an SVG arc. The library ships no charts
-
-画的类:`chart-card` `chart-donut` `chart-sub` `chart-title` `dl` `dlegend` `donut`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.chart-card` | 304 | 是 |
-| `.chart-title` | 127 | 是 |
-| `.chart-sub` | 108 | 是 |
-| `.chart-donut` | 71 |  |
-| `.chart-donut .donut` | 41 |  |
-| `.chart-donut .dlegend` | 93 |  |
-| `.chart-donut .dlegend .dl` | 210 |  |
-| `.chart-donut .dlegend .dl b` | 94 |  |
 
 ### `chat` —— own(3 次,736 字节)
 
@@ -217,6 +185,41 @@
 ### `spacer` —— own(0 次,0 字节)
 
 > a gap of a given height. There is nothing to draw
+
+## 搬走的块,自己还留着什么
+
+搬走的是外壳 —— 框、标题、按钮。库不画的东西还在应用包身上:图表的柱子、地图的针、聊天的气泡。下面是已经搬过的块还带着的手写 CSS。
+
+| 块 | 搬到 | 次数 | 自己的规则 | 字节 |
+| --- | --- | --- | --- | --- |
+| `sectionHead` | `page-header` | 120 | 1 | 126 |
+| `card` | `card` | 73 | 2 | 449 |
+| `list` | `list` | 67 | 15 | 1311 |
+| `navbar` | `button` | 60 | 4 | 610 |
+| `tabbar` | `menu` | 60 | 7 | 581 |
+| `mediaGrid` | `card` | 30 | 5 | 799 |
+| `statGrid` | `statistic` | 18 | 14 | 1124 |
+| `formGroup` | `field` | 17 | 9 | 1094 |
+| `chips` | `tag` | 13 | 2 | 120 |
+| `search` | `input` | 13 | 1 | 63 |
+| `carousel` | `card` | 11 | 4 | 629 |
+| `bars` | `card` | 10 | 12 | 1210 |
+| `header` | `page-header` | 10 | 1 | 70 |
+| `timeline` | `timeline` | 9 | 3 | 336 |
+| `filterbar` | `button` | 9 | 3 | 231 |
+| `prices` | `card` | 8 | 2 | 121 |
+| `progress` | `progress` | 7 | 2 | 280 |
+| `sheet` | `drawer` | 7 | 2 | 179 |
+| `donut` | `card` | 6 | 5 | 509 |
+| `avatars` | `avatar` | 6 | 1 | 37 |
+| `profile` | `avatar` | 5 | 5 | 527 |
+| `scoreRing` | `progress` | 5 | 4 | 413 |
+| `order` | `card` | 3 | 4 | 747 |
+| `artwork` | `image` | 3 | 4 | 120 |
+| `fab` | `button` | 3 | 2 | 75 |
+| `slider` | `slider` | 2 | 2 | 221 |
+| `empty` | `empty` | 1 | 1 | 44 |
+| `skeleton` | `skeleton` | 0 | 1 | 84 |
 
 ## 页面自己画的规则
 

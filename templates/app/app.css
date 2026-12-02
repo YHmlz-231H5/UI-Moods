@@ -259,28 +259,10 @@
 
 /* ---------------------------------------------------------------- chart */
 
-.chart-card {
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-card);
-  box-shadow: var(--mood-shadows-card);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.chart-title {
-  font-size: var(--mood-typography-title-size);
-  font-weight: 600;
-  color: var(--mood-colors-text-strong);
-}
-
-.chart-sub {
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-colors-text-secondary);
-}
-
+/* The chart is the pack's own: a chart is data, and drawing it is the host's.
+   The frame around it is the library's card, and the title and the line under
+   it are the library's typography — so a chart panel and a plain card are the
+   same panel, and the pack's stylesheet does not carry a second card. */
 .chart-bars {
   height: 128px;
   display: flex;
