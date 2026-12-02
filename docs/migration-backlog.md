@@ -12,8 +12,8 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 11 |
-| 应用包样式表的规则 | 155 条,18387 字节 |
+| 还没搬的块类型 | 10 |
+| 应用包样式表的规则 | 148 条,17172 字节 |
 
 ## 样式表的字节去了哪
 
@@ -21,18 +21,17 @@
 
 | 谁带着 | 字节 |
 | --- | --- |
-| 还没搬的块 | 6995 |
-| 已搬的块自己还留着的 | 10571 |
+| 还没搬的块 | 5774 |
+| 已搬的块自己还留着的 | 10577 |
 | 页面自己的壳 | 652 |
 | 谁都不画的 | 169 |
-| **合计** | **18387** |
+| **合计** | **17172** |
 
 ## 按次数排
 
 | 块 | 状态 | 次数 | 手写规则 | 字节 |
 | --- | --- | --- | --- | --- |
 | `statusbar` | own | 60 | 3 | 438 |
-| `banner` | own | 13 | 7 | 1221 |
 | `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 4 | 765 |
 | `chat` | own | 3 | 5 | 736 |
@@ -56,22 +55,6 @@
 | `.statusbar` | 291 |  |
 | `.statusbar .sb-icons` | 78 |  |
 | `.statusbar svg` | 69 |  |
-
-### `banner` —— own(13 次,1221 字节)
-
-> a picture with a headline and a call to action over it. The library has no hero, and a card is a frame rather than a banner. The picture behind the copy is a wash rather than a picture in a frame — the banner's own edge is the frame — so it is the pack's own drawing
-
-画的类:`banner` `banner-art` `bn-body` `bn-cta` `bn-sub` `bn-title` `has-art`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.banner` | 258 |  |
-| `.banner.has-art .banner-art` | 280 |  |
-| `.banner.has-art::after` | 134 |  |
-| `.banner .bn-body` | 113 |  |
-| `.banner .bn-title` | 91 |  |
-| `.banner .bn-sub` | 69 |  |
-| `.banner .bn-cta` | 276 |  |
 
 ### `calendar` —— own(7 次,796 字节)
 
@@ -198,7 +181,7 @@
 | `list` | `list` | 67 | 15 | 1311 |
 | `navbar` | `button` | 60 | 4 | 610 |
 | `tabbar` | `menu` | 60 | 7 | 581 |
-| `mediaGrid` | `card` | 30 | 5 | 799 |
+| `mediaGrid` | `card` | 30 | 5 | 805 |
 | `statGrid` | `statistic` | 18 | 14 | 1124 |
 | `formGroup` | `field` | 17 | 9 | 1094 |
 | `chips` | `tag` | 13 | 2 | 120 |

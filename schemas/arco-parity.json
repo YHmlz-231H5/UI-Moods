@@ -12,6 +12,7 @@
     "avatar": { "arco": ["a-avatar", "a-avatar-group"] },
     "backtop": { "arco": ["a-back-top"] },
     "badge": { "arco": ["a-badge"] },
+    "banner": { "arco": [] },
     "border": { "arco": [] },
     "breadcrumb": { "arco": ["a-breadcrumb", "a-breadcrumb-item"] },
     "button": { "arco": ["a-button", "a-button-group"] },

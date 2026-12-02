@@ -12,7 +12,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | 本库覆盖的 | 113 |
 | 本库不带、写明理由的 | 5 |
 | **差口** | **0** |
-| 本库有、Arco 没有的 | 16 |
+| 本库有、Arco 没有的 | 17 |
 
 ## 不带的组件与理由
 
@@ -26,6 +26,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 
 这些是本库自己的清单:Arco 的元数据里没有对应的东西。
 
+- `banner` —— Banner
 - `border` —— Border
 - `color` —— Color
 - `color-picker-panel` —— Color Picker Panel
@@ -54,6 +55,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `avatar` | `a-avatar`, `a-avatar-group` | 14 / 1 / 3 |
 | `backtop` | `a-back-top` | 4 / 0 / 0 |
 | `badge` | `a-badge` | 8 / 0 / 0 |
+| `banner` | — | 0 / 0 / 0 |
 | `border` | — | 0 / 0 / 0 |
 | `breadcrumb` | `a-breadcrumb`, `a-breadcrumb-item` | 7 / 5 / 0 |
 | `button` | `a-button`, `a-button-group` | 16 / 1 / 1 |

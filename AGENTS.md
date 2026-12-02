@@ -531,6 +531,18 @@ switcher over all 32 themes.
   caption on a dark card measured **4.34:1** because twelve pixels of a
   neighbour's glow were read as the card's colour; on the card's own colour it
   is **4.55:1**.
+- **A decoration painted over a fill changes that fill.** This is the rule the
+  banner's shape follows from. The library can only promise a contrast on a
+  surface it knows, and a picture drawn over a panel is not a surface it
+  knows: the picture is not in the text's ancestor chain, and the wash over it
+  moves the colour the text was contracted against. The camera measured it —
+  the app packs' banner put a generated picture under its words with sixty
+  percent of the brand fill washed over the picture, and the words read at
+  **2.73:1** where the fill's own contract promised 7:1. So the banner puts
+  the picture **beside** the words, in its own frame on its own surface, and
+  the words never see it. The same rule is why the library's cards paint a
+  flattened surface in one layer rather than a translucent fill: a fill that
+  lets the decoration through lets the decoration change it.
 - A `var(--mood-*)` that **names nothing** is the quietest defect there is:
   the browser drops the declaration at computed-value time and the colour falls
   back to whatever the element inherited. The app packs' index cards painted a

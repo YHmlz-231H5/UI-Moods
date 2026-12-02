@@ -515,7 +515,7 @@ written down rather than glossed over.
 
 ### What is in the library now
 
-**84 component manifests, covering all 82 of Element Plus's components** — one
+**85 component manifests, covering all 82 of Element Plus's components** — one
 manifest can cover more than one native control, two of them are forms EP
 does not list separately, and one is the row layout EP does not have at all:
 
@@ -524,6 +524,7 @@ does not list separately, and one is the row layout EP does not have at all:
 | `input` | `um-input`, `um-textarea`, `um-select` | Input, Select |
 | `field` | `um-field`, `um-field__label`, `um-field__message` | Form, Form Item |
 | `list` | `um-list`, `um-list__item`, `um-list__body` | — Element Plus has no list |
+| `banner` | `um-banner`, `um-banner__content`, `um-banner__figure` | — Element Plus has no banner |
 | the other 81 | one each | one each |
 
 - **Basic** — border, color, container, icon, layout, link, scrollbar, space,
@@ -532,10 +533,10 @@ does not list separately, and one is the row layout EP does not have at all:
   switch, slider, rate, input-number, upload, date-picker, date-time-picker,
   time-picker, time-select, autocomplete, color-picker, color-picker-panel,
   date-picker-panel, mention, input-tag, input-otp, tree-select
-- **Data** — avatar, badge, calendar, card, carousel, collapse, descriptions,
-  empty, image, infinite-scroll, list, pagination, progress, result, skeleton,
-  statistic, table, virtual-table, tag, timeline, tour, tree, virtual-tree,
-  segmented, transfer, cascader
+- **Data** — avatar, badge, banner, calendar, card, carousel, collapse,
+  descriptions, empty, image, infinite-scroll, list, pagination, progress,
+  result, skeleton, statistic, table, virtual-table, tag, timeline, tour, tree,
+  virtual-tree, segmented, transfer, cascader
 - **Navigation** — affix, anchor, backtop, breadcrumb, dropdown, menu,
   page-header, steps, tabs, pagination
 - **Feedback** — alert, dialog, drawer, loading, message, message-box,

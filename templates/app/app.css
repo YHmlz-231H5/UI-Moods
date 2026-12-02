@@ -449,67 +449,12 @@
 
 /* --------------------------------------------------------- banner / promo */
 
-.banner {
-  padding: 16px;
-  border-radius: var(--mood-radii-card);
-  background: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* A banner may carry a generated picture behind its copy. It is a wash rather
-   than a picture in a frame — the banner's own edge is the frame, and the
-   copy stands over it — so the drawing is the pack's own. */
-.banner.has-art .banner-art {
-  position: absolute;
-  inset: 0;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: inherit;
-  background: var(--mood-colors-panel);
-}
-
-.banner.has-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--mood-colors-accent);
-  opacity: 0.6;
-}
-
-.banner .bn-body {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.banner .bn-title {
-  font-size: var(--mood-typography-title-size);
-  font-weight: 700;
-}
-
-.banner .bn-sub {
-  font-size: var(--mood-typography-label-size);
-}
-
-.banner .bn-cta {
-  margin-top: 8px;
-  align-self: flex-start;
-  padding: 7px 14px;
-  border-radius: var(--mood-radii-button);
-  background: var(--mood-colors-bg);
-  color: var(--mood-colors-accent-text);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 700;
-}
+/* The banner is the library's now: the band, the words on it and the frame
+   the picture stands in are all the library's banner, and the picture inside
+   the frame is the library's image with the pack's own drawing in it. The
+   picture stands beside the words rather than under them, so a decoration is
+   never painted over a fill — and the fill's own contrast contract holds.
+   Nothing is left here for it. */
 
 /* The promo is the component layer's `alert` as well: the panel, the disc in
    front of it and the two lines of text behind it are the library's now. The

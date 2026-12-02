@@ -1097,6 +1097,20 @@ export interface BadgeProps {
   showZero?: boolean;
 }
 
+/** Banner · 横幅 — A band that carries a picture and a line of words about it. The words stand on the brand fill and the picture stands beside them, so neither is ever painted on the other — which is the only way a library can keep a promise about contrast. */
+export type BannerVariant = "reverse";
+export interface BannerProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "banner";
+  variant?: BannerVariant;
+  /** The headline of the band. */
+  title?: string;
+  /** The line under the headline. */
+  subtitle?: string;
+  /** The label of the one thing the band asks the reader to do. */
+  action?: string;
+}
+
 /** Calendar · 日历 — One month laid out as a seven-column grid. It draws the month and marks the days; which month to show is the host's business, because a grid cannot know which months exist. */
 export type CalendarVariant = "bordered" | "plain";
 /** Calendar — the sizes it can be rendered at. */
@@ -2102,6 +2116,7 @@ export interface ComponentRegistry {
   "virtual-select": VirtualSelectProps;
   avatar: AvatarProps;
   badge: BadgeProps;
+  banner: BannerProps;
   calendar: CalendarProps;
   card: CardProps;
   carousel: CarouselProps;
@@ -2209,6 +2224,7 @@ export type ComponentId =
   | "virtual-select"
   | "avatar"
   | "badge"
+  | "banner"
   | "calendar"
   | "card"
   | "carousel"

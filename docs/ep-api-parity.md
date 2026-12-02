@@ -54,6 +54,7 @@
 | `avatar` | el-avatar, el-avatar-group | web-types | 16 | 5 | 0 | 1 | 10 | 0 |
 | `backtop` | el-backtop | web-types | 4 | 2 | 0 | 0 | 2 | 0 |
 | `badge` | el-badge | web-types | 10 | 3 | 0 | 1 | 6 | 0 |
+| `banner` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `border` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `breadcrumb` | el-breadcrumb, el-breadcrumb-item | web-types | 4 | 1 | 0 | 0 | 3 | 0 |
 | `button` | el-button, el-button-group | web-types | 20 | 9 | 1 | 2 | 8 | 0 |
@@ -1820,7 +1821,7 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 
 ## 没有对应组件的地方
 
-以下清单在 Element Plus 里没有单独的组件: `border`、`color`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
+以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`color`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
 
 ## 没有追进去的子表
 

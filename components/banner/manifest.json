@@ -1,0 +1,146 @@
+{
+  "id": "banner",
+  "name": "Banner",
+  "nameZh": "横幅",
+  "category": "data",
+  "element": "div, h2, p, button, figure",
+  "summary": "A band that carries a picture and a line of words about it. The words stand on the brand fill and the picture stands beside them, so neither is ever painted on the other — which is the only way a library can keep a promise about contrast.",
+  "summaryZh": "一条带子,一边是图,一边是关于它的那几句话。字站在品牌色底上,图站在旁边,谁也不压在谁身上 —— 只有这样,库对它许下的对比度才守得住。",
+  "since": "1.1.0",
+  "style": "style.css",
+  "class": {
+    "base": "um-banner",
+    "modifier": "um-banner--",
+    "part": "um-banner__"
+  },
+  "variants": [
+    {
+      "id": "reverse",
+      "name": "Reverse",
+      "nameZh": "图在左",
+      "note": "The picture takes the other side of the band. The words keep their side and nothing else moves."
+    }
+  ],
+  "sizes": [],
+  "states": [],
+  "parts": [
+    {
+      "id": "content",
+      "name": "Content",
+      "nameZh": "文字区",
+      "note": "The words: the title, the line under it and the action. They take the room the picture leaves, and they stand on top of each other with the band's own gap between them."
+    },
+    {
+      "id": "title",
+      "name": "Title",
+      "nameZh": "标题",
+      "note": "The headline of the band. It is a heading at the level the page asks for: the class sets its size, the element sets its level."
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "nameZh": "副标题",
+      "note": "The line under the title: what the band is about, in one line."
+    },
+    {
+      "id": "action",
+      "name": "Action",
+      "nameZh": "操作",
+      "note": "The one thing the band asks the reader to do. It is a real button, so the reader can press it and the keyboard can reach it."
+    },
+    {
+      "id": "figure",
+      "name": "Figure",
+      "nameZh": "图",
+      "note": "The picture's side of the band. The picture itself is the library's image; this is the width the band gives it."
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The headline of the band.",
+      "descriptionZh": "横幅的主标题。"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "description": "The line under the headline.",
+      "descriptionZh": "主标题下面那一行。"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "description": "The label of the one thing the band asks the reader to do.",
+      "descriptionZh": "横幅请读者去做的那件事的按钮文字。"
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["reverse"],
+      "description": "Which side the picture stands on. The picture is on the right by default; the reverse variant puts it on the left.",
+      "descriptionZh": "图站在哪一边。默认图在右,reverse 变体把图放到左边。"
+    }
+  ],
+  "slots": [
+    {
+      "name": "content",
+      "description": "The words, in place of the title, the subtitle and the action.",
+      "descriptionZh": "整个文字区,用来替掉标题、副标题和操作。"
+    },
+    {
+      "name": "title",
+      "description": "What is inside the headline.",
+      "descriptionZh": "主标题元素里的内容。"
+    },
+    {
+      "name": "subtitle",
+      "description": "What is inside the line under the headline.",
+      "descriptionZh": "副标题元素里的内容。"
+    },
+    {
+      "name": "action",
+      "description": "What stands in for the button.",
+      "descriptionZh": "替掉那个按钮的内容。"
+    },
+    {
+      "name": "figure",
+      "description": "The picture. The library's image is the frame and the fill; the picture itself is the host's.",
+      "descriptionZh": "那张图。库负责画框和底,图本身是页面自己的。"
+    }
+  ],
+  "events": [],
+  "a11y": {
+    "keyboard": ["Tab", "Enter", "Space"],
+    "notes": "The title is a real heading, so a reader can jump to it and the outline of the document stays true — the level is the page's decision, not the library's. The action is a real button rather than a styled span, so the keyboard reaches it and the reader is told what it is. The band itself paints no surface of its own beyond the brand fill and the picture's frame: the words and the picture never overlap, so no word is ever drawn on a picture and no word's contrast depends on what a picture happens to be doing underneath it.",
+    "notesZh": "标题是真正的标题元素,读者能跳到它,文档的大纲也还是真的 —— 层级由页面自己定,不由库定。操作是一个真正的按钮,不是一个装成按钮的 span,所以键盘能走到它,读屏也知道它是个按钮。整条带子除了品牌色的底和图自己的框,不画别的表面:字和图从不相叠,所以没有一个字会被画在图上,也没有哪个字的对比度取决于它底下那张图在做什么。"
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "titleZh": "基础用法",
+      "description": "A headline, a line under it, the one thing the band asks for, and a picture beside them. The picture is the library's image, so the host brings the drawing and the library brings the frame.",
+      "descriptionZh": "一个主标题、下面一行、band 请读者做的那一件事,以及旁边的一张图。图是库里的 image,所以图由页面自己画,框由库来画。",
+      "markup": "<div class=\"um-banner\">\n  <div class=\"um-banner__content\">\n    <h2 class=\"um-banner__title\">Winter sale · 50% off everything</h2>\n    <p class=\"um-banner__subtitle\">From 00:00 on 11 November · 300 off 80</p>\n    <button type=\"button\" class=\"um-banner__action\">See the sale</button>\n  </div>\n  <div class=\"um-banner__figure\">\n    <figure class=\"um-image um-image--fluid um-image--surface\">\n      <div class=\"um-image__frame\">\n        <svg class=\"um-image__figure\" viewBox=\"0 0 160 120\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"120\" fill=\"var(--um-shape-muted)\"/><circle cx=\"126\" cy=\"34\" r=\"22\" fill=\"var(--um-border-base)\"/></svg>\n      </div>\n    </figure>\n  </div>\n</div>"
+    },
+    {
+      "id": "reverse",
+      "title": "Reverse",
+      "titleZh": "图在左",
+      "description": "The picture takes the other side of the band. Nothing else moves: the words keep their side, their size and their place.",
+      "descriptionZh": "图换到带子的另一边。别的都不动:字还是那一侧,那个字号,那个位置。",
+      "markup": "<div class=\"um-banner um-banner--reverse\">\n  <div class=\"um-banner__content\">\n    <h2 class=\"um-banner__title\">The week 46 report is ready</h2>\n    <p class=\"um-banner__subtitle\">24 tasks done · collaboration health 86</p>\n    <button type=\"button\" class=\"um-banner__action\">Export</button>\n  </div>\n  <div class=\"um-banner__figure\">\n    <figure class=\"um-image um-image--fluid um-image--surface\">\n      <div class=\"um-image__frame\">\n        <svg class=\"um-image__figure\" viewBox=\"0 0 160 120\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"40\" y=\"0\" width=\"120\" height=\"120\" fill=\"var(--um-shape-muted)\"/><circle cx=\"34\" cy=\"60\" r=\"20\" fill=\"var(--um-border-base)\"/></svg>\n      </div>\n    </figure>\n  </div>\n</div>"
+    },
+    {
+      "id": "words",
+      "title": "Words only",
+      "titleZh": "只有字",
+      "description": "A band with no picture: the words take the whole band. There is nothing to overlap and nothing to promise about a picture that is not there.",
+      "descriptionZh": "一条没有图的带子:字占满整条。没有东西要相叠,也没有一张不存在的图要对它许诺什么。",
+      "markup": "<div class=\"um-banner\">\n  <div class=\"um-banner__content\">\n    <h2 class=\"um-banner__title\">Every mood ships its own tokens</h2>\n    <p class=\"um-banner__subtitle\">Thirty-two moods, one stylesheet, and every colour a mood declares rather than one the library picked.</p>\n    <button type=\"button\" class=\"um-banner__action\">Read the tokens</button>\n  </div>\n</div>"
+    }
+  ],
+  "notes": "The picture stands beside the words and never under them. That is not a taste: a decoration painted over a fill changes that fill, so words drawn on a picture are standing on a colour nobody derived for them. The camera in this repository measured it — a banner whose picture sat under its words read at 2.73:1, where the fill's own contract promised 7:1. A band that keeps the two apart can promise the contrast in every mood, and that promise is the component's whole reason to exist.",
+  "notesZh": "图站在字旁边,不站在字下面。这不是审美:装饰画在填充色上就会改变那个填充色,所以压在图上的字,是站在一个没人替它推算过的颜色上。本仓库的相机量过 —— 图压在字下的横幅读起来只有 2.73:1,而那块底色自己的契约许诺的是 7:1。把两者分开,这条带子就能在每个 mood 里都守得住那个对比度,而这个许诺就是这个组件存在的全部理由。"
+}

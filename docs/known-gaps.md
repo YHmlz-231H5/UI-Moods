@@ -457,16 +457,22 @@ The component library is new, and the honest limits are these:
   it is and once with every word made transparent; the difference between the
   two pictures is the ink, and the pixels around the ink are the surface the
   words really stand on.
-  - What it found in the app packs: the **banner**. A generated picture fills
-    the banner, the words stand on it, and sixty percent of the brand fill is
+  - What it found in the app packs: the **banner**. A generated picture filled
+    the banner, the words stood on it, and sixty percent of the brand fill was
     washed over the picture on top — which lifts the fill away from the colour
     the words were contracted against. They read at **2.73:1** where the fill's
     own contract promised 7:1, in four of the thirteen banners that carry a
     picture. A picture cannot stay under the words and keep the contract: a
     decoration painted over a fill changes that fill, and the only contrast a
     component layer can promise is one it promises on a surface it knows. The
-    three ways that keep the promise are drawn side by side, in the real
-    moods, in `reports/banner-options.html`.
+    three ways that keep the promise were drawn side by side, in the real
+    moods, in `reports/banner-options.html`, and the one that was chosen puts
+    the picture **beside** the words rather than under them: the picture has
+    its own frame and its own surface, and the words never see it. The banner
+    is the library's now — `um-banner`, with the picture the library's image —
+    and the call to action is a real button instead of a span that only looked
+    like one. The words read at 5.85:1 to 9.27:1 in the four moods that were
+    measured, and the fill's contract holds in all thirty-two.
   - What it found in the app packs: the **map's own mark**, an SVG with no size
     of its own, which filled the map it sat in — 356 pixels square, wider than
     the map is tall — and lay over the label in the label's own colour, so

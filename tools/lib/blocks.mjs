@@ -675,25 +675,32 @@ const BLOCKS = {
 
   /* --- promotion --- */
 
-  // The banner is the pack's own: an accent panel with a headline and a call
-  // to action over it. The picture behind the copy is a wash rather than a
-  // picture in a frame — the banner's own edge is the frame — so it is the
-  // pack's drawing, not the library's image.
+  // The banner is the library's: the band, the words on it and the frame the
+  // picture stands in are the library's banner, and the picture inside that
+  // frame is the library's image with the pack's own drawing in it.
+  //
+  // The picture stands beside the words rather than under them. That is not a
+  // taste: a decoration painted over a fill changes that fill, so words drawn
+  // on a picture are standing on a colour nobody derived for them. The
+  // camera in this repository measured it — a banner whose picture sat under
+  // its words read at 2.73:1, where the fill's own contract promised 7:1.
+  //
+  // The action is a real button now. It was a span that only looked like
+  // one, so the reader could not press it and the keyboard could not reach
+  // it.
   banner: (b) =>
-    `<div class="banner${b.art ? " has-art" : ""}">` +
+    `<div class="um-banner">` +
+    `<div class="um-banner__content">` +
+    `<h2 class="um-banner__title">${esc(b.title ?? "")}</h2>` +
+    (b.sub ? `<p class="um-banner__subtitle">${esc(b.sub)}</p>` : "") +
+    (b.cta ? `<button type="button" class="um-banner__action">${esc(b.cta)}</button>` : "") +
+    `</div>` +
     (b.art
-      ? renderArtwork(PALETTE, b.art, {
-          width: 360,
-          height: 220,
-          variant: b.artVariant,
-          className: "banner-art",
-        })
+      ? `<div class="um-banner__figure">` +
+        art(b.art, b.artVariant, 360, 220, { rounded: false, bordered: false }) +
+        `</div>`
       : "") +
-    `<span class="bn-body">` +
-    `<span class="bn-title">${esc(b.title ?? "")}</span>` +
-    (b.sub ? `<span class="bn-sub">${esc(b.sub)}</span>` : "") +
-    (b.cta ? `<span class="bn-cta">${esc(b.cta)}</span>` : "") +
-    `</span></div>`,
+    `</div>`,
 
   // The promo is the component layer's `alert` too: the panel, the disc in front
   // of it and the two lines of text behind it all come from the library. The

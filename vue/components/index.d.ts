@@ -140,6 +140,20 @@ export interface UMBadgeProps {
 
 export declare const UMBadge: DefineComponent<UMBadgeProps>;
 
+/** Banner · 横幅 — A band that carries a picture and a line of words about it. The words stand on the brand fill and the picture stands beside them, so neither is ever painted on the other — which is the only way a library can keep a promise about contrast. */
+export interface UMBannerProps {
+  /** The headline of the band. */
+  title?: string;
+  /** The line under the headline. */
+  subtitle?: string;
+  /** The label of the one thing the band asks the reader to do. */
+  action?: string;
+  /** Which side the picture stands on. The picture is on the right by default; the reverse variant puts it on the left. */
+  variant?: "reverse";
+}
+
+export declare const UMBanner: DefineComponent<UMBannerProps>;
+
 /** Border · 边框 — A frame of one semantic colour around a block of content. It says what state the content is in without adding a word to it. */
 export interface UMBorderProps {
   /** The colour of the frame. */

@@ -731,6 +731,23 @@
       "props": 6
     },
     {
+      "id": "banner",
+      "name": "Banner",
+      "nameZh": "横幅",
+      "category": "data",
+      "element": "div, h2, p, button, figure",
+      "summary": "A band that carries a picture and a line of words about it. The words stand on the brand fill and the picture stands beside them, so neither is ever painted on the other — which is the only way a library can keep a promise about contrast.",
+      "since": "1.1.0",
+      "file": "components/banner/manifest.json",
+      "style": "components/banner/style.css",
+      "doc": "site/component/banner.html",
+      "variants": 1,
+      "sizes": 0,
+      "states": 0,
+      "parts": 5,
+      "props": 4
+    },
+    {
       "id": "calendar",
       "name": "Calendar",
       "nameZh": "日历",
