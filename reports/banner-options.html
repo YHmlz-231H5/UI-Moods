@@ -58,47 +58,58 @@
   .b .plate { position: relative; z-index: 1; margin: 12px; padding: 12px 14px;
               border-radius: var(--mood-radii-button, 8px); background: var(--mood-colors-accent); }
 
-  /* C: no picture at all — the words on the brand fill */
-  .c .copy { padding: 16px; }
+  /* C: the picture stands beside the words — Arco's Banner puts them side by
+     side, so neither is ever painted on the other */
+  .c { display: flex; align-items: stretch; }
+  .c .art { position: relative; width: 42%; min-height: 86px;
+            background: var(--mood-colors-panel); }
+  .c .copy { flex: 1; padding: 14px 16px; }
 
-  /* D: today — the picture behind the words, washed with the brand fill.
+  /* D: no picture at all — the words on the brand fill */
+  .d .copy { padding: 16px; }
+
+  /* E: today — the picture behind the words, washed with the brand fill.
      The picture carries the panel colour under it and the brand colour over
      it, exactly as the pack's own rule has it. */
-  .d .copy { padding: 16px; }
-  .d .art { z-index: 0; background: var(--mood-colors-panel); }
-  .d::after { content: ""; position: absolute; inset: 0; background: var(--mood-colors-accent); opacity: .6; }
+  .e .copy { padding: 16px; }
+  .e .art { z-index: 0; background: var(--mood-colors-panel); }
+  .e::after { content: ""; position: absolute; inset: 0; background: var(--mood-colors-accent); opacity: .6; }
 </style>
 </head>
 <body>
-<h1>横幅 · 三种能保证读得清的做法，加今天这一种</h1>
+<h1>横幅 · 四种能保证读得清的做法，加今天这一种</h1>
 <p class="lead">
   今天横幅的字压在生成图上，中间还隔着一层 60% 的品牌色洗色。洗色把底色从品牌色抬亮，
   而字的颜色是按<em>品牌色本身</em>算出来的 —— 两者一错开，字就读不出来了。
   下面每一格都是同一套内容、同一批 mood，数字是相机拍出来的真实像素比出来的，不是算出来的。
 </p>
 <p class="lead">
-  A、B、C 三种做法都把字放在一块<strong>不透明</strong>的底上，所以对比度由底色说了算，库能替它打包票。
-  D 是今天的样子，数字是它现在的成绩。
+  A、B、C、D 四种做法都把字放在一块<strong>不透明</strong>的底上，所以对比度由底色说了算，库能替它打包票。
+  E 是今天的样子，数字是它现在的成绩。
 </p>
 
 <table class="sum">
-  <tr><th>mood</th><th>A · 图占上面一条</th><th>B · 字站实心板</th><th>C · 不要图</th><th>D · 今天这样</th></tr>
+  <tr><th>mood</th><th>A · 图占上面一条</th><th>B · 字站实心板</th><th>C · 图在右边</th><th>D · 不要图</th><th>E · 今天这样</th></tr>
   <tr><td>corporate</td>    <td data-sum="corporate-A"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
     <td data-sum="corporate-B"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
     <td data-sum="corporate-C"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
-    <td data-sum="corporate-D"><span class="bad">2.73</span> / <span class="bad">2.73</span><small>标题 / 副标题</small></td></tr>
+    <td data-sum="corporate-D"><span class="ok">5.99</span> / <span class="ok">5.99</span><small>标题 / 副标题</small></td>
+    <td data-sum="corporate-E"><span class="bad">2.73</span> / <span class="bad">2.73</span><small>标题 / 副标题</small></td></tr>
   <tr><td>y2k</td>    <td data-sum="y2k-A"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
     <td data-sum="y2k-B"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
     <td data-sum="y2k-C"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
-    <td data-sum="y2k-D"><span class="bad">2.83</span> / <span class="bad">2.83</span><small>标题 / 副标题</small></td></tr>
+    <td data-sum="y2k-D"><span class="ok">5.85</span> / <span class="ok">5.85</span><small>标题 / 副标题</small></td>
+    <td data-sum="y2k-E"><span class="bad">2.83</span> / <span class="bad">2.83</span><small>标题 / 副标题</small></td></tr>
   <tr><td>instrument</td>    <td data-sum="instrument-A"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
     <td data-sum="instrument-B"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
     <td data-sum="instrument-C"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
-    <td data-sum="instrument-D"><span class="bad">4.09</span> / <span class="bad">4.09</span><small>标题 / 副标题</small></td></tr>
+    <td data-sum="instrument-D"><span class="ok">9.27</span> / <span class="ok">9.27</span><small>标题 / 副标题</small></td>
+    <td data-sum="instrument-E"><span class="bad">4.09</span> / <span class="bad">4.09</span><small>标题 / 副标题</small></td></tr>
   <tr><td>vaporwave</td>    <td data-sum="vaporwave-A"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
     <td data-sum="vaporwave-B"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
     <td data-sum="vaporwave-C"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
-    <td data-sum="vaporwave-D"><span class="ok">6.41</span> / <span class="ok">6.41</span><small>标题 / 副标题</small></td></tr>
+    <td data-sum="vaporwave-D"><span class="ok">6.30</span> / <span class="ok">6.30</span><small>标题 / 副标题</small></td>
+    <td data-sum="vaporwave-E"><span class="ok">6.41</span> / <span class="ok">6.41</span><small>标题 / 副标题</small></td></tr>
 </table>
 
 <section data-mood="corporate">
@@ -129,18 +140,30 @@
       </div>
     </div>
     <div class="cell">
-      <h3>C · 不要图</h3>
-      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
-            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <h3>C · 图在右边</h3>
+      <p>图文并排：字在左边的品牌色底上，图在右边的自己的框里。Arco 的 Banner 就是这么画的。</p>
+            <div class="ban c">
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+      </div>
       <div class="meters">
         <span class="meter ok" data-meter-title>5.99:1</span>
         <span class="meter ok" data-meter-sub>5.99:1</span>
       </div>
     </div>
     <div class="cell">
-      <h3>D · 今天这样（基线）</h3>
+      <h3>D · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban d"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.99:1</span>
+        <span class="meter ok" data-meter-sub>5.99:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>E · 今天这样（基线）</h3>
       <p>图铺满，字压在图上，中间一层洗色。</p>
-            <div class="ban d">
+            <div class="ban e">
         <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
         <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
       </div>
@@ -179,18 +202,30 @@
       </div>
     </div>
     <div class="cell">
-      <h3>C · 不要图</h3>
-      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
-            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <h3>C · 图在右边</h3>
+      <p>图文并排：字在左边的品牌色底上，图在右边的自己的框里。Arco 的 Banner 就是这么画的。</p>
+            <div class="ban c">
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+      </div>
       <div class="meters">
         <span class="meter ok" data-meter-title>5.85:1</span>
         <span class="meter ok" data-meter-sub>5.85:1</span>
       </div>
     </div>
     <div class="cell">
-      <h3>D · 今天这样（基线）</h3>
+      <h3>D · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban d"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>5.85:1</span>
+        <span class="meter ok" data-meter-sub>5.85:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>E · 今天这样（基线）</h3>
       <p>图铺满，字压在图上，中间一层洗色。</p>
-            <div class="ban d">
+            <div class="ban e">
         <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
         <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
       </div>
@@ -229,18 +264,30 @@
       </div>
     </div>
     <div class="cell">
-      <h3>C · 不要图</h3>
-      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
-            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <h3>C · 图在右边</h3>
+      <p>图文并排：字在左边的品牌色底上，图在右边的自己的框里。Arco 的 Banner 就是这么画的。</p>
+            <div class="ban c">
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+      </div>
       <div class="meters">
         <span class="meter ok" data-meter-title>9.27:1</span>
         <span class="meter ok" data-meter-sub>9.27:1</span>
       </div>
     </div>
     <div class="cell">
-      <h3>D · 今天这样（基线）</h3>
+      <h3>D · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban d"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>9.27:1</span>
+        <span class="meter ok" data-meter-sub>9.27:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>E · 今天这样（基线）</h3>
       <p>图铺满，字压在图上，中间一层洗色。</p>
-            <div class="ban d">
+            <div class="ban e">
         <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
         <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
       </div>
@@ -279,18 +326,30 @@
       </div>
     </div>
     <div class="cell">
-      <h3>C · 不要图</h3>
-      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
-            <div class="ban c"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <h3>C · 图在右边</h3>
+      <p>图文并排：字在左边的品牌色底上，图在右边的自己的框里。Arco 的 Banner 就是这么画的。</p>
+            <div class="ban c">
+        <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
+        <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
+      </div>
       <div class="meters">
         <span class="meter ok" data-meter-title>6.30:1</span>
         <span class="meter ok" data-meter-sub>6.30:1</span>
       </div>
     </div>
     <div class="cell">
-      <h3>D · 今天这样（基线）</h3>
+      <h3>D · 不要图</h3>
+      <p>最省事：品牌色面板 + 标题 + 说明，一层底，零风险。</p>
+            <div class="ban d"><div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div></div>
+      <div class="meters">
+        <span class="meter ok" data-meter-title>6.30:1</span>
+        <span class="meter ok" data-meter-sub>6.30:1</span>
+      </div>
+    </div>
+    <div class="cell">
+      <h3>E · 今天这样（基线）</h3>
       <p>图铺满，字压在图上，中间一层洗色。</p>
-            <div class="ban d">
+            <div class="ban e">
         <svg class="art" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path d="M0 220 L421.9 220 L401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L341.32 467.99 L247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 621.25 L0 641.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-130.37 621.25 L-247.99 561.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-341.32 467.99 L-401.25 350.37 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-421.9 220 L-401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L-341.32 -27.99 L-247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/><path d="M0 220 L-130.37 -181.25 L0 -201.9 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L130.37 -181.25 L247.99 -121.32 Z" style="fill:var(--mood-colors-accent)" opacity="0.12"/><path d="M0 220 L341.32 -27.99 L401.25 89.63 Z" style="fill:var(--mood-colors-accent)" opacity="0.38"/></svg>
         <div class="copy"><span class="t">双十一 · 冬装全场 5 折起</span><span class="s">11 月 11 日 00:00 开抢 · 满 300 减 80</span></div>
       </div>
