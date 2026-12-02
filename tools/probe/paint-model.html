@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>the paint model</title>
+    <style>
+      /* The page is the canvas: the colour of the page is the colour that is
+         painted where nothing else is, and every case stands on it. */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+      }
+      .case {
+        display: inline-block;
+        vertical-align: top;
+        margin: 10px;
+      }
+      .case__label {
+        font: 11px/1.5 ui-monospace, monospace;
+        color: #3f3f46;
+        padding-bottom: 3px;
+      }
+      /* Every box carries a border of padding, so there is a spot of its own
+         background that the ink does not cover — that spot is the surface the
+         ink is read against, and the camera takes its colour from there. */
+      .box {
+        padding: 12px;
+      }
+      .ink {
+        width: 30px;
+        height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cases"></div>
+    <script type="module">
+      import { paintChain, canvasColor } from "./contrast-measure.js";
+      import { perceive, TRANSPARENT } from "./paint-model.js";
+
+      /**
+       * The cases the model has to get right.
+       *
+       * Each case is a stack of boxes — outermost first — and a patch of ink
+       * inside the innermost one. The ink is a patch and not a word because a
+       * word's pixels are smeared by the font's own edges, and a model that
+       * is checked against a smear is not checked at all. A patch has one
+       * colour, and the camera can read it.
+       */
+      const CASES = [
+        { name: "flat", boxes: [{ bg: "#eef2f7" }], ink: "#1f2937" },
+        { name: "group 0.5, opaque fill", boxes: [{ bg: "#eef2f7" }, { bg: "#3b82f6", opacity: 0.5 }], ink: "#111827" },
+        { name: "group 0.45, translucent fill", boxes: [{ bg: "#ffffff" }, { bg: "#2563eb", opacity: 0.45, alpha: 0.8 }], ink: "#0f172a" },
+        { name: "group 0.5, translucent ink", boxes: [{ bg: "#ffffff" }, { bg: "#f1f5f9" }], ink: "#1d4ed8", inkAlpha: 0.7 },
+        { name: "two groups", boxes: [{ bg: "#ffffff" }, { bg: "#f59e0b", opacity: 0.6 }, { bg: "#1e293b", opacity: 0.4 }], ink: "#f8fafc" },
+        { name: "group over an opaque fill", boxes: [{ bg: "#334155" }, { bg: "#f8fafc", opacity: 0.35 }], ink: "#0f172a" },
+        { name: "group 0.25", boxes: [{ bg: "#ffffff" }, { bg: "#7c3aed", opacity: 0.25 }], ink: "#111827" },
+        { name: "group with a transparent fill", boxes: [{ bg: "#ffffff" }, { bg: "#000000", opacity: 0.5, alpha: 0 }], ink: "#111827" },
+        { name: "group inside a group inside a group", boxes: [{ bg: "#ffffff" }, { bg: "#0f766e", opacity: 0.7 }, { bg: "#fde68a", opacity: 0.5 }, { bg: "#1f2937", opacity: 0.3 }], ink: "#ffffff" },
+        { name: "ink over a group over a fill", boxes: [{ bg: "#0ea5e9" }, { bg: "#ffffff", opacity: 0.8 }], ink: "#7c2d12", inkAlpha: 0.9 },
+      ];
+
+      /**
+       * Build the cases and remember where each part of them is.
+       *
+       * The spot of the box's own background is taken in the padding, which is
+       * where the box's fill is painted and nothing else is.
+       */
+      function build() {
+        const stage = document.getElementById("cases");
+        const built = [];
+        for (const c of CASES) {
+          const wrap = document.createElement("div");
+          wrap.className = "case";
+          const label = document.createElement("div");
+          label.className = "case__label";
+          label.textContent = c.name;
+          wrap.append(label);
+
+          let host = wrap;
+          let innermost = null;
+          for (const b of c.boxes) {
+            const box = document.createElement("div");
+            box.className = "box";
+            box.style.background = b.bg;
+            if (b.alpha !== undefined) box.style.background = hexToRgba(b.bg, b.alpha);
+            if (b.opacity !== undefined) box.style.opacity = String(b.opacity);
+            host.append(box);
+            host = box;
+            innermost = box;
+          }
+          const patch = document.createElement("div");
+          patch.className = "ink";
+          patch.style.background = c.inkAlpha === undefined ? c.ink : hexToRgba(c.ink, c.inkAlpha);
+          host.append(patch);
+
+          stage.append(wrap);
+          built.push({ case: c, patch, innermost });
+        }
+        return built;
+      }
+
+      /** A colour with an alpha, in the form the browser understands. */
+      function hexToRgba(hex, alpha) {
+        const n = parseInt(hex.slice(1), 16);
+        return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+      }
+
+      /**
+       * What the model says, and where to look for it.
+       *
+       * The prediction comes from the probe's own chain builder and the paint
+       * model — the same two things the contrast probe uses — so what is being
+       * checked is the probe, not a second implementation of it.
+       */
+      function predict() {
+        const canvas = canvasColor();
+        return built.map(({ case: c, patch, innermost }) => {
+          const inkChain = paintChain(patch);
+          const ink = perceive(inkChain, TRANSPARENT, canvas).ink;
+          const surface = perceive(paintChain(innermost), TRANSPARENT, canvas).ink;
+
+          const patchBox = patch.getBoundingClientRect();
+          const innerBox = innermost.getBoundingClientRect();
+          return {
+            name: c.name,
+            ink: {
+              predicted: ink,
+              at: {
+                x: Math.round(patchBox.left + patchBox.width / 2),
+                y: Math.round(patchBox.top + patchBox.height / 2),
+              },
+            },
+            surface: {
+              predicted: surface,
+              at: { x: Math.round(innerBox.left + 5), y: Math.round(innerBox.top + 5) },
+            },
+          };
+        });
+      }
+
+      const built = build();
+      window.__paintModel = { cases: CASES, predict };
+    </script>
+  </body>
+</html>

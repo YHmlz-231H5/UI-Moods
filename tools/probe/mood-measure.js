@@ -34,6 +34,7 @@
 // actually standing on.
 
 import { gradientColour, gradientLayers, parseColour } from "./gradient-measure.js";
+import { perceive } from "./paint-model.js";
 
 export async function measureMoodPages(pages) {
   const rows = [];
@@ -63,7 +64,6 @@ export async function measureMoodPages(pages) {
       }
       const fg = parse(style.color);
       if (!fg || fg.a === 0) continue;
-      const composite = fg.a < 1 ? null : fg;
       const size = parseFloat(style.fontSize);
       const weight = parseInt(style.fontWeight, 10) || 400;
       const large = size >= 24 || (size >= 18.66 && weight >= 700);
@@ -80,24 +80,33 @@ export async function measureMoodPages(pages) {
         continue;
       }
 
+      // What the reader sees: the word's own colour and the colour it stands
+      // on, composited the way the browser composites them. An element with
+      // opacity is a group, and the word inside it is dimmed together with
+      // the surface under it — so a word that is faded by hand is read at the
+      // strength it is actually painted.
+      const canvas = canvasColor(doc);
       measurements++;
       let worst = null;
       for (const spot of spots) {
-        const r = ratio(composite ?? over(fg, spot), spot);
-        if (!worst || r < worst.r) worst = { r, bg: spot };
+        const { ink, surface } = perceive(spot.layers, fg, canvas);
+        const r = ratio(ink, surface);
+        if (!worst || r < worst.r) {
+          worst = { r, ink, bg: surface, stack: spot.stack, owners: spot.owners };
+        }
       }
       if (worst.r < need) {
         rows.push({
           group: entry.group,
           page: entry.page,
           element: el.tagName.toLowerCase() + "." + (el.className || "").toString().replace(/\s+/g, ".").slice(0, 60),
-          fg: hex(composite ?? over(fg, worst.bg)),
+          fg: hex(worst.ink),
           bg: hex(worst.bg),
           ratio: Number(worst.r.toFixed(2)),
           need,
-          token: tokensFor(doc, composite ?? over(fg, worst.bg)),
-          stack: worst.bg.stack ?? "",
-          owners: worst.bg.owners ?? "",
+          token: tokensFor(doc, worst.ink),
+          stack: worst.stack ?? "",
+          owners: worst.owners ?? "",
           text: text.slice(0, 30),
         });
       }
@@ -186,10 +195,15 @@ function paintOf(doc, node) {
   const br = parseFloat(style.borderRightWidth) || 0;
   const bt = parseFloat(style.borderTopWidth) || 0;
   const bb = parseFloat(style.borderBottomWidth) || 0;
+  const o = parseFloat(style.opacity);
   p = {
     colour: own && own.a > 0 ? own : null,
     raw: own && own.a > 0 ? style.backgroundColor : null,
     gradient: style.backgroundImage && style.backgroundImage !== "none" ? style.backgroundImage : null,
+    // An element with opacity below 1 is a group: the browser paints it and
+    // everything under it into a buffer and paints that buffer on the page at
+    // this opacity. The word inside the group is dimmed with it.
+    opacity: Number.isNaN(o) ? 1 : o,
     box: {
       x: box.x + bl,
       y: box.y + bt,
@@ -243,6 +257,7 @@ function behind(doc, el) {
       colour: p.colour,
       raw: p.raw,
       gradient: p.gradient,
+      opacity: p.opacity,
       box: p.box,
       rect: p.rect,
       owner: p.owner,
@@ -418,7 +433,7 @@ export function inkPoints(doc, el) {
 }
 
 /**
- * The colour painted at a point, through every layer behind it.
+ * The layers of paint behind a point, and the colours they hold there.
  *
  * The layers are read from the outermost to the innermost, because that is
  * the order they are painted in: what is furthest away is at the bottom.
@@ -427,15 +442,21 @@ export function inkPoints(doc, el) {
  * word on a gradient is the colour at that word's place, not the gradient's
  * first colour.
  *
- * @returns {{ r: number, g: number, b: number, a: number, stack: string, owners: string } | null}
+ * The stack is not flattened here. An element with opacity is a group, and a
+ * group has to be scaled as a whole before the page behind it shows through
+ * — so the layers are handed on as they are and the paint model decides what
+ * the reader sees.
+ *
+ * @returns {{ layers: Array<{fills: object[], opacity: number}>, stack: string, owners: string } | null}
  *   null when a layer cannot be evaluated where it stands.
  */
-function colourAt(elements, point, canvas, scrollFrom = -1) {
-  let result = canvas;
+function chainAt(elements, point, scrollFrom = -1) {
+  const layers = new Array(elements.length);
   const stack = [];
   const owners = [];
   for (let i = elements.length - 1; i >= 0; i--) {
     const e = elements[i];
+    const fills = [];
     // A background is painted inside the box that carries it: the colour
     // fills the border box, the gradient fills the padding box. A word that
     // runs outside its box is not standing on that box's paint.
@@ -445,26 +466,27 @@ function colourAt(elements, point, canvas, scrollFrom = -1) {
     // position is.
     const here = i >= scrollFrom;
     if (e.colour && (here || inside(point, e.rect))) {
-      result = over(e.colour, result);
+      fills.push(e.colour);
       stack.push(e.raw);
       owners.push(e.owner);
     }
     if (e.gradient && (here || inside(point, e.box))) {
       // The layers of one background-image are painted top first.
-      const layers = gradientLayers(e.gradient);
-      for (let j = layers.length - 1; j >= 0; j--) {
+      const gradient = gradientLayers(e.gradient);
+      for (let j = gradient.length - 1; j >= 0; j--) {
         const local = { x: point.x - e.box.x, y: point.y - e.box.y };
-        const c = gradientColour(layers[j], e.box, local);
+        const c = gradientColour(gradient[j], e.box, local);
         if (!c) return null;
         if (c.a > 0) {
-          result = over(c, result);
-          stack.push(layers[j].slice(0, 90));
+          fills.push(c);
+          stack.push(gradient[j].slice(0, 90));
           owners.push(e.owner);
         }
       }
     }
+    layers[i] = { fills, opacity: e.opacity };
   }
-  return { ...result, a: 1, stack: stack.join(" over "), owners: owners.join(" > ") };
+  return { layers, stack: stack.join(" over "), owners: owners.join(" > ") };
 }
 
 /**
@@ -490,18 +512,17 @@ function inside(point, rect) {
 }
 
 /**
- * The background behind a word, read at the places the word is.
+ * The paint behind a word, read at the places the word is.
  *
  * A gradient is not a colour, so it is read at the points the word occupies:
  * the word has to read against every colour it can be standing on, and the
  * worst of them is the one that decides.
  *
- * @returns {{ r: number, g: number, b: number, a: number, stack: string, owners: string }[]}
+ * @returns {{ layers: Array<{fills: object[], opacity: number}>, stack: string, owners: string }[]}
  *   empty when a gradient cannot be evaluated where it stands.
  */
 export function backgroundSpots(doc, el) {
   const { elements, scrollFrom } = behind(doc, el);
-  const canvas = canvasColor(doc);
   const points = inkPoints(doc, el);
   if (!points.length) return [];
   // The background is read at the places the word is. A word on a flat colour
@@ -509,7 +530,7 @@ export function backgroundSpots(doc, el) {
   // gradient's colour where it stands, which is the whole point.
   const out = [];
   for (const point of points) {
-    const c = colourAt(elements, point, canvas, scrollFrom);
+    const c = chainAt(elements, point, scrollFrom);
     if (!c) return [];
     out.push(c);
   }

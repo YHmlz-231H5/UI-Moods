@@ -44,7 +44,7 @@ injected as `--mood-components-*` (see §3.1).
 ## 3.0 Derived variables — declared by nobody
 
 Some variables are not in `tokens.json` at all, because they are **derived**
-rather than declared. There are seven today:
+rather than declared. There are nine today:
 
 | variable | what it is |
 | --- | --- |
@@ -53,6 +53,8 @@ rather than declared. There are seven today:
 | `--mood-colors-ok-text` | the ok colour, as text |
 | `--mood-colors-warn-text` | the warn colour, as text |
 | `--mood-colors-danger-text` | the danger colour, as text |
+| `--mood-colors-text-disabled` | the label of a disabled control — faded toward the control's own fill as far as 2:1 allows |
+| `--mood-colors-focus` | the accent, moved toward the text colour until a focus ring reads as a graphic (3:1) |
 | `--mood-colors-surface-flat` | the surface, flattened over the page — the same colour, in one layer |
 | `--mood-colors-panel-flat` | the panel, flattened over the page — the same colour, in one layer |
 
@@ -70,6 +72,17 @@ price — and the accent of the sakura mood is a soft rose that disappears
 entirely as text on the social app's cards. The component layer has
 `color-*-text` roles for this; the mood layer has the same four, derived by
 the same rule.
+
+The label of a disabled control is the same case, one step further. A disabled
+control is not dimmed with `opacity`: opacity is not a colour, so nothing about
+it can be measured, and a label dropped to 40% falls under the floor in one
+mood and over it in the next — the specimen's disabled button read 1.88:1 in
+aurora before the probe could see the opacity at all. The component layer has
+the role (`text-disabled`); the mood layer has the same one, derived by the
+same rule: the secondary text colour faded toward the control's own fill as
+far as 2:1 allows, and moved *away* from it when fading cannot make it read at
+all. The surfaces it holds on are the control's fill and the page — a disabled
+button sits on the fill, a disabled tab on the page.
 
 ### What the colour is measured against
 

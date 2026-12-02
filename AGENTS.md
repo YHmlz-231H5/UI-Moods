@@ -407,6 +407,27 @@ switcher over all 32 themes.
   toward its text colour until it reads. `colors.muted` itself stays exactly
   as the mood wrote it — it is a design value, and the library does not change
   a mood to make a role legible.
+- **Opacity is not a colour, and a group is not a fill.** An element with
+  `opacity` below 1 is painted by the browser as a *group*: the element and
+  everything under it go into a buffer, and the buffer is painted onto the
+  page at that opacity. A word inside the group is therefore dimmed together
+  with the surface it stands on, and the page behind shows through both. Two
+  rules follow:
+  - Never fade a word with `opacity`. Take the role — `text-secondary` for
+    supporting text, `text-disabled` for the label of a disabled control. In
+    the **mood layer** those are `--mood-colors-text-secondary` and
+    `--mood-colors-text-disabled`. A word dropped to 40% reads at 1.68:1 in
+    one mood and 2.4:1 in the next, and the difference is invisible in the
+    markup.
+  - Only the *shapes* of a disabled control keep the opacity — the switch's
+    track, the checkbox's box, the radio's dot. The text takes the role, and
+    the fill takes the flattened surface.
+- The contrast probes model that group, and the model is checked against the
+  browser's own pixels (`npm run audit-paint-model`): a page paints ten cases
+  — flat, one group, two groups, three nested, translucent fills, translucent
+  ink — the probe's own chain builder says what each of them should look
+  like, and the camera says what they do. Run it after touching the paint
+  model.
 - In the **mood layer**, the same discipline holds for the state colours and
   for the fills:
   - A state colour used as text takes its `-text` companion —

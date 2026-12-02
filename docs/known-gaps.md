@@ -119,11 +119,8 @@ changes what the old "single matrix template" caveat means:
   width at which the page holds together, so that what is measured is the
   design rather than the wreckage. **This is not fixed** — it is a decision
   about what the specimen is for, and the answer changes the markup.
-- **Three model gaps in the mood probe** — the probe composes the colours it
-  can see in the markup, and three things it cannot see are still outside it:
-  - **An element with an `opacity`** is painted as a group: the browser blends
-    the whole element, background and text together, with that alpha. The
-    probe reads the element's background at full strength.
+- **Two model gaps in the mood probe** — the probe composes the colours it
+  can see in the markup, and two things it cannot see are still outside it:
   - **A sibling painted over the word** — the hero's lattice sits over the
     visual's gradient and under the glass card, and the probe walks the
     ancestors, not the siblings. Where the lattice's lines cross a word, the
@@ -421,3 +418,30 @@ The component library is new, and the honest limits are these:
   What is still missing is a screen reader: nobody has yet run one over the
   library. axe checks the rules a machine can check; what a reader's software
   says, in what order, and how loudly, is still unmeasured.
+- **The probes could not see an `opacity`** — axe could, and the repository's own
+  numbers could not. An element with `opacity` below 1 is painted by the
+  browser as a *group*: the element and everything under it go into a buffer,
+  and the buffer is painted onto the page at that opacity. A word inside the
+  group is dimmed together with the surface it stands on. Both probes read the
+  element's colour and its background at full strength and divided their
+  luminances, so a word faded to 40% measured as if it were whole.
+  - The model now lives in `tools/probe/paint-model.js`: premultiplied alpha,
+    the group composited as a whole, and the word read *inside* the group
+    before the group is scaled. It is checked against the browser's own pixels
+    by `node tools/paint-model-audit.mjs` — ten cases (flat, one group, two
+    groups, three nested, translucent fills, translucent ink) painted by the
+    browser, predicted by the probe's own chain builder, compared to the
+    camera's reading. The two agree to within **1.75 of 255** on every
+    channel; ten cases, zero differences.
+  - What it found in the thirty-two specimens: **203 sidebar icons** dimmed to
+    75% (2.9:1), **17 disabled buttons** dropped to 40% (1.88:1) and **14
+    disabled tabs** (1.68:1) — 234 rows that the probe had been calling fine.
+    The icon takes the item's colour now; the disabled label takes the mood
+    layer's new `--mood-colors-text-disabled` role, the same rule the
+    component layer's own `text-disabled` role follows, and the fill takes the
+    flattened surface.
+  - What it found in the library: a disabled rate's stars, dimmed to 45% by
+    the item that carries them, sat at 2.19:1 — and the probe's exemption for
+    disabled controls covered the text and not the shapes. A disabled control
+    is exempt from the contrast rules for the same reason either way, so the
+    shapes now hold the same bar of their own (2:1) that the text does.

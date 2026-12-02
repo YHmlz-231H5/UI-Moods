@@ -765,6 +765,23 @@ Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather
 than a ritual.
 
+And a fourth, which checks the probes rather than the library:
+`node tools/paint-model-audit.mjs`. An element with `opacity` is not painted
+like a colour with alpha: the browser paints the element and everything under
+it into a buffer and paints that buffer onto the page at that opacity, so a
+word inside the buffer is dimmed together with the surface it stands on. A
+probe that reads a colour and a background and divides their luminances sees
+none of that — which is how the specimen's faded labels passed every contrast
+check in this repository while standing at 1.4:1 on the page.
+
+So the model is checked against the browser's own pixels. A page paints ten
+cases — flat, one group, two groups, a group inside a group, a group inside a
+group inside a group, translucent fills, translucent ink — the probe's own
+chain builder and paint model say what each of them should look like, and the
+camera says what they do look like. The two agree to within **1.75 of 255** on
+every channel, which is the rounding a browser does when it composites in
+eight bits. Ten cases, zero differences.
+
 The last two measure the **mood layer** — the specimens and the app packs,
 which are painted with a mood's own tokens rather than with the library's
 roles. `moods` found 4 402 unreadable spots on its first run and `apps`

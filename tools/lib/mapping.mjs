@@ -2,7 +2,7 @@
 // Single source of truth for build-specimen and validate.
 // Convention documented in docs/css-var-mapping.md §1–§3.
 
-import { flatten, flattenStack, mixUntil, toHex } from "./ramp.mjs";
+import { fadeUntil, flatten, flattenStack, mixUntil, toHex } from "./ramp.mjs";
 import { parseColor } from "./state-colors.mjs";
 
 export const MAPPED_GROUPS = [
@@ -218,6 +218,31 @@ export function derivedVars(tokens) {
   if (surfaceFlat) out.push(["--mood-colors-surface-flat", surfaceFlat]);
   const panelFlat = flattened(colors.panel);
   if (panelFlat) out.push(["--mood-colors-panel-flat", panelFlat]);
+
+  // The label of a disabled control. The component layer has this role
+  // (`text-disabled`), and the rule behind it is the same here: a disabled
+  // control is not dimmed with `opacity`. Opacity is not a colour, so nothing
+  // about it can be measured — and a label dropped to 40% falls below the
+  // floor the rest of the library keeps, which is how a disabled label ends up
+  // at 1.68:1 in one mood and nobody notices.
+  //
+  // So the label takes a colour instead: faded toward the control's own fill
+  // as far as 2:1 allows, and moved away from it when fading cannot make it
+  // read at all. The surfaces it has to hold on are the control's fill and
+  // the page — a disabled button sits on the fill, a disabled tab on the page.
+  if (surfaceFlat) {
+    const disabled = fadeUntil(
+      {
+        base: value,
+        toward: surfaceFlat,
+        away: text,
+        against: [surfaceFlat, toHex(backdrop)],
+        target: 2,
+      },
+      backdrop,
+    );
+    if (disabled) out.push(["--mood-colors-text-disabled", disabled]);
+  }
 
   return out;
 }

@@ -104,6 +104,7 @@
       --mood-colors-focus: #1a1a18;
       --mood-colors-surface-flat: #f6f4f0;
       --mood-colors-panel-flat: #faf9f6;
+      --mood-colors-text-disabled: #aeaeab;
     }
     </style>
   <style>
@@ -210,7 +211,16 @@
     button.primary { background: var(--mood-colors-accent); border-color: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid); }
     button.ok { background: var(--mood-colors-ok); border-color: var(--mood-colors-ok); color: var(--mood-colors-on-ok-solid); }
     button.danger { background: var(--mood-colors-danger); border-color: var(--mood-colors-danger); color: var(--mood-colors-on-danger-solid); }
-    button:disabled { opacity: 0.4; }
+    /* A disabled control is not dimmed with `opacity`. The text takes the
+       derived disabled role and the fill becomes the flattened surface, the
+       way the component layer does it: opacity is not a colour, so nothing
+       about it can be measured, and a label dropped to 40% lands under the bar
+       in one mood and over it in the next. */
+    button:disabled {
+      background: var(--mood-colors-surface-flat);
+      border-color: var(--mood-colors-border);
+      color: var(--mood-colors-text-disabled);
+    }
     .badge {
       display: inline-flex; align-items: center;
       font-size: 11px; padding: 3px 10px;
@@ -524,7 +534,11 @@
     background: var(--mood-colors-accent);
     color: var(--mood-colors-on-accent-solid); font-weight: 600;
   }
-  .s-side-icon { width: 16px; text-align: center; opacity: 0.75; }
+  /* The icon takes the item's colour. It used to be dimmed to 75%, and a
+     glyph dimmed that far reads at 2.9:1 — the label beside it carries the
+     meaning, but the icon is still a character on the page, and a character
+     nobody can read is not a decoration. */
+  .s-side-icon { width: 16px; text-align: center; }
   .s-side-count { margin-left: auto; font-size: 11px; }
   .s-side-foot { margin-top: auto; padding-top: 12px; border-top: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border); }
   .s-side-meta { font-size: 11px; color: var(--mood-colors-text-secondary); }
@@ -1894,7 +1908,7 @@
     background: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid);
     font-weight: 600;
   }
-  .s-seg-item.s-disabled { opacity: 0.4; }
+  .s-seg-item.s-disabled { color: var(--mood-colors-text-disabled); }
   .s-chart-sub { font-size: 11px; color: var(--mood-colors-text-secondary); }
   .s-meta-row { display: flex; align-items: center; gap: 10px; }
 </style>

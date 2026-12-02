@@ -15,6 +15,8 @@
 // are the same page — and so that the split mode can wait for eighty-three
 // files to arrive before it measures anything.
 
+import { attenuate, perceive, TRANSPARENT } from "./paint-model.js";
+
 export async function measureContrast({ mode = "whole" } = {}) {
   await loadStyles(mode);
 
@@ -71,8 +73,13 @@ export async function measureContrast({ mode = "whole" } = {}) {
         // replaced it is. Measuring it would report an invisible word as an
         // unreadable one.
         if (fg.a === 0) continue;
-        const bg = effectiveBackground(el);
-        const composite = fg.a < 1 ? over(fg, bg) : fg;
+        // What the reader sees: the word's own colour and the colour it
+        // stands on, composited the way the browser composites them — which
+        // means an element with opacity is a group, and the word inside it
+        // is dimmed together with the surface under it.
+        const { ink, surface } = perceive(paintChain(el), fg, canvasColor());
+        const bg = surface;
+        const composite = ink;
         const size = parseFloat(style.fontSize);
         const weight = parseInt(style.fontWeight, 10) || 400;
         const large = size >= 24 || (size >= 18.66 && weight >= 700);
@@ -104,22 +111,34 @@ export async function measureContrast({ mode = "whole" } = {}) {
         for (const el of section.querySelectorAll(sel)) {
           if (isHidden(el)) continue;
           const style = getComputedStyle(el);
-          const bg = effectiveBackground(el.parentElement ?? el);
+          // The shape is read against the surface behind it, and its own
+          // opacity makes it a group: the fill is painted at that opacity, so
+          // the colour the reader sees is not the colour that was written.
+          const chain = paintChain(el.parentElement ?? el);
+          const o = parseFloat(style.opacity);
+          const dim = Number.isNaN(o) ? 1 : o;
+          const seen = (c) => perceive(chain, attenuate(c, dim), canvasColor());
+          const bg = seen(TRANSPARENT).surface;
           // A shape reads if either its fill reads or its outline does. The
           // spinner is drawn with borders and the star with a fill, and a probe
           // that only looked at one of them would miss half the library.
           const candidates = [];
-          for (const c of shapeColours(el, style)) candidates.push(over(c, bg));
+          for (const c of shapeColours(el, style)) candidates.push(seen(c).ink);
           for (const side of ["borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor"]) {
             const c = parse(style[side]);
-            if (c && c.a > 0) candidates.push(over(c, bg));
+            if (c && c.a > 0) candidates.push(seen(c).ink);
           }
           if (!candidates.length) continue;
           let best = candidates[0];
           for (const c of candidates) if (ratio(c, bg) > ratio(best, bg)) best = c;
           const r = ratio(best, bg);
+          // A shape in a disabled control is exempt from the contrast rules for
+          // the same reason a word in one is: the control is not active, and a
+          // reader is not asked to read it. The library still paints it, and
+          // holds it to a bar of its own.
+          const need = isDisabled(el) ? 2 : 3;
           measurements++;
-          if (r < 3) {
+          if (r < need) {
             rows.push({
               theme: theme.id,
               component: id,
@@ -127,7 +146,7 @@ export async function measureContrast({ mode = "whole" } = {}) {
               fg: hex(best),
               bg: hex(bg),
               ratio: Number(r.toFixed(2)),
-              need: 3,
+              need,
               text: "(graphic)",
             });
           }
@@ -246,7 +265,7 @@ function rectIntersects(a, b) {
  * body and found nothing there would fall back to white, and a white floor
  * measures every dark mood against a light surface.
  */
-function canvasColor() {
+export function canvasColor() {
   const white = { r: 255, g: 255, b: 255, a: 1 };
   const html = parse(getComputedStyle(document.documentElement).backgroundColor);
   if (html && html.a > 0) return over(html, white);
@@ -256,10 +275,12 @@ function canvasColor() {
 }
 
 /**
- * The effective background of an element: every background colour between it
- * and the page, composited. A translucent fill over a translucent container is
- * a colour that neither token names on its own, so the walk is the only way
- * to know what the reader sees.
+ * The stack of boxes between an element and the page, innermost first.
+ *
+ * Each entry is one element's own paint: the fill it draws, and the opacity
+ * that makes it a group. The stack is what the browser composes, and the
+ * order of the entries is the order they are read — the innermost first,
+ * because that is the order the walk finds them in.
  *
  * The walk also asks whether the ancestor's box is actually behind the thing
  * being measured. A panel that flies out of its parent with
@@ -267,11 +288,11 @@ function canvasColor() {
  * is not behind it — and counting it would invent a stack the reader never
  * sees.
  */
-export function effectiveBackground(el) {
-  const layers = [];
+export function paintChain(el) {
+  const chain = [];
   let node = el;
-  let opacity = 1;
   let rect = el.getBoundingClientRect();
+  let first = true;
   while (node && node.nodeType === 1 && node !== document.body && node !== document.documentElement) {
     const style = getComputedStyle(node);
     const own = surfaceColour(style);
@@ -283,16 +304,33 @@ export function effectiveBackground(el) {
     // stops mattering and the clip's own box takes over.
     const clips = style.overflowX !== "visible" || style.overflowY !== "visible";
     const behind = clips || box.width === 0 || box.height === 0 || rectIntersects(rect, box);
-    if (own && own.a > 0 && behind) layers.push(own);
     const o = parseFloat(style.opacity);
-    if (!Number.isNaN(o) && o < 1) opacity *= o;
-    if (own && own.a >= 1) break;
+    const opacity = Number.isNaN(o) ? 1 : o;
+    chain.push({ fills: own && own.a > 0 && behind ? [own] : [], opacity });
+    // An ancestor's opaque fill with no opacity of its own ends the walk:
+    // nothing under it can change what the reader sees. The element's own
+    // fill does not end it — the element may still be inside a group, and a
+    // group dims everything it holds, the element's own fill included.
+    if (!first && own && own.a >= 1 && opacity >= 1 && behind) break;
+    first = false;
     if (clips) rect = box;
     node = node.parentElement;
   }
-  let result = canvasColor();
-  for (let i = layers.length - 1; i >= 0; i--) result = over(layers[i], result);
-  return { ...result, a: 1, alpha: opacity };
+  return chain;
+}
+
+/**
+ * The effective background of an element: every background colour between it
+ * and the page, composited the way the browser composites them.
+ *
+ * A translucent fill over a translucent container is a colour that neither
+ * token names on its own, so the walk is the only way to know what the reader
+ * sees — and an element with opacity is a group, so what the reader sees
+ * under it is the group's buffer painted onto the page rather than the fill
+ * at full strength.
+ */
+export function effectiveBackground(el) {
+  return perceive(paintChain(el), TRANSPARENT, canvasColor()).surface;
 }
 
 // --- what to measure ---------------------------------------------------------
