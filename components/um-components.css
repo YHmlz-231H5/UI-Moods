@@ -2520,6 +2520,9 @@
   border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
 }
 
+/* A footer with nothing in it is a rule with nothing under it. */
+.um-color-picker-panel__footer:empty { display: none; }
+
 /* A disabled panel dims its swatches and takes the derived disabled colour on
    its field, the way every other disabled control in the library dims. */
 .um-color-picker-panel__swatch:has(input:disabled),
@@ -3787,7 +3790,10 @@
 }
 
 /* The prefix and the suffix sit either side of the number, so a unit can be
-   written next to it. They are text, so they take the muted role. */
+   written next to it. They are text, so they take the muted role.
+
+   A number with no unit beside it has nothing to say on either side, and the
+   padding on an empty one is a gap in the field where a character should be. */
 .um-input-number__prefix,
 .um-input-number__suffix {
   display: inline-flex;
@@ -3795,6 +3801,10 @@
   padding: 0 var(--um-space-xs);
   color: var(--um-text-secondary);
   font-size: var(--um-font-size-caption);
+}
+.um-input-number__prefix:empty,
+.um-input-number__suffix:empty {
+  display: none;
 }
 .um-input-number__input::-webkit-outer-spin-button,
 .um-input-number__input::-webkit-inner-spin-button {
@@ -7035,10 +7045,20 @@
 /* An empty part takes no space. A cover with no picture in it, a
    description with no words in it, a row of actions with nothing in it —
    each is written out or not written out, and the part that is written out
-   with nothing in it must not leave a gap behind. */
+   with nothing in it must not leave a gap behind. The header and the footer
+   are in this too: a card with neither of them was drawing an empty strip
+   with a rule under it at the top and a shaded strip with a rule over it at
+   the bottom, and neither of them said anything.
+
+   The header cannot be asked with `:empty`, because the title is always
+   written out and an empty title is still a child. It is asked with `:has`:
+   the header is empty when every child in it is. */
 .um-card__cover:empty,
 .um-card__description:empty,
-.um-card__actions:empty { display: none; }
+.um-card__actions:empty,
+.um-card__footer:empty { display: none; }
+
+.um-card__header:not(:has(> :not(:empty))) { display: none; }
 
 /* A frosted card is the quality hook a glass-like mood plugs into. */
 .um-card--frosted {
@@ -12558,6 +12578,10 @@
   padding: var(--um-space-sm) var(--um-space-md);
   border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
 }
+
+/* A footer with nothing in it is a strip with a rule over it and nothing
+   under it. The panel is finished without it. */
+.um-drawer__footer:empty { display: none; }
 
 /* The footer gives a button that arrives without a class of its own a shape,
    so the panel reads as finished. The whole selector sits inside :where, so

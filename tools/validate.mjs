@@ -24,6 +24,7 @@ import { checkArco } from "./lib/arco-coverage.mjs";
 import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
+import { checkEmptyParts } from "./lib/empty-parts.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ajv = new Ajv({ strict: false, allErrors: true });
@@ -833,6 +834,26 @@ if (scrimResult.errors.length > 0) {
     `scrim: PASS (${scrimResult.rows.length} moods, ` +
       `${Math.min(...light.map((r) => r.edge)).toFixed(2)}:1 worst modal against the dim — ` +
       `tools/audit-scrim.mjs)`,
+  );
+}
+
+// an empty part takes no space: a part the wrapper writes out with nothing in
+// it must not leave a band behind on the page
+const emptyParts = await checkEmptyParts();
+if (emptyParts.findings.length > 0 || emptyParts.failed.length > 0) {
+  failed++;
+  console.log(
+    `empty-parts: FAIL (${emptyParts.findings.length} parts take room with nothing in them, ` +
+      `${emptyParts.failed.length} wrappers could not be rendered)`,
+  );
+  for (const r of emptyParts.findings) {
+    console.log(`  - ${r.id}: ${r.cls} stands ${r.h} × ${r.w} empty`);
+  }
+  for (const f of emptyParts.failed) console.log(`  - ${f.id} could not be rendered: ${f.why}`);
+} else {
+  console.log(
+    `empty-parts: PASS (${emptyParts.rendered} wrappers rendered empty, ` +
+      `${emptyParts.allowed} parts allowed to stand empty — tools/audit-empty-parts.mjs)`,
   );
 }
 

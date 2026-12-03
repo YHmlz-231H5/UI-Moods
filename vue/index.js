@@ -131,19 +131,24 @@ export function useTheme(options = {}) {
   const loading = ref(false);
   if (options.catalogue !== false && typeof fetch !== "undefined") {
     loading.value = true;
-    // The catalogue is looked for next to this module, not next to the
-    // page: a host's document and this file usually live in different
-    // places.
-    let base = options.base;
-    if (!base) {
+    // The catalogue is a file, and the URL has to name that file rather than
+    // the folder around it. A bundler rewrites
+    // `new URL("../themes/", import.meta.url)` into the URL of one file in
+    // that folder — the catalogue itself — and a URL that already named the
+    // file must not have "index.json" appended to it again: the fetch ended up
+    // asking for `…/index.json/index.json`, which is not a path anything can
+    // serve, and the picker came up empty in the example app's own build.
+    let url;
+    if (options.base) {
+      url = options.base.replace(/\/?$/, "/") + "index.json";
+    } else {
       try {
-        base = new URL("../themes/", import.meta.url).href;
+        url = new URL("../themes/index.json", import.meta.url).href;
       } catch (e) {
-        base = "themes/";
+        url = "themes/index.json";
       }
     }
-    base = base.replace(/\/?$/, "/");
-    fetch(base + "index.json")
+    fetch(url)
       .then((r) => r.json())
       .then((data) => {
         themes.value = data.themes ?? [];

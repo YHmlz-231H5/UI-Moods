@@ -605,7 +605,8 @@ ui-moods/
 │                     # · build-components · build-dist · build-docs · build-types
 │                     # · build-vue · validate · check-vue · check-component
 │                     # · check-package · check-v-model · audit-contrast
-│                     # · audit-render · verify-themes · serve · scaffold
+│                     # · audit-render · audit-empty-parts · verify-themes
+│                     # · serve · scaffold
 │                     # · probe/ (the measuring instruments:
 │                     #   contrast · geometry · motion · package · validity
 │                     #   · state · rtl · keyboard · a11y · frames
@@ -761,6 +762,21 @@ watermark — are written down in `schemas/a11y-allowlist.json`, with the reason
 next to the rule, and the audit prints how many nodes each of them accounted
 for. An entry that accepted nothing is reported as stale, because an
 allowlist that describes a problem that is no longer there is a bug in itself.
+
+And a fourth, which asks the question the card's own stylesheet answers in one
+sentence: **an empty part takes no space.**
+`node tools/audit-empty-parts.mjs` renders every one of the eighty-five Vue
+wrappers with nothing in it, asks the browser what each part actually
+occupies, and reports the parts that stand there with nothing to say. The Vue
+layer writes every part out, because the host may fill any of them — so the
+rule is the stylesheet's to keep, and the stylesheet can only keep it if the
+part is *empty*, and an empty string is still a child node. The audit found
+four that were not: the card's header and footer, the drawer's footer and the
+colour picker's footer, each of them a strip with a rule and nothing under it.
+The parts that are *meant* to stand empty — a shape the library draws, a box
+the component is made of, a space the host is expected to fill — are named in
+`schemas/empty-parts-allowlist.json` with the reason next to each one, and
+`validate` fails on anything else.
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather

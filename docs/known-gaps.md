@@ -290,6 +290,14 @@ The component library is new, and the honest limits are these:
   measures what the library renders on its own documentation pages, across all
   32 moods: 59 904 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
+- **The Vue layer's parts are measured empty, the host's filled ones are not**
+  — every wrapper is rendered with nothing in it and the browser is asked what
+  each part occupies: 85 wrappers, 101 parts allowed to stand empty, nothing
+  else. The four that were not — the card's header and footer, the drawer's
+  footer and the colour picker's footer — were each a strip with a rule and
+  nothing under it. What is outside it: a part that is filled but whose
+  content does not fit is the text's own business, and the geometry probe
+  measures that.
 - **The layout probe does not look inside a drawing** — the geometry probe
   measures the boxes the browser laid out: 138 304 measurements across 85
   components and 32 moods, zero failures. The inside of an SVG is not

@@ -38,7 +38,10 @@
 }
 
 /* The prefix and the suffix sit either side of the number, so a unit can be
-   written next to it. They are text, so they take the muted role. */
+   written next to it. They are text, so they take the muted role.
+
+   A number with no unit beside it has nothing to say on either side, and the
+   padding on an empty one is a gap in the field where a character should be. */
 .um-input-number__prefix,
 .um-input-number__suffix {
   display: inline-flex;
@@ -46,6 +49,10 @@
   padding: 0 var(--um-space-xs);
   color: var(--um-text-secondary);
   font-size: var(--um-font-size-caption);
+}
+.um-input-number__prefix:empty,
+.um-input-number__suffix:empty {
+  display: none;
 }
 .um-input-number__input::-webkit-outer-spin-button,
 .um-input-number__input::-webkit-inner-spin-button {

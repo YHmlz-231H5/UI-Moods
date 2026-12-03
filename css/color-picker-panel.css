@@ -213,6 +213,9 @@
   border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
 }
 
+/* A footer with nothing in it is a rule with nothing under it. */
+.um-color-picker-panel__footer:empty { display: none; }
+
 /* A disabled panel dims its swatches and takes the derived disabled colour on
    its field, the way every other disabled control in the library dims. */
 .um-color-picker-panel__swatch:has(input:disabled),

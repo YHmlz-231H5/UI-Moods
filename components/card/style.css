@@ -69,10 +69,20 @@
 /* An empty part takes no space. A cover with no picture in it, a
    description with no words in it, a row of actions with nothing in it —
    each is written out or not written out, and the part that is written out
-   with nothing in it must not leave a gap behind. */
+   with nothing in it must not leave a gap behind. The header and the footer
+   are in this too: a card with neither of them was drawing an empty strip
+   with a rule under it at the top and a shaded strip with a rule over it at
+   the bottom, and neither of them said anything.
+
+   The header cannot be asked with `:empty`, because the title is always
+   written out and an empty title is still a child. It is asked with `:has`:
+   the header is empty when every child in it is. */
 .um-card__cover:empty,
 .um-card__description:empty,
-.um-card__actions:empty { display: none; }
+.um-card__actions:empty,
+.um-card__footer:empty { display: none; }
+
+.um-card__header:not(:has(> :not(:empty))) { display: none; }
 
 /* A frosted card is the quality hook a glass-like mood plugs into. */
 .um-card--frosted {

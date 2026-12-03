@@ -23,8 +23,16 @@ export const UMCard = defineComponent({
     shadow: { type: String, default: "always" },
   },
   setup(props, { slots }) {
-    return () =>
-      h(
+    return () => {
+      // The parts are all written out, and the stylesheet hides the ones that
+      // carry nothing: a cover with no picture in it takes no space, and
+      // neither does a row of actions with nothing in it. A part that is
+      // written out empty has to be *empty* for that rule to reach it, and an
+      // empty string is still a child node — so the footer is written out with
+      // nothing in it rather than with an empty word.
+      const footer = slots.footer ? slots.footer() : props.footer;
+
+      return h(
         "div",
         {
           class: [
@@ -50,8 +58,9 @@ export const UMCard = defineComponent({
             ...(slots.default ? slots.default() : []),
           ]),
           h("div", { class: "um-card__actions" }, slots.actions ? slots.actions() : []),
-          h("div", { class: "um-card__footer" }, slots.footer ? slots.footer() : props.footer),
+          h("div", { class: "um-card__footer" }, footer ? [footer] : []),
         ],
       );
+    };
   },
 });

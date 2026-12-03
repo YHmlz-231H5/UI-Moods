@@ -563,6 +563,20 @@ switcher over all 32 themes.
   pixel difference caught it on sixty screens, and the rule was taken back
   out. **A frame that is a picture's size holds the picture; a frame that is
   only a space reservation leaves the size to the host.**
+- **An empty part takes no space** — the rule is in the card's own stylesheet,
+  and the Vue layer makes it the stylesheet's to keep: every wrapper writes
+  every part out, because the host may fill any of them. But `:empty` does not
+  see an empty string, and an empty string is still a child node, so a part
+  written out with nothing in it can leave a band on the page while looking
+  empty to the person who wrote it. The card's header and footer, the
+  drawer's footer and the colour picker's footer were all doing it: a strip
+  with a rule and nothing under it. `tools/audit-empty-parts.mjs` measures it
+  rather than assuming it — every wrapper rendered empty, the browser asked
+  what each part occupies — and `validate` fails on a part that stands empty
+  unless `schemas/empty-parts-allowlist.json` says why it should. The
+  allowlist's three groups are **shape** (the part *is* the drawing),
+  **box** (the part is the field, the cell, the panel) and **space** (the part
+  holds a space for the host).
 - A `var(--mood-*)` that **names nothing** is the quietest defect there is:
   the browser drops the declaration at computed-value time and the colour falls
   back to whatever the element inherited. The app packs' index cards painted a
