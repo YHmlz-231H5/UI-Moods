@@ -607,39 +607,6 @@
    in its rows form: the label names the row, the value states it and stands
    at the end of the row, and a rule runs between two rows. */
 
-/* ------------------------------------------------------------- calendar */
-
-.cal-strip {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-}
-
-.cal-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 8px 0;
-  border-radius: var(--mood-radii-button);
-  font-size: var(--mood-typography-label-size);
-  color: var(--mood-colors-text-secondary);
-}
-
-.cal-day .cd-num {
-  width: 26px;
-  height: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--mood-radii-badge);
-  color: var(--mood-colors-text-strong);
-  font-weight: 600;
-}
-
-.cal-day.active .cd-num { background: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid); }
-.cal-day .cd-dot { width: 4px; height: 4px; border-radius: var(--mood-radii-badge); background: var(--mood-colors-danger); }
-
 /* --------------------------------------------------------------- slider */
 
 /* The track is the library's slider — a real range input the reader can drag.

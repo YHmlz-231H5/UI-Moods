@@ -1032,15 +1032,33 @@ const BLOCKS = {
     (b.label ? `<span style="position:absolute;bottom:10px;left:12px;font-size:var(--mood-typography-label-size)">${esc(b.label)}</span>` : "") +
     `</div>`,
 
-  calendar: (b) =>
-    `<div class="cal-strip">${(b.days ?? [])
-      .map(
-        (d) =>
-          `<span class="cal-day${d.active ? " active" : ""}">${esc(d.label ?? "")}` +
-          `<span class="cd-num">${esc(String(d.n ?? ""))}</span>` +
-          (d.dot ? `<span class="cd-dot"></span>` : "") + `</span>`,
-      )
-      .join("")}</div>`,
+  // The week of days is the library's date strip: a group of radios, so the
+  // browser keeps exactly one of them picked and the arrow keys move the
+  // selection along the row. The pack's was a row of spans that only looked
+  // like one and could not be picked at all.
+  //
+  // The names, the dates and the mark under them are the pack's own, because
+  // the library ships no words and no numbers. The name of the row is the
+  // pack's too: a row of days with nothing to call it says nothing to a
+  // reader who cannot see it.
+  calendar: (b, ctx) => {
+    const name = uid("um-ds", ctx);
+    return (
+      `<div class="um-date-strip" role="radiogroup" aria-label="${escapeAttr(b.label ?? "选择日期")}">` +
+      (b.days ?? [])
+        .map(
+          (d) =>
+            `<label class="um-date-strip__day${d.dot ? " um-date-strip__day--marked" : ""}">` +
+            `<input class="um-date-strip__input" type="radio" name="${name}" value="${escapeAttr(String(d.n ?? ""))}"${d.active ? " checked" : ""}>` +
+            `<span class="um-date-strip__label">${esc(d.label ?? "")}</span>` +
+            `<span class="um-date-strip__number">${esc(String(d.n ?? ""))}</span>` +
+            `<span class="um-date-strip__dot"></span>` +
+            `</label>`,
+        )
+        .join("") +
+      `</div>`
+    );
+  },
 
   // The slider is the library's: a real range input the reader can drag. The
   // two ends under it are the pack's own — they are the figures the track

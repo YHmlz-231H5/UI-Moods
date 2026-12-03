@@ -788,6 +788,7 @@
           "quarterrange": "this library draws no quarter view to pick a range in"
         }
       }},
+    "date-strip": { "ep": [] },
     "descriptions": { "ep": ["el-descriptions", "el-descriptions-item"] , "values": {"align":{"left":"start","right":"end"}}},
     "dialog": { "ep": ["el-dialog"] },
     "divider": { "ep": ["el-divider"], "equiv": { "direction": "variant `vertical`" } , "values": {"content-position":{"left":"start","right":"end"}}, "valueSkip": {"border-style":{"hidden":"a hidden rule and no rule are the same picture; the `none` value draws it"}}},

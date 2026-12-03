@@ -73,6 +73,7 @@
 | `container` | el-container, el-header, el-aside, el-main, el-footer | web-types, declarations | 3 | 0 | 0 | 0 | 3 | 0 |
 | `date-picker` | el-date-picker | web-types | 37 | 8 | 0 | 0 | 29 | 0 |
 | `date-picker-panel` | el-date-picker-panel | web-types | 19 | 10 | 0 | 0 | 9 | 0 |
+| `date-strip` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `date-time-picker` | el-date-picker | web-types | 37 | 8 | 0 | 0 | 29 | 0 |
 | `descriptions` | el-descriptions, el-descriptions-item | web-types | 16 | 3 | 0 | 0 | 13 | 0 |
 | `dialog` | el-dialog | web-types | 30 | 7 | 0 | 0 | 23 | 0 |
@@ -1822,7 +1823,7 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 
 ## 没有对应组件的地方
 
-以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`chat`、`color`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
+以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`chat`、`color`、`date-strip`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
 
 ## 没有追进去的子表
 

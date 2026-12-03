@@ -74,7 +74,7 @@
       "titleZh": "日程",
       "chrome": { "navbar": { "back": true, "title": "团队日程", "action": "今天" } },
       "blocks": [
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "本周日程", "days": [
           { "n": 3, "label": "周一" },
           { "n": 4, "label": "周二" },
           { "n": 5, "label": "周三", "active": true, "dot": true },

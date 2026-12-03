@@ -23,6 +23,7 @@
         "um-date-picker-panel__next-year",
         "um-date-picker-panel__prev",
         "um-date-picker-panel__prev-year",
+        "um-date-strip__input",
         "um-divider",
         "um-drawer__close",
         "um-empty__art",

@@ -45,7 +45,7 @@
           { "art": "绳索下压 18 公斤 演示", "artVariant": "strata", "title": "绳索下压", "sub": "3 组 × 15 次 · 18 kg", "value": "待开始", "chev": true }
         ] },
         { "type": "sectionHead", "title": "本周训练", "action": "查看计划" },
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "本周训练", "days": [
           { "n": 9, "label": "周一", "dot": true },
           { "n": 10, "label": "周二", "active": true },
           { "n": 11, "label": "周三" },
@@ -140,7 +140,7 @@
           { "label": "肩臂", "value": 7 },
           { "label": "核心", "value": 3 }
         ] },
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "本周训练", "days": [
           { "n": 9, "label": "周一", "dot": true },
           { "n": 10, "label": "周二", "active": true },
           { "n": 11, "label": "周三" },

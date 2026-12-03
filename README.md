@@ -237,7 +237,7 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **4 374 boxes
+example twice and holds the two readings against each other: **4 420 boxes
 read in two directions, zero failures**.
 
 ### The CSS is the product; Vue is a thin layer on top
@@ -401,7 +401,7 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **60 192 measurements, zero failures**. A second
+  browser actually painted: **61 088 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
   fourth measures the *published* package: the same measurement against
@@ -422,7 +422,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 4 374 boxes are read in two
+  along the reading direction turns with it. 4 420 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -541,10 +541,10 @@ written down rather than glossed over.
 
 ### What is in the library now
 
-**86 component manifests, covering all 82 of Element Plus's components** — one
+**87 component manifests, covering all 82 of Element Plus's components** — one
 manifest can cover more than one native control, two of them are forms EP
-does not list separately, and three are the row layout, the banner and the
-conversation EP does not have at all:
+does not list separately, and four are the row layout, the banner, the
+conversation and the week of days EP does not have at all:
 
 | Manifest | Covers | Element Plus |
 | --- | --- | --- |
@@ -553,7 +553,8 @@ conversation EP does not have at all:
 | `list` | `um-list`, `um-list__item`, `um-list__body` | — Element Plus has no list |
 | `banner` | `um-banner`, `um-banner__content`, `um-banner__figure` | — Element Plus has no banner |
 | `chat` | `um-chat`, `um-chat__item`, `um-chat__bubble` | — Element Plus has no chat |
-| the other 80 | one each | one each |
+| `date-strip` | `um-date-strip`, `um-date-strip__day`, `um-date-strip__number` | — Element Plus has no date strip |
+| the other 79 | one each | one each |
 
 - **Basic** — border, color, container, icon, layout, link, scrollbar, space,
   splitter, typography, text, config-provider
@@ -562,7 +563,7 @@ conversation EP does not have at all:
   time-picker, time-select, autocomplete, color-picker, color-picker-panel,
   date-picker-panel, mention, input-tag, input-otp, tree-select
 - **Data** — avatar, badge, banner, calendar, card, carousel, chat, collapse,
-  descriptions, empty, image, infinite-scroll, list, pagination, progress,
+  date-strip, descriptions, empty, image, infinite-scroll, list, pagination, progress,
   result, skeleton, statistic, table, virtual-table, tag, timeline, tour, tree,
   virtual-tree, segmented, transfer, cascader
 - **Navigation** — affix, anchor, backtop, breadcrumb, dropdown, menu,
@@ -749,22 +750,22 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 60 192 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 139 008 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 60 192 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 699 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 049 rules, 0 failures |
-| `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 374 boxes, 0 failures |
-| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 800 measurements, 0 failures |
-| `a11y` | does the markup hold together — do the names point at something that is there? | 1 198 measurements, 0 failures |
+| `contrast` | do the colours read? | 61 088 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 140 544 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 61 088 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 771 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 065 rules, 0 failures |
+| `state` | does a selected thing look different from an unselected one? | 47 states, 0 failures |
+| `rtl` | does the library still read from the right? | 4 420 boxes, 0 failures |
+| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 45 632 measurements, 0 failures |
+| `a11y` | does the markup hold together — do the names point at something that is there? | 1 201 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 10 measurements, 0 failures |
 | `host` | does the library change the host's own page? | 77 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
-| `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 628 measurements, 0 failures |
-| `apps-a11y` | does the markup on the sixty app screens hold together? | 450 measurements, 0 failures |
+| `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 726 measurements, 0 failures |
+| `apps-a11y` | does the markup on the sixty app screens hold together? | 457 measurements, 0 failures |
 
 Beside them sits one more instrument, which asks a different question: not
 "can this be read" but "is this the same picture as before".
@@ -983,9 +984,9 @@ header was switched off, so the panel became a landmark with no name. The Vue
 check now looks for that — in every shape a wrapper can take, with each
 boolean switched off as well as on.
 
-The run today: **1 198 measurements, 0 failures**, over all 86 pages. The app
+The run today: **1 201 measurements, 0 failures**, over all 87 pages. The app
 packs are measured by the same instrument — `node tools/audit-render.mjs
-apps-a11y` reads the sixty screens themselves, **450 measurements, 0
+apps-a11y` reads the sixty screens themselves, **457 measurements, 0
 failures**.
 
 ### The colour behind a word is measured too
@@ -1131,7 +1132,7 @@ The table in `schemas/arco-parity.json` maps in both directions: each manifest
 names the Arco tags it covers, and each Arco component this library does not
 carry is named with the reason. An Arco component nobody has answered for is
 a gap, and so is a manifest with no entry in the table. The run today: **113
-of Arco's 118 tags covered, 5 not carried, 0 gaps** — and 16 manifests here
+of Arco's 118 tags covered, 5 not carried, 0 gaps** — and 19 manifests here
 that Arco does not have.
 
 A prop name is only half of a prop. The same comparison is made again for the
@@ -1169,8 +1170,8 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **34 of 48 block types on the component layer** — 660 of the 776 block
-instances — with **none left planned** and 14 the app pack's own.
+today: **40 of 48 block types on the component layer** — 702 of the 776 block
+instances — with **none left planned** and 8 the app pack's own.
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and

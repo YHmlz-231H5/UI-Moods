@@ -147,7 +147,7 @@
       "blocks": [
         { "type": "card", "media": true, "artSeed": "travel-booking-room", "artVariant": "arch", "mediaTag": "已选房型", "title": "京都 · 鸭川畔和风旅宿", "sub": "和洋室 · 双人房 28㎡ · 2 位成人 · 2 晚", "price": "¥ 1,376.00" },
         { "type": "sectionHead", "title": "选择日期", "action": "11 月" },
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "选择日期", "days": [
           { "label": "日", "n": 14 },
           { "label": "一", "n": 15, "active": true },
           { "label": "二", "n": 16 },

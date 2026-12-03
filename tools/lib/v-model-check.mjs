@@ -554,6 +554,42 @@ export async function checkVModel(root) {
   }
 
   {
+    // The strip is a group of radios too, and the change bubbles out of the
+    // radio to the strip, so the strip carries the handler.
+    const emitted = [];
+    const { root } = mount(UM.UMDateStrip, {
+      modelValue: "2026-11-10",
+      "onUpdate:modelValue": (v) => emitted.push(["update:modelValue", v]),
+      onChange: (e) => emitted.push(["change", e]),
+    });
+    const strip = find(root, (el) => String(el.props?.class ?? "").includes("um-date-strip"));
+    if (!strip) {
+      note("date-strip: the strip was not rendered");
+    } else {
+      strip.props.onChange({ target: { value: "2026-11-12" } });
+      if (emitted[0]?.[0] !== "update:modelValue" || emitted[0]?.[1] !== "2026-11-12") {
+        note(`date-strip: picking a day did not publish its date — ${JSON.stringify(emitted)}`);
+      }
+      if (emitted[1]?.[0] !== "change") {
+        note(`date-strip: update:modelValue did not come before change — ${JSON.stringify(emitted)}`);
+      }
+    }
+  }
+
+  {
+    // The bound date has to reach the markup: the day it names is the one the
+    // browser is told is picked, and no other day may be.
+    const html = await render(UM.UMDateStrip, { modelValue: "2026-11-12" });
+    if (!/value="2026-11-12"[^>]*checked|checked[^>]*value="2026-11-12"/.test(html)) {
+      note(`date-strip: the bound date did not pick its day — ${html}`);
+    }
+    const other = await render(UM.UMDateStrip, { modelValue: "2026-11-12" });
+    if (/value="2026-11-10"[^>]*checked|checked[^>]*value="2026-11-10"/.test(other)) {
+      note(`date-strip: a day the binding did not name was picked — ${other}`);
+    }
+  }
+
+  {
     // The swatches are real radios, so the one that was picked is the input
     // the handler sits on.
     const emitted = press(UM.UMColorPickerPanel, {}, { target: { value: "#2f6feb" } });

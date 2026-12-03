@@ -12,8 +12,8 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 9 |
-| 应用包样式表的规则 | 143 条,16440 字节 |
+| 还没搬的块类型 | 8 |
+| 应用包样式表的规则 | 138 条,15648 字节 |
 
 ## 样式表的字节去了哪
 
@@ -21,18 +21,17 @@
 
 | 谁带着 | 字节 |
 | --- | --- |
-| 还没搬的块 | 5042 |
-| 已搬的块自己还留着的 | 10577 |
+| 还没搬的块 | 4246 |
+| 已搬的块自己还留着的 | 10581 |
 | 页面自己的壳 | 652 |
 | 谁都不画的 | 169 |
-| **合计** | **16440** |
+| **合计** | **15648** |
 
 ## 按次数排
 
 | 块 | 状态 | 次数 | 手写规则 | 字节 |
 | --- | --- | --- | --- | --- |
 | `statusbar` | own | 60 | 3 | 438 |
-| `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 4 | 765 |
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 556 |
@@ -54,20 +53,6 @@
 | `.statusbar` | 291 |  |
 | `.statusbar .sb-icons` | 78 |  |
 | `.statusbar svg` | 69 |  |
-
-### `calendar` —— own(7 次,796 字节)
-
-> a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's
-
-画的类:`active` `cal-day` `cal-strip` `cd-dot` `cd-num`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.cal-strip` | 92 |  |
-| `.cal-day` | 245 |  |
-| `.cal-day .cd-num` | 223 |  |
-| `.cal-day.active .cd-num` | 111 |  |
-| `.cal-day .cd-dot` | 125 |  |
 
 ### `map` —— own(7 次,765 字节)
 
@@ -186,7 +171,7 @@
 | `order` | `card` | 3 | 4 | 747 |
 | `artwork` | `image` | 3 | 4 | 120 |
 | `fab` | `button` | 3 | 2 | 75 |
-| `slider` | `slider` | 2 | 2 | 221 |
+| `slider` | `slider` | 2 | 2 | 225 |
 | `empty` | `empty` | 1 | 1 | 44 |
 | `skeleton` | `skeleton` | 0 | 1 | 84 |
 

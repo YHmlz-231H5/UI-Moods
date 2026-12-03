@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Date strip · UI Moods</title>
+  <meta name="description" content="A week of days you can pick from. It is a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row." />
+
+  <!-- The two files that make the whole thing work.
+       The first is the library; the second carries all thirty-two moods at
+       once, so the picker below changes an attribute instead of loading a
+       file — the switch has no network request to wait for. -->
+  <link rel="stylesheet" id="um-theme" href="../../themes/all.css" />
+  <link rel="stylesheet" href="../../components/um-components.css" />
+  <link rel="stylesheet" href="../../site/assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+      <a class="site-header__brand" href="../../index.html">UI Moods<span>Component Library</span></a>
+      <div class="site-header__spacer"></div>
+      <div class="switcher">
+        <label class="switcher__label" for="um-theme-picker">Theme</label>
+        <span class="switcher__field">
+          <select class="switcher__select" id="um-theme-picker"></select>
+        </span>
+      </div>
+    </header>
+  <div class="site-body">
+    <nav class="site-sidebar" aria-label="Components">
+      <div class="site-sidebar__group">
+        <h2 class="site-sidebar__title">Basic · 基础</h2>
+        <ul class="site-sidebar__list">
+          <li><a href="../component/affix.html">Affix <span class="meta">固钉</span></a></li>
+          <li><a href="../component/border.html">Border <span class="meta">边框</span></a></li>
+          <li><a href="../component/color.html">Color <span class="meta">色板</span></a></li>
+          <li><a href="../component/config-provider.html">Config Provider <span class="meta">全局配置</span></a></li>
+          <li><a href="../component/container.html">Container <span class="meta">容器</span></a></li>
+          <li><a href="../component/icon.html">Icon <span class="meta">图标</span></a></li>
+          <li><a href="../component/layout.html">Layout <span class="meta">布局</span></a></li>
+          <li><a href="../component/link.html">Link <span class="meta">链接</span></a></li>
+          <li><a href="../component/page-header.html">PageHeader <span class="meta">页头</span></a></li>
+          <li><a href="../component/scrollbar.html">Scrollbar <span class="meta">滚动条</span></a></li>
+          <li><a href="../component/space.html">Space <span class="meta">间距</span></a></li>
+          <li><a href="../component/splitter.html">Splitter <span class="meta">分割面板</span></a></li>
+          <li><a href="../component/text.html">Text <span class="meta">文本</span></a></li>
+          <li><a href="../component/typography.html">Typography <span class="meta">文字排版</span></a></li>
+        </ul>
+      </div>
+      <div class="site-sidebar__group">
+        <h2 class="site-sidebar__title">Form · 表单</h2>
+        <ul class="site-sidebar__list">
+          <li><a href="../component/autocomplete.html">Autocomplete <span class="meta">自动补全</span></a></li>
+          <li><a href="../component/button.html">Button <span class="meta">按钮</span></a></li>
+          <li><a href="../component/checkbox.html">Checkbox <span class="meta">复选框</span></a></li>
+          <li><a href="../component/checkbox-group.html">Checkbox Group <span class="meta">复选框组</span></a></li>
+          <li><a href="../component/color-picker.html">Color Picker <span class="meta">颜色选择器</span></a></li>
+          <li><a href="../component/color-picker-panel.html">Color Picker Panel <span class="meta">颜色选择面板</span></a></li>
+          <li><a href="../component/date-picker.html">Date Picker <span class="meta">日期选择器</span></a></li>
+          <li><a href="../component/date-picker-panel.html">Date Picker Panel <span class="meta">日期选择面板</span></a></li>
+          <li><a href="../component/date-time-picker.html">Date Time Picker <span class="meta">日期时间选择器</span></a></li>
+          <li><a href="../component/field.html">Field <span class="meta">表单项</span></a></li>
+          <li><a href="../component/input.html">Input / Textarea / Select <span class="meta">输入框 / 文本域 / 选择器</span></a></li>
+          <li><a href="../component/input-number.html">Input Number <span class="meta">数字输入框</span></a></li>
+          <li><a href="../component/input-otp.html">Input OTP <span class="meta">验证码输入</span></a></li>
+          <li><a href="../component/input-tag.html">Input Tag <span class="meta">标签输入</span></a></li>
+          <li><a href="../component/mention.html">Mention <span class="meta">提及</span></a></li>
+          <li><a href="../component/radio.html">Radio <span class="meta">单选框</span></a></li>
+          <li><a href="../component/radio-group.html">Radio Group <span class="meta">单选框组</span></a></li>
+          <li><a href="../component/rate.html">Rate <span class="meta">评分</span></a></li>
+          <li><a href="../component/slider.html">Slider <span class="meta">滑块</span></a></li>
+          <li><a href="../component/switch.html">Switch <span class="meta">开关</span></a></li>
+          <li><a href="../component/time-picker.html">Time Picker <span class="meta">时间选择器</span></a></li>
+          <li><a href="../component/time-select.html">Time Select <span class="meta">时间选择器</span></a></li>
+          <li><a href="../component/tree-select.html">Tree Select <span class="meta">树选择器</span></a></li>
+          <li><a href="../component/upload.html">Upload <span class="meta">上传</span></a></li>
+          <li><a href="../component/virtual-select.html">Virtual Select <span class="meta">虚拟列表选择器</span></a></li>
+        </ul>
+      </div>
+      <div class="site-sidebar__group">
+        <h2 class="site-sidebar__title">Data · 数据展示</h2>
+        <ul class="site-sidebar__list">
+          <li><a href="../component/avatar.html">Avatar <span class="meta">头像</span></a></li>
+          <li><a href="../component/badge.html">Badge <span class="meta">徽标</span></a></li>
+          <li><a href="../component/banner.html">Banner <span class="meta">横幅</span></a></li>
+          <li><a href="../component/calendar.html">Calendar <span class="meta">日历</span></a></li>
+          <li><a href="../component/card.html">Card <span class="meta">卡片</span></a></li>
+          <li><a href="../component/carousel.html">Carousel <span class="meta">轮播图</span></a></li>
+          <li><a href="../component/cascader.html">Cascader <span class="meta">级联选择器</span></a></li>
+          <li><a href="../component/chat.html">Chat <span class="meta">对话</span></a></li>
+          <li><a href="../component/collapse.html">Collapse <span class="meta">折叠面板</span></a></li>
+          <li><a href="../component/date-strip.html" aria-current="page">Date strip <span class="meta">日期条</span></a></li>
+          <li><a href="../component/descriptions.html">Descriptions <span class="meta">描述列表</span></a></li>
+          <li><a href="../component/empty.html">Empty <span class="meta">空状态</span></a></li>
+          <li><a href="../component/image.html">Image <span class="meta">图片</span></a></li>
+          <li><a href="../component/infinite-scroll.html">Infinite Scroll <span class="meta">无限滚动</span></a></li>
+          <li><a href="../component/list.html">List <span class="meta">列表</span></a></li>
+          <li><a href="../component/progress.html">Progress <span class="meta">进度条</span></a></li>
+          <li><a href="../component/result.html">Result <span class="meta">结果</span></a></li>
+          <li><a href="../component/segmented.html">Segmented <span class="meta">分段控制器</span></a></li>
+          <li><a href="../component/skeleton.html">Skeleton <span class="meta">骨架屏</span></a></li>
+          <li><a href="../component/statistic.html">Statistic <span class="meta">统计数值</span></a></li>
+          <li><a href="../component/table.html">Table <span class="meta">表格</span></a></li>
+          <li><a href="../component/tag.html">Tag <span class="meta">标签</span></a></li>
+          <li><a href="../component/timeline.html">Timeline <span class="meta">时间线</span></a></li>
+          <li><a href="../component/tour.html">Tour <span class="meta">引导</span></a></li>
+          <li><a href="../component/transfer.html">Transfer <span class="meta">穿梭框</span></a></li>
+          <li><a href="../component/tree.html">Tree <span class="meta">树</span></a></li>
+          <li><a href="../component/virtual-table.html">Virtualized Table <span class="meta">虚拟表格</span></a></li>
+          <li><a href="../component/virtual-tree.html">Virtualized Tree <span class="meta">虚拟树</span></a></li>
+        </ul>
+      </div>
+      <div class="site-sidebar__group">
+        <h2 class="site-sidebar__title">Navigation · 导航</h2>
+        <ul class="site-sidebar__list">
+          <li><a href="../component/anchor.html">Anchor <span class="meta">锚点</span></a></li>
+          <li><a href="../component/backtop.html">Backtop <span class="meta">回到顶部</span></a></li>
+          <li><a href="../component/breadcrumb.html">Breadcrumb <span class="meta">面包屑</span></a></li>
+          <li><a href="../component/dropdown.html">Dropdown <span class="meta">下拉菜单</span></a></li>
+          <li><a href="../component/menu.html">Menu <span class="meta">菜单</span></a></li>
+          <li><a href="../component/pagination.html">Pagination <span class="meta">分页</span></a></li>
+          <li><a href="../component/steps.html">Steps <span class="meta">步骤条</span></a></li>
+          <li><a href="../component/tabs.html">Tabs <span class="meta">标签页</span></a></li>
+        </ul>
+      </div>
+      <div class="site-sidebar__group">
+        <h2 class="site-sidebar__title">Feedback · 反馈</h2>
+        <ul class="site-sidebar__list">
+          <li><a href="../component/alert.html">Alert <span class="meta">警告</span></a></li>
+          <li><a href="../component/dialog.html">Dialog <span class="meta">对话框</span></a></li>
+          <li><a href="../component/drawer.html">Drawer <span class="meta">抽屉</span></a></li>
+          <li><a href="../component/loading.html">Loading <span class="meta">加载中</span></a></li>
+          <li><a href="../component/message.html">Message <span class="meta">消息</span></a></li>
+          <li><a href="../component/message-box.html">Message Box <span class="meta">消息框</span></a></li>
+          <li><a href="../component/notification.html">Notification <span class="meta">通知</span></a></li>
+          <li><a href="../component/popconfirm.html">Popconfirm <span class="meta">气泡确认</span></a></li>
+          <li><a href="../component/popover.html">Popover <span class="meta">气泡卡片</span></a></li>
+          <li><a href="../component/tooltip.html">Tooltip <span class="meta">文字提示</span></a></li>
+        </ul>
+      </div>
+      <div class="site-sidebar__group">
+        <h2 class="site-sidebar__title">Others · 其他</h2>
+        <ul class="site-sidebar__list">
+          <li><a href="../component/divider.html">Divider <span class="meta">分割线</span></a></li>
+          <li><a href="../component/watermark.html">Watermark <span class="meta">水印</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <main class="site-main">
+      <h1 class="site-title">Date strip <span class="meta">日期条</span></h1>
+      <p class="lede">A week of days you can pick from. It is a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row.</p>
+      <p class="meta">
+        <span class="tag">div, label, input, span</span>
+        <span class="tag">data</span>
+        <span class="tag">since 1.1.0</span>
+      </p>
+      <div class="note">The strip is a group of radios, not a row of buttons: the browser keeps exactly one of them picked, the arrow keys move the selection along the row, and a form submits the picked date without a line of script. The radio is hidden by size and opacity rather than by display, because an input that is not rendered leaves the tab order and the widget stops being operable by keyboard. The circle around the date is the date's own: two ems of the number's type, so it grows with the number and the date still sits in the middle of it. The two markers are kept apart on purpose: the picked day is a filled circle with a number on it, so it is a surface with text and takes the brand's on-colour; today is a ring with nothing on it, so it is a shape and takes the graphic form of the brand colour.</div>
+
+      <h2 class="site-heading">Examples</h2>
+<div class="example">
+        <div class="example__title">A week · 一周</div>
+        <div class="example__desc">Seven days: the second one is picked, and the fourth and the fifth carry the mark under the date. The mark is a shape and not a word, so it is the graphic form of the danger colour — the one colour that is measured to be seen on the page and in a card.</div>
+        <div class="example__demo">
+<div class="um-date-strip" role="radiogroup" aria-label="Pick a date">
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-09" />
+    <span class="um-date-strip__label">Mon</span>
+    <span class="um-date-strip__number">9</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-10" checked />
+    <span class="um-date-strip__label">Tue</span>
+    <span class="um-date-strip__number">10</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-11" />
+    <span class="um-date-strip__label">Wed</span>
+    <span class="um-date-strip__number">11</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day um-date-strip__day--marked">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-12" />
+    <span class="um-date-strip__label">Thu</span>
+    <span class="um-date-strip__number">12</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day um-date-strip__day--marked">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-13" />
+    <span class="um-date-strip__label">Fri</span>
+    <span class="um-date-strip__number">13</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-14" />
+    <span class="um-date-strip__label">Sat</span>
+    <span class="um-date-strip__number">14</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-week" value="2026-11-15" />
+    <span class="um-date-strip__label">Sun</span>
+    <span class="um-date-strip__number">15</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-date-strip&quot; role=&quot;radiogroup&quot; aria-label=&quot;Pick a date&quot;&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-09&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Mon&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;9&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-10&quot; checked /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Tue&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;10&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-11&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Wed&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;11&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day um-date-strip__day--marked&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-12&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Thu&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;12&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day um-date-strip__day--marked&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-13&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Fri&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;13&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-14&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Sat&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;14&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-week&quot; value=&quot;2026-11-15&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Sun&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;15&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</pre>
+      </div>
+<div class="example">
+        <div class="example__title">Today and a day that cannot be picked · 今天和选不了的那天</div>
+        <div class="example__desc">The second day is today, so its number carries a ring around it: a ring is a shape, so it takes the graphic form of the brand colour rather than the form that is measured for text. The fourth day cannot be picked, so its radio carries the real disabled attribute and its text takes the derived disabled colour.</div>
+        <div class="example__demo">
+<div class="um-date-strip" role="radiogroup" aria-label="Pick a date">
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-09" />
+    <span class="um-date-strip__label">Mon</span>
+    <span class="um-date-strip__number">9</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day um-date-strip__day--today">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-10" checked />
+    <span class="um-date-strip__label">Tue</span>
+    <span class="um-date-strip__number">10</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-11" />
+    <span class="um-date-strip__label">Wed</span>
+    <span class="um-date-strip__number">11</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-12" disabled />
+    <span class="um-date-strip__label">Thu</span>
+    <span class="um-date-strip__number">12</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-13" />
+    <span class="um-date-strip__label">Fri</span>
+    <span class="um-date-strip__number">13</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-14" />
+    <span class="um-date-strip__label">Sat</span>
+    <span class="um-date-strip__number">14</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+  <label class="um-date-strip__day">
+    <input class="um-date-strip__input" type="radio" name="um-date-strip-today" value="2026-11-15" />
+    <span class="um-date-strip__label">Sun</span>
+    <span class="um-date-strip__number">15</span>
+    <span class="um-date-strip__dot"></span>
+  </label>
+</div>
+        </div>
+        <pre class="example__code">&lt;div class=&quot;um-date-strip&quot; role=&quot;radiogroup&quot; aria-label=&quot;Pick a date&quot;&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-09&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Mon&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;9&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day um-date-strip__day--today&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-10&quot; checked /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Tue&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;10&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-11&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Wed&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;11&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-12&quot; disabled /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Thu&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;12&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-13&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Fri&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;13&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-14&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Sat&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;14&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;um-date-strip__day&quot;&gt;
+    &lt;input class=&quot;um-date-strip__input&quot; type=&quot;radio&quot; name=&quot;um-date-strip-today&quot; value=&quot;2026-11-15&quot; /&gt;
+    &lt;span class=&quot;um-date-strip__label&quot;&gt;Sun&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__number&quot;&gt;15&lt;/span&gt;
+    &lt;span class=&quot;um-date-strip__dot&quot;&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</pre>
+      </div>
+      <h2 class="site-heading">Classes</h2>
+<table class="api">
+      <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
+      <tbody>
+      <tr><td><code>um-date-strip</code></td><td>The base class. Every instance carries it.</td></tr>
+      <tr><td><code>um-date-strip--sm</code></td><td>Size: sm</td></tr>
+      <tr><td><code>um-date-strip--md</code></td><td>Size: md</td></tr>
+      <tr><td><code>um-date-strip--lg</code></td><td>Size: lg</td></tr>
+      <tr><td><code>um-date-strip__day</code></td><td>Day</td></tr>
+      <tr><td><code>um-date-strip__input</code></td><td>Input</td></tr>
+      <tr><td><code>um-date-strip__label</code></td><td>Label</td></tr>
+      <tr><td><code>um-date-strip__number</code></td><td>Number</td></tr>
+      <tr><td><code>um-date-strip__dot</code></td><td>Dot</td></tr>
+      <tr><td><code>:checked</code></td><td>Checked</td></tr>
+      <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
+      <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
+      <tr><td><code>.um-date-strip__day--today</code></td><td>Today</td></tr>
+      <tr><td><code>.um-date-strip__day--marked</code></td><td>Marked</td></tr>
+      </tbody>
+    </table>
+      <h2 class="site-heading">Props</h2>
+<table class="api">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name every radio in the strip shares. It is what makes the days one group: the browser keeps exactly one of them picked.</td></tr>
+      <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The date that is picked, written as YYYY-MM-DD. It is the date the day submits while it is picked.</td></tr>
+      <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The bound date. It answers to `v-model` as well as to `value`, and the binding wins when it is there.</td></tr>
+      <tr><td><span class="api__name"><code>week</code></span></td><td><code>string</code></td><td><code>2026-11-09</code></td><td>The first date of the week, written as YYYY-MM-DD. The seven days of the week are the seven dates from it onwards.</td></tr>
+      <tr><td><span class="api__name"><code>weekdays</code></span></td><td><code>string</code></td><td><code>Mon,Tue,Wed,Thu,Fri,Sat,Sun</code></td><td>The seven names, separated by commas. They are written out rather than derived, so a week can start on Monday or on Sunday, and so a host can name the days in its own language.</td></tr>
+      <tr><td><span class="api__name"><code>today</code></span></td><td><code>string</code></td><td><code>2026-11-10</code></td><td>The date that is today, written as YYYY-MM-DD. The day it names takes the today marker.</td></tr>
+      <tr><td><span class="api__name"><code>disabled</code></span></td><td><code>string</code></td><td>—</td><td>The dates that cannot be picked, written as YYYY-MM-DD and separated by commas. They are marked with the real disabled attribute, so they leave the tab order and the reader is told they cannot be picked.</td></tr>
+      <tr><td><span class="api__name"><code>marked</code></span></td><td><code>string</code></td><td>—</td><td>The dates that are not free — the days that have something on them — written as YYYY-MM-DD and separated by commas. They take the mark under the date.</td></tr>
+      <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the dates and of the circles around them.</td></tr>
+      <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td>—</td><td>The name of the whole strip, read out before the days. A strip with no name of its own needs an accessible name from somewhere.</td></tr>
+      </tbody>
+    </table>
+      <h2 class="site-heading">Slots</h2>
+<table class="api">
+      <thead><tr><th>Name</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><span class="api__name"><code>day</code></span></td><td>The content of one day of the strip. It is written instead of the date, and it is given the date it belongs to.</td></tr>
+      </tbody>
+    </table>
+      <h2 class="site-heading">Events</h2>
+<table class="api">
+      <thead><tr><th>Name</th><th>Description</th></tr></thead>
+      <tbody>
+      <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when the selection moves to a day. It is the browser's own event on the radio — the library installs no listener.</td></tr>
+      <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the selection moves to a day, carrying the date of the day that is now picked. This is the event `v-model` listens to.</td></tr>
+      </tbody>
+    </table>
+      <h2 class="site-heading">Accessibility</h2>
+      <p><strong>Role:</strong> <code>radiogroup</code></p>
+        <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code> <code>Arrow keys</code></p>
+        <p>The strip is a radiogroup and every day is a real radio inside a label, so the browser keeps exactly one of them picked, the arrow keys move the selection along the row and Tab moves between strips. The radio is hidden by size and opacity rather than removed from the accessibility tree, so it keeps its place in the tab order and its label — the weekday name and the date are read out as the name of the day. The mark under a date is a shape and says nothing, so a reader who cannot see it is told nothing by it either; the day it is on is the one that is not free, and the host says so in the text around the strip if the reader needs to know.</p>
+
+    </main>
+  </div>
+
+  <script>window.UM_THEMES = {"light":["anime","archive","bauhaus","brutal","clay","corporate","eco","fashion","food","forest","ios","luxury","medical","monochrome","nordic","pastel","retro","sakura","swiss","travel","y2k"],"dark":["aurora","blueprint","crypto","finance","gaming","glass","instrument","neon","night","vaporwave","verdant"]};
+  window.UM_DEFAULT_THEME = "aurora";</script>
+  <script src="../../themes/switcher.js"></script>
+  <script src="../../site/assets/site.js"></script>
+</body>
+</html>

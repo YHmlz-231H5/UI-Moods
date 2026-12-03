@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **60 192 measurements with zero failures**, and a change that
+   current run is **61 088 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — the word `a11y`
@@ -506,7 +506,7 @@ switcher over all 32 themes.
   is the role a role, is there a control inside an `aria-hidden` tree, and does
   a role that has to be named have a name. The current run is **1 194
   measurements with zero failures**; `apps-a11y` asks the same of the sixty
-  app screens, **450 measurements with zero failures**.
+  app screens, **457 measurements with zero failures**.
 - The six questions above are the questions the markup can fail. **axe-core asks
   several hundred**, and the difference is not a number:
   `node tools/axe-audit.mjs` runs it over the eighty-four component pages, the

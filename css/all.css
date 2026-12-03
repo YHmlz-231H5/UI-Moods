@@ -160,6 +160,7 @@
 .um-container, .um-container *,
 .um-date-picker, .um-date-picker *,
 .um-date-picker-panel, .um-date-picker-panel *,
+.um-date-strip, .um-date-strip *,
 .um-date-time-picker, .um-date-time-picker *,
 .um-descriptions, .um-descriptions *,
 .um-dialog, .um-dialog *,
@@ -262,6 +263,7 @@
 .um-container, .um-container *,
 .um-date-picker, .um-date-picker *,
 .um-date-picker-panel, .um-date-picker-panel *,
+.um-date-strip, .um-date-strip *,
 .um-date-time-picker, .um-date-time-picker *,
 .um-descriptions, .um-descriptions *,
 .um-dialog, .um-dialog *,
@@ -7872,6 +7874,158 @@
 
 .um-collapse--accordion[open] ~ .um-collapse[open] .um-collapse__arrow {
   transform: rotate(calc(45deg * var(--um-mirror)));
+}
+
+/* ============================================================================
+   Date strip
+   ========================================================================== */
+
+/* A week of days you can pick from.
+
+   The strip is a group of radios and not a row of buttons: the browser keeps
+   exactly one of them picked and the arrow keys move the selection along the
+   row, so the strip behaves like the radio group it is. The days carry their
+   own colour rather than borrowing the page's, so the strip can be lifted out
+   of a panel and still read.
+
+   The days share the width the strip is given, so a week of seven fills it
+   and a week of five fills it too: the row is a flex row and every day takes
+   an equal share of what is left, the way the segmented row does. */
+.um-date-strip {
+  /* The circle around the date is the date's own: two ems of the number's own
+     type, so the circle grows with the number and the date sits in the middle
+     of it at every size. */
+  --um-date-strip-circle: 2em;
+
+  display: flex;
+  gap: var(--um-space-xs);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-body);
+  line-height: 1.5;
+}
+
+/* One day. It is the label that wraps the real radio, so clicking the day
+   ticks the radio it points at. */
+.um-date-strip__day {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-radius: var(--um-radius-button);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The radio is hidden by size and opacity rather than by `display: none`,
+   because an input that is not rendered leaves the tab order and the widget
+   stops being operable by keyboard. */
+.um-date-strip__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The weekday name is the caption above the date: it says which day of the
+   week the number under it is. */
+.um-date-strip__label {
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+
+/* The date is a circle of its own, so the picked marker can fill it without
+   changing the size of the day. */
+.um-date-strip__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--um-date-strip-circle);
+  height: var(--um-date-strip-circle);
+  border-radius: var(--um-radius-circle);
+  color: var(--um-text-primary);
+  font-size: var(--um-font-size-body);
+  font-weight: var(--um-font-weight-medium);
+}
+
+/* The picked day is a filled circle: a solid brand surface with the brand's own
+   foreground on it, which is the pair the contract measures for a filled
+   surface that carries text. The day knows it is picked because it holds the
+   radio: :has() is the only way CSS can ask. */
+.um-date-strip__day:has(input:checked) .um-date-strip__number {
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+
+/* Today is the one day the reader is looking for. Its date carries a ring
+   around it, so it is a shape and takes the graphic form of the brand colour,
+   which is contracted to 3:1 rather than to the 4.5:1 of text. */
+.um-date-strip__day--today .um-date-strip__number {
+  outline: var(--um-border-width) solid var(--um-color-primary-graphic);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* The focus ring goes on the day rather than on the radio, because the radio is
+   a pixel wide and the day is what the reader actually sees. */
+.um-date-strip__day:has(input:focus-visible) {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
+/* A day that cannot be picked takes the derived disabled colour, the way every
+   other disabled control in the library dims. The date keeps the picked fill
+   when the day is also the picked one: a filled circle with the brand's own
+   foreground on it is already a promise about contrast, and dimming the date
+   on that fill would break it. */
+.um-date-strip__day:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.um-date-strip__day:has(input:disabled) .um-date-strip__label,
+.um-date-strip__day:has(input:disabled:not(:checked)) .um-date-strip__number {
+  color: var(--um-text-disabled);
+}
+
+/* The mark under a date says the day is not free: there is something on it. It
+   is a shape and not a word, so it takes the graphic form of the danger colour,
+   which is contracted to 3:1 against the page and the container. It is written
+   out on every day and shown only on the days that carry it, so a day without
+   one leaves no gap behind it. */
+.um-date-strip__dot {
+  display: none;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--um-radius-circle);
+  background: var(--um-color-danger-graphic);
+}
+
+.um-date-strip__day--marked .um-date-strip__dot {
+  display: block;
+}
+
+/* A part with nothing in it takes no room. The date is written out whether it
+   has a number in it or not, so an empty date would leave a circle standing
+   there saying nothing. */
+.um-date-strip__number:empty {
+  display: none;
+}
+
+/* The size of the strip. The date is what the size is: the circle around it
+   follows the date's own type, so a larger strip has a larger circle and the
+   date still sits in the middle of it. */
+.um-date-strip--sm .um-date-strip__number {
+  font-size: var(--um-font-size-caption);
+}
+
+.um-date-strip--lg .um-date-strip__number {
+  font-size: var(--um-font-size-title);
+}
+
+.um-date-strip--lg .um-date-strip__label {
+  font-size: var(--um-font-size-body);
 }
 
 /* ============================================================================

@@ -31,6 +31,7 @@
     "container": { "arco": ["a-layout", "a-layout-header", "a-layout-content", "a-layout-footer", "a-layout-sider"] },
     "date-picker": { "arco": ["a-range-picker"] },
     "date-picker-panel": { "arco": [] },
+    "date-strip": { "arco": [] },
     "date-time-picker": { "arco": [] },
     "descriptions": { "arco": ["a-descriptions", "a-descriptions-item"] },
     "dialog": { "arco": ["a-modal"] },

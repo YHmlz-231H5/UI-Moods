@@ -66,7 +66,7 @@
       "titleZh": "健康",
       "chrome": { "navbar": { "back": true, "title": "健康档案", "action": "记录" } },
       "blocks": [
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "健康提醒", "days": [
           { "n": 9, "label": "周一" },
           { "n": 10, "label": "周二", "active": true },
           { "n": 11, "label": "周三" },

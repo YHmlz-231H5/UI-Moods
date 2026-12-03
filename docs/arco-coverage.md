@@ -12,7 +12,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | 本库覆盖的 | 113 |
 | 本库不带、写明理由的 | 5 |
 | **差口** | **0** |
-| 本库有、Arco 没有的 | 18 |
+| 本库有、Arco 没有的 | 19 |
 
 ## 不带的组件与理由
 
@@ -32,6 +32,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 - `color` —— Color
 - `color-picker-panel` —— Color Picker Panel
 - `date-picker-panel` —— Date Picker Panel
+- `date-strip` —— Date strip
 - `date-time-picker` —— Date Time Picker
 - `icon` —— Icon
 - `infinite-scroll` —— Infinite Scroll
@@ -75,6 +76,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `container` | `a-layout`, `a-layout-header`, `a-layout-content`, `a-layout-footer`, `a-layout-sider` | 11 / 4 / 2 |
 | `date-picker` | `a-range-picker` | 25 / 0 / 7 |
 | `date-picker-panel` | — | 0 / 0 / 0 |
+| `date-strip` | — | 0 / 0 / 0 |
 | `date-time-picker` | — | 0 / 0 / 0 |
 | `descriptions` | `a-descriptions`, `a-descriptions-item` | 12 / 4 / 0 |
 | `dialog` | `a-modal` | 34 / 2 / 6 |

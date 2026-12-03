@@ -1248,6 +1248,32 @@ export interface CollapseProps {
   accordion?: boolean;
 }
 
+/** Date strip — the sizes it can be rendered at. */
+export type DateStripSize = "sm" | "md" | "lg";
+export interface DateStripProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "date-strip";
+  size?: DateStripSize;
+  /** The name every radio in the strip shares. It is what makes the days one group: the browser keeps exactly one of them picked. */
+  name?: string;
+  /** The date that is picked, written as YYYY-MM-DD. It is the date the day submits while it is picked. */
+  value?: string;
+  /** The bound date. It answers to `v-model` as well as to `value`, and the binding wins when it is there. */
+  modelValue?: string;
+  /** The first date of the week, written as YYYY-MM-DD. The seven days of the week are the seven dates from it onwards. */
+  week?: string;
+  /** The seven names, separated by commas. They are written out rather than derived, so a week can start on Monday or on Sunday, and so a host can name the days in its own language. */
+  weekdays?: string;
+  /** The date that is today, written as YYYY-MM-DD. The day it names takes the today marker. */
+  today?: string;
+  /** The dates that cannot be picked, written as YYYY-MM-DD and separated by commas. They are marked with the real disabled attribute, so they leave the tab order and the reader is told they cannot be picked. */
+  disabled?: string;
+  /** The dates that are not free — the days that have something on them — written as YYYY-MM-DD and separated by commas. They take the mark under the date. */
+  marked?: string;
+  /** The name of the whole strip, read out before the days. A strip with no name of its own needs an accessible name from somewhere. */
+  label?: string;
+}
+
 /** Descriptions · 描述列表 — The facts about one thing, as label and value pairs. It is a definition list, so a screen reader announces each label before the value it belongs to. */
 export type DescriptionsVariant = "plain" | "bordered" | "rows";
 /** Descriptions — the sizes it can be rendered at. */
@@ -2134,6 +2160,7 @@ export interface ComponentRegistry {
   cascader: CascaderProps;
   chat: ChatProps;
   collapse: CollapseProps;
+  "date-strip": DateStripProps;
   descriptions: DescriptionsProps;
   empty: EmptyProps;
   image: ImageProps;
@@ -2243,6 +2270,7 @@ export type ComponentId =
   | "cascader"
   | "chat"
   | "collapse"
+  | "date-strip"
   | "descriptions"
   | "empty"
   | "image"

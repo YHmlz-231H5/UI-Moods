@@ -850,6 +850,23 @@
       "props": 8
     },
     {
+      "id": "date-strip",
+      "name": "Date strip",
+      "nameZh": "日期条",
+      "category": "data",
+      "element": "div, label, input, span",
+      "summary": "A week of days you can pick from. It is a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row.",
+      "since": "1.1.0",
+      "file": "components/date-strip/manifest.json",
+      "style": "components/date-strip/style.css",
+      "doc": "site/component/date-strip.html",
+      "variants": 0,
+      "sizes": 3,
+      "states": 5,
+      "parts": 5,
+      "props": 10
+    },
+    {
       "id": "descriptions",
       "name": "Descriptions",
       "nameZh": "描述列表",

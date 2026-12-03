@@ -532,6 +532,32 @@ export interface UMDatePickerPanelProps {
 
 export declare const UMDatePickerPanel: DefineComponent<UMDatePickerPanelProps, {}, {}, {}, {}, {}, {}, { "update:modelValue": (value: string) => void }>;
 
+/** Date strip · 日期条 — A week of days you can pick from. It is a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. */
+export interface UMDateStripProps {
+  /** The name every radio in the strip shares. It is what makes the days one group: the browser keeps exactly one of them picked. */
+  name?: string;
+  /** The date that is picked, written as YYYY-MM-DD. It is the date the day submits while it is picked. */
+  value?: string;
+  /** The bound date. It answers to `v-model` as well as to `value`, and the binding wins when it is there. */
+  modelValue?: string;
+  /** The first date of the week, written as YYYY-MM-DD. The seven days of the week are the seven dates from it onwards. */
+  week?: string;
+  /** The seven names, separated by commas. They are written out rather than derived, so a week can start on Monday or on Sunday, and so a host can name the days in its own language. */
+  weekdays?: string;
+  /** The date that is today, written as YYYY-MM-DD. The day it names takes the today marker. */
+  today?: string;
+  /** The dates that cannot be picked, written as YYYY-MM-DD and separated by commas. They are marked with the real disabled attribute, so they leave the tab order and the reader is told they cannot be picked. */
+  disabled?: string;
+  /** The dates that are not free — the days that have something on them — written as YYYY-MM-DD and separated by commas. They take the mark under the date. */
+  marked?: string;
+  /** The size of the dates and of the circles around them. */
+  size?: "sm" | "md" | "lg";
+  /** The name of the whole strip, read out before the days. A strip with no name of its own needs an accessible name from somewhere. */
+  label?: string;
+}
+
+export declare const UMDateStrip: DefineComponent<UMDateStripProps, {}, {}, {}, {}, {}, {}, { "update:modelValue": (value: string) => void }>;
+
 /** Date Time Picker · 日期时间选择器 — A field for a date and a time together. It is a real <input type="datetime-local"> inside a box the library draws, so the browser validates both halves, the arrow keys walk the segments and the reader's own calendar opens it. */
 export interface UMDateTimePickerProps {
   /** The date and time in the field. It is the input's own value, in the browser's own format — a class cannot carry a moment. */

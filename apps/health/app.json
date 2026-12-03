@@ -123,7 +123,7 @@
         ] },
         { "type": "rating", "value": 5, "count": "1,284 条评价" },
         { "type": "sectionHead", "title": "本周出诊", "action": "全部日历" },
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "本周出诊", "days": [
           { "n": 9, "label": "周一" },
           { "n": 10, "label": "周二", "active": true },
           { "n": 11, "label": "周三" },

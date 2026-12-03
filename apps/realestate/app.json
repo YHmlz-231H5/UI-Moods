@@ -112,7 +112,7 @@
       "chrome": { "navbar": { "back": true, "title": "我的看房", "action": "新建" } },
       "blocks": [
         { "type": "card", "media": true, "artSeed": "re-tour-route", "artVariant": "rays", "mediaTag": "今日路线", "title": "云庐 → 仁恒滨江园 → 翠湖天地", "sub": "3 套 · 全程约 42 分钟车程 · 19:00 第一站", "body": "经纪人 赵敏 · 建议 15:30 从云庐出发" },
-        { "type": "calendar", "days": [
+        { "type": "calendar", "label": "看房日程", "days": [
           { "n": 3, "label": "周一" },
           { "n": 4, "label": "周二", "dot": true },
           { "n": 5, "label": "周三", "active": true, "dot": true },
