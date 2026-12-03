@@ -7,7 +7,11 @@
 <!-- A bare page with the shipped switcher and nothing else — no stylesheet,
      no markup, no host code. This is what a consumer's own page looks like
      when they drop the script in, and the probe loads it in an iframe to ask
-     what the switcher does on a page it has never seen. -->
+     what the switcher does on a page it has never seen.
+
+     The bundled shape of the same page lives in `switcher-frame-bundled.html`,
+     so that this page carries exactly one switcher and the probe cannot
+     measure the wrong one. -->
 </head>
 <body>
 <script src="/themes/switcher.js"></script>

@@ -463,13 +463,15 @@ switcher over all 32 themes.
   role's value. The zeros say which corners; the role says how round.
 - The **switcher** is the one piece of JavaScript the project ships, and it is
   measured like everything else. `node tools/audit-render.mjs switcher` loads
-  the shipped file in a browser and asks it nine questions: does setting a mood
+  the shipped file in a browser and asks it ten questions: does setting a mood
   change what is painted, is a mood that does not exist refused, does the
   catalogue list every mood and know which are dark, does cycling step, is the
   choice remembered, does a page the switcher has never seen come up in the
   mood that was chosen, does a link that names a mood win over the remembered
-  one, does another tab's change follow, and is the change announced. The
-  current run is **9 measurements with zero failures**. A switcher that set an
+  one, does another tab's change follow, is the change announced, and does a
+  bundled host — the script moved, no catalogue beside it, no list inlined —
+  still find every mood, still refuse a typo and still set a mood. The
+  current run is **10 measurements with zero failures**. A switcher that set an
   attribute naming nothing would strip the host's page of its variables, so the
   refusal of a mood that does not exist is a promise, not a nicety.
 - The **documentation site** styles its own headings by class, not by the

@@ -194,16 +194,22 @@ all call the same three lines.
 
 It is also measured, because it is the one piece of the project that is
 JavaScript and the one a host's own system leans on. `node tools/audit-render.mjs
-switcher` loads the shipped file in a browser and asks it nine questions: does
+switcher` loads the shipped file in a browser and asks it ten questions: does
 setting a mood change what is painted, is a mood that does not exist refused
 so that the page does not lose its variables, does the catalogue list every
 mood and know which are dark, does cycling step, is the choice remembered,
 does a page the switcher has never seen come up in the mood that was chosen,
 does a link that names a mood win over the remembered one, does another tab's
-change follow, and is the change announced so that a picker can keep up. The
-run: **9 measurements, 0 failures** — and the probe catches all seven of the
-ways the switcher could be broken, which is how it was proved to be worth
-trusting.
+change follow, is the change announced so that a picker can keep up, and does
+a **bundled** host — the script moved into `/assets/`, no catalogue beside it,
+no list inlined — still find every mood, still refuse a typo and still set a
+mood. The run: **10 measurements, 0 failures**.
+
+The catalogue is looked for beside the script first, then in a `themes/` folder
+at the site root, and anywhere `UM_THEME_BASE` points. When none of them
+answers, the switcher reads the moods out of the page's own stylesheets —
+every theme file scopes itself with `[data-um-theme="<id>"]` — so a typo is
+refused even in a host it has never seen.
 
 ### It reads from the right as well
 
@@ -731,7 +737,7 @@ The rendered library is measured in a headless browser by
 | `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 800 measurements, 0 failures |
 | `a11y` | does the markup hold together — do the names point at something that is there? | 1 197 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
-| `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
+| `switcher` | does the one piece of JavaScript the project ships do what it says? | 10 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 602 measurements, 0 failures |

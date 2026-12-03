@@ -105,6 +105,70 @@
   }
 
   /**
+   * The moods the page itself carries.
+   *
+   * The catalogue is a file, and a file can be out of reach: a bundler moves
+   * the script into `/assets/` and leaves the themes where they were, so the
+   * switcher is left asking for a catalogue that is not beside it. The page
+   * knows which moods it carries anyway — every theme file scopes itself
+   * with `[data-um-theme="<id>"]`, and the sheet the host linked is right
+   * there — so the ids are read out of the sheet.
+   *
+   * The reading is taken once and kept. A host that swaps its stylesheet
+   * afterwards owns that decision; what the reading buys is that it cannot
+   * name a mood that does not exist.
+   *
+   * A sheet from another origin cannot be read, and says nothing here.
+   *
+   * @returns {{ ids: Record<string, boolean>, read: number }}
+   */
+  var pageMoods = null;
+  function moodsOnThePage() {
+    if (pageMoods) return pageMoods;
+    var ids = {};
+    var read = 0;
+    var sheets = global.document.styleSheets;
+    for (var i = 0; i < sheets.length; i++) {
+      var rules;
+      try {
+        rules = sheets[i].cssRules;
+      } catch (e) {
+        continue; // another origin's sheet
+      }
+      read += scanRules(rules, ids);
+    }
+    pageMoods = { ids: ids, read: read };
+    return pageMoods;
+  }
+
+  /**
+   * Every `[data-um-theme="…"]` selector in a rule list, groups included.
+   *
+   * @param {CSSRuleList | undefined} rules
+   * @param {Record<string, boolean>} ids
+   * @returns {number} how many selectors named a mood
+   */
+  function scanRules(rules, ids) {
+    var read = 0;
+    if (!rules) return 0;
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i];
+      var sel = rule.selectorText;
+      if (sel) {
+        var re = /\[data-um-theme="([^"]+)"\]/g;
+        var m;
+        while ((m = re.exec(sel)) !== null) {
+          ids[m[1]] = true;
+          read++;
+        }
+      }
+      // a group rule — a media query — holds rules of its own
+      if (rule.cssRules) read += scanRules(rule.cssRules, ids);
+    }
+    return read;
+  }
+
+  /**
    * The theme in force right now.
    *
    * The attribute is the truth, because it is what the cascade reads. The
@@ -137,20 +201,86 @@
    * id when it was usable and the current one otherwise.
    *
    * A mood that does not exist is refused when the list is known. Setting an
-   * attribute that names nothing would otherwise strip the page of its
-   * variables and leave it wearing whichever mood happened to be linked
-   * last.
+   * attribute that names nothing would leave the page wearing whichever mood
+   * the stylesheet falls back to — and a host that linked a single theme file
+   * has no fallback at all, so the page would lose its variables — while the
+   * host's own state said something else, and the wrong id was remembered for
+   * the next visit.
+   *
+   * When the list is not known — the catalogue is out of reach, and the host
+   * did not inline one — the page's own stylesheets answer instead: a mood no
+   * linked theme claims is refused just the same.
    *
    * @param {string} id
    * @returns {string | null}
    */
   function set(id) {
     if (!id) return get();
-    if (known && !known.has(id)) return get();
+    if (known) {
+      if (!known.has(id)) return get();
+    } else {
+      var onPage = moodsOnThePage();
+      if (onPage.read && !onPage.ids[id]) return get();
+    }
     root.setAttribute(ATTR, id);
     writeStored(id);
     announce(id);
     return id;
+  }
+
+  /**
+   * Where the catalogue may be.
+   *
+   * The catalogue is `themes/index.json`, and there are three places it can
+   * be in a host's own system: beside the script, in a `themes/` folder at
+   * the site root, and wherever `UM_THEME_BASE` says. A bundler moves the
+   * script into `/assets/` and leaves the themes where they were, so the
+   * first place misses and the second one hits.
+   *
+   * @returns {string[]}
+   */
+  function catalogueBases() {
+    var bases = [];
+    if (global.UM_THEME_BASE) bases.push(global.UM_THEME_BASE);
+    if (selfUrl) {
+      try {
+        bases.push(new URL(".", selfUrl).href);
+      } catch (e) {
+        /* a script that came from somewhere without a directory */
+      }
+    }
+    try {
+      bases.push(new URL("themes/", global.location.href).href);
+    } catch (e) {
+      /* the page has no location to resolve against */
+    }
+    try {
+      bases.push(new URL("/themes/", global.location.href).href);
+    } catch (e) {
+      /* the page has no location to resolve against */
+    }
+    if (!bases.length) bases.push("themes/");
+    return bases;
+  }
+
+  /**
+   * The catalogue, from the first place it can be found.
+   *
+   * @param {string[]} bases
+   * @param {number} index
+   * @returns {Promise<any>}
+   */
+  function fetchCatalogue(bases, index) {
+    if (index >= bases.length) return Promise.reject(new Error("no catalogue"));
+    var base = bases[index].replace(/\/?$/, "/");
+    return fetch(base + "index.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("no catalogue at " + base);
+        return r.json();
+      })
+      .catch(function () {
+        return fetchCatalogue(bases, index + 1);
+      });
   }
 
   /**
@@ -164,19 +294,7 @@
   function list() {
     if (catalogue) return Promise.resolve(catalogue);
     if (!cataloguePromise) {
-      var base = global.UM_THEME_BASE;
-      if (!base) {
-        try {
-          base = selfUrl ? new URL(".", selfUrl).href : "themes/";
-        } catch (e) {
-          base = "themes/";
-        }
-      }
-      base = base.replace(/\/?$/, "/");
-      cataloguePromise = fetch(base + "index.json")
-        .then(function (r) {
-          return r.json();
-        })
+      cataloguePromise = fetchCatalogue(catalogueBases(), 0)
         .then(function (data) {
           var themes = data.themes ?? [];
           catalogue = {

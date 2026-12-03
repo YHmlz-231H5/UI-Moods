@@ -236,11 +236,15 @@ function devtoolsPort(wsUrl) {
 /** One failure, written as a line a person can act on. */
 function describe(row) {
   // The geometry probe reports a check and a sentence; the contrast probes
-  // report a pair of colours and a ratio.
-  if (row.detail)
-    return `${row.theme ?? row.screen ?? row.group ?? ""}  ${row.element} — ${row.detail}`;
+  // report a pair of colours and a ratio; the switcher probe reports the
+  // check that failed and a sentence.
+  const where = row.theme ?? row.screen ?? row.group ?? row.check ?? "";
+  if (row.detail) {
+    const head = [where, row.element ?? ""].filter(Boolean).join("  ");
+    return head ? `${head} — ${row.detail}` : row.detail;
+  }
   const parts = [
-    row.theme ?? row.screen ?? row.group ?? "",
+    where,
     row.element ?? "",
     `${row.ratio}<${row.need}`,
     `${row.fg} on ${row.bg}`,
@@ -587,7 +591,7 @@ try {
     // screen), and one component's failure is one thing to go and look at.
     const groups = new Map();
     for (const r of rows) {
-      const key = r.component ?? r.screen ?? r.app ?? r.group ?? "?";
+      const key = r.component ?? r.screen ?? r.app ?? r.group ?? r.check ?? "?";
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(r);
     }

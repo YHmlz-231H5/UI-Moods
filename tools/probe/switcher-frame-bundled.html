@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ui-moods · switcher frame (bundled)</title>
+
+<!-- The other shape a consumer's page takes: a bundler moves the script
+     somewhere that has no catalogue beside it, the host has not inlined a list
+     of moods, and the page carries its moods in a stylesheet.
+
+     There is exactly one switcher on this page, and it is the one that was
+     loaded from a blob — a blob URL has the same property as `/assets/`:
+     there is no `index.json` next to it. A blob URL is also not a directory,
+     so it cannot even be resolved as a relative base; the switcher has to
+     fall through to the page's own location.
+
+     This file is separate from `switcher-frame.html` on purpose. If both
+     switchers were on one page the probe could not tell which one it was
+     talking to, and the check would pass for the wrong reason. -->
+
+<link rel="stylesheet" href="/themes/all.css" />
+</head>
+<body>
+<script type="module">
+  const source = await fetch("/themes/switcher.js").then((r) => r.text());
+  const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+  await new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = url;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.body.append(s);
+  });
+  window.__ready = true;
+  // The shape of the page, so that the probe can check it is really the
+  // bundled one and not a plain script that happens to be lying around.
+  window.__shape = {
+    scripts: [...document.querySelectorAll("script[src]")].map((s) => s.src),
+  };
+</script>
+</body>
+</html>

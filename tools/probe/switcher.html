@@ -23,7 +23,10 @@
         mood that was chosen?
      7. Does a link that names a mood win over the remembered one?
      8. Does another tab's change follow?
-     9. Is the change announced, so that a picker can keep up? -->
+     9. Is the change announced, so that a picker can keep up?
+     10. Does a bundled host — the script moved, no catalogue beside it, no
+         list inlined — still find every mood, still refuse a typo, and still
+         set a mood? -->
 
 <link rel="stylesheet" href="/components/um-components.css" />
 <link rel="stylesheet" href="/themes/all.css" />
@@ -197,6 +200,58 @@ if (!window.UMTheme) {
   ok();
   if (announced !== "forest") {
     fail("announce", `the change was announced as "${announced}"`);
+  }
+
+  // --- 10. a bundled host -----------------------------------------------------
+  //
+  // A bundler puts the script in `/assets/` and leaves the themes where they
+  // were, so the catalogue is not beside the script any more. The host has
+  // not inlined a list of moods either, so the switcher has to find the
+  // catalogue somewhere else — and it has to refuse a typo without a list to
+  // refuse it with, which means asking the page's own stylesheets.
+  async function frameResult(src) {
+    const frame = document.createElement("iframe");
+    frame.src = src;
+    frames.append(frame);
+    await new Promise((r) => frame.addEventListener("load", r, { once: true }));
+    await new Promise((r) => setTimeout(r, 400));
+    const result = await frame.contentWindow.eval(`(async () => {
+      await new Promise((r) => {
+        const t = setInterval(() => { if (window.__ready && window.UMTheme) { clearInterval(t); r(); } }, 30);
+      });
+      // The typo comes first: once the catalogue has arrived, the list would
+      // refuse it and the page's own stylesheets would never be asked.
+      const before = document.documentElement.getAttribute("data-um-theme");
+      const got = window.UMTheme.set("nope-not-a-mood");
+      const typoRefused = got === before && document.documentElement.getAttribute("data-um-theme") === before;
+      const catalogue = await window.UMTheme.list();
+      window.UMTheme.set("night");
+      return {
+        catalogue: catalogue.all.length,
+        typoRefused,
+        attributeAfter: document.documentElement.getAttribute("data-um-theme"),
+        scripts: (window.__shape && window.__shape.scripts) || [],
+      };
+    })()`);
+    frame.remove();
+    return result;
+  }
+
+  const bundled = await frameResult("/probe/switcher-frame-bundled.html");
+  ok();
+  // The frame has to be in the bundled shape, or the rest of the check would
+  // be measuring a script that had a catalogue beside it.
+  if (bundled.scripts.length !== 1 || !bundled.scripts[0].startsWith("blob:")) {
+    fail("bundled-shape", `the bundled frame carries ${bundled.scripts.length} scripts: ${bundled.scripts.join(", ") || "none"}`);
+  }
+  if (bundled.catalogue !== index.themes.length) {
+    fail("bundled-catalogue", `a bundled host found ${bundled.catalogue} moods, ${index.themes.length} exist`);
+  }
+  if (!bundled.typoRefused) {
+    fail("bundled-typo", `a bundled host accepted a mood that does not exist ("${bundled.attributeAfter}")`);
+  }
+  if (bundled.attributeAfter !== "night") {
+    fail("bundled-set", `a bundled host came up in "${bundled.attributeAfter}", not "night"`);
   }
 }
 

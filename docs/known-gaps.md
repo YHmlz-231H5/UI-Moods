@@ -352,12 +352,17 @@ The component library is new, and the honest limits are these:
   at once and the mood in force is one attribute on the document, so a
   runtime switch costs no request and a median of 1.4 ms. The switcher that
   owns the attribute — `themes/switcher.js`, the only JavaScript the project
-  ships — is measured now: `node tools/audit-render.mjs switcher` asks it nine
-  questions in a browser, **9 measurements, 0 failures**, and catches all seven
-  of the ways it could be broken. What it cannot do is know which theme files
-  a host has actually linked: a host who links one mood's file and then asks
-  for another will lose the page's variables, and the catalogue says the mood
-  exists.
+  ships — is measured now: `node tools/audit-render.mjs switcher` asks it ten
+  questions in a browser, **10 measurements, 0 failures**, and catches the ways
+  it could be broken — the tenth of them deliberately, in a frame that loads the
+  script from a blob URL, so that the catalogue is not beside it and the only
+  way left to refuse a typo is the page's own stylesheets. What it still cannot
+  do is know which theme files a host has actually linked: a host who links
+  one mood's file and then asks for another will lose the page's variables, and
+  the catalogue says the mood exists. The switcher reads the linked stylesheets
+  when it has to refuse a typo, but it does not refuse a mood the catalogue
+  knows — a host that swaps one file per mood in its own router owns that
+  decision, and the switcher would otherwise break it.
 - **The Vue 3 package exists, but it is thin** — `vue/` ships one wrapper per
   component, generated from the same manifests as the CSS, and every wrapper is
   checked against its manifest by `tools/check-vue.mjs`. It applies the
