@@ -291,6 +291,20 @@ The component library is new, and the honest limits are these:
   measures what the library renders on its own documentation pages, across all
   32 moods: 60 192 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
+- **The library does not change the host's page, and that is measured both ways**
+  — a component library that is dropped into somebody else's system has one
+  obligation above all the others: it changes nothing that was not asked to
+  change. `node tools/audit-render.mjs host` builds a page that belongs to
+  somebody else — element selectors, its own custom properties, its own
+  colours — loads it twice, once with the library on top of it and once
+  without, and compares every element's box, colour, type and edge:
+  **77 measurements, zero failures**. `validate` holds the same promise from
+  the other side, without a browser: every selector in the component layer has
+  to start at one of the library's own classes, and the one rule that aims at
+  the host's body — a locked loading holding the page still — is named in
+  `schemas/component-allowlist.json` with its reason. What is outside it: a
+  host's own stylesheet may of course paint the library's components, and the
+  host's own layout is the host's to arrange.
 - **The Vue layer's parts are measured empty, the host's filled ones are not**
   — every wrapper is rendered with nothing in it and the browser is asked what
   each part occupies: 86 wrappers, 101 parts allowed to stand empty, nothing

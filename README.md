@@ -356,6 +356,26 @@ per component instead. Both are published, and
 through those same names and renders, and that the split stylesheet is
 byte-for-byte the stylesheet the whole sheet is cut from.
 
+**And it does not touch the rest of your page.** The library's stylesheet names
+only its own classes — `um-` and nothing else — so dropping it into a page you
+already have changes nothing that was not asked to change: your headings keep
+their margins, your buttons keep their padding, your grid keeps its columns.
+The box model the library states is stated for the library's own components and
+what is inside them, and not for the page around them.
+
+That is a promise, so it is measured. `node tools/audit-render.mjs host` builds
+a page that belongs to somebody else — a stylesheet with element selectors, its
+own custom properties and its own colours — and loads it twice: once as it is,
+and once with the library linked on top. The two are compared element by
+element: every box, every colour, every edge. The run: **77 measurements, 0
+failures**.
+
+`validate` holds the same promise from the other side, without a browser: every
+selector in the component layer has to start at one of the library's own
+classes. The one rule that aims at the host's body — a locked loading holding
+the page still — is named in `schemas/component-allowlist.json` with its
+reason.
+
 ### The contract
 
 `tokens/roles.json` is the single source of the variable vocabulary. It
@@ -619,7 +639,7 @@ ui-moods/
 │                     #   contrast · geometry · motion · package · validity
 │                     #   · state · rtl · keyboard · a11y · frames
 │                     #   · switcher · moods · apps · apps-keyboard
-│                     #   · apps-a11y · mood-measure · gradient-measure)
+│                     #   · apps-a11y · host · mood-measure · gradient-measure)
 ├─ docs/              # mapping convention · checklist semantics · parity checklist
 │                     # · contribution guide · vue-components · known gaps
 ├─ AGENTS.md          # protocol for AI agents
@@ -740,6 +760,7 @@ The rendered library is measured in a headless browser by
 | `a11y` | does the markup hold together — do the names point at something that is there? | 1 198 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 10 measurements, 0 failures |
+| `host` | does the library change the host's own page? | 77 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 628 measurements, 0 failures |

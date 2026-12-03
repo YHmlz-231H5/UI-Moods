@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ui-moods · host probe</title>
+
+<!-- The probe is a measuring instrument, not a page anybody looks at.
+
+     The library's promise to a host is simple and easy to break: dropping the
+     stylesheet into a page must not change that page. A library that resets
+     the box model, renames a heading's margin or paints a background on
+     somebody else's card has changed something it was not asked to change —
+     and the host finds out when their own layout moves.
+
+     So the probe builds a host's page — a stylesheet that knows nothing about
+     ui-moods, with element selectors and its own custom properties — and
+     loads it twice: once as it is, and once with the library linked on top.
+     The two are then measured against each other, element by element.
+
+     What it measures:
+
+     1. Does every element of the host's page keep its box?
+     2. Does every element keep its colour, its type and its edge?
+     3. Does the host's own custom properties keep their values?
+     4. Was the library really loaded in the second copy? A probe that
+        compares two identical pages proves nothing. -->
+
+<style>
+  body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; padding: 16px; background: #10131a; color: #c8d0dc; }
+  h1 { font-size: 15px; margin: 0 0 8px; color: #ffffff; }
+  #summary { font-size: 13px; margin: 0 0 12px; white-space: pre-wrap; }
+  #report { font-size: 11px; border-collapse: collapse; width: 100%; }
+  #report th, #report td { border: 1px solid #2a3140; padding: 3px 6px; text-align: left; vertical-align: top; }
+  #report th { background: #1a1f29; color: #ffffff; }
+  .fail { background: #3a1f26; }
+  #frames { position: absolute; left: -99999px; top: 0; }
+  iframe { width: 780px; height: 900px; border: 0; }
+</style>
+</head>
+<body>
+
+<h1>ui-moods · host probe</h1>
+<div id="summary">running…</div>
+<table id="report"><thead><tr><th>check</th><th>detail</th></tr></thead><tbody></tbody></table>
+
+<div id="frames"></div>
+
+<script type="module">
+// --- the two copies of the host's page ---------------------------------------
+
+const frames = document.getElementById("frames");
+
+/** Load one copy and wait until it says it is ready. */
+async function loadFrame(src) {
+  const frame = document.createElement("iframe");
+  frame.src = src;
+  frames.append(frame);
+  await new Promise((r) => frame.addEventListener("load", r, { once: true }));
+  await new Promise((r) => {
+    const t = setInterval(() => {
+      if (frame.contentWindow && frame.contentWindow.__hostReady) {
+        clearInterval(t);
+        r();
+      }
+    }, 30);
+  });
+  // One more frame, so the last paint has happened.
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return frame;
+}
+
+/** Everything the browser says about one element. */
+const READ = `(() => {
+  const rows = [];
+  // Only the host's own markup: the two copies differ in the head by exactly
+  // the stylesheet links the probe itself added, and that is the probe's
+  // doing, not the library's.
+  for (const el of document.body.querySelectorAll("*")) {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    rows.push({
+      name: el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\\s+/).join(".") : ""),
+      x: Math.round(r.x * 10) / 10,
+      y: Math.round(r.y * 10) / 10,
+      w: Math.round(r.width * 10) / 10,
+      h: Math.round(r.height * 10) / 10,
+      color: cs.color,
+      background: cs.backgroundColor,
+      fontSize: cs.fontSize,
+      fontWeight: cs.fontWeight,
+      lineHeight: cs.lineHeight,
+      border: cs.borderTopWidth + " " + cs.borderTopStyle + " " + cs.borderTopColor,
+      radius: cs.borderRadius,
+      padding: cs.padding,
+      margin: cs.margin,
+      boxSizing: cs.boxSizing,
+    });
+  }
+  const root = getComputedStyle(document.documentElement);
+  return {
+    rows,
+    vars: {
+      brand: root.getPropertyValue("--brand").trim(),
+      surface: root.getPropertyValue("--surface").trim(),
+      line: root.getPropertyValue("--line").trim(),
+      library: root.getPropertyValue("--um-color-primary").trim(),
+    },
+  };
+})()`;
+
+const plain = await loadFrame("/probe/host-frame.html?library=0");
+const withLibrary = await loadFrame("/probe/host-frame.html?library=1");
+
+const before = plain.contentWindow.eval(READ);
+const after = withLibrary.contentWindow.eval(READ);
+
+plain.remove();
+withLibrary.remove();
+
+// --- the report ---------------------------------------------------------------
+
+const rows = [];
+let count = 0;
+
+const fail = (check, detail) => rows.push({ check, detail });
+
+// The library has to be in the second copy, or the whole comparison is about
+// two identical pages and proves nothing.
+count++;
+if (!after.vars.library) {
+  fail("library-loaded", "the library was not loaded in the second copy — the comparison would prove nothing");
+} else if (before.vars.library) {
+  fail("library-loaded", "the library was loaded in the first copy too");
+}
+
+// The host's own custom properties are the host's: the library must not have
+// overwritten a single one of them.
+for (const key of ["brand", "surface", "line"]) {
+  count++;
+  if (before.vars[key] !== after.vars[key]) {
+    fail("host-variables", `--${key} was "${before.vars[key]}" and became "${after.vars[key]}"`);
+  }
+}
+
+// Every element of the host's page, one by one.
+if (before.rows.length !== after.rows.length) {
+  count++;
+  fail("same-page", `the two copies have ${before.rows.length} and ${after.rows.length} elements`);
+} else {
+  for (let i = 0; i < before.rows.length; i++) {
+    const a = before.rows[i];
+    const b = after.rows[i];
+    count++;
+    if (a.name !== b.name) {
+      fail("same-page", `element ${i} was "${a.name}" and became "${b.name}"`);
+      continue;
+    }
+    const moved = [];
+    for (const key of ["x", "y", "w", "h"]) {
+      if (a[key] !== b[key]) moved.push(`${key} ${a[key]} → ${b[key]}`);
+    }
+    for (const key of ["color", "background", "fontSize", "fontWeight", "lineHeight", "border", "radius", "padding", "margin", "boxSizing"]) {
+      if (a[key] !== b[key]) moved.push(`${key} "${a[key]}" → "${b[key]}"`);
+    }
+    if (moved.length) fail("host-page", `${a.name} — ${moved.join("; ")}`);
+  }
+}
+
+// --- the report ---------------------------------------------------------------
+
+const tbody = document.querySelector("#report tbody");
+for (const row of rows) {
+  const tr = document.createElement("tr");
+  tr.className = "fail";
+  for (const key of ["check", "detail"]) {
+    const td = document.createElement("td");
+    td.textContent = String(row[key]);
+    tr.append(td);
+  }
+  tbody.append(tr);
+}
+
+document.getElementById("summary").textContent =
+  `measurements: ${count}\n` +
+  `failures: ${rows.length}\n` +
+  (rows.length
+    ? "\n" + rows.map((r) => `${r.check} — ${r.detail}`).join("\n")
+    : "");
+
+window.__PROBE__ = { measurements: count, failures: rows.length, rows };
+document.title = `probe · ${count} measurements · ${rows.length} failures`;
+</script>
+</body>
+</html>

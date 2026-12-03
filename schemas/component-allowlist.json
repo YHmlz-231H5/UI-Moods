@@ -14,5 +14,11 @@
     "note": "The component layer writes its sides logically, so a right-to-left reader gets the other side. Two rules are allowed to be physical, and both say why.",
     ".um-tooltip__arrow": "The bubble's arrow points at the trigger, and the placement it belongs to is physical: a bubble placed \"left\" is placed on the left.",
     ".um-popconfirm__arrow": "The bubble's arrow points at the trigger, and the placement it belongs to is physical."
+  },
+  "hostScope": {
+    "note": "The rules the component layer is allowed to aim at something outside its own classes. Every one of them says why, so a reader can disagree with the reason rather than guess at it. A rule that is not named here has to start at one of the library's own classes: a library that is dropped into somebody else's system changes nothing that was not asked to change.",
+    "selectors": {
+      "body:has(.um-loading--lock)": "A locked loading holds the page still, so the reader cannot scroll the page behind the indicator. The class can only be on the page because the host wrote it, so the body is painted only when the host asked for it."
+    }
   }
 }

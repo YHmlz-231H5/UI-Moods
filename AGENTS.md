@@ -461,6 +461,17 @@ switcher over all 32 themes.
   on one side and square on the other three — a sheet that hangs off the
   bottom of the page and is rounded only where it is free — is still the
   role's value. The zeros say which corners; the role says how round.
+- The **component layer reaches nothing but its own classes.** A rule that
+  names a bare element — `button`, `h1`, `body` — paints somebody else's page,
+  and the host finds out when their own layout moves under them. Every
+  selector in `components/**/style.css` has to start at one of the library's
+  own classes; `validate` says so, and names the file and the selector when it
+  does not. The one exception is in `schemas/component-allowlist.json` with
+  its reason: a locked loading holds the page still, and it can only be there
+  because the host wrote the class. The browser probe
+  (`node tools/audit-render.mjs host`) measures the same promise on a page
+  that belongs to somebody else: it loads that page twice, once with the
+  library on top of it and once without, and compares every box.
 - The **switcher** is the one piece of JavaScript the project ships, and it is
   measured like everything else. `node tools/audit-render.mjs switcher` loads
   the shipped file in a browser and asks it ten questions: does setting a mood

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ui-moods · host frame</title>
+
+<!-- A page that belongs to somebody else.
+
+     Nothing in here knows that ui-moods exists. The stylesheet is a small
+     system of its own — element selectors, a reset, its own custom properties,
+     its own colours and its own spacing — and the markup is an ordinary
+     product page.
+
+     The probe loads this page twice: once as it is, and once with the library
+     linked on top of it. The two are then measured against each other, and
+     the promise the library makes to a host is that the second one is exactly
+     the first one, down to the pixel. -->
+
+<style>
+  /* --- the host's own stylesheet -------------------------------------------
+     None of it knows about ui-moods. It uses element selectors on purpose:
+     a rule that names `button` or `h1` is the kind that catches a library
+     which reaches further than it was asked to.
+     ------------------------------------------------------------------------ */
+  :root {
+    --brand: #2563eb;
+    --surface: #ffffff;
+    --page: #f4f6f9;
+    --line: #dfe3e8;
+    --ink: #1f2933;
+    --muted: #64748b;
+    --gap: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: content-box; }
+
+  body {
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--page);
+  }
+
+  h1 { font-size: 24px; line-height: 1.25; }
+  h2 { font-size: 16px; line-weight: 600; }
+  p { color: var(--muted); }
+
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  button {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  input, select, textarea {
+    font: inherit;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: #eef2f7; font-weight: 600; }
+
+  ul { list-style: none; }
+
+  .app { max-width: 760px; margin: 0 auto; padding: 24px; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 16px;
+    background: #111827;
+    color: #ffffff;
+    border-radius: 8px;
+  }
+  .topbar nav { display: flex; gap: 14px; flex: 1; }
+  .topbar a { color: #ffffff; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    margin: var(--gap) 0;
+  }
+
+  .card {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  .card p { font-size: 13px; }
+
+  .badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 12px;
+  }
+
+  .rows { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 12px; max-width: 440px; }
+  label { font-size: 13px; font-weight: 600; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+
+  .section { margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <strong>Field Ops</strong>
+    <nav>
+      <a href="#">Overview</a>
+      <a href="#">Fleet</a>
+      <a href="#">Reports</a>
+    </nav>
+    <button type="button">Sign out</button>
+  </header>
+
+  <h1>Today</h1>
+  <p>Six vehicles are on task. Two are due back within the hour.</p>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Albatross</h2>
+      <p>Waypoint 4 of 6</p>
+      <span class="badge">On task</span>
+    </article>
+    <article class="card">
+      <h2>Bonobo</h2>
+      <p>Waypoint 2 of 5</p>
+      <span class="badge">On task</span>
+    </article>
+    <article class="card">
+      <h2>Cormorant</h2>
+      <p>Charging</p>
+      <span class="badge">Standby</span>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2>Sorties</h2>
+    <table>
+      <thead>
+        <tr><th>Vehicle</th><th>Pilot</th><th>Return</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Albatross</td><td>R. Vale</td><td>14:20</td></tr>
+        <tr><td>Bonobo</td><td>K. Osei</td><td>15:05</td></tr>
+        <tr><td>Cormorant</td><td>M. Lind</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Log</h2>
+    <div class="rows">
+      <div class="row"><span>Albatross reached waypoint 4</span><span>13:41</span></div>
+      <div class="row"><span>Bonobo launched</span><span>13:12</span></div>
+      <div class="row"><span>Cormorant docked</span><span>12:58</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>New sortie</h2>
+    <form>
+      <div class="field">
+        <label for="v">Vehicle</label>
+        <select id="v"><option>Albatross</option><option>Bonobo</option></select>
+      </div>
+      <div class="field">
+        <label for="p">Pilot</label>
+        <input id="p" type="text" value="R. Vale" />
+      </div>
+      <div class="field">
+        <label for="n">Notes</label>
+        <textarea id="n" rows="2">Survey the north ridge first.</textarea>
+      </div>
+      <div><button type="button">Dispatch</button></div>
+    </form>
+  </section>
+</div>
+
+<script type="module">
+  // The library is linked on top of the host's page when the probe asks for
+  // it, and only then. The links are awaited, so a frame that says it is
+  // ready has actually loaded them.
+  const withLibrary = new URLSearchParams(location.search).get("library") === "1";
+
+  if (withLibrary) {
+    const links = ["/components/um-components.css", "/themes/aurora.css"].map((href) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      document.head.append(link);
+      return new Promise((resolve) => {
+        link.addEventListener("load", resolve, { once: true });
+        link.addEventListener("error", resolve, { once: true });
+      });
+    });
+    await Promise.all(links);
+  }
+
+  // The host's own custom properties: the library must not have touched them.
+  const styles = getComputedStyle(document.documentElement);
+  window.__hostVars = {
+    brand: styles.getPropertyValue("--brand").trim(),
+    surface: styles.getPropertyValue("--surface").trim(),
+    line: styles.getPropertyValue("--line").trim(),
+  };
+
+  window.__hostReady = true;
+</script>
+</body>
+</html>

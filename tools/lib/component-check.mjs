@@ -133,6 +133,29 @@ function selectorList(prelude) {
   return out;
 }
 
+/**
+ * The class a selector starts at, if it starts at one.
+ *
+ * A functional pseudo-class at the front — `:where(…)`, `:is(…)` — wraps the
+ * real subject rather than naming one, so it is unwrapped: the class inside
+ * it is the class the rule is about. `:has(…)` is not unwrapped, because it
+ * takes a *relative* selector: `body:has(.um-loading--lock)` is about the
+ * body, and the class inside it is only the condition.
+ *
+ * @param {string} selector one selector
+ * @returns {string | null} the class name, without its dot
+ */
+function startClass(selector) {
+  let s = selector.trim();
+  for (;;) {
+    const m = /^:(where|is)\(\s*([^)]*)/i.exec(s);
+    if (!m) break;
+    s = m[2].trim();
+  }
+  const cls = /^\.([a-z0-9-]+)/i.exec(s);
+  return cls ? cls[1] : null;
+}
+
 /** The physical sides a stylesheet must not use. */
 const PHYSICAL_SIDES = new Set([
   "margin-left",
@@ -514,6 +537,71 @@ export function checkComponentLibrary(root) {
           `writes its sides logically — margin-inline-start, padding-inline-end, ` +
           `inset-inline-start, border-inline-start`,
       );
+    }
+  }
+
+  // --- 14. the component layer reaches nothing but its own classes ------------
+  //
+  // A component library that is dropped into somebody else's system has one
+  // obligation above all the others: it changes nothing that was not asked to
+  // change. A rule that names a bare element — `button`, `h1`, `body` — paints
+  // somebody else's page, and the host finds out when their own layout moves
+  // under them. That is not a bug in their system; it is the library reaching
+  // further than it was asked to.
+  //
+  // So every selector in the layer has to start at one of the library's own
+  // classes. The rules that set the library's own custom properties are the
+  // exception: a custom property has to live on the root to be inherited by
+  // everything below it. And a rule that aims at the host's body is allowed
+  // when the allowlist names it and says why.
+  //
+  // The browser probe (`node tools/audit-render.mjs host`) measures the same
+  // promise on a real page; this check is the gate, because it reads every
+  // selector rather than the ones a host's page happens to contain.
+  const hostScope = { ...(allowlist.hostScope?.selectors ?? {}) };
+  delete hostScope.note;
+  const customPropertySubjects = new Set([":root", "html", '[dir="rtl"]']);
+
+  const sources = [];
+  if (existsSync(manifestDir)) {
+    for (const name of readdirSync(manifestDir)
+      .filter((f) => f.startsWith("_") && f.endsWith(".css"))
+      .sort()) {
+      sources.push({
+        file: `components/${name}`,
+        css: stripComments(readFileSync(join(manifestDir, name), "utf8")),
+      });
+    }
+    for (const m of manifests) {
+      const stylePath = join(manifestDir, m.id, m.style ?? "style.css");
+      if (!existsSync(stylePath)) continue;
+      sources.push({
+        file: `components/${m.id}/${m.style ?? "style.css"}`,
+        css: stripComments(readFileSync(stylePath, "utf8")),
+      });
+    }
+  }
+
+  for (const { file, css: partial } of sources) {
+    for (const selector of selectorsOf(partial)) {
+      for (const one of selectorList(selector)) {
+        if (hostScope[one]) continue;
+        const cls = startClass(one);
+        if (cls === null) {
+          if (customPropertySubjects.has(one)) continue;
+          note(
+            `${file} has a selector that reaches past the library: ${one}; ` +
+              `a component library changes nothing that was not asked to change`,
+          );
+          continue;
+        }
+        if (!cls.startsWith("um-")) {
+          note(
+            `${file} has a selector that reaches past the library: ${one}; ` +
+              `a component library changes nothing that was not asked to change`,
+          );
+        }
+      }
     }
   }
 

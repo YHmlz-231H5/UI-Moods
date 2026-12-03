@@ -49,6 +49,7 @@ node tools/audit-render.mjs package       # the split stylesheet, same numbers
 node tools/audit-render.mjs motion --reduced-motion   # the motion contract
 node tools/audit-render.mjs validity      # the rules the browser kept
 node tools/audit-render.mjs state         # the states the reader sees
+node tools/audit-render.mjs host          # the host's own page, unchanged
 
 # 5. Commit and tag
 git add -A
