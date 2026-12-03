@@ -12,7 +12,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | 本库覆盖的 | 113 |
 | 本库不带、写明理由的 | 5 |
 | **差口** | **0** |
-| 本库有、Arco 没有的 | 17 |
+| 本库有、Arco 没有的 | 18 |
 
 ## 不带的组件与理由
 
@@ -28,6 +28,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 
 - `banner` —— Banner
 - `border` —— Border
+- `chat` —— Chat
 - `color` —— Color
 - `color-picker-panel` —— Color Picker Panel
 - `date-picker-panel` —— Date Picker Panel
@@ -63,6 +64,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `card` | `a-card`, `a-card-grid`, `a-card-meta` | 11 / 7 / 0 |
 | `carousel` | `a-carousel` | 12 / 0 / 1 |
 | `cascader` | `a-cascader`, `a-cascader-panel` | 43 / 8 / 8 |
+| `chat` | — | 0 / 0 / 0 |
 | `checkbox` | `a-checkbox` | 5 / 1 / 1 |
 | `checkbox-group` | `a-checkbox-group` | 6 / 2 / 1 |
 | `collapse` | `a-collapse`, `a-collapse-item` | 11 / 3 / 1 |

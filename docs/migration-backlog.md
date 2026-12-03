@@ -12,8 +12,8 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 10 |
-| 应用包样式表的规则 | 148 条,17172 字节 |
+| 还没搬的块类型 | 9 |
+| 应用包样式表的规则 | 143 条,16440 字节 |
 
 ## 样式表的字节去了哪
 
@@ -21,11 +21,11 @@
 
 | 谁带着 | 字节 |
 | --- | --- |
-| 还没搬的块 | 5774 |
+| 还没搬的块 | 5042 |
 | 已搬的块自己还留着的 | 10577 |
 | 页面自己的壳 | 652 |
 | 谁都不画的 | 169 |
-| **合计** | **17172** |
+| **合计** | **16440** |
 
 ## 按次数排
 
@@ -34,9 +34,8 @@
 | `statusbar` | own | 60 | 3 | 438 |
 | `calendar` | own | 7 | 5 | 796 |
 | `map` | own | 7 | 4 | 765 |
-| `chat` | own | 3 | 5 | 736 |
 | `form` | own | 3 | 1 | 70 |
-| `code` | own | 2 | 4 | 552 |
+| `code` | own | 2 | 4 | 556 |
 | `kanban` | own | 1 | 7 | 1115 |
 | `tree` | own | 1 | 6 | 605 |
 | `footer` | own | 0 | 5 | 697 |
@@ -83,20 +82,6 @@
 | `.map .map-pin` | 319 |  |
 | `.map .map-pin svg` | 50 |  |
 
-### `chat` —— own(3 次,736 字节)
-
-> a column of bubbles. It is a conversation, and there is no conversation in the library
-
-画的类:`b-time` `bubble` `chat-list` `out`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.bubble` | 307 |  |
-| `.bubble.out` | 170 |  |
-| `.bubble .b-time` | 126 |  |
-| `.bubble.out .b-time` | 67 |  |
-| `.chat-list` | 66 |  |
-
 ### `form` —— own(3 次,70 字节)
 
 > a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one
@@ -107,7 +92,7 @@
 | --- | --- | --- |
 | `.form` | 70 |  |
 
-### `code` —— own(2 次,552 字节)
+### `code` —— own(2 次,556 字节)
 
 > a block of code with its keywords coloured. The library has no code block
 
@@ -115,7 +100,7 @@
 
 | 选择器 | 字节 | 共用 |
 | --- | --- | --- |
-| `.code` | 366 |  |
+| `.code` | 370 |  |
 | `.code .c-key` | 75 |  |
 | `.code .c-str` | 52 |  |
 | `.code .c-cmt` | 59 |  |

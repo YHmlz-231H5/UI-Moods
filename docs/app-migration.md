@@ -13,13 +13,13 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **38** |
+| **已是组件层的块类型** | **39** |
 | 待迁移(组件层有对应件) | 0 |
-| 应用包自己的块类型 | 10 |
-| **已迁移的块实例** | **692 / 776** |
+| 应用包自己的块类型 | 9 |
+| **已迁移的块实例** | **695 / 776** |
 | 待迁移的块实例 | 0 |
-| 应用包自己画的类 | 105 |
-| 组件层的类(应用包已经用上的) | 179 |
+| 应用包自己画的类 | 101 |
+| 组件层的类(应用包已经用上的) | 185 |
 
 ## 已迁移
 
@@ -55,6 +55,7 @@
 - `segmented` → `segmented`(5 次)—— the row is the library's segmented: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row. The pack's was a row of spans that only looked like one
 - `steps` → `steps`(4 次)—— the run is the library's steps: a number in a round slot above its title, centred — the run Element Plus calls align-center. The pack's drew the same picture by hand, and the line between two steps is left out, because the pack's had none
 - `artwork` → `image`(3 次)—— the picture is the library's image: the frame that holds it, the shape and the rule around it, and the fill under it. What is left to the pack is the height it stands at, and the drawing itself — the library ships no images, so every picture is drawn from the mood's own tokens by the pack's own generator
+- `chat` → `chat`(3 次)—— the column of messages, the bubble each one stands in, the words in it and the time under them are the library's chat. The message of the reader's own says so on itself — the library cannot tell whose message a bubble is, so the side is the host's decision — and the sides are written logically, so a conversation read the other way round is the same markup with the two sides swapped
 - `fab` → `button`(3 次)—— the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own
 - `order` → `card` + `descriptions` + `badge`(3 次)—— the frame is the library's card, the status chip in the head is the library's badge, and the rows inside it are the library's description list in its rows form. The head's own text and the foot are the pack's own
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
@@ -78,7 +79,6 @@
 | `statusbar` | 60 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
 | `calendar` | 7 | a strip of the next few days. The library's calendar is a month grid with the browser's own date picking, and a week ahead is the app's |
 | `map` | 7 | a picture of a place with a pin on it. The library ships no maps |
-| `chat` | 3 | a column of bubbles. It is a conversation, and there is no conversation in the library |
 | `form` | 3 | a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one |
 | `code` | 2 | a block of code with its keywords coloured. The library has no code block |
 | `kanban` | 1 | a board of columns of cards. It is a layout of the app's own, and there is no board in the library |

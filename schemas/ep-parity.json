@@ -649,6 +649,7 @@
         }
       }
     },
+    "chat": { "ep": [] },
     "checkbox": { "ep": ["el-checkbox", "el-checkbox-button"] },
     "checkbox-group": {
       "ep": ["el-checkbox-group"],

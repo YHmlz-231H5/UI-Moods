@@ -1,0 +1,108 @@
+{
+  "id": "chat",
+  "name": "Chat",
+  "nameZh": "对话",
+  "category": "data",
+  "element": "ul, li, div, span, time",
+  "summary": "A column of messages. Each one is a bubble that stands on one side of the column — the one that came to the reader on the start side, the one the reader sent on the end side — and the words and the time in it are the host's.",
+  "summaryZh": "一列消息。每一条都是一个气泡,站在这一列的一边 —— 对方发来的在起手边,自己发出的在收尾边 —— 里面的字和时间是用得着的。",
+  "since": "1.1.0",
+  "style": "style.css",
+  "class": {
+    "base": "um-chat",
+    "modifier": "um-chat--",
+    "part": "um-chat__"
+  },
+  "variants": [],
+  "sizes": [],
+  "states": [
+    {
+      "id": "mine",
+      "name": "Mine",
+      "nameZh": "我发的",
+      "selector": ".um-chat__item--mine",
+      "note": "The message is the reader's own. It stands at the end of the line rather than the start, and it is the brand fill in the foreground that was derived for that fill — the same pair the brand's own solid fill carries, so the promise about contrast holds in every mood."
+    }
+  ],
+  "parts": [
+    {
+      "id": "item",
+      "name": "Item",
+      "nameZh": "消息",
+      "note": "One message. It is an li, so the reader is told how many messages there are."
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "nameZh": "气泡",
+      "note": "The panel the words stand in: the container surface, the mood's own edge and the mood's own radius."
+    },
+    {
+      "id": "text",
+      "name": "Text",
+      "nameZh": "文字",
+      "note": "The words of the message. They are the reader's own text, and they wrap rather than push the bubble wider than it may be."
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "nameZh": "时间",
+      "note": "The time under the words. It is a time element, so the browser reads it as a time and not as a number."
+    }
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "description": "The words of the one message the wrapper writes when the caller wrote none.",
+      "descriptionZh": "使用方没有自己写消息时,包装器替它写的那一条消息的字。"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "description": "The time of that message. Leave it empty and the time takes no room at all.",
+      "descriptionZh": "那条消息的时间。留空的话,时间一点地方都不占。"
+    },
+    {
+      "name": "mine",
+      "type": "boolean",
+      "default": "false",
+      "since": "1.1.0",
+      "description": "Whether that message is the reader's own. It stands at the end of the line and takes the brand fill.",
+      "descriptionZh": "那条消息是不是读者自己发的。是的话,它站在这一列的收尾边,并且用品牌色填。"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The messages. Each one is an li, and the wrapper puts the message's class on it the way it puts the row's class on a list row.",
+      "descriptionZh": "消息。每一条都是一个 li,包装器像给列表的条目加类那样,给它加上消息的类。"
+    }
+  ],
+  "events": [],
+  "a11y": {
+    "keyboard": [],
+    "notes": "A conversation is a list: the column is a ul and a message is an li, so the reader is told how many messages there are. The messages themselves are not focusable — they are read in order, like any other text, and the host that wants a message to be reachable puts a control in it.",
+    "notesZh": "一段对话就是一个列表:这一列是 ul,一条消息是 li,所以读者知道有多少条消息。消息本身不进 tab 顺序 —— 它像别的文字一样按顺序读;要想让某条消息能被键盘够到,使用方就在里面放一个控件。"
+  },
+  "examples": [
+    {
+      "id": "conversation",
+      "title": "A conversation",
+      "titleZh": "一段对话",
+      "description": "Three messages: one that came to the reader, one the reader sent, and one more that came. The reader's own message stands at the end of the line and is the brand fill; the other two are the container surface.",
+      "descriptionZh": "三条消息:一条对方发来的,一条自己发的,再一条对方发来的。自己发的那条站在这一列的收尾边,用品牌色填;另外两条是容器底色。",
+      "markup": "<ul class=\"um-chat\">\n  <li class=\"um-chat__item\">\n    <div class=\"um-chat__bubble\">\n      <span class=\"um-chat__text\">讲师:元组一旦创建就不能修改,这是它和列表最大的区别。</span>\n      <time class=\"um-chat__time\">20:41</time>\n    </div>\n  </li>\n  <li class=\"um-chat__item um-chat__item--mine\">\n    <div class=\"um-chat__bubble\">\n      <span class=\"um-chat__text\">那把列表转成元组是用 tuple() 吗?</span>\n      <time class=\"um-chat__time\">20:42</time>\n    </div>\n  </li>\n  <li class=\"um-chat__item\">\n    <div class=\"um-chat__bubble\">\n      <span class=\"um-chat__text\">对,tuple([1,2,3]),也可以用星号解包。</span>\n      <time class=\"um-chat__time\">20:42</time>\n    </div>\n  </li>\n</ul>"
+    },
+    {
+      "id": "without-times",
+      "title": "Without times",
+      "titleZh": "不带时间",
+      "description": "A message does not have to carry a time. The time is written out and then hidden, so it leaves no gap behind it — the bubble is the words and nothing else.",
+      "descriptionZh": "一条消息不一定带时间。时间写出来之后被藏掉,所以它一点空隙也不留 —— 气泡里就是字,别的什么都没有。",
+      "markup": "<ul class=\"um-chat\">\n  <li class=\"um-chat__item\">\n    <div class=\"um-chat__bubble\">\n      <span class=\"um-chat__text\">今天下午的复盘挪到三点。</span>\n      <time class=\"um-chat__time\"></time>\n    </div>\n  </li>\n  <li class=\"um-chat__item um-chat__item--mine\">\n    <div class=\"um-chat__bubble\">\n      <span class=\"um-chat__text\">收到。</span>\n      <time class=\"um-chat__time\"></time>\n    </div>\n  </li>\n</ul>"
+    }
+  ],
+  "notes": "The library cannot tell whose message a bubble is: the side is the host's decision, and it writes it on the message itself with `um-chat__item--mine`. The sides are written logically, so a conversation that is read the other way round is the same markup with the two sides swapped — the reader's own message is still at the end of their own line.",
+  "notesZh": "库里分不出哪条气泡是谁发的:站在哪一边是用得着的决定,写在消息自己身上(`um-chat__item--mine`)。两边是按逻辑写的,所以一段反着读的对话就是同样的标记、两边的位置换一下 —— 读者自己发的那条,仍然在读者自己这一行的收尾边。"
+}

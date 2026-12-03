@@ -62,6 +62,7 @@
 | `card` | el-card | web-types | 7 | 3 | 0 | 0 | 4 | 0 |
 | `carousel` | el-carousel, el-carousel-item | web-types | 15 | 6 | 0 | 0 | 9 | 0 |
 | `cascader` | el-cascader | web-types | 35 | 13 | 0 | 0 | 22 | 0 |
+| `chat` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `checkbox` | el-checkbox, el-checkbox-button | web-types | 19 | 8 | 0 | 0 | 11 | 0 |
 | `checkbox-group` | el-checkbox-group | web-types | 14 | 5 | 0 | 0 | 9 | 0 |
 | `collapse` | el-collapse, el-collapse-item | web-types | 8 | 5 | 0 | 0 | 3 | 0 |
@@ -1821,7 +1822,7 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 
 ## 没有对应组件的地方
 
-以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`color`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
+以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`chat`、`color`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
 
 ## 没有追进去的子表
 

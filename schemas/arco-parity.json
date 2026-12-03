@@ -20,6 +20,7 @@
     "card": { "arco": ["a-card", "a-card-grid", "a-card-meta"] },
     "carousel": { "arco": ["a-carousel"] },
     "cascader": { "arco": ["a-cascader", "a-cascader-panel"] },
+    "chat": { "arco": [] },
     "checkbox": { "arco": ["a-checkbox"] },
     "checkbox-group": { "arco": ["a-checkbox-group"] },
     "collapse": { "arco": ["a-collapse", "a-collapse-item"] },

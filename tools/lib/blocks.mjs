@@ -899,14 +899,21 @@ const BLOCKS = {
       )
       .join("")}</div>`,
 
+  // A conversation is the library's chat now: the column of messages, the
+  // bubble each one stands in, the words in it and the time under them. The
+  // message of the reader's own says so on itself, and the time is written
+  // out whether it has anything in it or not — an empty time takes no room.
   chat: (b) =>
-    `<div class="chat-list">${(b.messages ?? [])
+    `<ul class="um-chat">${(b.messages ?? [])
       .map(
         (m) =>
-          `<div class="bubble${m.out ? " out" : ""}">${esc(m.text ?? "")}` +
-          (m.time ? `<div class="b-time">${esc(m.time)}</div>` : "") + `</div>`,
+          `<li class="um-chat__item${m.out ? " um-chat__item--mine" : ""}">` +
+          `<div class="um-chat__bubble">` +
+          `<span class="um-chat__text">${esc(m.text ?? "")}</span>` +
+          `<time class="um-chat__time">${esc(m.time ?? "")}</time>` +
+          `</div></li>`,
       )
-      .join("")}</div>`,
+      .join("")}</ul>`,
 
   code: (b) =>
     `<div class="code">${(b.lines ?? [])

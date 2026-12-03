@@ -1214,6 +1214,17 @@ export interface CascaderProps {
   showAllLevels?: boolean;
 }
 
+export interface ChatProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "chat";
+  /** The words of the one message the wrapper writes when the caller wrote none. */
+  text?: string;
+  /** The time of that message. Leave it empty and the time takes no room at all. */
+  time?: string;
+  /** Whether that message is the reader's own. It stands at the end of the line and takes the brand fill. */
+  mine?: boolean;
+}
+
 /** Collapse · 折叠面板 — A panel that opens and closes. It is a real disclosure, so the browser does the opening and the closing and the state survives a reload. */
 export type CollapseVariant = "plain" | "card";
 /** Collapse — the sizes it can be rendered at. */
@@ -2121,6 +2132,7 @@ export interface ComponentRegistry {
   card: CardProps;
   carousel: CarouselProps;
   cascader: CascaderProps;
+  chat: ChatProps;
   collapse: CollapseProps;
   descriptions: DescriptionsProps;
   empty: EmptyProps;
@@ -2229,6 +2241,7 @@ export type ComponentId =
   | "card"
   | "carousel"
   | "cascader"
+  | "chat"
   | "collapse"
   | "descriptions"
   | "empty"

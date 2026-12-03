@@ -304,6 +304,18 @@ export interface UMCascaderProps {
 
 export declare const UMCascader: DefineComponent<UMCascaderProps, {}, {}, {}, {}, {}, {}, { "update:modelValue": (value: string[]) => void }>;
 
+/** Chat · 对话 — A column of messages. Each one is a bubble that stands on one side of the column — the one that came to the reader on the start side, the one the reader sent on the end side — and the words and the time in it are the host's. */
+export interface UMChatProps {
+  /** The words of the one message the wrapper writes when the caller wrote none. */
+  text?: string;
+  /** The time of that message. Leave it empty and the time takes no room at all. */
+  time?: string;
+  /** Whether that message is the reader's own. It stands at the end of the line and takes the brand fill. */
+  mine?: boolean;
+}
+
+export declare const UMChat: DefineComponent<UMChatProps>;
+
 /** Checkbox · 复选框 — A box that either is ticked or is not, for choosing one or many things out of a list. The tick is a shape drawn in CSS, not a character. */
 export interface UMCheckboxProps {
   /** Ticks the box. It is the native checked attribute, not a class. */

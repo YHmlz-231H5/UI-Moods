@@ -690,27 +690,10 @@
 
 /* ---------------------------------------------------------------- chat */
 
-.bubble {
-  max-width: 74%;
-  padding: 10px 13px;
-  border-radius: var(--mood-radii-block);
-  background: var(--mood-colors-panel);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  font-size: var(--mood-typography-body-size);
-  color: var(--mood-colors-text);
-}
-
-.bubble.out {
-  align-self: flex-end;
-  background: var(--mood-colors-accent);
-  border-color: var(--mood-colors-accent);
-  color: var(--mood-colors-on-accent-solid);
-}
-
-.bubble .b-time { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); margin-top: 4px; }
-.bubble.out .b-time { color: var(--mood-colors-on-accent-solid); }
-
-.chat-list { display: flex; flex-direction: column; gap: 10px; }
+/* A conversation is the component layer's chat now: the column of messages,
+   the bubble each one stands in, the words in it and the time under them.
+   The message of the reader's own says so on itself. Nothing is left here
+   for it. */
 
 /* ----------------------------------------------------------------- code */
 

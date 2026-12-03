@@ -214,7 +214,7 @@ The component library is new, and the honest limits are these:
   renamed, 21 equivalent, 1 102 skipped), 206 slots (171 covered, 35 skipped),
   301 events (88 covered, 1 renamed, 2 equivalent, 210 skipped) — 0 gaps on
   all three axes**.
-- **85 components so far, covering all 82 Element Plus components** — the
+- **86 components so far, covering all 82 Element Plus components** — the
   library started with fifteen (button, input, textarea, select, field, switch,
   checkbox, radio, slider, badge, tag, alert, card, progress, empty, divider,
   skeleton) and now covers the whole Element Plus surface: Basic, Form, Data,
@@ -233,7 +233,7 @@ The component library is new, and the honest limits are these:
   `schemas/arco-parity.json` maps both ways — each manifest names the Arco
   tags it covers, and each Arco component this library does not carry is
   named with its reason. The run today: **113 of Arco's 118 published tags
-  covered, 5 not carried, 0 gaps**, and 17 manifests here that Arco does not
+  covered, 5 not carried, 0 gaps**, and 18 manifests here that Arco does not
   have (the segmented control, the tour, the three virtual lists, the text and
   icon helpers). The five Arco components that are not carried are a comment
   block, the overflow list, and the three parts of the drag and drop lists —
@@ -248,21 +248,22 @@ The component library is new, and the honest limits are these:
 - **The app packs are being moved onto the components, and the move is
   partial** — the table in `schemas/app-migration.json` says where each of the
   48 block types stands, and `node tools/app-migration.mjs` writes the report
-  that `validate` checks against the code. The run today: **38 block types on
+  that `validate` checks against the code. The run today: **39 block types on
   the component layer** (the row layout, the notice, the card, the progress
   bar, the price panel, the carousel's slides, the field, the settings row, the
   search bar, the segmented row, the tab strip, the run of steps, the slider,
   the timeline, the empty state, the skeleton, the page's heading, the section
   heading, the figure on a tile, the label and the value, the order card, the
   state chip, the filter chip, the media cell, the app bar, the tab bar, the
-  score, the score ring, the sheet, the picture and the banner — 692 of the 776
+  score, the score ring, the sheet, the picture, the banner and the
+  conversation — 695 of the 776
   block instances), **none left
   planned** — every block
   is either the component's own markup or the app pack's own, with the reason
-  written down — and **10 the app pack's own**,
+  written down — and **9 the app pack's own**,
   each with the reason written down (the phone's own status bar, the week strip
-  beside the calendar, the map, the conversation, the board, the file list, the
-  code block). The shared screen stylesheet is 10 366 bytes shorter than it was
+  beside the calendar, the map, the board, the file list, the
+  code block). The shared screen stylesheet is 10 865 bytes shorter than it was
   before the app packs stood on the component layer. The two
   layers can still drift: a block that is the app pack's own is painted by
   `templates/app/app.css`, and the component layer knows nothing about it.
@@ -288,18 +289,18 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 59 904 measurements, zero failures. A host that puts the library
+  32 moods: 60 192 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **The Vue layer's parts are measured empty, the host's filled ones are not**
   — every wrapper is rendered with nothing in it and the browser is asked what
-  each part occupies: 85 wrappers, 101 parts allowed to stand empty, nothing
+  each part occupies: 86 wrappers, 101 parts allowed to stand empty, nothing
   else. The four that were not — the card's header and footer, the drawer's
   footer and the colour picker's footer — were each a strip with a rule and
   nothing under it. What is outside it: a part that is filled but whose
   content does not fit is the text's own business, and the geometry probe
   measures that.
 - **The layout probe does not look inside a drawing** — the geometry probe
-  measures the boxes the browser laid out: 138 304 measurements across 85
+  measures the boxes the browser laid out: 139 008 measurements across 86
   components and 32 moods, zero failures. The inside of an SVG is not
   measured, because an SVG carries a coordinate system of its own and two
   shapes crossing in it is how a picture is drawn. The drawing's own box is
@@ -309,16 +310,16 @@ The component library is new, and the honest limits are these:
   art.
 - **Right-to-left is measured on the library's own markup only** — the probe
   renders every documented example twice and holds the two readings against
-  each other: 4 354 boxes, zero failures. What is outside it: the mood
+  each other: 4 374 boxes, zero failures. What is outside it: the mood
   specimens and the 60 app-pack screens are still written left-to-right, and
   the library cannot tell a host that a *placement* should follow the reading
   direction. The modifiers that name a side — `.um-drawer--left`,
   `.um-tooltip--left`, `.um-input-number--left` — stay physical on purpose,
   because the name is the contract.
 - **The package is checked, but it is not published** — the tarball is
-  correct: 210 public names resolve through the `exports` map, the Vue package
+  correct: 212 public names resolve through the `exports` map, the Vue package
   imports through those names and renders, and the split stylesheet in `css/`
-  measures the same 59 904 times with the same zero failures as the whole
+  measures the same 60 192 times with the same zero failures as the whole
   sheet. What has not happened is `npm publish`; until it does, the library is
   consumed from the repository or from a local `npm install ./path`.
 - **Motion is reduced, not removed** — when a reader has asked for reduced

@@ -149,6 +149,7 @@
 .um-card, .um-card *,
 .um-carousel, .um-carousel *,
 .um-cascader, .um-cascader *,
+.um-chat, .um-chat *,
 .um-checkbox, .um-checkbox *,
 .um-checkbox-group, .um-checkbox-group *,
 .um-collapse, .um-collapse *,
@@ -250,6 +251,7 @@
 .um-card, .um-card *,
 .um-carousel, .um-carousel *,
 .um-cascader, .um-cascader *,
+.um-chat, .um-chat *,
 .um-checkbox, .um-checkbox *,
 .um-checkbox-group, .um-checkbox-group *,
 .um-collapse, .um-collapse *,
@@ -7647,6 +7649,106 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 1.2em;
 }
+
+/* ============================================================================
+   Chat
+   ========================================================================== */
+
+/* A column of messages.
+
+   A message is a bubble, and a bubble stands on one side of the column: the
+   one that came to the reader on the start side, the one the reader sent on
+   the end side. The side is the host's decision — the library cannot tell
+   whose message a bubble is — and it is written on the message itself.
+
+   The sides are written logically, so a conversation that is read the other
+   way round is the same markup with the two sides swapped: the reader's own
+   message is still at the end of their own line. */
+.um-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--um-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-body);
+  line-height: 1.5;
+}
+
+/* One message. The column is a ul and a message is an li, so the reader is
+   told how many messages there are.
+
+   The bubble may not take more than three quarters of the line, so that a
+   conversation reads as a conversation and not as a column of blocks. */
+.um-chat__item {
+  display: flex;
+  flex-direction: column;
+  max-width: 74%;
+}
+
+/* The reader's own message stands at the end of the line. */
+.um-chat__item--mine {
+  align-self: flex-end;
+}
+
+/* The bubble. It is a panel: the container surface, the mood's own edge and
+   the mood's own radius, with the panel's own padding inside it. */
+.um-chat__bubble {
+  padding: var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-container);
+  color: var(--um-text-regular);
+}
+
+/* The reader's own bubble is the brand fill, in the foreground that was
+   derived for that fill — the same pair the brand's own solid fill carries,
+   so the promise about contrast holds in every mood, including the ones whose
+   brand colour is a bright yellow on a light page.
+
+   The edge takes the fill too: a rule of another colour around a filled
+   bubble would draw a second shape around the first one. */
+.um-chat__item--mine .um-chat__bubble {
+  border-color: var(--um-color-primary);
+  background: var(--um-color-primary);
+  color: var(--um-color-primary-on);
+}
+
+/* The words. They are the reader's own text, and they wrap rather than push
+   the bubble wider than it may be. */
+.um-chat__text {
+  overflow-wrap: anywhere;
+}
+
+/* The time under the words. It is smaller than the words and it is the
+   quietest thing in the bubble; the gap between them is a hair, because the
+   time belongs to the message and not to a block of its own. */
+.um-chat__time {
+  display: block;
+  margin-block-start: 4px;
+  font-size: var(--um-font-size-caption);
+  color: var(--um-text-secondary);
+}
+
+/* On the reader's own bubble the time stands on the brand fill, so it takes
+   the foreground that was derived for that fill rather than the page's own
+   secondary text colour, which would be a different thing entirely. */
+.um-chat__item--mine .um-chat__time {
+  color: var(--um-color-primary-on);
+}
+
+/* A part with nothing in it takes no room. The words and the time are
+   written out whether they have anything in them or not, so an empty time
+   would leave a gap under the words; and a bubble whose words and time are
+   both empty would leave a little rounded box standing there saying
+   nothing. */
+.um-chat__text:empty,
+.um-chat__time:empty { display: none; }
+
+.um-chat__bubble:not(:has(> :not(:empty))) { display: none; }
 
 /* ============================================================================
    Collapse

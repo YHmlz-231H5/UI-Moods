@@ -816,6 +816,23 @@
       "props": 16
     },
     {
+      "id": "chat",
+      "name": "Chat",
+      "nameZh": "对话",
+      "category": "data",
+      "element": "ul, li, div, span, time",
+      "summary": "A column of messages. Each one is a bubble that stands on one side of the column — the one that came to the reader on the start side, the one the reader sent on the end side — and the words and the time in it are the host's.",
+      "since": "1.1.0",
+      "file": "components/chat/manifest.json",
+      "style": "components/chat/style.css",
+      "doc": "site/component/chat.html",
+      "variants": 0,
+      "sizes": 0,
+      "states": 1,
+      "parts": 4,
+      "props": 3
+    },
+    {
       "id": "collapse",
       "name": "Collapse",
       "nameZh": "折叠面板",
