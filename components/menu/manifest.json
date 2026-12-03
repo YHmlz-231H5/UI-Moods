@@ -189,8 +189,8 @@
   "slots": [
     {
       "name": "icon",
-      "description": "The glyph in front of an entry. It goes inside the icon slot, which is empty by default.",
-      "descriptionZh": "条目前面的图标,放在图标位里。图标位默认是空的。"
+      "description": "The glyph in front of an entry. It goes inside the icon slot, which is empty by default. The slot is one em square and it holds the space: the glyph is the host's to size, and a mark drawn larger than the slot on purpose — the way a phone's tab bar draws its marks — is not shrunk to fit it.",
+      "descriptionZh": "条目前面的图标,放在图标位里。图标位默认是空的。图标位是一个 em 见方的盒子,它占的是位置:图形多大由使用方定,故意画得比图标位大的标记(手机底栏就是这样)不会被缩到框里。"
     },
     {
       "name": "default",

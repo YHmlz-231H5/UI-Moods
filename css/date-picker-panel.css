@@ -406,6 +406,17 @@
   display: none;
 }
 
+/* The button gives way to the mark, but it still holds it: a mark that is
+   bigger than the button is capped by it rather than hanging over the
+   calendar. */
+.um-date-picker-panel__prev > svg,
+.um-date-picker-panel__next > svg,
+.um-date-picker-panel__prev-year > svg,
+.um-date-picker-panel__next-year > svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
 .um-date-picker-panel--sm .um-date-picker-panel__cell {
   min-height: var(--um-height-sm);
   font-size: var(--um-font-size-caption);

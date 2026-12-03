@@ -36,8 +36,8 @@
   "slots": [
     {
       "name": "default",
-      "description": "The glyph inside the frame. The library draws its own shapes from the `name` prop; a glyph brought here takes their place, so the two never sit on top of each other.",
-      "descriptionZh": "方框里的图形。库自己按 `name` 画出形状;放进来的图形会取代它们,两者不会叠在一起。"
+      "description": "The glyph inside the frame. The library draws its own shapes from the `name` prop; a glyph brought here takes their place, so the two never sit on top of each other. The frame holds it: a drawing that carries a size of its own is scaled to the frame instead of hanging over what stands beside it.",
+      "descriptionZh": "方框里的图形。库自己按 `name` 画出形状;放进来的图形会取代它们,两者不会叠在一起。框会托住它:自带尺寸的图形会被缩到框里,而不是压到旁边的东西上。"
     }
   ],
   "events": [],
@@ -71,6 +71,14 @@
       "description": "An icon that carries the message on its own is given a name, and it is announced as an image with that name. An icon beside a word stays hidden, because the word already says it.",
       "descriptionZh": "自己就承载那句话的图标要给它一个名字,它会被当作带着这个名字的图片播报。图标旁边已经有文字的仍然隐藏,因为那句话已经说过了。",
       "markup": "<span class=\"um-icon um-icon--close\" role=\"img\" aria-label=\"Dismiss\"></span>\n<span class=\"um-icon um-icon--dot\" aria-hidden=\"true\"></span>\n<span>Running</span>"
+    },
+    {
+      "id": "a-glyph-of-your-own",
+      "title": "A glyph of your own",
+      "titleZh": "自带图形",
+      "description": "A drawing the host brings takes the place of the shape the library would have drawn — the tick of `um-icon--check` steps aside for it, so the two are never drawn on top of each other. The frame holds the drawing: these two carry a size of their own, and they are scaled to the frame instead of hanging over the words beside them.",
+      "descriptionZh": "使用方带来的图形会取代库本来要画的形状 —— `um-icon--check` 的勾会给它让位,两者不会叠在一起。框会托住这个图形:这里两个图形都自带尺寸,它们被缩进框里,而不是压到旁边的文字上。",
+      "markup": "<span class=\"um-icon um-icon--check\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg></span>\n<span class=\"um-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg></span>\n<span>Syncing</span>"
     }
   ],
   "notes": "The glyphs are drawn, not typed. A character would have to be in the markup, and a font would have to be loaded, and both put the shape of the mark in the document instead of in the theme — where the weight, the colour and the size are decided. Drawn here, the same seven marks work in every mood, and a mark that sits in a button takes the button's own colour.",

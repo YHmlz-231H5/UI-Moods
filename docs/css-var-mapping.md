@@ -533,7 +533,7 @@ browser composites what is really on the page — so the pages are measured too.
 `tools/probe/contrast.html` loads every component's live examples, walks the
 whole document once per mood, and measures the colours the browser actually
 painted: the foreground it resolved, and the background composited through
-every layer between the element and the page. the current run is **59 616
+every layer between the element and the page. the current run is **59 904
 measurements across 84 components and 32 moods, with zero failures**.
 
 Four things the probe had to learn, each of them a false alarm in the first
@@ -595,16 +595,16 @@ for a while, and the contrast probe reported zero failures on every one of
 its sixty examples in all thirty-two moods.
 
 `tools/probe/geometry.html` measures the boxes the browser laid out. The
-current run is **134 688 measurements across 84 components and 32 moods, with
+current run is **138 304 measurements across 85 components and 32 moods, with
 zero failures**, and it is a command in exactly the same way:
 
 ```
 audit-render · component layout · geometry
-  measurements: 93632
+  measurements: 138304
   failures: 0
 ```
 
-Four things it had to learn, each of them a false alarm in the first place:
+Five things it had to learn, each of them a false alarm in the first place:
 
 - **A dimmed picture is not the only way to be wrong.** A box that is exactly
   where it was asked to be can still hold a word that does not fit: a date
@@ -623,6 +623,17 @@ Four things it had to learn, each of them a false alarm in the first place:
   its container holds a placeholder size rather than the real one. The
   content is genuinely taller than the box it sits in — that is what the
   browser is for.
+- **The inside of a drawing is not a layout.** An SVG carries a coordinate
+  system of its own, and the shapes in it are drawn where the drawing says
+  they are: a disc over a panel is how a picture is made, and the two
+  overlapping is the point of the picture. The banner's example draws a
+  panel and a disc that cross, and the probe reported **128 rows** of
+  "overlap" across the thirty-two moods before it was taught the difference.
+  The drawing's own box is still measured, as a child of whatever holds it —
+  and the report has to be able to say *which* element it was talking
+  about, which on an SVG element means reading the class from the attribute:
+  `className` on one of them is an `SVGAnimatedString`, and a report that
+  says "[object SVGAnimatedString]" says nothing.
 
 And one thing it learned from the library's own semantics: **a row is a
 row.** Two elements marked `role="row"` whose vertical ranges overlap are
@@ -634,6 +645,16 @@ asked to be.
 A measuring instrument that has never been shown to fail is not known to
 work, so the broken layout was put back on purpose: the probe reported 384
 failures on it, and 0 once it was fixed again.
+
+The same test was run on the change that taught the probe about drawings,
+because an instrument that has been taught to see less is worse than one that
+was wrong: the banner's figure was pulled two hundred pixels over the words
+beside it, and the probe reported **64 rows** of overlap — and the report
+named the two elements it was talking about, which is the other half of the
+fix. A smaller overlap — forty pixels, a seventh of the smaller box — was
+**not** reported, and that is the threshold the probe has always used: a real
+overlap has to cover a fifth of the smaller box, so that a hair of rounding
+and a hair of a shadow do not bury the findings that matter.
 
 ### The third instrument: motion
 
@@ -688,7 +709,7 @@ not re-implement the resolver: it uses Node's own, resolving the package by
 its own name through the `exports` field.
 
 ```
-package: PASS — 208 public names resolved, 84 components and 32 moods published, Vue renders
+package: PASS — 210 public names resolved, 84 components and 32 moods published, Vue renders
 ```
 
 That is 208 names — every component's Vue wrapper, every component's CSS
@@ -712,7 +733,7 @@ audit-render · the published package · package
   failures: 0
 ```
 
-The same 59 616 measurements and the same zero failures. A host that links one
+The same 59 904 measurements and the same zero failures. A host that links one
 file per component gets the library the whole sheet would have given it.
 
 ### The fifth instrument: the rules the browser kept

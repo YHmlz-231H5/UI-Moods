@@ -43,8 +43,8 @@ npm run audit-ep-api         # the prop names, against Element Plus
 npm run audit-ep-values      # the values each prop takes, against Element Plus
 
 # 4. Measure the rendered result
-node tools/audit-render.mjs contrast      # 58 688 measurements, 0 failures
-node tools/audit-render.mjs geometry      # 134 688 measurements, 0 failures
+node tools/audit-render.mjs contrast      # 59 904 measurements, 0 failures
+node tools/audit-render.mjs geometry      # 138 304 measurements, 0 failures
 node tools/audit-render.mjs package       # the split stylesheet, same numbers
 node tools/audit-render.mjs motion --reduced-motion   # the motion contract
 node tools/audit-render.mjs validity      # the rules the browser kept

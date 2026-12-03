@@ -198,6 +198,18 @@
 &lt;span class=&quot;um-icon um-icon--dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
 &lt;span&gt;Running&lt;/span&gt;</pre>
       </div>
+<div class="example">
+        <div class="example__title">A glyph of your own · 自带图形</div>
+        <div class="example__desc">A drawing the host brings takes the place of the shape the library would have drawn — the tick of `um-icon--check` steps aside for it, so the two are never drawn on top of each other. The frame holds the drawing: these two carry a size of their own, and they are scaled to the frame instead of hanging over the words beside them.</div>
+        <div class="example__demo">
+<span class="um-icon um-icon--check" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+<span class="um-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg></span>
+<span>Syncing</span>
+        </div>
+        <pre class="example__code">&lt;span class=&quot;um-icon um-icon--check&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;24&quot; height=&quot;24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M13 2 4 14h7l-1 8 9-12h-7z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;span class=&quot;um-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;24&quot; height=&quot;24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;span&gt;Syncing&lt;/span&gt;</pre>
+      </div>
       <h2 class="site-heading">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
@@ -228,7 +240,7 @@
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
-      <tr><td><span class="api__name"><code>default</code></span></td><td>The glyph inside the frame. The library draws its own shapes from the `name` prop; a glyph brought here takes their place, so the two never sit on top of each other.</td></tr>
+      <tr><td><span class="api__name"><code>default</code></span></td><td>The glyph inside the frame. The library draws its own shapes from the `name` prop; a glyph brought here takes their place, so the two never sit on top of each other. The frame holds it: a drawing that carries a size of its own is scaled to the frame instead of hanging over what stands beside it.</td></tr>
       </tbody>
     </table>
 

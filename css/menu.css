@@ -115,7 +115,10 @@
 }
 
 /* The icon slot is empty on purpose: the host fills it with its own glyph.
-   The slot only holds the space, so the text does not move when it does. */
+   The slot only holds the space, so the text does not move when it does.
+   The glyph is the host's to size: a menu in a phone's tab bar draws its
+   marks bigger than the slot on purpose, and the slot is not going to
+   shrink them. */
 .um-menu__icon {
   display: inline-block;
   flex: none;

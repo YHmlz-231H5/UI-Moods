@@ -51,10 +51,37 @@ const TOL = 1;
 
 /**
  * The tag and classes of an element, for the report.
+ *
+ * The class is read from the attribute rather than from `className`, because on
+ * an SVG element `className` is an `SVGAnimatedString` and not a string:
+ * reading it that way writes "[object SVGAnimatedString]" into the report and
+ * says nothing about which element it was talking about.
  */
 function label(el) {
-  const cls = (el.className || "").toString().trim().split(/\s+/).filter(Boolean).join(".");
+  const cls = (el.getAttribute?.("class") ?? "").trim().split(/\s+/).filter(Boolean).join(".");
   return el.tagName.toLowerCase() + (cls ? "." + cls : "");
+}
+
+/**
+ * The namespace the shapes of a drawing live in.
+ */
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/**
+ * A shape inside an SVG is a picture, not a box.
+ *
+ * An SVG carries a coordinate system of its own, and the shapes in it are
+ * drawn where the drawing says they are: a disc over a panel is how a picture
+ * is made, and the two overlapping is the point of the picture. The layout
+ * checks are about boxes in the flow — the ones the browser laid out — so the
+ * inside of a drawing is not measured. The drawing's own box is measured, as a
+ * child of whatever holds it.
+ */
+function isInsideSvg(el) {
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+    if (node.namespaceURI === SVG_NS) return true;
+  }
+  return false;
 }
 
 /**
@@ -158,6 +185,9 @@ function boxes(el) {
 function checkOverflow(el, parent, rows) {
   if (!parent || parent.nodeType !== 1) return;
   if (!isLibraryBox(el)) return;
+  // A shape in a drawing is clipped by the drawing, so it is allowed to reach
+  // past the box the browser gave the picture.
+  if (isInsideSvg(el)) return;
   // A rotated element's *visual* box is larger than the box it occupies: a
   // leaning slash turns a narrow rectangle into a wide diagonal. Comparing
   // the transformed bounding box with the parent would report a decoration as
@@ -227,6 +257,9 @@ function mayOverlap(el) {
 }
 
 function checkOverlap(parent, rows) {
+  // The inside of a drawing is not a layout: two shapes overlapping in a
+  // picture is how the picture is drawn.
+  if (!parent || parent.namespaceURI === SVG_NS) return;
   const kids = [];
   for (const child of parent.children) {
     if (isHidden(child)) continue;

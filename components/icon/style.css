@@ -22,6 +22,31 @@
 .um-icon--sm { font-size: var(--um-font-size-caption); }
 .um-icon--lg { font-size: var(--um-font-size-title); }
 
+/* A glyph the host brings takes the place of the shape the library would have
+   drawn. Two things have to happen for that to be true, and neither of them
+   is the wrapper's job:
+
+   The glyph is sized to the frame. An SVG with no size of its own already
+   fills the box, because the box is one em and the drawing has no size to
+   keep. An SVG that carries a size of its own — and most do — would burst out
+   of a frame this small: twenty-four pixels of drawing in a fourteen-pixel
+   box, hanging over everything beside it.
+
+   And the drawn shape steps aside. The tick of `um-icon--check` is a
+   pseudo-element, so it is still there underneath a glyph the host brought,
+   and the two are drawn on top of each other. The frame decides which one is
+   seen. */
+.um-icon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.um-icon:has(> svg)::before,
+.um-icon:has(> svg)::after {
+  display: none;
+}
+
 /* The tick: two borders and a turn, the same drawing the checkbox uses. The
    short arm is the bottom border and the long one the right border, so the
    corner where they meet is the point of the tick. The offsets put the drawn

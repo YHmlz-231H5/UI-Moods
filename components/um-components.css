@@ -594,6 +594,31 @@
 .um-icon--sm { font-size: var(--um-font-size-caption); }
 .um-icon--lg { font-size: var(--um-font-size-title); }
 
+/* A glyph the host brings takes the place of the shape the library would have
+   drawn. Two things have to happen for that to be true, and neither of them
+   is the wrapper's job:
+
+   The glyph is sized to the frame. An SVG with no size of its own already
+   fills the box, because the box is one em and the drawing has no size to
+   keep. An SVG that carries a size of its own — and most do — would burst out
+   of a frame this small: twenty-four pixels of drawing in a fourteen-pixel
+   box, hanging over everything beside it.
+
+   And the drawn shape steps aside. The tick of `um-icon--check` is a
+   pseudo-element, so it is still there underneath a glyph the host brought,
+   and the two are drawn on top of each other. The frame decides which one is
+   seen. */
+.um-icon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.um-icon:has(> svg)::before,
+.um-icon:has(> svg)::after {
+  display: none;
+}
+
 /* The tick: two borders and a turn, the same drawing the checkbox uses. The
    short arm is the bottom border and the long one the right border, so the
    corner where they meet is the point of the tick. The offsets put the drawn
@@ -3121,6 +3146,17 @@
 .um-date-picker-panel__next-year:has(> *)::before,
 .um-date-picker-panel__next-year:has(> *)::after {
   display: none;
+}
+
+/* The button gives way to the mark, but it still holds it: a mark that is
+   bigger than the button is capped by it rather than hanging over the
+   calendar. */
+.um-date-picker-panel__prev > svg,
+.um-date-picker-panel__next > svg,
+.um-date-picker-panel__prev-year > svg,
+.um-date-picker-panel__next-year > svg {
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .um-date-picker-panel--sm .um-date-picker-panel__cell {
@@ -11113,7 +11149,10 @@
 }
 
 /* The icon slot is empty on purpose: the host fills it with its own glyph.
-   The slot only holds the space, so the text does not move when it does. */
+   The slot only holds the space, so the text does not move when it does.
+   The glyph is the host's to size: a menu in a phone's tab bar draws its
+   marks bigger than the slot on purpose, and the slot is not going to
+   shrink them. */
 .um-menu__icon {
   display: inline-block;
   flex: none;

@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **59 616 measurements with zero failures**, and a change that
+   current run is **59 904 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — the word `a11y`
@@ -543,6 +543,26 @@ switcher over all 32 themes.
   the words never see it. The same rule is why the library's cards paint a
   flattened surface in one layer rather than a translucent fill: a fill that
   lets the decoration through lets the decoration change it.
+- **A slot has to hold what the host puts in it — when the slot's promise is
+  that the mark takes the place of the library's own.** The camera measured two
+  frames that broke that promise. `um-icon` is a one-em frame, and an SVG
+  carrying a size of its own — twenty-four pixels of drawing — burst out of a
+  fourteen-pixel frame by ten pixels on each side; `um-menu__icon` is one em
+  square and the same drawing burst out of it by twelve. A drawing with no
+  size of its own already fitted, which is why the breakage only showed up
+  when the host brought a real icon. So the icon's frame holds the mark: the
+  drawing is scaled to the frame, and where the library draws a shape of its
+  own in that slot, the shape steps aside for the host's mark — which is what
+  `um-icon`'s manifest already promised and only the Vue wrapper kept. The
+  promise has to be in the stylesheet, or it only holds for the people who use
+  the wrapper.
+  The menu's slot is the other kind, and the difference matters: it only
+  **holds the space** — a menu in a phone's tab bar draws its marks larger
+  than the slot on purpose, and the app packs did exactly that. Forcing the
+  mark to the slot there pushed every tab-bar icon down by six pixels: the
+  pixel difference caught it on sixty screens, and the rule was taken back
+  out. **A frame that is a picture's size holds the picture; a frame that is
+  only a space reservation leaves the size to the host.**
 - A `var(--mood-*)` that **names nothing** is the quietest defect there is:
   the browser drops the declaration at computed-value time and the colour falls
   back to whatever the element inherited. The app packs' index cards painted a

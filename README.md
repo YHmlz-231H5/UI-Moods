@@ -231,7 +231,7 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **4 263 boxes
+example twice and holds the two readings against each other: **4 354 boxes
 read in two directions, zero failures**.
 
 ### The CSS is the product; Vue is a thin layer on top
@@ -375,10 +375,10 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **59 616 measurements, zero failures**. A second
+  browser actually painted: **59 904 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
-  fourth measures the *published* package: the same 59 616 measurements against
+  fourth measures the *published* package: the same measurement against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
 - **Motion is a reader's choice.** 367 of the library's elements move when the
@@ -396,7 +396,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 4 263 boxes are read in two
+  along the reading direction turns with it. 4 354 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -720,15 +720,15 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 59 616 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 137 088 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 59 616 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 652 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 022 rules, 0 failures |
+| `contrast` | do the colours read? | 59 904 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 138 304 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 59 936 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 677 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 036 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 45 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 329 boxes, 0 failures |
-| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 608 measurements, 0 failures |
-| `a11y` | does the markup hold together — do the names point at something that is there? | 1 194 measurements, 0 failures |
+| `rtl` | does the library still read from the right? | 4 354 boxes, 0 failures |
+| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 44 800 measurements, 0 failures |
+| `a11y` | does the markup hold together — do the names point at something that is there? | 1 197 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 9 measurements, 0 failures |
 | `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |

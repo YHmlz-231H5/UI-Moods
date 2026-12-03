@@ -342,23 +342,23 @@
     },
     {
       "name": "prev-month",
-      "description": "The mark in the button that goes back a month. The drawn chevron steps aside for it, so the host's own mark is what the reader sees.",
-      "descriptionZh": "回到上一个月的那个按钮里的标记。画出来的那个小尖角会让开,所以读者看到的是宿主自己的标记。"
+      "description": "The mark in the button that goes back a month. The drawn chevron steps aside for it, so the host's own mark is what the reader sees, and the button holds the mark: one bigger than the button is capped by it.",
+      "descriptionZh": "回到上一个月的那个按钮里的标记。画出来的那个小尖角会让开,所以读者看到的是宿主自己的标记。按钮也会托住这个标记:比按钮大的那个会被按钮压住。"
     },
     {
       "name": "next-month",
-      "description": "The mark in the button that goes forward a month. The drawn chevron steps aside for it, so the host's own mark is what the reader sees.",
-      "descriptionZh": "走到下一个月的那个按钮里的标记。画出来的那个小尖角会让开,所以读者看到的是宿主自己的标记。"
+      "description": "The mark in the button that goes forward a month. The drawn chevron steps aside for it, so the host's own mark is what the reader sees, and the button holds the mark: one bigger than the button is capped by it.",
+      "descriptionZh": "走到下一个月的那个按钮里的标记。画出来的那个小尖角会让开,所以读者看到的是宿主自己的标记。按钮也会托住这个标记:比按钮大的那个会被按钮压住。"
     },
     {
       "name": "prev-year",
-      "description": "The mark in the button that goes back a year. The drawn pair of chevrons steps aside for it, so the host's own mark is what the reader sees.",
-      "descriptionZh": "回到上一年的那个按钮里的标记。画出来的那对小尖角会让开,所以读者看到的是宿主自己的标记。"
+      "description": "The mark in the button that goes back a year. The drawn pair of chevrons steps aside for it, so the host's own mark is what the reader sees, and the button holds the mark: one bigger than the button is capped by it.",
+      "descriptionZh": "回到上一年的那个按钮里的标记。画出来的那对小尖角会让开,所以读者看到的是宿主自己的标记。按钮也会托住这个标记:比按钮大的那个会被按钮压住。"
     },
     {
       "name": "next-year",
-      "description": "The mark in the button that goes forward a year. The drawn pair of chevrons steps aside for it, so the host's own mark is what the reader sees.",
-      "descriptionZh": "走到下一年的那个按钮里的标记。画出来的那对小尖角会让开,所以读者看到的是宿主自己的标记。"
+      "description": "The mark in the button that goes forward a year. The drawn pair of chevrons steps aside for it, so the host's own mark is what the reader sees, and the button holds the mark: one bigger than the button is capped by it.",
+      "descriptionZh": "走到下一年的那个按钮里的标记。画出来的那对小尖角会让开,所以读者看到的是宿主自己的标记。按钮也会托住这个标记:比按钮大的那个会被按钮压住。"
     }
   ],
   "events": [
