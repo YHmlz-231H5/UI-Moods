@@ -12,8 +12,8 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 6 |
-| 应用包样式表的规则 | 136 条,14802 字节 |
+| 还没搬的块类型 | 5 |
+| 应用包样式表的规则 | 131 条,14287 字节 |
 
 ## 样式表的字节去了哪
 
@@ -21,11 +21,11 @@
 
 | 谁带着 | 字节 |
 | --- | --- |
-| 还没搬的块 | 2366 |
-| 已搬的块自己还留着的 | 11615 |
+| 还没搬的块 | 1761 |
+| 已搬的块自己还留着的 | 11705 |
 | 页面自己的壳 | 652 |
 | 谁都不画的 | 169 |
-| **合计** | **14802** |
+| **合计** | **14287** |
 
 ## 按次数排
 
@@ -34,7 +34,6 @@
 | `statusbar` | own | 60 | 3 | 438 |
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 556 |
-| `tree` | own | 1 | 6 | 605 |
 | `footer` | own | 0 | 5 | 697 |
 | `spacer` | own | 0 | 0 | 0 |
 
@@ -74,21 +73,6 @@
 | `.code .c-key` | 75 |  |
 | `.code .c-str` | 52 |  |
 | `.code .c-cmt` | 59 |  |
-
-### `tree` —— own(1 次,605 字节)
-
-> the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree
-
-画的类:`tr` `tr-meta` `tr-name` `tree`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.tree` | 52 |  |
-| `.tree .tr` | 261 |  |
-| `.tree .tr:last-child` | 46 |  |
-| `.tree .tr svg` | 103 |  |
-| `.tree .tr .tr-name` | 32 |  |
-| `.tree .tr .tr-meta` | 111 |  |
 
 ### `footer` —— own(0 次,697 字节)
 
@@ -142,6 +126,7 @@
 | `fab` | `button` | 3 | 2 | 75 |
 | `slider` | `slider` | 2 | 2 | 225 |
 | `kanban` | `card` | 1 | 4 | 653 |
+| `tree` | `list` | 1 | 1 | 90 |
 | `empty` | `empty` | 1 | 1 | 44 |
 | `skeleton` | `skeleton` | 0 | 1 | 84 |
 

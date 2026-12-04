@@ -897,15 +897,24 @@ const BLOCKS = {
       )
       .join("")}</div>`,
 
+  // A list of files is not a tree. The library's tree is a disclosure — a
+  // branch that opens and closes, and the browser keeps its state — and this
+  // is a flat list of files with a mark and a note beside each. So it is the
+  // library's list: the row, the leading part the mark stands in, the body the
+  // name stands in, the trailing part the note stands in, and the rule between
+  // two rows. What is left is the pack's own glyph and the size it is drawn
+  // at, because the library ships no glyph.
   tree: (b) =>
-    `<div class="tree">${(b.items ?? [])
+    `<ul class="um-list">${(b.items ?? [])
       .map(
         (it) =>
-          `<div class="tr">${icon(it.icon ?? "file")}` +
-          `<span class="tr-name">${esc(it.name ?? "")}</span>` +
-          (it.meta ? `<span class="tr-meta">${esc(it.meta)}</span>` : "") + `</div>`,
+          `<li class="um-list__item">` +
+          `<span class="um-list__leading tr-icon">${icon(it.icon ?? "file")}</span>` +
+          `<span class="um-list__body"><span class="um-list__title">${esc(it.name ?? "")}</span></span>` +
+          (it.meta ? `<span class="um-list__meta">${esc(it.meta)}</span>` : "") +
+          `</li>`,
       )
-      .join("")}</div>`,
+      .join("")}</ul>`,
 
   // A conversation is the library's chat now: the column of messages, the
   // bubble each one stands in, the words in it and the time under them. The

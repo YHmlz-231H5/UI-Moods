@@ -682,20 +682,12 @@
 
 /* ---------------------------------------------------------------- tree */
 
-.tree { display: flex; flex-direction: column; }
-.tree .tr {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  font-size: var(--mood-typography-body-size);
-  color: var(--mood-colors-text);
-}
-.tree .tr:last-child { border-bottom: none; }
-.tree .tr svg { width: 15px; height: 15px; color: var(--mood-colors-text-secondary); flex-shrink: 0; }
-.tree .tr .tr-name { flex: 1; }
-.tree .tr .tr-meta { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
+/* A list of files is not a tree, so it is the library's list: the row, the
+   leading part the mark stands in, the body the name stands in, the trailing
+   part the note stands in, and the rule between two rows. What is left here
+   is the pack's own glyph and the size it is drawn at — the library ships no
+   glyph. */
+.tr-icon svg { width: 15px; height: 15px; color: var(--mood-colors-text-secondary); }
 
 /* --------------------------------------------------------------- kanban */
 
