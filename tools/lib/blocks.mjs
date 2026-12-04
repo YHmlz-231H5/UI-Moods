@@ -1026,11 +1026,30 @@ const BLOCKS = {
 
   /* --- misc --- */
 
+  // A map is a picture of a place with a pin on it, and the picture is the
+  // library's image: the frame that holds it, the shape and the rule around
+  // it, and the fill under it. The pin is the library's avatar in its brand
+  // fill — the disc, the colour of the disc and the foreground on it — with
+  // the pack's own glyph in the icon slot, because the library ships no
+  // glyph. The words on the map are the library's typography in its extra
+  // run, and they stand where the pack puts them, the way a price stands over
+  // a card's picture.
+  //
+  // What is left is the pack's: the height the map stands at, the mark that
+  // says what the picture is, and where the pin and the words stand.
   map: (b) =>
-    `<div class="map">${icon(b.icon ?? "location")}` +
-    (b.pin ? `<span class="map-pin">${icon("location")}</span>` : "") +
-    (b.label ? `<span style="position:absolute;bottom:10px;left:12px;font-size:var(--mood-typography-label-size)">${esc(b.label)}</span>` : "") +
-    `</div>`,
+    `<figure class="um-image um-image--fluid um-image--surface um-image--rounded um-image--bordered map">` +
+    `<div class="um-image__frame">` +
+    `<span class="map-mark" aria-hidden="true">${icon(b.icon ?? "location")}</span>` +
+    (b.pin
+      ? `<span class="um-avatar um-avatar--sm um-avatar--brand map-pin">` +
+        `<span class="um-avatar__icon" aria-hidden="true">${icon("location")}</span>` +
+        `</span>`
+      : "") +
+    (b.label
+      ? `<span class="um-typography um-typography__extra map-label">${esc(b.label)}</span>`
+      : "") +
+    `</div></figure>`,
 
   // The week of days is the library's date strip: a group of radios, so the
   // browser keeps exactly one of them picked and the arrow keys move the

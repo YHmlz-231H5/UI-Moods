@@ -13,13 +13,13 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **40** |
+| **已是组件层的块类型** | **41** |
 | 待迁移(组件层有对应件) | 0 |
-| 应用包自己的块类型 | 8 |
-| **已迁移的块实例** | **702 / 776** |
+| 应用包自己的块类型 | 7 |
+| **已迁移的块实例** | **709 / 776** |
 | 待迁移的块实例 | 0 |
-| 应用包自己画的类 | 96 |
-| 组件层的类(应用包已经用上的) | 192 |
+| 应用包自己画的类 | 98 |
+| 组件层的类(应用包已经用上的) | 193 |
 
 ## 已迁移
 
@@ -44,6 +44,7 @@
 - `timeline` → `timeline`(9 次)—— the node, the rail under it and the column the text stands in are the library's timeline; a thing that has not happened yet is the hollow run, the ring rather than the dot. The text beside it is the pack's own — the library ships no words
 - `prices` → `card` + `descriptions`(8 次)—— the frame is the library's card and the rows inside it are the library's description list in its rows form. The tone of a row — the muted lines and the line that carries the total — is the pack's own, because which row matters is the host's decision
 - `calendar` → `date-strip`(7 次)—— the week of days is the library's date strip: a group of radios, so the browser keeps exactly one of them picked and the arrow keys move the selection along the row — the pack's was a row of spans that only looked like one and could not be picked at all. The weekday names, the dates and the mark under them are the pack's own, because the library ships no words and no numbers
+- `map` → `image` + `avatar` + `typography`(7 次)—— the map is the library's image: the frame the picture stands in, the shape and the rule around it, and the fill under it. The pin on it is the library's avatar in its brand fill, with the pack's own glyph in the icon slot, and the words on the map are the library's typography in its extra run — they stand where the pack puts them, the way a price stands over a card's picture. What is left to the pack is the height the map stands at, the mark that says what the picture is, and where the pin and the words stand
 - `progress` → `progress`(7 次)—— the bar is the library's progress and the frame around it is the library's card; the label and the value over it are the pack's figure
 - `sheet` → `drawer` + `list`(7 次)—— the panel is the library's drawer in its sheet form: it measures itself instead of taking a size it was told, it is framed and rounded on every side, and it carries the grip at the top. The rows are the library's list in its inset form — set in from the edges of the sheet, with the rule between two of them running the whole width of it. The mark in front of a row and the tone one row carries are the pack's own, because the library ships no glyphs
 - `avatars` → `avatar`(6 次)—— each face is the library's avatar, in the brand fill and in the grouped form that tells a row from a crowd. The row they stand in is the app's own
@@ -78,7 +79,6 @@
 | 块 | 次数 | 理由 |
 | --- | --- | --- |
 | `statusbar` | 60 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
-| `map` | 7 | a picture of a place with a pin on it. The library ships no maps |
 | `form` | 3 | a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one |
 | `code` | 2 | a block of code with its keywords coloured. The library has no code block |
 | `kanban` | 1 | a board of columns of cards. It is a layout of the app's own, and there is no board in the library |
