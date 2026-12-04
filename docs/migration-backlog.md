@@ -12,8 +12,8 @@
 | 块类型 | 48 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 7 |
-| 应用包样式表的规则 | 139 条,15264 字节 |
+| 还没搬的块类型 | 6 |
+| 应用包样式表的规则 | 136 条,14802 字节 |
 
 ## 样式表的字节去了哪
 
@@ -21,11 +21,11 @@
 
 | 谁带着 | 字节 |
 | --- | --- |
-| 还没搬的块 | 3481 |
-| 已搬的块自己还留着的 | 10962 |
+| 还没搬的块 | 2366 |
+| 已搬的块自己还留着的 | 11615 |
 | 页面自己的壳 | 652 |
 | 谁都不画的 | 169 |
-| **合计** | **15264** |
+| **合计** | **14802** |
 
 ## 按次数排
 
@@ -34,7 +34,6 @@
 | `statusbar` | own | 60 | 3 | 438 |
 | `form` | own | 3 | 1 | 70 |
 | `code` | own | 2 | 4 | 556 |
-| `kanban` | own | 1 | 7 | 1115 |
 | `tree` | own | 1 | 6 | 605 |
 | `footer` | own | 0 | 5 | 697 |
 | `spacer` | own | 0 | 0 | 0 |
@@ -75,23 +74,6 @@
 | `.code .c-key` | 75 |  |
 | `.code .c-str` | 52 |  |
 | `.code .c-cmt` | 59 |  |
-
-### `kanban` —— own(1 次,1115 字节)
-
-> a board of columns of cards. It is a layout of the app's own, and there is no board in the library
-
-画的类:`kanban` `kb-card` `kb-col` `kb-head` `kb-meta` `kb-title`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.carousel:focus-visible,
-.kanban:focus-visible` | 124 | 是 |
-| `.kanban` | 59 |  |
-| `.kanban .kb-col` | 298 |  |
-| `.kb-head` | 171 |  |
-| `.kb-card` | 245 |  |
-| `.kb-title` | 117 |  |
-| `.kb-meta` | 101 |  |
 
 ### `tree` —— own(1 次,605 字节)
 
@@ -159,6 +141,7 @@
 | `artwork` | `image` | 3 | 4 | 120 |
 | `fab` | `button` | 3 | 2 | 75 |
 | `slider` | `slider` | 2 | 2 | 225 |
+| `kanban` | `card` | 1 | 4 | 653 |
 | `empty` | `empty` | 1 | 1 | 44 |
 | `skeleton` | `skeleton` | 0 | 1 | 84 |
 

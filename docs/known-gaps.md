@@ -248,7 +248,7 @@ The component library is new, and the honest limits are these:
 - **The app packs are being moved onto the components, and the move is
   partial** — the table in `schemas/app-migration.json` says where each of the
   48 block types stands, and `node tools/app-migration.mjs` writes the report
-  that `validate` checks against the code. The run today: **41 block types on
+  that `validate` checks against the code. The run today: **42 block types on
   the component layer** (the row layout, the notice, the card, the progress
   bar, the price panel, the carousel's slides, the field, the settings row, the
   search bar, the segmented row, the tab strip, the run of steps, the slider,
@@ -256,14 +256,14 @@ The component library is new, and the honest limits are these:
   heading, the figure on a tile, the label and the value, the order card, the
   state chip, the filter chip, the media cell, the app bar, the tab bar, the
   score, the score ring, the sheet, the picture, the banner, the
-  conversation, the week of days and the map — 709 of the 776
+  conversation, the week of days, the map and the board — 710 of the 776
   block instances), **none left
   planned** — every block
   is either the component's own markup or the app pack's own, with the reason
-  written down — and **7 the app pack's own**,
+  written down — and **6 the app pack's own**,
   each with the reason written down (the phone's own status bar, the form, the
-  board, the file list, the code block, the app's footer and the gap). The
-  shared screen stylesheet is 12 088 bytes shorter than it was
+  file list, the code block, the app's footer and the gap). The
+  shared screen stylesheet is 11 433 bytes shorter than it was
   before the app packs stood on the component layer. The two
   layers can still drift: a block that is the app pack's own is painted by
   `templates/app/app.css`, and the component layer knows nothing about it.

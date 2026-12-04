@@ -873,6 +873,12 @@ const BLOCKS = {
 
   // The board scrolls sideways too, so it is reachable the same way the
   // carousel is: one stop in the tab order, and a name when the reader lands.
+  //
+  // Every card on the board is the library's card — the frame, the title and
+  // the line under it, the same three parts a card on a page is made of, so a
+  // card in a column reads the same way as a card anywhere else. The board
+  // itself is the pack's own: a row of columns that scrolls sideways is a
+  // layout, and the library has no board.
   kanban: (b) =>
     `<div class="kanban" role="region" tabindex="0" aria-label="${escapeAttr(b.title ?? "看板")}">${(b.columns ?? [])
       .map(
@@ -881,8 +887,10 @@ const BLOCKS = {
           (col.cards ?? [])
             .map(
               (c) =>
-                `<div class="kb-card"><div class="kb-title">${esc(c.title ?? "")}</div>` +
-                (c.meta ? `<div class="kb-meta">${esc(c.meta)}</div>` : "") + `</div>`,
+                `<div class="um-card"><div class="um-card__body">` +
+                `<span class="um-card__title">${esc(c.title ?? "")}</span>` +
+                (c.meta ? `<span class="um-card__description">${esc(c.meta)}</span>` : "") +
+                `</div></div>`,
             )
             .join("") +
           `</div>`,

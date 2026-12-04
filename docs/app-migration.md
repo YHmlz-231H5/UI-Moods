@@ -13,12 +13,12 @@
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **41** |
+| **已是组件层的块类型** | **42** |
 | 待迁移(组件层有对应件) | 0 |
-| 应用包自己的块类型 | 7 |
-| **已迁移的块实例** | **709 / 776** |
+| 应用包自己的块类型 | 6 |
+| **已迁移的块实例** | **710 / 776** |
 | 待迁移的块实例 | 0 |
-| 应用包自己画的类 | 98 |
+| 应用包自己画的类 | 95 |
 | 组件层的类(应用包已经用上的) | 193 |
 
 ## 已迁移
@@ -63,6 +63,7 @@
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
 - `toast` → `message`(2 次)—— the bar, the mark in front of it and the shadow under it are the library's message. The mark is the message's own — drawn in CSS, one for each kind of message — and the words are the app's
 - `empty` → `empty`(1 次)—— the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs
+- `kanban` → `card`(1 次)—— every card on the board is the library's card — the frame, the title and the line under it, the same three parts a card on a page is made of, so a card in a column reads the same way as a card anywhere else. The board itself is the pack's own: a row of columns that scrolls sideways is a layout, and the library has no board
 - `skeleton` → `skeleton`(0 次)—— the bars are the library's skeleton; how wide each line is, is the pack's own — it is the shape of the content that is still on its way
 
 ## 待迁移
@@ -81,7 +82,6 @@
 | `statusbar` | 60 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
 | `form` | 3 | a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one |
 | `code` | 2 | a block of code with its keywords coloured. The library has no code block |
-| `kanban` | 1 | a board of columns of cards. It is a layout of the app's own, and there is no board in the library |
 | `tree` | 1 | the library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state. The app's is a flat list of files with a mark and a note beside each, and a list of files is not a tree |
 | `footer` | 0 | the app's own footer: a brand, a row of links and a line of small print. It belongs to the app, not to the library |
 | `spacer` | 0 | a gap of a given height. There is nothing to draw |

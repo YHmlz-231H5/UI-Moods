@@ -699,6 +699,10 @@
 
 /* --------------------------------------------------------------- kanban */
 
+/* The board is the pack's own: a row of columns that scrolls sideways is a
+   layout, and the library has no board. Every card on it is the library's
+   card now — the frame, the title and the line under it. What is left here is
+   the board, the column a card stands in and the head of a column. */
 .kanban { display: flex; gap: 12px; overflow-x: auto; }
 
 .kanban .kb-col {
@@ -714,17 +718,6 @@
 }
 
 .kb-head { font-size: var(--mood-typography-label-size); font-weight: 700; color: var(--mood-colors-text-secondary); letter-spacing: 0.06em; text-transform: uppercase; }
-
-.kb-card {
-  padding: 10px;
-  border-radius: var(--mood-radii-button);
-  background: var(--mood-colors-surface);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  box-shadow: var(--mood-shadows-card);
-}
-
-.kb-title { font-size: var(--mood-typography-body-size); font-weight: 600; color: var(--mood-colors-text-strong); }
-.kb-meta { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
 
 /* ---------------------------------------------------------------- steps */
 
