@@ -302,18 +302,28 @@ with what value.
 
 Three ways, from the simplest to the smallest.
 
-**Plain HTML — two links and a class.**
+**Plain HTML — three links and a class.**
 
 ```html
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/button.css">
 <link rel="stylesheet" href="themes/glass.css">
+
+<style>
+  body { background: var(--um-bg-page); color: var(--um-text-regular); }
+</style>
 ```
 
 `css/base.css` is linked once. It holds the layer constants, the one focus
 treatment, the one disabled treatment and the box model. Then one file per
 component you actually use — the same shape Element Plus ships
 (`theme-chalk/base.css` plus `theme-chalk/el-button.css`).
+
+The page behind the components is the host's: the library paints the
+components and nothing else — it does not touch the host's body, on purpose —
+so the host paints the page with the theme's own page colour. Without that
+line the page stays the browser's white, and in the dark moods, where the
+words are white, they vanish into it.
 
 **Vue 3 — the plugin, or the components one at a time.**
 

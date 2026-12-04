@@ -24,6 +24,19 @@ createApp(App).use(UM).mount("#app");
 </UMTabs>
 ```
 
+The page behind the components is the host's: the library paints the
+components and nothing else — it does not touch the host's body, on purpose —
+so the host paints the page with the theme's own page colour, in its own
+stylesheet:
+
+```css
+body { background: var(--um-bg-page); color: var(--um-text-regular); }
+```
+
+Without that line the page stays the browser's white, and in the dark moods,
+where the words are white, they vanish into it. `examples/vue-app/` has it in
+`src/App.vue`.
+
 Every component is registered twice — as `UMButton` and as `um-button` — so a
 template can use whichever reads better.
 
