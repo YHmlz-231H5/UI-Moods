@@ -66,6 +66,15 @@
   flex: 1 1 0;
 }
 
+/* A run that takes the width of its parent instead of hugging its content.
+   A run of things is a run of things: it stands beside what is around it,
+   and it is as wide as the thing it stands in. The case it is for is a column
+   of fields — the fields are as wide as the page, not as wide as their own
+   words. */
+.um-space--block {
+  display: flex;
+}
+
 /* ============================================================================
    Quality hooks
    ----------------------------------------------------------------------------

@@ -119,6 +119,23 @@
       "props": 2
     },
     {
+      "id": "footer",
+      "name": "Footer",
+      "nameZh": "页脚",
+      "category": "basic",
+      "element": "footer",
+      "summary": "The foot of a page: a brand at the top of it, a row of links, and a line of small print. The library paints the panel, the rule above it and the three places the words go; the brand, the links and the small print are the host's.",
+      "since": "1.1.0",
+      "file": "components/footer/manifest.json",
+      "style": "components/footer/style.css",
+      "doc": "site/component/footer.html",
+      "variants": 0,
+      "sizes": 0,
+      "states": 0,
+      "parts": 3,
+      "props": 0
+    },
+    {
       "id": "icon",
       "name": "Icon",
       "nameZh": "图标",
@@ -216,9 +233,9 @@
       "doc": "site/component/space.html",
       "variants": 2,
       "sizes": 3,
-      "states": 2,
+      "states": 3,
       "parts": 1,
-      "props": 4
+      "props": 5
     },
     {
       "id": "splitter",
@@ -236,6 +253,23 @@
       "states": 2,
       "parts": 4,
       "props": 3
+    },
+    {
+      "id": "status-bar",
+      "name": "StatusBar",
+      "nameZh": "状态栏",
+      "category": "basic",
+      "element": "div",
+      "summary": "The bar a phone wears at the top of a screen: the time at one end and the device's own marks at the other. The library paints the bar and the two places the words go; the time and the marks are the host's, because the library ships no clock and no marks.",
+      "since": "1.1.0",
+      "file": "components/status-bar/manifest.json",
+      "style": "components/status-bar/style.css",
+      "doc": "site/component/status-bar.html",
+      "variants": 0,
+      "sizes": 0,
+      "states": 0,
+      "parts": 2,
+      "props": 1
     },
     {
       "id": "text",
@@ -831,6 +865,23 @@
       "states": 1,
       "parts": 4,
       "props": 3
+    },
+    {
+      "id": "code",
+      "name": "Code",
+      "nameZh": "代码块",
+      "category": "data",
+      "element": "div",
+      "summary": "A block of code. The frame, the type and the colour of each kind of word in it are the library's; the program itself is the host's, because the library ships no program.",
+      "since": "1.1.0",
+      "file": "components/code/manifest.json",
+      "style": "components/code/style.css",
+      "doc": "site/component/code.html",
+      "variants": 3,
+      "sizes": 0,
+      "states": 0,
+      "parts": 1,
+      "props": 0
     },
     {
       "id": "collapse",

@@ -35,6 +35,7 @@
           <li><a href="../component/color.html">Color <span class="meta">色板</span></a></li>
           <li><a href="../component/config-provider.html">Config Provider <span class="meta">全局配置</span></a></li>
           <li><a href="../component/container.html">Container <span class="meta">容器</span></a></li>
+          <li><a href="../component/footer.html">Footer <span class="meta">页脚</span></a></li>
           <li><a href="../component/icon.html">Icon <span class="meta">图标</span></a></li>
           <li><a href="../component/layout.html">Layout <span class="meta">布局</span></a></li>
           <li><a href="../component/link.html">Link <span class="meta">链接</span></a></li>
@@ -42,6 +43,7 @@
           <li><a href="../component/scrollbar.html">Scrollbar <span class="meta">滚动条</span></a></li>
           <li><a href="../component/space.html">Space <span class="meta">间距</span></a></li>
           <li><a href="../component/splitter.html">Splitter <span class="meta">分割面板</span></a></li>
+          <li><a href="../component/status-bar.html">StatusBar <span class="meta">状态栏</span></a></li>
           <li><a href="../component/text.html">Text <span class="meta">文本</span></a></li>
           <li><a href="../component/typography.html">Typography <span class="meta">文字排版</span></a></li>
         </ul>
@@ -87,6 +89,7 @@
           <li><a href="../component/carousel.html">Carousel <span class="meta">轮播图</span></a></li>
           <li><a href="../component/cascader.html">Cascader <span class="meta">级联选择器</span></a></li>
           <li><a href="../component/chat.html">Chat <span class="meta">对话</span></a></li>
+          <li><a href="../component/code.html">Code <span class="meta">代码块</span></a></li>
           <li><a href="../component/collapse.html">Collapse <span class="meta">折叠面板</span></a></li>
           <li><a href="../component/date-strip.html">Date strip <span class="meta">日期条</span></a></li>
           <li><a href="../component/descriptions.html">Descriptions <span class="meta">描述列表</span></a></li>
@@ -153,7 +156,7 @@
         entirely by the theme file linked above.
       </p>
       <p class="meta">
-        87 components documented. Every page is generated from the
+        90 components documented. Every page is generated from the
         component's <code>manifest.json</code> — the examples, the API tables and the
         class names all come from one file.
       </p>
@@ -162,7 +165,7 @@
         <code>themes/&lt;id&gt;.css</code>, then write the classes.
         There is no build step and no JavaScript in the library.
       </div>
-<h2 class="site-heading" id="basic">Basic · 基础 <span class="meta">14</span></h2>
+<h2 class="site-heading" id="basic">Basic · 基础 <span class="meta">16</span></h2>
     <div class="grid">
       <a class="card" href="component/affix.html">
         <span class="card__name">Affix <span class="card__zh">固钉</span></span>
@@ -183,6 +186,10 @@
       <a class="card" href="component/container.html">
         <span class="card__name">Container <span class="card__zh">容器</span></span>
         <span class="card__summary">A fixed width, centred block of content. The width is a step of the type size rather than a number of pixels, so a mood with larger type gets a larger container.</span>
+      </a>
+      <a class="card" href="component/footer.html">
+        <span class="card__name">Footer <span class="card__zh">页脚</span></span>
+        <span class="card__summary">The foot of a page: a brand at the top of it, a row of links, and a line of small print. The library paints the panel, the rule above it and the three places the words go; the brand, the links and the small print are the host's.</span>
       </a>
       <a class="card" href="component/icon.html">
         <span class="card__name">Icon <span class="card__zh">图标</span></span>
@@ -211,6 +218,10 @@
       <a class="card" href="component/splitter.html">
         <span class="card__name">Splitter <span class="card__zh">分割面板</span></span>
         <span class="card__summary">Two panes with a divider between them. The divider is a line with a grip on it, and the grip says which way the thing can be moved. Moving it is the host's job: the library draws the shape and stops there.</span>
+      </a>
+      <a class="card" href="component/status-bar.html">
+        <span class="card__name">StatusBar <span class="card__zh">状态栏</span></span>
+        <span class="card__summary">The bar a phone wears at the top of a screen: the time at one end and the device's own marks at the other. The library paints the bar and the two places the words go; the time and the marks are the host's, because the library ships no clock and no marks.</span>
       </a>
       <a class="card" href="component/text.html">
         <span class="card__name">Text <span class="card__zh">文本</span></span>
@@ -324,7 +335,7 @@
         <span class="card__summary">A long list of choices that the browser only lays out near the viewport. The rows far away are skipped, and the browser is told how tall such a row is, so the scrollbar is right without every row being built.</span>
       </a>
     </div>
-<h2 class="site-heading" id="data">Data · 数据展示 <span class="meta">28</span></h2>
+<h2 class="site-heading" id="data">Data · 数据展示 <span class="meta">29</span></h2>
     <div class="grid">
       <a class="card" href="component/avatar.html">
         <span class="card__name">Avatar <span class="card__zh">头像</span></span>
@@ -357,6 +368,10 @@
       <a class="card" href="component/chat.html">
         <span class="card__name">Chat <span class="card__zh">对话</span></span>
         <span class="card__summary">A column of messages. Each one is a bubble that stands on one side of the column — the one that came to the reader on the start side, the one the reader sent on the end side — and the words and the time in it are the host's.</span>
+      </a>
+      <a class="card" href="component/code.html">
+        <span class="card__name">Code <span class="card__zh">代码块</span></span>
+        <span class="card__summary">A block of code. The frame, the type and the colour of each kind of word in it are the library's; the program itself is the host's, because the library ships no program.</span>
       </a>
       <a class="card" href="component/collapse.html">
         <span class="card__name">Collapse <span class="card__zh">折叠面板</span></span>

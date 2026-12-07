@@ -123,6 +123,11 @@ export interface ContainerProps {
   centered?: boolean;
 }
 
+export interface FooterProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "footer";
+}
+
 /** Icon · 图标 — The handful of marks a page needs most, drawn in CSS out of borders and pseudo-elements. The library ships no icon font, so every glyph here is a shape. */
 export type IconVariant = "check" | "close" | "chevron-down" | "chevron-right" | "dot" | "plus" | "minus";
 /** Icon — the sizes it can be rendered at. */
@@ -223,6 +228,8 @@ export interface SpaceProps {
   wrap?: boolean;
   /** Whether the items share the width of the run between them. It adds um-space--fill. */
   fill?: boolean;
+  /** Whether the run takes the width of its parent instead of hugging its content. It adds um-space--block. */
+  block?: boolean;
 }
 
 /** Splitter · 分割面板 — Two panes with a divider between them. The divider is a line with a grip on it, and the grip says which way the thing can be moved. Moving it is the host's job: the library draws the shape and stops there. */
@@ -238,6 +245,13 @@ export interface SplitterProps {
   layout?: "horizontal" | "vertical";
   /** Whether the panes can be folded away. It adds um-splitter--collapsible, which says so on the divider: the grip takes the brand colour, because it is the control that moves. The library has no script, so the control that folds a pane is the host's, and the two fold controls go into the start-collapsible and end-collapsible slots. */
   collapsible?: boolean;
+}
+
+export interface StatusBarProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "status-bar";
+  /** The time the bar shows, when the caller did not write one into the clock slot. */
+  time?: string;
 }
 
 /** Text · 文本 — A run of inline text in one of the library's colours. It is the smallest atom of the type system: no box, no border, only the words and the colour they are written in. The blocks a page is written in are the typography component; this is the coloured run inside one of them. */
@@ -1225,6 +1239,14 @@ export interface ChatProps {
   mine?: boolean;
 }
 
+/** Code · 代码块 — A block of code. The frame, the type and the colour of each kind of word in it are the library's; the program itself is the host's, because the library ships no program. */
+export type CodeVariant = "keyword" | "string" | "comment";
+export interface CodeProps {
+  /** The component's own id, so a registry can be keyed by it. */
+  id: "code";
+  variant?: CodeVariant;
+}
+
 /** Collapse · 折叠面板 — A panel that opens and closes. It is a real disclosure, so the browser does the opening and the closing and the state survives a reload. */
 export type CollapseVariant = "plain" | "card";
 /** Collapse — the sizes it can be rendered at. */
@@ -2117,6 +2139,7 @@ export interface ComponentRegistry {
   color: ColorProps;
   "config-provider": ConfigProviderProps;
   container: ContainerProps;
+  footer: FooterProps;
   icon: IconProps;
   layout: LayoutProps;
   link: LinkProps;
@@ -2124,6 +2147,7 @@ export interface ComponentRegistry {
   scrollbar: ScrollbarProps;
   space: SpaceProps;
   splitter: SplitterProps;
+  "status-bar": StatusBarProps;
   text: TextProps;
   typography: TypographyProps;
   autocomplete: AutocompleteProps;
@@ -2159,6 +2183,7 @@ export interface ComponentRegistry {
   carousel: CarouselProps;
   cascader: CascaderProps;
   chat: ChatProps;
+  code: CodeProps;
   collapse: CollapseProps;
   "date-strip": DateStripProps;
   descriptions: DescriptionsProps;
@@ -2227,6 +2252,7 @@ export type ComponentId =
   | "color"
   | "config-provider"
   | "container"
+  | "footer"
   | "icon"
   | "layout"
   | "link"
@@ -2234,6 +2260,7 @@ export type ComponentId =
   | "scrollbar"
   | "space"
   | "splitter"
+  | "status-bar"
   | "text"
   | "typography"
   | "autocomplete"
@@ -2269,6 +2296,7 @@ export type ComponentId =
   | "carousel"
   | "cascader"
   | "chat"
+  | "code"
   | "collapse"
   | "date-strip"
   | "descriptions"

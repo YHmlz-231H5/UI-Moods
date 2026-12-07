@@ -65,6 +65,7 @@
 | `chat` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `checkbox` | el-checkbox, el-checkbox-button | web-types | 19 | 8 | 0 | 0 | 11 | 0 |
 | `checkbox-group` | el-checkbox-group | web-types | 14 | 5 | 0 | 0 | 9 | 0 |
+| `code` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `collapse` | el-collapse, el-collapse-item | web-types | 8 | 5 | 0 | 0 | 3 | 0 |
 | `color` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `color-picker` | el-color-picker | web-types | 19 | 6 | 0 | 0 | 13 | 0 |
@@ -82,6 +83,7 @@
 | `dropdown` | el-dropdown, el-dropdown-menu, el-dropdown-item | web-types, declarations | 27 | 8 | 0 | 0 | 19 | 0 |
 | `empty` | el-empty | web-types | 3 | 0 | 0 | 0 | 3 | 0 |
 | `field` | el-form, el-form-item | web-types | 22 | 6 | 0 | 0 | 16 | 0 |
+| `footer` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `icon` | el-icon | web-types | 2 | 1 | 0 | 0 | 1 | 0 |
 | `image` | el-image, el-image-viewer | web-types | 22 | 4 | 0 | 0 | 18 | 0 |
 | `infinite-scroll` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -114,6 +116,7 @@
 | `space` | el-space | web-types | 10 | 4 | 0 | 0 | 6 | 0 |
 | `splitter` | el-splitter, el-splitter-panel | web-types | 7 | 3 | 0 | 0 | 4 | 0 |
 | `statistic` | el-statistic, el-countdown | declarations | 10 | 2 | 0 | 2 | 6 | 0 |
+| `status-bar` | — | none | 0 | 0 | 0 | 0 | 0 | 0 |
 | `steps` | el-steps, el-step | web-types | 11 | 7 | 0 | 0 | 4 | 0 |
 | `switch` | el-switch | web-types | 24 | 6 | 0 | 0 | 18 | 0 |
 | `table` | el-table, el-table-column | web-types | 72 | 13 | 0 | 1 | 58 | 0 |
@@ -1823,7 +1826,7 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 
 ## 没有对应组件的地方
 
-以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`chat`、`color`、`date-strip`、`infinite-scroll`、`list`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
+以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`chat`、`code`、`color`、`date-strip`、`footer`、`infinite-scroll`、`list`、`status-bar`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
 
 ## 没有追进去的子表
 

@@ -362,6 +362,12 @@ export interface UMCheckboxGroupProps {
 
 export declare const UMCheckboxGroup: DefineComponent<UMCheckboxGroupProps, {}, {}, {}, {}, {}, {}, { "update:modelValue": (value: string[]) => void }>;
 
+/** Code · 代码块 — A block of code. The frame, the type and the colour of each kind of word in it are the library's; the program itself is the host's, because the library ships no program. */
+export interface UMCodeProps {
+}
+
+export declare const UMCode: DefineComponent<UMCodeProps>;
+
 /** Collapse · 折叠面板 — A panel that opens and closes. It is a real disclosure, so the browser does the opening and the closing and the state survives a reload. */
 export interface UMCollapseProps {
   /** Opens the panel. It is the native open attribute on the details, so the browser keeps the state. */
@@ -713,6 +719,12 @@ export interface UMFieldProps {
 }
 
 export declare const UMField: DefineComponent<UMFieldProps>;
+
+/** Footer · 页脚 — The foot of a page: a brand at the top of it, a row of links, and a line of small print. The library paints the panel, the rule above it and the three places the words go; the brand, the links and the small print are the host's. */
+export interface UMFooterProps {
+}
+
+export declare const UMFooter: DefineComponent<UMFooterProps>;
 
 /** Icon · 图标 — The handful of marks a page needs most, drawn in CSS out of borders and pseudo-elements. The library ships no icon font, so every glyph here is a shape. */
 export interface UMIconProps {
@@ -1374,6 +1386,8 @@ export interface UMSpaceProps {
   wrap?: boolean;
   /** Whether the items share the width of the run between them. It adds um-space--fill. */
   fill?: boolean;
+  /** Whether the run takes the width of its parent instead of hugging its content. It adds um-space--block. */
+  block?: boolean;
 }
 
 export declare const UMSpace: DefineComponent<UMSpaceProps>;
@@ -1403,6 +1417,14 @@ export interface UMStatisticProps {
 }
 
 export declare const UMStatistic: DefineComponent<UMStatisticProps>;
+
+/** StatusBar · 状态栏 — The bar a phone wears at the top of a screen: the time at one end and the device's own marks at the other. The library paints the bar and the two places the words go; the time and the marks are the host's, because the library ships no clock and no marks. */
+export interface UMStatusBarProps {
+  /** The time the bar shows, when the caller did not write one into the clock slot. */
+  time?: string;
+}
+
+export declare const UMStatusBar: DefineComponent<UMStatusBarProps>;
 
 /** Steps · 步骤条 — The order of a job, one step per entry, with the step you are on picked out and the steps already done marked as finished. */
 export interface UMStepsProps {

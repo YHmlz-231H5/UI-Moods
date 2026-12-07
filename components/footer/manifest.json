@@ -1,0 +1,74 @@
+{
+  "id": "footer",
+  "name": "Footer",
+  "nameZh": "页脚",
+  "category": "basic",
+  "element": "footer",
+  "summary": "The foot of a page: a brand at the top of it, a row of links, and a line of small print. The library paints the panel, the rule above it and the three places the words go; the brand, the links and the small print are the host's.",
+  "summaryZh": "页面底下那一块:上面是品牌,中间是一排链接,最后是一行小字。面板、上面那道线和三个放字的位置由库来画;品牌、链接和小字属于使用它的页面。",
+  "since": "1.1.0",
+  "style": "style.css",
+  "class": {
+    "base": "um-footer",
+    "modifier": "um-footer--",
+    "part": "um-footer__"
+  },
+  "variants": [],
+  "sizes": [],
+  "states": [],
+  "parts": [
+    {
+      "id": "brand",
+      "name": "Brand",
+      "nameZh": "品牌",
+      "note": "The name at the top of the foot, with the mark in front of it if there is one. It is the strongest thing in the foot, so it is set at the theme's title size."
+    },
+    {
+      "id": "links",
+      "name": "Links",
+      "nameZh": "链接",
+      "note": "The row of links. The row is the library's; the links in it are the host's, and they are links — a thing a reader can follow, not a word that looks like one."
+    },
+    {
+      "id": "copy",
+      "name": "Small print",
+      "nameZh": "小字",
+      "note": "The line under the links: the small print. It is muted, so it says what it says without asking to be read first."
+    }
+  ],
+  "props": [],
+  "slots": [
+    {
+      "name": "brand",
+      "description": "The brand. It goes in `.um-footer__brand`.",
+      "descriptionZh": "品牌。放在 `.um-footer__brand` 里。"
+    },
+    {
+      "name": "links",
+      "description": "The row of links. It goes in `.um-footer__links`.",
+      "descriptionZh": "一排链接。放在 `.um-footer__links` 里。"
+    },
+    {
+      "name": "copy",
+      "description": "The small print. It goes in `.um-footer__copy`.",
+      "descriptionZh": "那行小字。放在 `.um-footer__copy` 里。"
+    }
+  ],
+  "events": [],
+  "a11y": {
+    "notes": "The foot is a landmark, so it says what it is: the element is a `footer`, and a `footer` that is not inside a section is the landmark of the page. The links are real links, so the keyboard reaches them and the reader is told where they go. The small print is ordinary text — it is muted so that it reads as a footnote, not so that it disappears.",
+    "notesZh": "页脚是一个地标,所以它得说清自己是什么:元素就是 `footer`,而不在某个区域里面的 `footer` 就是整页的地标。链接是真链接,键盘能走到,读者也知道它通向哪里。小字是普通文字 —— 它灰是为了读起来像脚注,不是为了让人看不见。"
+  },
+  "examples": [
+    {
+      "id": "the-foot",
+      "title": "The foot",
+      "titleZh": "这块页脚",
+      "description": "A brand, a row of links and a line of small print. The panel and the rule above it are the library's; the words are the host's.",
+      "descriptionZh": "一个品牌、一排链接、一行小字。面板和上面那道线由库来画;字由使用它的页面来写。",
+      "markup": "<footer class=\"um-footer\">\n  <div class=\"um-footer__brand\">UI Moods</div>\n  <nav class=\"um-footer__links\">\n    <a href=\"#\">Components</a>\n    <a href=\"#\">Moods</a>\n    <a href=\"#\">Guide</a>\n  </nav>\n  <div class=\"um-footer__copy\">Released under the MIT licence.</div>\n</footer>"
+    }
+  ],
+  "notes": "The foot paints the flattened surface of a panel, in one layer: a translucent fill over the page would let the page's own colour through and change what the words are standing on. The rule above it separates the foot from the page without a second surface.",
+  "notesZh": "页脚画的是面板摊平后的那层表面,只有一层:半透明的填充会让页面的颜色透上来,字脚下的东西就变了。它上面那道线把页脚和页面分开,却不用第二层表面。"
+}

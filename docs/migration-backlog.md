@@ -9,11 +9,11 @@
 | | 数量 |
 | --- | --- |
 | 屏 | 60 |
-| 块类型 | 48 |
+| 块类型 | 47 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
-| 还没搬的块类型 | 5 |
-| 应用包样式表的规则 | 131 条,14283 字节 |
+| 还没搬的块类型 | 0 |
+| 应用包样式表的规则 | 118 条,12545 字节 |
 
 ## 样式表的字节去了哪
 
@@ -21,76 +21,18 @@
 
 | 谁带着 | 字节 |
 | --- | --- |
-| 还没搬的块 | 1761 |
-| 已搬的块自己还留着的 | 11701 |
+| 还没搬的块 | 0 |
+| 已搬的块自己还留着的 | 11724 |
 | 页面自己的壳 | 652 |
 | 谁都不画的 | 169 |
-| **合计** | **14283** |
+| **合计** | **12545** |
 
 ## 按次数排
 
 | 块 | 状态 | 次数 | 手写规则 | 字节 |
 | --- | --- | --- | --- | --- |
-| `statusbar` | own | 60 | 3 | 438 |
-| `form` | own | 3 | 1 | 70 |
-| `code` | own | 2 | 4 | 556 |
-| `footer` | own | 0 | 5 | 697 |
-| `spacer` | own | 0 | 0 | 0 |
 
 ## 每块剩了什么
-
-### `statusbar` —— own(60 次,438 字节)
-
-> the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar
-
-画的类:`sb-icons` `statusbar`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.statusbar` | 291 |  |
-| `.statusbar .sb-icons` | 78 |  |
-| `.statusbar svg` | 69 |  |
-
-### `form` —— own(3 次,70 字节)
-
-> a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one
-
-画的类:`form`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.form` | 70 |  |
-
-### `code` —— own(2 次,556 字节)
-
-> a block of code with its keywords coloured. The library has no code block
-
-画的类:`c-cmt` `c-key` `c-str` `code`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.code` | 370 |  |
-| `.code .c-key` | 75 |  |
-| `.code .c-str` | 52 |  |
-| `.code .c-cmt` | 59 |  |
-
-### `footer` —— own(0 次,697 字节)
-
-> the app's own footer: a brand, a row of links and a line of small print. It belongs to the app, not to the library
-
-画的类:`f-brand` `f-links` `m-footer`
-
-| 选择器 | 字节 | 共用 |
-| --- | --- | --- |
-| `.m-footer` | 232 |  |
-| `.m-footer .f-brand` | 173 |  |
-| `.m-footer .f-links` | 66 |  |
-| `.m-footer .f-links span` | 116 |  |
-| `.m-footer .f-copy` | 110 |  |
-
-### `spacer` —— own(0 次,0 字节)
-
-> a gap of a given height. There is nothing to draw
 
 ## 搬走的块,自己还留着什么
 
@@ -101,11 +43,11 @@
 | `sectionHead` | `page-header` | 120 | 1 | 126 |
 | `card` | `card` | 73 | 2 | 449 |
 | `list` | `list` | 67 | 15 | 1311 |
-| `navbar` | `button` | 60 | 4 | 610 |
+| `navbar` | `button` | 60 | 4 | 614 |
 | `tabbar` | `menu` | 60 | 7 | 581 |
 | `mediaGrid` | `card` | 30 | 5 | 805 |
 | `statGrid` | `statistic` | 18 | 14 | 1124 |
-| `formGroup` | `field` | 17 | 9 | 1090 |
+| `formGroup` | `field` | 17 | 9 | 1093 |
 | `chips` | `tag` | 13 | 2 | 120 |
 | `search` | `input` | 13 | 1 | 63 |
 | `carousel` | `card` | 11 | 4 | 629 |
@@ -119,14 +61,14 @@
 | `sheet` | `drawer` | 7 | 2 | 179 |
 | `donut` | `card` | 6 | 5 | 509 |
 | `avatars` | `avatar` | 6 | 1 | 37 |
-| `profile` | `avatar` | 5 | 5 | 527 |
+| `profile` | `avatar` | 5 | 5 | 535 |
 | `scoreRing` | `progress` | 5 | 4 | 413 |
 | `order` | `card` | 3 | 4 | 747 |
 | `artwork` | `image` | 3 | 4 | 120 |
 | `fab` | `button` | 3 | 2 | 75 |
 | `slider` | `slider` | 2 | 2 | 225 |
 | `kanban` | `card` | 1 | 4 | 653 |
-| `tree` | `list` | 1 | 1 | 90 |
+| `tree` | `list` | 1 | 1 | 98 |
 | `empty` | `empty` | 1 | 1 | 44 |
 | `skeleton` | `skeleton` | 0 | 1 | 84 |
 
@@ -158,9 +100,4 @@
 | 选择器 | 字节 |
 | --- | --- |
 | `.skeleton-row` | 84 |
-| `.m-footer` | 232 |
-| `.m-footer .f-brand` | 173 |
-| `.m-footer .f-links` | 66 |
-| `.m-footer .f-links span` | 116 |
-| `.m-footer .f-copy` | 110 |
 

@@ -1,0 +1,210 @@
+# 宿主消费手册
+
+这份手册写给**要把 UI-Moods 用进自己系统的人**。它只回答三件事:怎么装、怎么换肤、
+怎么升级。
+
+库本身是什么、它的契约是什么、每一道闸门在量什么,那些写在
+[`../README.md`](../README.md) 与 [`../AGENTS.md`](../AGENTS.md) 里。这里不重复。
+
+## 你拿到的是什么
+
+| | |
+| --- | --- |
+| 组件层 | 90 个组件、220 个公开名,纯 CSS 类,组件本体零 JavaScript |
+| 皮肤 | 32 套 mood,每套一份 `themes/<id>.css`,以及一份 `themes/all.css` |
+| Vue 层 | 每个组件一个 Vue 3 包装层,`ui-moods/vue` 与 `ui-moods/vue/<id>` 两个入口 |
+| 类型 | `types/`,以及 `ui-moods/types` 这个入口 |
+| 仪器 | `validate`、对比度、渲染、键盘、可访问性、阅读方向 —— 都在 `tools/` 里 |
+
+库**不发到 npm 公共仓库**。下面是四条已经实测过的安装路径。
+
+## 一、装
+
+### 1. 克隆(推荐的起点)
+
+```bash
+git clone <你的 fork 或仓库地址> ui-moods
+cd ui-moods
+npm install
+```
+
+克隆给的是**整个仓库**:32 套 mood 的标本页、14 个应用包参考屏、组件层、站点,
+以及所有仪器。`npm install` 之后,`npx ui-moods validate` 就能跑。
+
+宿主要引用的只有组件层那几份文件:`components/um-components.css`、`themes/`、
+`vue/`、`types/`。标本页和应用屏是给人和给仪器看的,构建产物不进包。
+
+### 2. 本地路径
+
+```bash
+npm install file:../ui-moods
+```
+
+这条装的是**链接**,不是拷贝:克隆里改了源码,宿主这边立刻就变。适合开发。
+
+注意 npm 的 `file:` 链接**不会**把克隆的依赖一起装上,所以克隆自己也要先
+`npm install` 一次;没装的话,宿主这边 `validate` 会报缺东西。
+
+### 3. git 依赖
+
+```bash
+npm install "git+file:///绝对路径/ui-moods"
+```
+
+这条是**拷贝**:装出来的是那一刻的源码快照,克隆里的改动不会跟着过来。
+
+### 4. tarball
+
+```bash
+cd ui-moods
+npm pack                      # → ui-moods-1.1.0.tgz
+cd ../你的宿主
+npm install ./ui-moods-1.1.0.tgz
+```
+
+tarball 里**没有构建产物**:标本页、应用屏、站点都不在包里 —— 它们是生成物,
+不是源码。要用站点就 `npx ui-moods build-specimen <id> …`、`npx ui-moods
+build-apps --all`、`npx ui-moods build-docs` 自己生成。
+
+`ui-moods` 把 `ajv` 和 `js-yaml` 作为依赖带进宿主,`vue` 是 peer dependency ——
+宿主自带 Vue。
+
+## 二、用
+
+### 纯 HTML
+
+```html
+<link rel="stylesheet" href="components/um-components.css">
+<link rel="stylesheet" href="themes/glass.css">
+```
+
+用 `um-` 开头的类:
+
+```html
+<button class="um-button um-button--primary">保存</button>
+<span class="um-badge um-badge--soft-success">已同步</span>
+```
+
+### Vue
+
+```js
+import { UMButton } from "ui-moods/vue/button";
+import { useTheme } from "ui-moods/vue";
+```
+
+包装层是薄的一层:它把清单里的 prop 变成真 prop,类还是样式表里那些类。
+
+### 一条重要的边界
+
+**组件层只碰自己的类。** 库里没有一条规则指向宿主的元素或宿主的类 —— 这一点
+有仪器量着:`node tools/audit-render.mjs host` 拿一张**别人家的页面**,加载和不加载
+这个库各画一遍,逐个盒子比。宿主自己的布局不会被库的样式挪动。
+
+但反过来:**宿主自己的类如果去读库里的变量,那是宿主的选择。** 例如
+`.host-bar { color: var(--um-text-primary) }` —— 库不会碰它,宿主换了皮肤,它跟着
+变,这是宿主要的效果。
+
+## 三、换肤
+
+### 1. 一套皮肤(静态)
+
+链接一份主题文件,完事。页面从头到尾是那套 mood。
+
+### 2. 运行时切换
+
+```html
+<link rel="stylesheet" href="components/um-components.css">
+<link rel="stylesheet" href="themes/all.css">
+<script src="themes/switcher.js"></script>
+```
+
+```js
+UMTheme.set("night");     // 切到夜里的那套
+UMTheme.cycle();          // 换下一套
+UMTheme.get();            // 现在是哪一套
+```
+
+`themes/all.css` 把 32 套都装进**一份**文件,所以切换**不产生网络请求**。
+每套 mood 各自占一个作用域,选择器比 `:root` 恰好高一级,所以页面里同时在着的
+几套 mood 不会互相打架。
+
+选择会被记住(在 `localStorage` 里),也会被别的标签页的切换带着走,每次切换
+都会播报一句给读屏。URL 里写了 mood 的话,以 URL 为准。
+
+### 3. 一个区域一套皮肤
+
+```html
+<section data-um-theme="ios">
+  <button class="um-button">这一块是 ios 的</button>
+</section>
+```
+
+区域里的组件跟着区域的 mood 走,区域外面跟着文档的 mood 走 —— 两者互不干扰。
+这件事有仪器量:`audit-render host` 会在 8 套文档 mood 下逐个测这块区域有没有
+跟着动。
+
+## 四、升级
+
+### 换版本就是换一条安装路径里的那一条
+
+```bash
+npm install ./ui-moods-1.1.1.tgz          # tarball
+npm install "git+file:///路径/ui-moods"    # git 依赖(重新解析)
+```
+
+克隆的话是 `git pull`,然后重新 `npm install` 与 `npm run build:package`。
+
+### 升级完,先跑这三样
+
+```bash
+npx ui-moods validate          # 契约还成立吗
+node tools/audit-render.mjs    # 渲染出来的东西还读得出来吗
+node tools/audit-render.mjs rtl   # 从右往左读的时候,边还跟着走吗
+```
+
+第一样是库的,后两样是你的页面 —— 在你自己的页面里跑最实在。
+
+### 什么不会悄悄变
+
+组件层的类名和语义版本:一个类的名字改了就是破坏性变更,会换大版本。颜色、
+圆角、字号一律走 `tokens/roles.json` 派生的 `--um-*` 变量,所以换 mood 换的是
+**值**,不是**类**。
+
+但有一条要说清楚:**这个库还没发过 npm 公共包,版本号是 `1.1.0`,标签也是自己
+打的。** 在第一条公开的稳定版之前,把仓库的 `main` 当成"当前那一份"来用,比把
+某个版本号当成承诺更稳妥。
+
+## 五、体积
+
+| 装进宿主的东西 | 大小 |
+| --- | --- |
+| `css/all.css`(整个组件层) | 505 KB,gzip 后 99 KB |
+| `css/base.css` + 一份 `css/<组件>.css` | 只装你用到的那几个 |
+| `themes/all.css`(32 套全带上) | 124 KB,gzip 后 20 KB |
+| `themes/<id>.css`(只要一套) | 4 KB 量级 |
+
+不想整个装进来就按组件链接:`css/base.css` 加你用到的几份 `css/<id>.css`。
+`node tools/check-package.mjs` 保证这份拆分和整份是同一张样式表切出来的,
+两者不会各自漂移。
+
+## 六、还会遇到的问题
+
+- **`validate` 报装出来的包缺标本页和应用屏。** 那是生成物,不在包里。
+  要用就在克隆里 `build-specimen` / `build-apps --all` 生成,或者在宿主里
+  直接引 `components/um-components.css` 和 `themes/`,那两个是源码,一直在包里。
+- **宿主用自己的类名写了颜色。** 库不会改它,但换皮肤时它会跟着变 —— 想让它
+  不变,就别读 `--um-*`。
+- **组件在页面里被别的规则盖住了。** 库不写裸元素选择器,所以是你的规则赢;
+  想让库赢,给宿主的选择器降低权重。
+- **想知道某个类长什么样。** `npx ui-moods build-docs` 生成站点,
+  `site/component/<id>.html` 是一页一页的活例子。
+
+## 七、去哪儿问
+
+- 组件清单和它们的类:`docs/component-parity.md`
+- 与 Element Plus 的逐条 API 对照:`docs/ep-api-parity.md`
+- 与 Arco Design 的组件面对照:`docs/arco-coverage.md`
+- 主题变量怎么派生的:`docs/css-var-mapping.md`
+- 已知并且写下来的缺口:`docs/known-gaps.md`
+- 应用包迁移到组件层的对照:`docs/app-migration.md`
+- 想给这个库加东西:`docs/contribution-guide.md`

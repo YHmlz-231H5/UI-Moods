@@ -1,0 +1,70 @@
+{
+  "id": "status-bar",
+  "name": "StatusBar",
+  "nameZh": "状态栏",
+  "category": "basic",
+  "element": "div",
+  "summary": "The bar a phone wears at the top of a screen: the time at one end and the device's own marks at the other. The library paints the bar and the two places the words go; the time and the marks are the host's, because the library ships no clock and no marks.",
+  "summaryZh": "手机屏幕顶上那条带:一头是时间,另一头是设备自己的标记。条和两个放字的位置由库来画;时间和标记属于使用它的页面,因为库里既没有钟也没有标记。",
+  "since": "1.1.0",
+  "style": "style.css",
+  "class": {
+    "base": "um-status-bar",
+    "modifier": "um-status-bar--",
+    "part": "um-status-bar__"
+  },
+  "variants": [],
+  "sizes": [],
+  "states": [],
+  "parts": [
+    {
+      "id": "clock",
+      "name": "Clock",
+      "nameZh": "时间",
+      "note": "The time at the start of the bar. It is the host's words, and the library sets them heavier than the rest of the bar, because the time is the one thing on it a reader looks for."
+    },
+    {
+      "id": "icons",
+      "name": "Marks",
+      "nameZh": "标记",
+      "note": "The row of the device's own marks at the end of the bar: the signal, the network, the battery. Each mark is the library's icon, and the drawing inside it is the host's."
+    }
+  ],
+  "props": [
+    {
+      "name": "time",
+      "type": "string",
+      "description": "The time the bar shows, when the caller did not write one into the clock slot.",
+      "descriptionZh": "使用方没有自己往时间插槽里写的时候,状态栏显示的时间。"
+    }
+  ],
+  "slots": [
+    {
+      "name": "clock",
+      "description": "The time. It goes in `.um-status-bar__clock`.",
+      "descriptionZh": "时间。放在 `.um-status-bar__clock` 里。"
+    },
+    {
+      "name": "icons",
+      "description": "The device's marks. They go in `.um-status-bar__icons`.",
+      "descriptionZh": "设备自己的标记。放在 `.um-status-bar__icons` 里。"
+    }
+  ],
+  "events": [],
+  "a11y": {
+    "notes": "The bar is furniture, not a landmark: it carries no role, because a reader who is told about a status bar is being told about the phone rather than about the page. The time is ordinary text and is read as such. The marks are decoration — the signal, the network and the battery say nothing a screen reader can add — so they are hidden from it, and the page that needs them named writes the names itself.",
+    "notesZh": "这条带是家具,不是地标:它不带角色,因为把状态栏念给读者听,念的是手机而不是页面。时间是普通的文字,就这么被读出来。标记是装饰 —— 信号、网络、电量对读屏没有额外的说法 —— 所以对读屏隐藏;真要说明它们的意思,由页面自己写出来。"
+  },
+  "examples": [
+    {
+      "id": "the-bar",
+      "title": "The bar",
+      "titleZh": "这条带",
+      "description": "The time at the start of the bar and three marks at the end of it. The marks are the library's icons; the drawings inside them are the host's.",
+      "descriptionZh": "一头是时间,另一头是三个标记。标记用的是库里的图标,图标里面的画是使用方自己的。",
+      "markup": "<div class=\"um-status-bar\">\n  <span class=\"um-status-bar__clock\">9:41</span>\n  <span class=\"um-status-bar__icons\">\n    <span class=\"um-icon um-icon--lg\" aria-hidden=\"true\">…</span>\n    <span class=\"um-icon um-icon--lg\" aria-hidden=\"true\">…</span>\n    <span class=\"um-icon um-icon--lg\" aria-hidden=\"true\">…</span>\n  </span>\n</div>"
+    }
+  ],
+  "notes": "The bar paints the page's own colour, so it is a band of the page rather than a second layer of surface on top of it, and the words in it stand on the page — where the contract holds them. The bar is at least as tall as the theme's small control height, so the same phone wears the same bar in every mood.",
+  "notesZh": "这条带画的是页面自己的颜色,所以它是页面上的一个band,而不是叠在页面上的第二层表面,里面的字就站在页面上 —— 契约对页面保证过这些字。它的高度至少是主题里小控件的高度,所以同一台手机在每一套 mood 里戴着同一条带。"
+}

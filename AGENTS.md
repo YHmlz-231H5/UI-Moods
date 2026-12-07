@@ -239,8 +239,9 @@ language in every mood, and it is the only path whose contrast is measured.
 
     `node tools/audit-render.mjs rtl` renders every example twice — once as the
     reader reads from the left, once as the reader reads from the right — and
-    reports every box whose asymmetry did not travel with the direction. The
-    current run is **4 329 boxes read in two directions, zero failures**.
+    reports every box whose asymmetry did not travel with the direction. It
+    reads the component layer and the app packs, and the current run is
+    **8 053 boxes read in two directions, zero failures, nothing unmeasured**.
 
 18. If you change the **public API**, hold it against Element Plus. The
     comparison is against what Element Plus itself publishes — the
@@ -365,8 +366,19 @@ language in every mood, and it is the only path whose contrast is measured.
     the app bar, the tab bar and the status bar are painted on every screen,
     and they are declared as chrome rather than as blocks in a screen. The app
     bar and the tab bar are the library's now — the buttons, the menu and the
-    badge — and the status bar is the phone's own: the clock, the signal and
-    the battery are not the library's to draw.
+    badge — and so is the status bar: the band, the two places the words go
+    and the frames the device's marks stand in. What is still the phone's own
+    is what is in them: the clock, the signal and the battery are not the
+    library's to draw.
+
+    The migration is finished: every block type the app packs use is the
+    component layer's now, and the table in `schemas/app-migration.json` has no
+    `own` and no `planned` left in it. The bytes that are still the app packs'
+    own are the drawings the library does not ship — a chart's bars, a map's
+    pin, a chat's bubbles — and they stay, because the library ships no
+    charts, no maps and no glyphs. What the migration did to the screens is
+    written down, measured pixel by pixel, in
+    `docs/app-migration-notes.md`.
 
 `site/index.html` is the documentation: an overview plus one page per
 component, with the examples, the API tables and the class list, and a live
@@ -504,14 +516,14 @@ switcher over all 32 themes.
   time — and asks six questions of it: does a reference point at anything, does
   a name point at something the reader can see, is an id written down twice,
   is the role a role, is there a control inside an `aria-hidden` tree, and does
-  a role that has to be named have a name. The current run is **1 194
+  a role that has to be named have a name. The current run is **1 204
   measurements with zero failures**; `apps-a11y` asks the same of the sixty
   app screens, **457 measurements with zero failures**.
 - The six questions above are the questions the markup can fail. **axe-core asks
   several hundred**, and the difference is not a number:
-  `node tools/axe-audit.mjs` runs it over the eighty-four component pages, the
+  `node tools/axe-audit.mjs` runs it over the ninety component pages, the
   site's overview, the thirty-two specimens, the sixty app screens and the
-  site's chrome in all thirty-two moods — 223 pages. The current run is
+  site's chrome in all thirty-two moods — 229 pages. The current run is
   **0 violations beyond 34 accepted findings**, and the accepted findings are
   design rather than defect (a watermark that reads at 4.5:1 is not a watermark;
   a placeholder is a hint). Each one is written down in

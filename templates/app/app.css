@@ -43,30 +43,10 @@
 
 /* ----------------------------------------------------------- status bar */
 
-.statusbar {
-  height: 28px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  background: var(--mood-colors-bg);
-  color: var(--mood-colors-text-strong);
-  font-size: var(--mood-typography-label-size);
-  font-weight: 600;
-}
-
-.statusbar .sb-icons {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.statusbar svg {
-  width: 15px;
-  height: 15px;
-  display: block;
-}
+/* The bar a phone wears at the top of a screen is the library's status bar
+   now: the band, the two places the words go and the frames the device's own
+   marks stand in. The time and the marks are the pack's own, because the
+   library ships no clock and no marks. */
 
 /* ---------------------------------------------------------------- appbar */
 
@@ -367,15 +347,11 @@
 
 /* ---------------------------------------------------------------- forms */
 
-/* The form itself is the pack's: a column of fields with a gap between them.
-   A form is an element, and a stylesheet cannot make one — so the pack keeps
-   the element and the library keeps the fields inside it. */
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
+/* The column of fields is the library's space now: a run of things with the
+   same space between them, standing down rather than across, and taking the
+   width of its parent. The fields inside it are the library's own fields, and
+   the form element itself is still the pack's — a stylesheet cannot make
+   one. */
 .form-group {
   background: var(--mood-colors-surface);
   border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
@@ -666,21 +642,9 @@
 
 /* ----------------------------------------------------------------- code */
 
-.code {
-  background: var(--mood-colors-bg);
-  border: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-  border-radius: var(--mood-radii-block);
-  padding: 12px;
-  font-family: var(--mood-typography-family);
-  font-size: var(--mood-typography-label-size);
-  line-height: 1.7;
-  color: var(--mood-colors-text);
-  overflow-x: auto;
-}
-
-.code .c-key { color: var(--mood-colors-accent-text); font-weight: 600; }
-.code .c-str { color: var(--mood-colors-ok-text); }
-.code .c-cmt { color: var(--mood-colors-text-secondary); }
+/* The block of code is the library's code block now: the frame, the type and
+   the colour of each kind of word in it. The lines of the program are the
+   pack's own, because the library ships no program. */
 
 /* ---------------------------------------------------------------- tree */
 
@@ -721,19 +685,9 @@
 
 /* --------------------------------------------------------------- footer */
 
-.m-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 16px;
-  background: var(--mood-colors-panel);
-  border-top: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
-}
-
-.m-footer .f-brand { display: flex; align-items: center; gap: 8px; font-size: var(--mood-typography-title-size); font-weight: 700; color: var(--mood-colors-text-strong); }
-.m-footer .f-links { display: flex; flex-wrap: wrap; gap: 12px; }
-.m-footer .f-links span { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
-.m-footer .f-copy { font-size: var(--mood-typography-label-size); color: var(--mood-colors-text-secondary); }
+/* The foot of a page is the library's footer now: the panel, the rule above
+   it and the three places the words go. The brand, the links and the small
+   print are the pack's own, because the library ships no words. */
 
 /* ------------------------------------------------------------- profile */
 

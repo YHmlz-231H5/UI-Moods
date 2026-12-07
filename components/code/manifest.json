@@ -1,0 +1,82 @@
+{
+  "id": "code",
+  "name": "Code",
+  "nameZh": "代码块",
+  "category": "data",
+  "element": "div",
+  "summary": "A block of code. The frame, the type and the colour of each kind of word in it are the library's; the program itself is the host's, because the library ships no program.",
+  "summaryZh": "一段代码。框、字体,以及里面每一类字的颜色由库来定;程序本身属于使用它的页面,因为库里不发布程序。",
+  "since": "1.1.0",
+  "style": "style.css",
+  "class": {
+    "base": "um-code",
+    "modifier": "um-code__line--",
+    "part": "um-code__"
+  },
+  "variants": [
+    {
+      "id": "keyword",
+      "name": "Keyword",
+      "nameZh": "关键字",
+      "state": "soft",
+      "note": "The word the language gives a meaning to. It takes the brand colour in the role that reads as a word, not the raw brand colour, which is a fill — and it is set in the theme's bold weight, so the colour is not the only thing that says which kind of word it is."
+    },
+    {
+      "id": "string",
+      "name": "String",
+      "nameZh": "字符串",
+      "state": "soft",
+      "note": "A piece of text inside the program. It takes the success colour in the role that reads as a word."
+    },
+    {
+      "id": "comment",
+      "name": "Comment",
+      "nameZh": "注释",
+      "state": "ghost",
+      "note": "A note the program carries for whoever reads it. It is muted, so it stays out of the way of the code around it."
+    }
+  ],
+  "sizes": [],
+  "states": [],
+  "parts": [
+    {
+      "id": "line",
+      "name": "Line",
+      "nameZh": "行",
+      "note": "One line of the program. It carries the kind modifier, so one block can mix keywords, strings and plain words."
+    }
+  ],
+  "props": [],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The lines of the program. Each one is a `um-code__line`, and the kind it carries — keyword, string, comment — is a modifier on that line.",
+      "descriptionZh": "程序的每一行。每一行都是 `um-code__line`,它带的类别 —— 关键字、字符串、注释 —— 是这一行上的修饰类。"
+    }
+  ],
+  "events": [],
+  "a11y": {
+    "notes": "A block of code is content, not a picture: the words in it are read as they are written, in the order they are written. The kind of a word is carried by a class, and a class says nothing to a screen reader — so a program that is meant to be read aloud needs its own explanation beside it, not a colour.",
+    "notesZh": "代码块是内容,不是一张图:里面的字按写的顺序被读出来。一个词属于哪一类是由类表达的,而类对读屏什么也没说 —— 所以一份要念给人听的程序,需要自己在旁边写一句说明,而不是靠颜色。"
+  },
+  "examples": [
+    {
+      "id": "a-block",
+      "title": "A block",
+      "titleZh": "一段代码",
+      "description": "Three lines, each of a kind: a keyword, a string and a comment. The frame is the library's and the words are the host's.",
+      "descriptionZh": "三行,每行一类:关键字、字符串、注释。框由库来画,字由页面来写。",
+      "markup": "<div class=\"um-code\">\n  <div class=\"um-code__line um-code__line--keyword\">const answer = 42</div>\n  <div class=\"um-code__line\">return answer</div>\n  <div class=\"um-code__line um-code__line--string\">\"the answer\"</div>\n  <div class=\"um-code__line um-code__line--comment\">// the answer</div>\n</div>"
+    },
+    {
+      "id": "plain",
+      "title": "Plain",
+      "titleZh": "纯代码",
+      "description": "A block with nothing but words in it. The lines still break where the program breaks, because a line is a line.",
+      "descriptionZh": "一段只有字的代码。行还是按程序断行的地方断开,因为一行就是一行。",
+      "markup": "<div class=\"um-code\">\n  <div class=\"um-code__line\">npm install ui-moods</div>\n  <div class=\"um-code__line\">npx ui-moods validate</div>\n</div>"
+    }
+  ],
+  "notes": "The frame paints the page's own colour, so the block is a hole in the page with a rule around it rather than a second layer of surface on top of it. That is also what keeps every word in it inside the contrast the contract promises: the four colours the block uses are the ones the contract holds against the page.",
+  "notesZh": "这个框画的是页面自己的颜色,所以代码块是页面上挖出来的一块、四周有一道线,而不是叠在页面上的第二层表面。也正因为这样,块里用到的四种颜色都是契约对页面保证过的那几种。"
+}

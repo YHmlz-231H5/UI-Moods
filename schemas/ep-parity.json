@@ -662,6 +662,9 @@
     "collapse": { "ep": ["el-collapse", "el-collapse-item"] , "values": {"expand-icon-position":{"left":"start","right":"end"}}},
     "color": { "ep": [] },
     "banner": { "ep": [] },
+    "code": { "ep": [] },
+    "status-bar": { "ep": [] },
+    "footer": { "ep": [] },
     "color-picker": { "ep": ["el-color-picker"] },
     "color-picker-panel": { "ep": ["el-color-picker-panel"] },
     "config-provider": {

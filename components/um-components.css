@@ -157,6 +157,7 @@
 .um-chat, .um-chat *,
 .um-checkbox, .um-checkbox *,
 .um-checkbox-group, .um-checkbox-group *,
+.um-code, .um-code *,
 .um-collapse, .um-collapse *,
 .um-color, .um-color *,
 .um-color-picker, .um-color-picker *,
@@ -174,6 +175,7 @@
 .um-dropdown, .um-dropdown *,
 .um-empty, .um-empty *,
 .um-field, .um-field *,
+.um-footer, .um-footer *,
 .um-icon, .um-icon *,
 .um-image, .um-image *,
 .um-infinite-scroll, .um-infinite-scroll *,
@@ -207,6 +209,7 @@
 .um-space, .um-space *,
 .um-splitter, .um-splitter *,
 .um-statistic, .um-statistic *,
+.um-status-bar, .um-status-bar *,
 .um-steps, .um-steps *,
 .um-switch, .um-switch *,
 .um-table, .um-table *,
@@ -260,6 +263,7 @@
 .um-chat, .um-chat *,
 .um-checkbox, .um-checkbox *,
 .um-checkbox-group, .um-checkbox-group *,
+.um-code, .um-code *,
 .um-collapse, .um-collapse *,
 .um-color, .um-color *,
 .um-color-picker, .um-color-picker *,
@@ -277,6 +281,7 @@
 .um-dropdown, .um-dropdown *,
 .um-empty, .um-empty *,
 .um-field, .um-field *,
+.um-footer, .um-footer *,
 .um-icon, .um-icon *,
 .um-image, .um-image *,
 .um-infinite-scroll, .um-infinite-scroll *,
@@ -310,6 +315,7 @@
 .um-space, .um-space *,
 .um-splitter, .um-splitter *,
 .um-statistic, .um-statistic *,
+.um-status-bar, .um-status-bar *,
 .um-steps, .um-steps *,
 .um-switch, .um-switch *,
 .um-table, .um-table *,
@@ -574,6 +580,59 @@
 /* The left variant takes the container out of the middle. A page that is
    already inside a frame of its own does not want a second one centred. */
 .um-container--left { margin-inline: 0; }
+
+/* ============================================================================
+   Footer
+   ========================================================================== */
+
+/* The foot of a page. It paints the flattened surface of a panel — one
+   layer, not a translucent fill over the page — so the words in it stand on
+   a colour the contract knows: the muted ones on the panel, the brand on it,
+   both measured against it in every mood.
+
+   The rule above it separates the foot from the page without a second
+   surface. */
+.um-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--um-space-xs);
+  padding: var(--um-space-sm) var(--um-space-xs);
+  border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  background: var(--um-surface-panel);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+}
+
+/* The brand is the strongest thing in the foot, so it is set at the theme's
+   title size and in the strong text colour. */
+.um-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  color: var(--um-text-primary);
+  font-size: var(--um-font-size-title);
+  font-weight: var(--um-font-weight-bold);
+}
+
+/* The row of links. The row is the library's; the links in it are the
+   host's, and they are links — a thing a reader can follow, not a word that
+   looks like one. */
+.um-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--um-space-xs);
+}
+
+.um-footer__links a {
+  color: var(--um-text-secondary);
+}
+
+/* The small print is muted, so it says what it says without asking to be
+   read first. */
+.um-footer__copy {
+  color: var(--um-text-secondary);
+}
 
 /* ============================================================================
    Icon
@@ -1157,6 +1216,15 @@
   flex: 1 1 0;
 }
 
+/* A run that takes the width of its parent instead of hugging its content.
+   A run of things is a run of things: it stands beside what is around it,
+   and it is as wide as the thing it stands in. The case it is for is a column
+   of fields — the fields are as wide as the page, not as wide as their own
+   words. */
+.um-space--block {
+  display: flex;
+}
+
 /* ============================================================================
    Splitter
    ========================================================================== */
@@ -1288,6 +1356,49 @@
   display: flex;
   justify-content: flex-end;
   margin-top: var(--um-space-xs);
+}
+
+/* ============================================================================
+   StatusBar
+   ========================================================================== */
+
+/* The bar a phone wears at the top of a screen. It paints the page's own
+   colour, so it is a band of the page rather than a second layer of surface
+   on top of it — and the time in it stands on the page, where the contract
+   holds it.
+
+   The bar is at least as tall as the theme's small control height, so the
+   same phone wears the same bar in every mood: a bar that grew with the type
+   would be a different bar in every mood, and the furniture of a device does
+   not change with the wallpaper. */
+.um-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--um-space-sm);
+  min-height: var(--um-height-sm);
+  padding-inline: var(--um-space-sm);
+  background: var(--um-bg-page);
+  color: var(--um-text-primary);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+  font-weight: var(--um-font-weight-medium);
+}
+
+/* The time is the one thing on the bar a reader looks for, so it is heavier
+   than the rest of it. */
+.um-status-bar__clock {
+  font-weight: var(--um-font-weight-bold);
+}
+
+/* The row of the device's marks. The marks themselves are the library's
+   icons, and the drawings inside them are the host's — the icon's frame
+   holds the drawing, so a drawing that carries a size of its own is scaled
+   to the frame instead of hanging over what stands beside it. */
+.um-status-bar__icons {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
 }
 
 /* ============================================================================
@@ -7756,6 +7867,53 @@
 .um-chat__time:empty { display: none; }
 
 .um-chat__bubble:not(:has(> :not(:empty))) { display: none; }
+
+/* ============================================================================
+   Code
+   ========================================================================== */
+
+/* The frame paints the page's own colour and draws a rule around it, so the
+   block is a hole in the page rather than a second layer of surface on top of
+   it. That is also what keeps the words inside the block inside the contrast
+   the contract promises: every colour used here is contracted against the
+   page — the body text, the brand word, the success word and the muted word
+   all read on it in every mood.
+
+   The frame scrolls sideways rather than clipping: a line that is longer than
+   the block is still a line of the program, and half a line is not one. */
+.um-code {
+  padding: var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-page);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* A line is a line of the program, so it breaks where the program breaks.
+   The line carries the body colour, and the kind modifier below says what
+   kind of word it is. */
+.um-code__line {
+  color: var(--um-text-regular);
+}
+
+/* The keyword takes the brand colour in the role that reads as a word: the
+   raw brand colour is a fill, and a fill is not guaranteed to read as text.
+   It is also set in the theme's bold weight, so the colour is not the only
+   thing that says which kind of word this is. */
+.um-code__line--keyword {
+  color: var(--um-color-primary-text);
+  font-weight: var(--um-font-weight-bold);
+}
+
+/* A string takes the success colour, in the same role. */
+.um-code__line--string { color: var(--um-color-success-text); }
+
+/* A comment is muted, so it stays out of the way of the code around it. */
+.um-code__line--comment { color: var(--um-text-secondary); }
 
 /* ============================================================================
    Collapse

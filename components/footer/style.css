@@ -1,0 +1,52 @@
+/* ============================================================================
+   Footer
+   ========================================================================== */
+
+/* The foot of a page. It paints the flattened surface of a panel — one
+   layer, not a translucent fill over the page — so the words in it stand on
+   a colour the contract knows: the muted ones on the panel, the brand on it,
+   both measured against it in every mood.
+
+   The rule above it separates the foot from the page without a second
+   surface. */
+.um-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--um-space-xs);
+  padding: var(--um-space-sm) var(--um-space-xs);
+  border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  background: var(--um-surface-panel);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+}
+
+/* The brand is the strongest thing in the foot, so it is set at the theme's
+   title size and in the strong text colour. */
+.um-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  color: var(--um-text-primary);
+  font-size: var(--um-font-size-title);
+  font-weight: var(--um-font-weight-bold);
+}
+
+/* The row of links. The row is the library's; the links in it are the
+   host's, and they are links — a thing a reader can follow, not a word that
+   looks like one. */
+.um-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--um-space-xs);
+}
+
+.um-footer__links a {
+  color: var(--um-text-secondary);
+}
+
+/* The small print is muted, so it says what it says without asking to be
+   read first. */
+.um-footer__copy {
+  color: var(--um-text-secondary);
+}

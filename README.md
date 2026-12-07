@@ -428,7 +428,7 @@ cannot be rendered. The copy carries no generated pages — `specimen.html` and
 the app screens are build output — so `validate` inside an installed copy
 reports them missing. Run `validate` in the clone.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 671 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 685 files,
 1.4 MB — and `npm install ./ui-moods-1.1.0.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
@@ -438,8 +438,11 @@ them, so a host that wants them builds them in place: `npx ui-moods
 build-specimen <id> ...`, `npx ui-moods build-apps --all`, `npx ui-moods
 build-docs`.
 
-**What lands in your bundle.** `css/all.css` is the whole library, 525 KB
-uncompressed (99 KB gzipped). If that is more than you use, link `css/base.css`
+**The short version of all of it** — install, theme, upgrade — is in
+[`docs/host-guide.md`](./docs/host-guide.md). This section is the long version.
+
+**What lands in your bundle.** `css/all.css` is the whole library, 531 KB
+uncompressed (100 KB gzipped). If that is more than you use, link `css/base.css`
 and one file per component instead. Both are published, and
 `node tools/check-package.mjs` proves that every public name in
 `package.json` resolves to a file that exists, that the Vue package imports
@@ -631,10 +634,11 @@ written down rather than glossed over.
 
 ### What is in the library now
 
-**87 component manifests, covering all 82 of Element Plus's components** — one
+**90 component manifests, covering all 82 of Element Plus's components** — one
 manifest can cover more than one native control, two of them are forms EP
-does not list separately, and four are the row layout, the banner, the
-conversation and the week of days EP does not have at all:
+does not list separately, and seven are the row layout, the banner, the
+conversation, the week of days, the code block, the phone's status bar and the
+foot of a page that EP does not have at all:
 
 | Manifest | Covers | Element Plus |
 | --- | --- | --- |
@@ -644,18 +648,21 @@ conversation and the week of days EP does not have at all:
 | `banner` | `um-banner`, `um-banner__content`, `um-banner__figure` | — Element Plus has no banner |
 | `chat` | `um-chat`, `um-chat__item`, `um-chat__bubble` | — Element Plus has no chat |
 | `date-strip` | `um-date-strip`, `um-date-strip__day`, `um-date-strip__number` | — Element Plus has no date strip |
-| the other 79 | one each | one each |
+| `code` | `um-code`, `um-code__line`, `um-code__line--keyword` | — Element Plus has no code block |
+| `status-bar` | `um-status-bar`, `um-status-bar__clock`, `um-status-bar__icons` | — Element Plus has no status bar |
+| `footer` | `um-footer`, `um-footer__brand`, `um-footer__links` | — Element Plus has no footer |
+| the other 81 | one each | one each |
 
-- **Basic** — border, color, container, icon, layout, link, scrollbar, space,
-  splitter, typography, text, config-provider
+- **Basic** — border, color, container, footer, icon, layout, link, scrollbar,
+  space, splitter, status-bar, typography, text, config-provider
 - **Form** — button, input, field, checkbox, checkbox-group, radio, radio-group,
   switch, slider, rate, input-number, upload, date-picker, date-time-picker,
   time-picker, time-select, autocomplete, color-picker, color-picker-panel,
   date-picker-panel, mention, input-tag, input-otp, tree-select
-- **Data** — avatar, badge, banner, calendar, card, carousel, chat, collapse,
-  date-strip, descriptions, empty, image, infinite-scroll, list, pagination, progress,
-  result, skeleton, statistic, table, virtual-table, tag, timeline, tour, tree,
-  virtual-tree, segmented, transfer, cascader
+- **Data** — avatar, badge, banner, calendar, card, carousel, chat, code,
+  collapse, date-strip, descriptions, empty, image, infinite-scroll, list,
+  pagination, progress, result, skeleton, statistic, table, virtual-table, tag,
+  timeline, tour, tree, virtual-tree, segmented, transfer, cascader
 - **Navigation** — affix, anchor, backtop, breadcrumb, dropdown, menu,
   page-header, steps, tabs, pagination
 - **Feedback** — alert, dialog, drawer, loading, message, message-box,
@@ -758,13 +765,17 @@ ui-moods/
 ### An app pack is two things
 
 - `app.json` — the screen definitions: a list of screens, each an ordered
-  list of **blocks** (48 block types: `list`, `statGrid`, `bars`, `form`,
+  list of **blocks** (47 block types: `list`, `statGrid`, `bars`, `form`,
   `order`, `timeline`, `chat`, `map`, …). Pure data, no HTML.
 - `screens/*.html` — the rendered result (generated; run
   `ui-moods build-apps <id>`). Each screen is a self-contained HTML file with
   the mood's tokens inlined.
 - `screens/index.html` — the pack's own cover page (generated): a cover
   artwork plus one card per screen, each with a code-drawn miniature phone.
+
+Every block type the packs use stands on the component layer now — the table
+says which one, and [`docs/app-migration-notes.md`](./docs/app-migration-notes.md)
+says what that did to the screens, measured pixel by pixel.
 
 ### There are no image assets
 
@@ -1074,7 +1085,7 @@ header was switched off, so the panel became a landmark with no name. The Vue
 check now looks for that — in every shape a wrapper can take, with each
 boolean switched off as well as on.
 
-The run today: **1 201 measurements, 0 failures**, over all 87 pages. The app
+The run today: **1 204 measurements, 0 failures**, over all 90 pages. The app
 packs are measured by the same instrument — `node tools/audit-render.mjs
 apps-a11y` reads the sixty screens themselves, **457 measurements, 0
 failures**.
@@ -1250,7 +1261,7 @@ component layer has — a screen the library cannot carry is a component the
 library is missing.
 
 So they are being moved onto it, block by block. The table in
-`schemas/app-migration.json` says where each of the 48 block types stands:
+`schemas/app-migration.json` says where each of the 47 block types stands:
 
 - **migrated** — the block is the component's own markup;
 - **planned** — the library has the counterpart and the block is on the list;
@@ -1260,8 +1271,18 @@ So they are being moved onto it, block by block. The table in
 against the code: a block marked *migrated* has to paint that component's
 class, a block marked anything else has to paint no `um-` class at all, and
 a component named in the table has to be a manifest that exists. The run
-today: **43 of 48 block types on the component layer** — 711 of the 776 block
-instances — with **none left planned** and 5 the app pack's own.
+today: **47 of 47 block types on the component layer** — 776 of the 776 block
+instances — with **none left planned** and **none left the app pack's own**.
+
+The last five were the ones that had no counterpart, and the library grew
+what they needed: a **code block** for the program a screen shows, a **status
+bar** for the band a phone wears at the top of a screen, a **footer** for the
+foot of a page, and the **space** component's block form for a column of
+fields. The fifth — a spacer, a gap of a given height that nothing used — was
+deleted instead: the library's answer to a gap is a run of things with a space
+between them, and a component that draws nothing has no place in the library.
+What the migration did to the screens is written down, measured pixel by
+pixel, in [`docs/app-migration-notes.md`](./docs/app-migration-notes.md).
 
 The first is the row layout: the frame, the row, and the three parts of a
 row. The second is the notice: the panel, the state chip in front of it and
@@ -1520,29 +1541,34 @@ longer does. Everything under it moved up by two pixels; that is the whole of
 it, and it is the difference between the pack's hand-rolled box and the
 library's.
 
+The last batch — the status bar, the code block, the footer and the column of
+fields — was measured the same way, and what it did to the screens is written
+down in [`docs/app-migration-notes.md`](./docs/app-migration-notes.md).
+
 ## What is left
 
-The migration is not finished, so the rest of it is measured rather than
-guessed. `node tools/own-audit.mjs` reads the migration table, the app packs'
-own stylesheet and the sixty built screens, and writes
+The migration is finished: every block type the app packs use stands on the
+component layer now. `node tools/own-audit.mjs` reads the migration table, the
+app packs' own stylesheet and the sixty built screens, and writes
 [`docs/migration-backlog.md`](docs/migration-backlog.md): every block that is
 still the app pack's own, how many times it appears, which pack classes it
 paints, and how many bytes of hand-written CSS those classes carry. The build
 checks that the report is up to date, so the numbers cannot drift.
 
-It says where the weight is. The status bar is the largest thing left: it is
-painted on all sixty screens and carries 438 bytes — the clock, the signal and
-the battery are the phone's, and a page that is not a phone has no status bar.
-The app bar and the tab bar went with the last batch: the controls in them are
-the library's buttons, menu and badge now, and 2 504 bytes of hand-written CSS
-went with them. Under them sit the banner (thirteen, 1 415 bytes) and the
-charts — the bar chart and the donut — which are the app pack's
-own on purpose: a chart is data, and drawing it is the host's. The score ring
-went with the last batch: it is a progress bar drawn as a ring, and it is the
-library's. So did the sheet: it is a drawer that measures itself, and the seven
-that carried it gave up 1 064 bytes of hand-written CSS — the panel, the grip,
-the title and the rules between the rows are the library's now, and the mark in
-front of a row is still the pack's, because the library draws no glyphs.
+It says there is nothing left to migrate: **0 block types the app pack's own,
+and 0 bytes of hand-written CSS that belong to a block that has not moved.**
+The bytes that are left — 11 724 of the stylesheet's 12 545 — belong to the
+blocks that already moved and to the drawings the library does not ship: the
+banner (a wash behind the banner's copy), the charts (a chart is data, and
+drawing it is the host's), the map's own mark, the chat's bubbles. Those stay
+on purpose, and each row of the table says why.
+
+What the last batch did to the screens is in
+[`docs/app-migration-notes.md`](./docs/app-migration-notes.md): 74
+photographs, before and after, compared pixel by pixel — fourteen of them
+identical, and the rest changed by one measured thing, the status bar's band
+growing from the pack's hand-tuned 28 pixels to the theme's own small control
+height (1.8 to 6.4 pixels across the fourteen packs, median 2.8).
 
 ## Current moods
 

@@ -145,6 +145,14 @@ const TIMELINE_STATES = {
   danger: " um-timeline__item--danger",
 };
 
+// The pack's kinds of word in a program are the library's: a keyword, a
+// string and a comment. The frame around them is the library's code block.
+const CODE_KINDS = {
+  key: "keyword",
+  str: "string",
+  cmt: "comment",
+};
+
 /**
  * The rows of a description list.
  *
@@ -198,12 +206,21 @@ function tonedDescriptionRows(items) {
 const BLOCKS = {
   /* --- app chrome --- */
 
+  // The bar a phone wears at the top of a screen is the library's: the band,
+  // the two places the words go, and the frames the device's own marks stand
+  // in. The time and the marks are the pack's own, because the library ships
+  // no clock and no marks.
   statusbar: (b) => {
     const time = esc(b.time ?? "9:41");
-    const right = [
-      `<span class="sb-icons">${icon("signal")}${icon("wifi")}${icon("battery")}</span>`,
-    ].join("");
-    return `<div class="statusbar"><span>${time}</span>${right}</div>`;
+    const marks = ["signal", "wifi", "battery"]
+      .map((name) => `<span class="um-icon um-icon--lg">${icon(name)}</span>`)
+      .join("");
+    return (
+      `<div class="um-status-bar">` +
+      `<span class="um-status-bar__clock">${time}</span>` +
+      `<span class="um-status-bar__icons">${marks}</span>` +
+      `</div>`
+    );
   },
 
   // The app bar's frame and its title are the pack's own: a bar across the
@@ -481,7 +498,15 @@ const BLOCKS = {
   /* --- forms --- */
 
   // Container block: groups nested blocks into a form flow.
-  form: (b, ctx) => `<div class="form">${renderBlocks(b.blocks ?? [], ctx)}</div>`,
+  // The column of fields is the library's space: a run of things with the same
+  // space between them, standing down rather than across, and taking the
+  // width of its parent rather than hugging its content. The fields inside it
+  // are the library's own fields. The `<form>` element is still the pack's —
+  // a stylesheet cannot make one — so the column is a div.
+  form: (b, ctx) =>
+    `<div class="um-space um-space--vertical um-space--block">${(b.blocks ?? [])
+      .map((x) => `<div class="um-space__item">${renderBlocks([x], ctx)}</div>`)
+      .join("")}</div>`,
 
   // The label, the control and the line of help text are the library's field.
   // The control inside it is the library's own input, textarea or select — a
@@ -932,12 +957,15 @@ const BLOCKS = {
       )
       .join("")}</ul>`,
 
+  // The block of code is the library's: the frame, the type and the colour of
+  // each kind of word in it. The program itself is the pack's own, because the
+  // library ships no program — the lines are the pack's words, and the kind
+  // each line carries is the library's modifier.
   code: (b) =>
-    `<div class="code">${(b.lines ?? [])
+    `<div class="um-code">${(b.lines ?? [])
       .map((l) => {
-        const cls =
-          l.kind === "key" ? "c-key" : l.kind === "str" ? "c-str" : l.kind === "cmt" ? "c-cmt" : "";
-        return `<div class="${cls}">${esc(l.text ?? "")}</div>`;
+        const kind = CODE_KINDS[l.kind];
+        return `<div class="um-code__line${kind ? ` um-code__line--${kind}` : ""}">${esc(l.text ?? "")}</div>`;
       })
       .join("")}</div>`,
 
@@ -1131,14 +1159,18 @@ const BLOCKS = {
     );
   },
 
+  // The foot of a page is the library's footer: the panel, the rule above it
+  // and the three places the words go. The brand, the links and the small
+  // print are the pack's own, because the library ships no words. The links
+  // are real links now — the pack's were spans that only looked like one.
   footer: (b) =>
-    `<div class="m-footer"><div class="f-brand">${icon("layers")}${esc(b.brand ?? "")}</div>` +
-    `<div class="f-links">${(b.links ?? [])
-      .map((l) => `<span>${esc(l)}</span>`)
-      .join("")}</div>` +
-    (b.copy ? `<div class="f-copy">${esc(b.copy)}</div>` : "") + `</div>`,
-
-  spacer: (b) => `<div style="height:${Number(b.h) || 8}px"></div>`,
+    `<footer class="um-footer">` +
+    `<div class="um-footer__brand">${icon("layers")}${esc(b.brand ?? "")}</div>` +
+    `<nav class="um-footer__links">${(b.links ?? [])
+      .map((l) => `<a href="#">${esc(l)}</a>`)
+      .join("")}</nav>` +
+    (b.copy ? `<div class="um-footer__copy">${esc(b.copy)}</div>` : "") +
+    `</footer>`,
 };
 
 /* -------------------------------------------------------------- render */

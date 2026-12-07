@@ -6,11 +6,11 @@
 
 组件本身覆盖齐了,但「有这个组件」和「有它那一套 API」是两回事。属性、插槽、事件的逐条对照在 **[`ep-api-parity.md`](./ep-api-parity.md)**:那份对照拿的是 Element Plus 自己发布的元数据(`web-types.json` 与发布包里的类型声明),不是它的文档散文。三条轴现在都是 **0 差口**:1 584 个属性、206 个插槽、301 个事件,每一个要么本库带着,要么换了名字带着,要么由别处表达了,要么写明了对不上的理由。
 
-另一家库 **Arco Design** 对照的是另一件事:**组件面**一样吗。那份对照在 **[`arco-coverage.md`](./arco-coverage.md)**,读的是 Arco 自己发布的 `json/web-types.json`:118 个标签里本库覆盖 113 个,5 个不带、写明了理由,0 差口;反过来本库有 19 份清单是 Arco 没有的。
+另一家库 **Arco Design** 对照的是另一件事:**组件面**一样吗。那份对照在 **[`arco-coverage.md`](./arco-coverage.md)**,读的是 Arco 自己发布的 `json/web-types.json`:118 个标签里本库覆盖 113 个,5 个不带、写明了理由,0 差口;反过来本库有 22 份清单是 Arco 没有的。
 
 - 统计口径:Element Plus 把 `Input` 的多行形态算作 `Input` 的 `type="textarea"`,把 `Form` 与 `Form Item` 分开计数,把 `Virtualized *` 单独计数。
 - 「可无 JS 实现」一列的判据:**能否用原生元素 + CSS 表达**(`<details>`、`<dialog>`、`:checked`、`:focus-within`、`scroll-snap`、`position: sticky`、`content-visibility`、`input[type=file]`、`input[type=color]`、`input[type=date]`)。
-- 本仓库现状:**87 份清单,覆盖 Element Plus 全部 82 个组件**。多出来的六份里,两份是 EP 总览里没有单独列出的**分组形态**(`checkbox-group`、`radio-group`),第三份是 EP 根本没有的**行布局**(`list`:前部、正文、后部),第四份是 EP 根本没有的**横幅**(`banner`:字在左、图在右,图不压在字下面),第五份是 EP 根本没有的**对话**(`chat`:一列气泡,自己的在收尾边),第六份是 EP 根本没有的**日期条**(`date-strip`:一周七天,一组单选框);`input` 一份清单同时描述 `Input` 与 `Select`。
+- 本仓库现状:**90 份清单,覆盖 Element Plus 全部 82 个组件**。多出来的九份里,两份是 EP 总览里没有单独列出的**分组形态**(`checkbox-group`、`radio-group`),第三份是 EP 根本没有的**行布局**(`list`:前部、正文、后部),第四份是 EP 根本没有的**横幅**(`banner`:字在左、图在右,图不压在字下面),第五份是 EP 根本没有的**对话**(`chat`:一列气泡,自己的在收尾边),第六份是 EP 根本没有的**日期条**(`date-strip`:一周七天,一组单选框),第七份是 EP 根本没有的**代码块**(`code`:框、字体、关键字/字符串/注释三种颜色),第八份是 EP 根本没有的**手机状态栏**(`status-bar`:一头时间一头标记),第九份是 EP 根本没有的**页脚**(`footer`:品牌、链接、小字);`input` 一份清单同时描述 `Input` 与 `Select`。
 - 「本仓库」一列给出的是**清单目录名**,不是类名——一个清单可能画出多个类(`input` 一份清单同时描述 `um-input`、`um-textarea`、`um-select`)。
 
 ## 总览

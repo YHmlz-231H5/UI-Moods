@@ -1,0 +1,42 @@
+/* ============================================================================
+   StatusBar
+   ========================================================================== */
+
+/* The bar a phone wears at the top of a screen. It paints the page's own
+   colour, so it is a band of the page rather than a second layer of surface
+   on top of it — and the time in it stands on the page, where the contract
+   holds it.
+
+   The bar is at least as tall as the theme's small control height, so the
+   same phone wears the same bar in every mood: a bar that grew with the type
+   would be a different bar in every mood, and the furniture of a device does
+   not change with the wallpaper. */
+.um-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--um-space-sm);
+  min-height: var(--um-height-sm);
+  padding-inline: var(--um-space-sm);
+  background: var(--um-bg-page);
+  color: var(--um-text-primary);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+  font-weight: var(--um-font-weight-medium);
+}
+
+/* The time is the one thing on the bar a reader looks for, so it is heavier
+   than the rest of it. */
+.um-status-bar__clock {
+  font-weight: var(--um-font-weight-bold);
+}
+
+/* The row of the device's marks. The marks themselves are the library's
+   icons, and the drawings inside them are the host's — the icon's frame
+   holds the drawing, so a drawing that carries a size of its own is scaled
+   to the frame instead of hanging over what stands beside it. */
+.um-status-bar__icons {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+}

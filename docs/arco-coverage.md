@@ -12,7 +12,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | 本库覆盖的 | 113 |
 | 本库不带、写明理由的 | 5 |
 | **差口** | **0** |
-| 本库有、Arco 没有的 | 19 |
+| 本库有、Arco 没有的 | 22 |
 
 ## 不带的组件与理由
 
@@ -29,16 +29,19 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 - `banner` —— Banner
 - `border` —— Border
 - `chat` —— Chat
+- `code` —— Code
 - `color` —— Color
 - `color-picker-panel` —— Color Picker Panel
 - `date-picker-panel` —— Date Picker Panel
 - `date-strip` —— Date strip
 - `date-time-picker` —— Date Time Picker
+- `footer` —— Footer
 - `icon` —— Icon
 - `infinite-scroll` —— Infinite Scroll
 - `message` —— Message
 - `message-box` —— Message Box
 - `segmented` —— Segmented
+- `status-bar` —— StatusBar
 - `text` —— Text
 - `time-select` —— Time Select
 - `tour` —— Tour
@@ -68,6 +71,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `chat` | — | 0 / 0 / 0 |
 | `checkbox` | `a-checkbox` | 5 / 1 / 1 |
 | `checkbox-group` | `a-checkbox-group` | 6 / 2 / 1 |
+| `code` | — | 0 / 0 / 0 |
 | `collapse` | `a-collapse`, `a-collapse-item` | 11 / 3 / 1 |
 | `color` | — | 0 / 0 / 0 |
 | `color-picker` | `a-color-picker` | 13 / 0 / 2 |
@@ -85,6 +89,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `dropdown` | `a-dropdown`, `a-dropdown-button` | 17 / 4 / 5 |
 | `empty` | `a-empty` | 3 / 1 / 0 |
 | `field` | `a-form`, `a-form-item` | 39 / 3 / 3 |
+| `footer` | — | 0 / 0 / 0 |
 | `icon` | — | 0 / 0 / 0 |
 | `image` | `a-image`, `a-image-preview`, `a-image-preview-group`, `a-image-preview-action` | 39 / 6 / 4 |
 | `infinite-scroll` | — | 0 / 0 / 0 |
@@ -117,6 +122,7 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 | `space` | `a-space` | 5 / 1 / 0 |
 | `splitter` | `a-split` | 7 / 4 / 3 |
 | `statistic` | `a-statistic`, `a-countdown` | 19 / 5 / 1 |
+| `status-bar` | — | 0 / 0 / 0 |
 | `steps` | `a-steps`, `a-step` | 13 / 3 / 1 |
 | `switch` | `a-switch` | 13 / 4 / 3 |
 | `table` | `a-table`, `a-table-column` | 55 / 18 / 20 |

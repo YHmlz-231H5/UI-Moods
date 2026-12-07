@@ -15,6 +15,7 @@ export const UMSpace = defineComponent({
     size: { type: String, default: "md" },
     wrap: { type: Boolean, default: true },
     fill: { type: Boolean, default: false },
+    block: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
     return () => {
@@ -38,6 +39,9 @@ export const UMSpace = defineComponent({
             // it does to the run rather than what the run does.
             props.wrap ? null : "um-space--no-wrap",
             props.fill ? "um-space--fill" : null,
+            // The run takes the width of its parent when it is told to, so a
+            // column of fields is as wide as the page.
+            props.block ? "um-space--block" : null,
           ],
         },
         rows,

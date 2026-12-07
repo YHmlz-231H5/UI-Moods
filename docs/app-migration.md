@@ -9,17 +9,17 @@
 | | 数量 |
 | --- | --- |
 | 屏 | 60 |
-| 块类型 | 48 |
+| 块类型 | 47 |
 | 屏里的块实例 | 596 |
 | chrome 的块实例 | 180 |
 | 块实例(全部) | 776 |
-| **已是组件层的块类型** | **43** |
+| **已是组件层的块类型** | **47** |
 | 待迁移(组件层有对应件) | 0 |
-| 应用包自己的块类型 | 5 |
-| **已迁移的块实例** | **711 / 776** |
+| 应用包自己的块类型 | 0 |
+| **已迁移的块实例** | **776 / 776** |
 | 待迁移的块实例 | 0 |
-| 应用包自己画的类 | 92 |
-| 组件层的类(应用包已经用上的) | 193 |
+| 应用包自己画的类 | 85 |
+| 组件层的类(应用包已经用上的) | 207 |
 
 ## 已迁移
 
@@ -27,6 +27,7 @@
 - `card` → `card` + `badge` + `image`(73 次)—— the frame, the picture at the top of it, the title and the line under it, and the row of actions at the end. The chip on it is the library's badge and the picture at the top is the library's image. The price and the tag over the picture stay the pack's own — the library ships no numbers — and the buttons are the library's now: they were spans that only looked like buttons
 - `list` → `list` + `badge` + `image`(67 次)—— the frame, the row and the three parts of a row. The picture that leads a row is the library's image, and the chip at the end of a row is the library's badge. What is inside the parts stays the app's: the glyph, the value and its tone
 - `navbar` → `button`(60 次)—— the two controls in it are the library's buttons: the mark in front is a real button in its circle run, and the action at the end is the library's primary button — the filled one the pack drew by hand. The bar across the top and the title in it are the pack's own: a bar at the top of a screen is the phone's furniture, and the library's page header is a page's heading
+- `statusbar` → `status-bar` + `icon`(60 次)—— the band at the top of a phone's screen, the two places the words go and the frames the device's marks stand in are the library's status bar. The time and the marks are the pack's own, because the library ships no clock and no marks
 - `tabbar` → `menu` + `badge`(60 次)—— the entries are the library's menu: links, the way a navigation bar is, stacked so the glyph stands above the word, with the current page the library's active entry. The count that stands on a glyph is the library's badge in its small run. The strip pinned to the bottom of the phone's frame is the pack's own — the frame's
 - `notice` → `alert`(51 次)—— the panel, the state chip in front of it and the message behind it. The chip is the alert's mark and the message is its body — the pack's tone names went with the rules that read them, and the alert's variants say the same four things under other names
 - `mediaGrid` → `card` + `image`(30 次)—— the cell is the library's card — the picture at the top of it, the caption and the line under it, the same three parts a card on a page is made of. The picture is the library's image. The grid that holds the cells is the pack's own: two columns across, or three, is a layout. The mark that stands on the picture is the pack's own too, because the library ships no glyph
@@ -59,12 +60,15 @@
 - `artwork` → `image`(3 次)—— the picture is the library's image: the frame that holds it, the shape and the rule around it, and the fill under it. What is left to the pack is the height it stands at, and the drawing itself — the library ships no images, so every picture is drawn from the mood's own tokens by the pack's own generator
 - `chat` → `chat`(3 次)—— the column of messages, the bubble each one stands in, the words in it and the time under them are the library's chat. The message of the reader's own says so on itself — the library cannot tell whose message a bubble is, so the side is the host's decision — and the sides are written logically, so a conversation read the other way round is the same markup with the two sides swapped
 - `fab` → `button`(3 次)—— the floating button is the library's: a real button the reader can press, in the library's disc, the library's brand fill and the library's elevation. The place it stands in and the mark inside it are the app's own
+- `form` → `space`(3 次)—— the column of fields is the library's space: a run of things with the same space between them, standing down rather than across, and taking the width of its parent. The fields inside it are the library's own fields. The form element itself is still the pack's — a stylesheet cannot make one
 - `order` → `card` + `descriptions` + `badge`(3 次)—— the frame is the library's card, the status chip in the head is the library's badge, and the rows inside it are the library's description list in its rows form. The head's own text and the foot are the pack's own
+- `code` → `code`(2 次)—— the frame, the type and the colour of each kind of word in it are the library's code block: a keyword takes the brand colour in the role that reads as a word, a string takes the success colour in the same role, and a comment is muted. The lines of the program are the pack's own, because the library ships no program
 - `slider` → `slider`(2 次)—— the track is the library's slider: a real range input the reader can drag. The two figures at its ends are the pack's own — the library ships no numbers
 - `toast` → `message`(2 次)—— the bar, the mark in front of it and the shadow under it are the library's message. The mark is the message's own — drawn in CSS, one for each kind of message — and the words are the app's
 - `empty` → `empty`(1 次)—— the frame, the mark and the title are the library's empty state; the glyph inside the mark is the pack's own, because the library ships no glyphs
 - `kanban` → `card`(1 次)—— every card on the board is the library's card — the frame, the title and the line under it, the same three parts a card on a page is made of, so a card in a column reads the same way as a card anywhere else. The board itself is the pack's own: a row of columns that scrolls sideways is a layout, and the library has no board
 - `tree` → `list`(1 次)—— a list of files is not a tree. The library's tree is a disclosure — a branch that opens and closes, and the browser keeps its state — and this is a flat list of files with a mark and a note beside each, so it is the library's list: the row, the leading part the mark stands in, the body the name stands in, the trailing part the note stands in, and the rule between two rows. What is left to the pack is the glyph and the size it is drawn at, because the library ships no glyph
+- `footer` → `footer`(0 次)—— the panel, the rule above it and the three places the words go are the library's footer. The brand, the links and the small print are the pack's own, because the library ships no words — and the links are real links now, where the pack's were spans that only looked like one
 - `skeleton` → `skeleton`(0 次)—— the bars are the library's skeleton; how wide each line is, is the pack's own — it is the shape of the content that is still on its way
 
 ## 待迁移
@@ -80,9 +84,4 @@
 
 | 块 | 次数 | 理由 |
 | --- | --- | --- |
-| `statusbar` | 60 | the phone's own furniture — the clock, the signal, the battery. A page that is not a phone has no status bar |
-| `form` | 3 | a column of fields with a gap between them. The fields inside it are the library's; a form is an element, and a stylesheet cannot make one |
-| `code` | 2 | a block of code with its keywords coloured. The library has no code block |
-| `footer` | 0 | the app's own footer: a brand, a row of links and a line of small print. It belongs to the app, not to the library |
-| `spacer` | 0 | a gap of a given height. There is nothing to draw |
 
