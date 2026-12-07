@@ -607,3 +607,63 @@ export function checkComponentLibrary(root) {
 
   return problems;
 }
+
+/**
+ * The app layer writes its sides logically too.
+ *
+ * The app packs are shipped to a host, and a host's reader may read from the
+ * right. The component layer's sides were made logical in one afternoon — §13
+ * above is the gate that keeps them that way — but the app packs' own
+ * stylesheet was left out of that work, and two rules in it still named a
+ * physical side: a form row's hint and its value were aligned to the
+ * physical right, which in a right-to-left reader puts them at the *start* of
+ * the line instead of the end.
+ *
+ * The gate is the same as the component layer's: a physical side is a finding,
+ * unless a rule names the side on purpose.
+ */
+export function checkAppDirection(root) {
+  const problems = [];
+  const cssPath = join(root, "templates", "app", "app.css");
+  if (!existsSync(cssPath)) return problems;
+
+  const allowlistPath = join(root, "schemas", "component-allowlist.json");
+  const allowlist = existsSync(allowlistPath)
+    ? JSON.parse(readFileSync(allowlistPath, "utf8"))
+    : {};
+  const physicalSides = { ...(allowlist.physicalSides ?? {}) };
+  delete physicalSides.note;
+
+  const css = stripComments(readFileSync(cssPath, "utf8"));
+  for (const r of rulesOf(css)) {
+    const sels = selectorList(r.selector);
+    const physicalByName = sels.some((s) => /--(left|right)\b/.test(s));
+    const allowed = sels.some((s) => physicalSides[s]);
+
+    for (const m of r.body.matchAll(/([a-z-]+)\s*:\s*([^;{}]*)/gi)) {
+      const prop = m[1].toLowerCase();
+      const value = m[2].trim();
+
+      if (prop === "text-align") {
+        if ((value === "left" || value === "right") && !physicalByName && !allowed) {
+          problems.push(
+            `templates/app/app.css has text-align: ${value}; ` +
+              `use text-align: ${value === "left" ? "start" : "end"} — the end of ` +
+              `the line is on the other side in a right-to-left reader`,
+          );
+        }
+        continue;
+      }
+
+      if (!PHYSICAL_SIDES.has(prop) || physicalByName || allowed) continue;
+
+      problems.push(
+        `templates/app/app.css has ${prop}: ${value}; the app layer writes its ` +
+          `sides logically — margin-inline-start, padding-inline-end, ` +
+          `inset-inline-start, border-inline-start`,
+      );
+    }
+  }
+
+  return problems;
+}

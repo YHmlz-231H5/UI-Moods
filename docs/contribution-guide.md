@@ -33,9 +33,11 @@ is merged and registered in `moods.json`.
 5. **Generate** — `npx ui-moods build-specimen <id>` (never hand-edit
    `specimen.html`; the template's `style#mood-tokens` block is the only
    injection point).
-6. **Validate** — `npx ui-moods validate --mood <id>` must print PASS.
-7. **Register** — add the mood to `moods.json`, then run
-   `npx ui-moods validate` for the whole registry.
+6. **Register** — add the mood to `moods.json`. The validator checks the
+   registry as well as the mood, so a mood that is on disk but not yet
+   registered makes the run fail even when the mood itself is sound.
+7. **Validate** — `npx ui-moods validate --mood <id>` must print PASS, and
+   then `npx ui-moods validate` for the whole registry.
 
 ## Rules
 

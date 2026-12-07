@@ -13,7 +13,7 @@ import yaml from "js-yaml";
 import { expectedVars, FALLBACK_ALLOWED } from "./lib/mapping.mjs";
 import { BLOCK_TYPES } from "./lib/blocks.mjs";
 import { checkRenderedStates } from "./lib/render-check.mjs";
-import { checkComponentLibrary } from "./lib/component-check.mjs";
+import { checkComponentLibrary, checkAppDirection } from "./lib/component-check.mjs";
 import { checkTypes } from "./lib/typecheck.mjs";
 import { checkVueComponents } from "./lib/vue-check.mjs";
 import { checkPackage } from "./lib/package-check.mjs";
@@ -682,6 +682,17 @@ if (componentErrors.length > 0) {
   for (const e of componentErrors) console.log(`  - ${e}`);
 } else {
   console.log("components: PASS");
+}
+
+// the app packs' own stylesheet: the same rule about sides, because a pack
+// is shipped to a host whose reader may read from the right
+const appDirectionErrors = checkAppDirection(root);
+if (appDirectionErrors.length > 0) {
+  failed++;
+  console.log(`app-direction: FAIL (${appDirectionErrors.length} errors)`);
+  for (const e of appDirectionErrors) console.log(`  - ${e}`);
+} else {
+  console.log("app-direction: PASS");
 }
 
 // types: the declarations have to compile, and they have to be current

@@ -106,8 +106,8 @@ meta.keywords.
   console.log(`moods/${id}: scaffolded`);
   console.log(`  next: fill tokens.json + prompt.md, then`);
   console.log(`        node tools/build-specimen.mjs ${id}`);
-  console.log(`        node tools/validate.mjs --mood ${id}`);
   console.log(`        register "${id}" in moods.json`);
+  console.log(`        node tools/validate.mjs --mood ${id}`);
   process.exit(0);
 }
 

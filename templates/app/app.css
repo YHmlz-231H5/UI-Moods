@@ -405,17 +405,19 @@
   width: 82px;
 }
 
-/* The hint is the library's message, so the pack only says where it sits. */
+/* The hint is the library's message, so the pack only says where it sits.
+   The end of the line is on the other side in a right-to-left reader, so
+   this is written as `end` and not as `right`. */
 .form-row .fr-hint {
   flex: 1;
-  text-align: right;
+  text-align: end;
 }
 
 /* The value at the end of a row is the pack's own text: there is no control
    there for a label to point at, so it keeps its own voice. */
 .fr-value {
   flex: 1;
-  text-align: right;
+  text-align: end;
   font-size: var(--mood-typography-label-size);
   color: var(--mood-colors-text-secondary);
 }

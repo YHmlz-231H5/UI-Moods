@@ -910,6 +910,20 @@ Two things watch for it:
 - `node tools/audit-render.mjs rtl` renders both directions and reports every
   box whose asymmetry did not travel with the direction.
 
+Any other probe can be run in one direction as well, with `--dir`:
+
+```
+node tools/audit-render.mjs host --dir rtl
+```
+
+The direction is written into the document **before** the page's own scripts
+run, and the page is reloaded so that the measurement starts from the
+beginning — a layout measured before the direction changed is a layout the
+reader never met. The run then asks the document which direction it was
+rendered in and **fails** when the two disagree, so the option cannot report a
+green run of a direction that never happened. The `rtl` probe is exempt: it
+reads every box in both directions on its own.
+
 ### The eighth instrument: the keyboard
 
 Every instrument above looks at the picture. The picture can be perfect while

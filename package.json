@@ -8,9 +8,10 @@
   },
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "default": "./tools/cli.mjs"
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
     },
+    "./cli": "./tools/cli.mjs",
     "./vue": {
       "types": "./vue/index.d.ts",
       "default": "./vue/index.js"
@@ -60,12 +61,16 @@
     "templates/",
     "docs/",
     "examples/",
+    "site/assets/site.css",
+    "site/assets/site.js",
     "moods/*/tokens.json",
     "moods/*/checklist.yaml",
     "moods/*/prompt.md",
     "apps/*/app.json",
     "moods.json",
     "apps.json",
+    "index.mjs",
+    "index.d.ts",
     "LICENSE",
     "README.md"
   ],

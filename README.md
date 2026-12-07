@@ -164,16 +164,20 @@ Link every mood once, and the mood becomes an attribute on the document:
 document.documentElement.setAttribute('data-um-theme', 'night');
 ```
 
-`themes/all.css` carries all 32 moods — 118 KB, one request, gzipping to a
-fraction of that. Each mood claims its own scope at a specificity one step
+A document that names no mood gets **aurora**, the default: the combined sheet
+carries a `:root` block of its own at the end, so a typo in a mood id lands on
+the default rather than on whichever mood happened to be linked last.
+
+`themes/all.css` carries all 32 moods — 124 KB, one request, gzipping to
+20 KB. Each mood claims its own scope at a specificity one step
 above `:root`, so the mood that matches the attribute wins the cascade
 whatever order the files were linked in. **Switching costs no network
-request at all.** Measured over 96 switches: a median of 1.4 ms and a
-maximum of 3.4 ms, which is inside a single frame — the style is already
+request at all.** Measured over 96 switches on the packaged build: a median of
+0.4 ms, and every one of the 96 inside a single frame — the style is already
 correct before the browser has a chance to paint.
 
-`themes/switcher.js` is the same thing with the remembering attached, and it
-is the only JavaScript the project ships:
+`themes/switcher.js` is the same thing with the remembering attached, and it is
+the only JavaScript a host has to load:
 
 ```html
 <script src="themes/switcher.js"></script>
@@ -210,6 +214,38 @@ at the site root, and anywhere `UM_THEME_BASE` points. When none of them
 answers, the switcher reads the moods out of the page's own stylesheets —
 every theme file scopes itself with `[data-um-theme="<id>"]` — so a typo is
 refused even in a host it has never seen.
+
+### One mood per area
+
+An area of your own system can wear a mood of its own. Name it, and the area
+and everything under it wear it:
+
+```html
+<section data-um-theme="medical">
+  <button class="um-button um-button--primary">Save</button>
+</section>
+```
+
+An area paints its own surface, for the same reason the page does — the
+document's page would otherwise show through it:
+
+```css
+[data-um-theme] {
+  background: var(--um-bg-page);
+  color: var(--um-text-regular);
+}
+```
+
+An area that names a mood reads exactly as the document would wearing that
+mood — measured for all 32, every role and every box. `ios` reads
+`#007aff`, a 16px radius, 13px type and a 37.00px default-size button;
+`medical` reads `#0e7c86`, an 8px radius, 14px type and a 38.00px button.
+Switching the document afterwards does not disturb an area that names its
+own mood.
+
+The Vue bindings act on the document — `useTheme()` and `UMThemeSwitcher` —
+while an area of your own names its mood by attribute, on the element that
+wraps it.
 
 ### It reads from the right as well
 
@@ -325,6 +361,19 @@ so the host paints the page with the theme's own page colour. Without that
 line the page stays the browser's white, and in the dark moods, where the
 words are white, they vanish into it.
 
+**The same thing, with a bundler.** The switcher is the package's entry, so a
+host that builds can import it instead of loading a script — no global, no
+script tag:
+
+```js
+import { setTheme, getTheme, listThemes } from "ui-moods";
+
+setTheme("night");
+```
+
+It is safe to import where there is no document: the functions answer with
+nothing instead of throwing, so the same code runs on the server.
+
 **Vue 3 — the plugin, or the components one at a time.**
 
 ```js
@@ -351,16 +400,47 @@ import { useTheme } from "ui-moods/vue";
 const { theme, setTheme, themes } = useTheme();
 ```
 
-Or, without Vue — the switcher is the only JavaScript the project ships:
+Or, without Vue — the switcher is the only JavaScript a host has to load:
 
 ```html
 <script src="themes/switcher.js"></script>
 <script>UMTheme.set("night")</script>
 ```
 
-**What lands in your bundle.** `css/all.css` is the whole library, 465 KB
-uncompressed. If that is more than you use, link `css/base.css` and one file
-per component instead. Both are published, and
+**Where it comes from.** There is no registry to install from, so a host
+installs the repository. Four paths, and each one has a catch worth knowing
+before the first build.
+
+*A clone.* `npm install` in the clone, then point your bundler at `css/`,
+`themes/`, `vue/` and `types/` inside it. The CLI (`npx ui-moods serve`,
+`npx ui-moods validate`) runs from the clone, where the generated pages live.
+
+*A local path.* `npm install file:../ui-moods` **links** the repository rather
+than copying it: npm creates a symlink and installs one package. The CLI still
+works, because Node resolves `ajv` and `js-yaml` from the repository's own
+`node_modules` — so the clone needs its own `npm install` once. Without it the
+CLI stops at `Cannot find package 'ajv'`.
+
+*A git dependency.* `npm install "git+file:///path/to/ui-moods"` copies the
+repository, and the copy installs `ajv` and `js-yaml` with it. `vue` is a peer
+dependency and npm does not install it: add it yourself, or the Vue wrappers
+cannot be rendered. The copy carries no generated pages — `specimen.html` and
+the app screens are build output — so `validate` inside an installed copy
+reports them missing. Run `validate` in the clone.
+
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 671 files,
+1.4 MB — and `npm install ./ui-moods-1.1.0.tgz` copies the library into the
+host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
+it. `vue` is a peer dependency, so the host brings its own. The tarball
+carries no build output — the specimen pages, the app screens and the
+documentation site are build products — but it carries the tools that make
+them, so a host that wants them builds them in place: `npx ui-moods
+build-specimen <id> ...`, `npx ui-moods build-apps --all`, `npx ui-moods
+build-docs`.
+
+**What lands in your bundle.** `css/all.css` is the whole library, 525 KB
+uncompressed (99 KB gzipped). If that is more than you use, link `css/base.css`
+and one file per component instead. Both are published, and
 `node tools/check-package.mjs` proves that every public name in
 `package.json` resolves to a file that exists, that the Vue package imports
 through those same names and renders, and that the split stylesheet is

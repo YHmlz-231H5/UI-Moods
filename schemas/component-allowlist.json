@@ -18,7 +18,8 @@
   "hostScope": {
     "note": "The rules the component layer is allowed to aim at something outside its own classes. Every one of them says why, so a reader can disagree with the reason rather than guess at it. A rule that is not named here has to start at one of the library's own classes: a library that is dropped into somebody else's system changes nothing that was not asked to change.",
     "selectors": {
-      "body:has(.um-loading--lock)": "A locked loading holds the page still, so the reader cannot scroll the page behind the indicator. The class can only be on the page because the host wrote it, so the body is painted only when the host asked for it."
+      "body:has(.um-loading--lock)": "A locked loading holds the page still, so the reader cannot scroll the page behind the indicator. The class can only be on the page because the host wrote it, so the body is painted only when the host asked for it.",
+      "[data-um-theme]": "A themed scope declares the library's own custom properties, so that a subtree wearing a mood recomputes the derived roles from its own values rather than inheriting the document's."
     }
   }
 }

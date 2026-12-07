@@ -20,7 +20,7 @@
 //   audit-contrast  print the measured contrast of the contract across every mood
 //   audit-render    measure the rendered result in a headless browser
 //   verify-themes   check themes/all.css against the single-file themes
-//   scaffold        create a new mood package from the template
+//   scaffold        create a new mood or app package from the template
 
 const commands = [
   "bundle",
@@ -67,25 +67,33 @@ Usage:
   ui-moods bundle <id> [--with-preview]   Package a mood into a single prompt file
   ui-moods validate [--mood <id>]         Validate moods, apps and the registry
   ui-moods validate --app <id>            Validate one app package
+  ui-moods validate --registry            Skip the mood and app packages; the rest still runs
   ui-moods serve [port]                   Start the local library browser
   ui-moods build-specimen <id> [...]      Generate specimen.html from tokens.json
   ui-moods build-apps <id> [--mood <id>]  Render industry app screens
   ui-moods build-apps --all               Render every registered app
+  ui-moods build-apps <id> --out <dir>    Write the screens to <dir>, relative to the root
   ui-moods build-themes [--mood <id>]     Generate themes/<id>.css from the mood tokens
   ui-moods build-components               Assemble components/um-components.css
   ui-moods build-dist                     Cut the stylesheet into one file per component
   ui-moods build-docs                     Generate the component documentation site
   ui-moods build-types                    Generate types/index.d.ts
   ui-moods build-vue                       Generate the Vue 3 package
-  ui-moods check-vue                       Check the Vue wrappers against the manifests
+  ui-moods check-vue [--only <name ...>]  Check the Vue wrappers against the manifests
   ui-moods check-component [id ...]         Check one component's manifest and stylesheet
   ui-moods check-package                   Check that the package's public names resolve and render
   ui-moods check-v-model                   Check that the bindings actually bind
   ui-moods audit-contrast                  Print the measured contrast of every mood
-  ui-moods audit-render [contrast|geometry|motion|package|validity|state|apps]
-                                           Measure the rendered result in a headless browser
+  ui-moods audit-render <probe>            Measure the rendered result in a headless browser
+                                           probes: contrast geometry motion package validity
+                                           state rtl keyboard a11y frames host switcher apps
+                                           apps-keyboard apps-a11y moods
+  ui-moods audit-render <probe> [--chrome <path>] [--port <n>]
+                          [--timeout <ms>] [--json <file>] [--reduced-motion]
   ui-moods verify-themes                   Check themes/all.css against the single-file themes
-  ui-moods scaffold <id> [--mood <id>]    Create a new mood package from the template
+  ui-moods scaffold mood <id> [--name <Name>] [--name-zh <名称>]
+                            [--appearance light|dark] [--from <existing-id>]
+  ui-moods scaffold app <id> [--name <Name>] [--name-zh <名称>] [--mood <mood-id>]
   ui-moods --help                         Show this help
 `);
 }

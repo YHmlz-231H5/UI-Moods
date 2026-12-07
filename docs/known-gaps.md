@@ -110,15 +110,21 @@ changes what the old "single matrix template" caveat means:
   beyond one unit. What is still outside it: a gradient given another
   `background-size` or `background-position` is not evaluated, and the three
   model gaps below are still outside it.
-- **The specimens come apart at a phone's width** — at 420 pixels the
-  navigation does not wrap (the page is 663 to 764 pixels wide depending on
-  the mood), the hero's second column collapses to fifteen pixels, and the
-  calendar's columns are forty pixels wide. The page is a desktop page: its
-  sections are laid out for a wide screen and nothing in the shell collapses
-  them. The specimen probe therefore measures at 768 pixels, the narrowest
-  width at which the page holds together, so that what is measured is the
-  design rather than the wreckage. **This is not fixed** — it is a decision
-  about what the specimen is for, and the answer changes the markup.
+- **The specimens come apart at a phone's width** — at 420 pixels all
+  thirty-two of them are wider than the frame, 655 to 764 pixels depending on
+  the mood, and the width is the calendar's popover: it is 635 to 744 pixels
+  wide and stands where the month grid is drawn. The documentation column's
+  table of contents adds up to fifty-nine pixels in twenty-eight of the
+  thirty-two. The navigation does not widen the page, but it is cut off: in
+  all thirty-two, the search field and two of the four links fall outside the
+  frame and are clipped, so they cannot be read. What collapses is inside the
+  frame: the hero's second column falls to between two and eighty-five pixels,
+  and the calendar's columns to between thirty-nine and forty-seven. The page
+  is a desktop page: its sections are laid out for a wide screen and nothing in
+  the shell collapses them. The specimen probe therefore measures at 768
+  pixels — the specimens hold together from 764 — so that what is measured is
+  the design rather than the wreckage. **This is not fixed** — it is a
+  decision about what the specimen is for, and the answer changes the markup.
 - **Two model gaps in the mood probe** — the probe composes the colours it
   can see in the markup, and two things it cannot see are still outside it:
   - **A sibling painted over the word** — the hero's lattice sits over the

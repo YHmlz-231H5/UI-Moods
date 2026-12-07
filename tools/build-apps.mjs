@@ -263,7 +263,7 @@ ${indexCards}
   writeFileSync(join(outDir, "index.html"), indexHtml, "utf8");
   files.push(join(outDir, "index.html"));
 
-  return { ok: true, files, screenCount: (app.screens ?? []).length };
+  return { ok: true, files, screenCount: (app.screens ?? []).length, outDir };
 }
 
 /* --------------------------------------------------------------- CLI */
@@ -297,8 +297,11 @@ for (const id of targets) {
     failed++;
     continue;
   }
+  // The screens may have gone somewhere else than the app's own folder
+  // (`--out`), so the line says where they actually are.
+  const where = relative(root, result.outDir).replace(/\\/g, "/");
   console.log(
-    `apps/${id}: ${result.screenCount} screens → apps/${id}/screens/ (mood: ${moodOverride ?? loadJson(join(root, "apps", id, "app.json")).mood})`,
+    `apps/${id}: ${result.screenCount} screens → ${where}/ (mood: ${moodOverride ?? loadJson(join(root, "apps", id, "app.json")).mood})`,
   );
 }
 process.exit(failed ? 1 : 0);

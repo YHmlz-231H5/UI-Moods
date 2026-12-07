@@ -86,8 +86,16 @@ export function useTheme(options = {}) {
   const onStorage = (e) => {
     if (e.key === storageKey && e.newValue) theme.value = e.newValue;
   };
+  // The plain switcher announces every change on the document, so the Vue
+  // handle follows that too: a host that loads both sees one mood everywhere.
+  const onChange = (e) => {
+    if (e && e.detail && e.detail.theme) theme.value = e.detail.theme;
+  };
   if (typeof window !== "undefined") {
     window.addEventListener("storage", onStorage);
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("um-theme-change", onChange);
   }
 
   // The lifecycle hooks only exist inside a component. A composable is often
@@ -99,6 +107,9 @@ export function useTheme(options = {}) {
     onBeforeUnmount(() => {
       if (typeof window !== "undefined") {
         window.removeEventListener("storage", onStorage);
+      }
+      if (typeof document !== "undefined") {
+        document.removeEventListener("um-theme-change", onChange);
       }
     });
   }
@@ -213,6 +224,9 @@ export const UMThemeSwitcher = {
     const current = computed(() => props.modelValue || theme.value || "");
 
     const choose = (id) => {
+      // The document owns the mood. Writing it here is what makes the
+      // switcher act on the page and not only on the model.
+      applyTheme(id);
       theme.value = id;
       emit("update:modelValue", id);
       emit("change", id);

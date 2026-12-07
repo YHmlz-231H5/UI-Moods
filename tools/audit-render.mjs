@@ -466,10 +466,20 @@ const profileDir = mkdtempSync(join(tmpdir(), "um-audit-"));
 //
 // A library that claims to fit a reader's system has to work in the reader's
 // direction too, and the only way to know is to render it in that direction
-// and measure. The direction is handed to the page as a query parameter
-// rather than as an emulated media feature, because it is a property of the
-// document, not of the reader's system.
+// and measure. The direction is a property of the document rather than of the
+// reader's system, so it is written into the document — before any of the
+// page's own scripts run, because a layout measured before the direction
+// changed is a layout the reader never met.
 const dir = valueOf("dir");
+
+// Only two directions are a measurement. `auto` leaves the direction to the
+// content, which is not a reading direction anybody asked for, and a value the
+// browser does not know is silently ignored — an option that is read and then
+// changes nothing is the same defect in a new coat.
+if (dir && dir !== "ltr" && dir !== "rtl") {
+  console.error(`audit-render: --dir takes "ltr" or "rtl", not "${dir}"`);
+  process.exit(2);
+}
 
 const cleanup = () => {
   try {
@@ -489,9 +499,8 @@ let browser = null;
 try {
   const base = `http://127.0.0.1:${port}`;
   await waitForServer(`${base}/index.html`);
-  const query = dir ? `?dir=${encodeURIComponent(dir)}` : "";
   const screens = PROBES[which].screens;
-  const url = screens ? "about:blank" : `${base}/probe/${PROBES[which].page}${query}`;
+  const url = screens ? "about:blank" : `${base}/probe/${PROBES[which].page}`;
 
   browser = await launchBrowser(chrome, url, profileDir);
 
@@ -502,7 +511,9 @@ try {
 
   const client = await connect(page.webSocketDebuggerUrl);
   await sendWithRetry(client, "Runtime.enable");
-  if (screens) await sendWithRetry(client, "Page.enable");
+  // The Page domain is needed for the direction: the script that writes it
+  // has to be installed on every new document, and that is a Page command.
+  await sendWithRetry(client, "Page.enable");
 
   // Tell the browser what the reader has asked for.
   //
@@ -515,6 +526,33 @@ try {
       media: "",
       features: [{ name: "prefers-reduced-motion", value: "reduce" }],
     });
+  }
+
+  // The reader's direction, when the probe takes one.
+  //
+  // The direction has to be in the document before any of the page's own
+  // scripts run: a layout measured before the direction changed is a layout
+  // the reader never met. So the direction is written by a script the browser
+  // runs on every new document — and the page is reloaded, so that the
+  // measurement starts from the beginning rather than from a half-turned
+  // layout.
+  if (dir) {
+    await sendWithRetry(client, "Page.addScriptToEvaluateOnNewDocument", {
+      source:
+        `(() => {` +
+        `  const apply = () => {` +
+        `    const el = document.documentElement;` +
+        `    if (!el) return false;` +
+        `    el.setAttribute("dir", ${JSON.stringify(dir)});` +
+        `    return true;` +
+        `  };` +
+        `  if (!apply()) {` +
+        `    const o = new MutationObserver(() => { if (apply()) o.disconnect(); });` +
+        `    o.observe(document, { childList: true, subtree: true });` +
+        `  }` +
+        `})();`,
+    });
+    await sendWithRetry(client, "Page.reload", { ignoreCache: true });
   }
 
   const budgetMs = Number(valueOf("timeout") ?? 600000);
@@ -545,12 +583,43 @@ try {
     report = JSON.parse(evaluated.result.value);
   }
 
+  // What the page says it is, versus what was asked for.
+  //
+  // An option that is read and then changes nothing is the same defect in a
+  // new coat, so the run asks the document which direction it was rendered in
+  // — and fails when the two disagree, rather than reporting a green run of
+  // a direction that never happened.
+  //
+  // The rtl probe is exempt: it reads every box in both directions on its
+  // own, and puts the document back the way it found it.
+  if (dir && which !== "rtl") {
+    const said = await sendWithRetry(client, "Runtime.evaluate", {
+      expression:
+        "document.documentElement.getAttribute('dir') || getComputedStyle(document.documentElement).direction",
+      returnByValue: true,
+    });
+    const actual = said.result?.value;
+    if (actual !== dir) {
+      throw new Error(
+        `the page was rendered in "${actual}", not in the direction that was asked for ("${dir}")`,
+      );
+    }
+  }
+
   const rows = report.rows ?? [];
   const failures = report.failures ?? rows.length;
   const measured = report.measurements ?? 0;
 
   console.log(`audit-render · ${PROBES[which].title} · ${which}`);
-  if (dir) console.log(`  reading direction: ${dir}`);
+  if (dir) {
+    // The rtl probe reads both directions on its own, so telling it which
+    // one to read would be a claim it does not honour.
+    console.log(
+      which === "rtl"
+        ? `  reading direction: both (this probe reads each box in both)`
+        : `  reading direction: ${dir}`,
+    );
+  }
   console.log(`  measurements: ${measured}`);
   console.log(`  failures: ${failures}`);
   if (report.unmeasurable !== undefined) console.log(`  unmeasurable: ${report.unmeasurable}`);

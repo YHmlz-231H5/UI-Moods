@@ -198,6 +198,10 @@ const overviewBody = `      <h1 class="site-title">Component Library</h1>
       </div>
 ${cards}`;
 
+// The directory the pages go into may not be there — in an installed
+// copy of the package it is not shipped — so it is made before the first
+// write, not after.
+if (!existsSync(siteDir)) mkdirSync(siteDir, { recursive: true });
 writeFileSync(join(siteDir, "index.html"), page({
   title: "Component Library",
   description: "UI Moods component library — one implementation, 32 skins.",

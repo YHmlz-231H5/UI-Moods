@@ -15,7 +15,8 @@
    the component layer on purpose: a theme changes colours and metrics, not
    the fact that a circle is round.
    ------------------------------------------------------------------------ */
-:root {
+:root,
+[data-um-theme] {
   --um-radius-circle: 50%;
   --um-radius-none: 0;
   --um-focus-ring-width: 2px;
