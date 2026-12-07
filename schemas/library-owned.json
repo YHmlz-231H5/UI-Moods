@@ -1,0 +1,34 @@
+{
+  "note": "The components this library owns outright: the ones neither Element Plus nor Arco Design has a counterpart for. They are public — a host may use them — but they are not measured against another library's API, because there is no API to measure them against. What holds them instead is the library's own rule: the manifest and the stylesheet must agree, the stylesheet holds no literal, every pixel comes from a theme role, and the browser measures the result.",
+  "rule": "A component belongs here when it has no Element Plus counterpart AND no Arco counterpart — that is, when `schemas/ep-parity.json` and `schemas/arco-parity.json` both say `[]` for it. The two parity tables decide the membership; this file records it and says why. `tools/library-owned-check.mjs` holds the two ends together: a component listed here must have no counterpart in either table, and a component with no counterpart in either table must be listed here.",
+  "ruler": "The ruler for these components is this library's own: `tools/check-component.mjs` (manifest and stylesheet agree; no colour, radius or font-size literal; px only from the allowlist; every variable a theme defines), the whole-library check in `tools/validate.mjs`, and the browser instruments (direction, keyboard, accessibility, pixel contrast). It is NOT the Element Plus API comparison and NOT the Arco component coverage. A component with a counterpart is measured against that counterpart instead, and does not belong in this file.",
+  "components": {
+    "banner": {
+      "why": "Neither library has a promotional strip. It came out of the app packs' own use: a panel with a headline, a line of text and an action."
+    },
+    "border": {
+      "why": "Element Plus has a `border` — a style helper, not a component with classes — and Arco has no counterpart. This one is a border the host wraps content in, so the colour and the width are the host's to give."
+    },
+    "chat": {
+      "why": "Neither library has a chat component. This one is the arrangement — a list of messages — while the bubbles themselves are the host's to draw."
+    },
+    "code": {
+      "why": "Neither library has a code block. This one is the frame, the monospace face and the three word colours."
+    },
+    "color": {
+      "why": "Element Plus has a `color` — a style helper, not a component — and Arco has no counterpart. This one shows a swatch the host picked."
+    },
+    "date-strip": {
+      "why": "Element Plus has a date picker and a date panel, not a row of dates laid out horizontally; Arco has neither."
+    },
+    "footer": {
+      "why": "Element Plus's `el-footer` is a slot inside `el-container` — this library's `container` is the one compared against it — not a page footer of its own; Arco's footer is a layout slot for the same reason. This one is the page footer: the panel, the rule above it, and the three places a word goes."
+    },
+    "infinite-scroll": {
+      "why": "Element Plus's `el-infinite-scroll` is a directive (`v-infinite-scroll`), not a component with classes, and Arco has no counterpart. This one is written as a component, so it has classes, states and a manifest."
+    },
+    "status-bar": {
+      "why": "Neither library has a status bar. This one is the band at the top of a phone screen: the time, the two places a word goes, and the frame the marks stand in."
+    }
+  }
+}

@@ -23,6 +23,7 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { readOwned } from "./library-owned.mjs";
 
 /** The metadata file Arco's package ships. */
 const WEB_TYPES = join("json", "web-types.json");
@@ -68,6 +69,12 @@ export function compareArco(root, options = {}) {
   const parity = JSON.parse(readFileSync(join(root, "schemas", "arco-parity.json"), "utf8"));
   const arcoRoot = options.arcoRoot ?? join(root, "node_modules", "@arco-design", "web-vue");
   const api = readArcoApi(arcoRoot);
+
+  // The components neither library has a counterpart for. They are measured
+  // against this library's own rule, so the report has to name them — or
+  // "no gaps left" would read as "every component is covered".
+  const owned = readOwned(root);
+  const ownedIds = new Set(Object.keys(owned?.components ?? {}));
 
   const manifests = [];
   for (const dir of readdirSync(join(root, "components")).sort()) {
@@ -137,6 +144,7 @@ export function compareArco(root, options = {}) {
     gaps,
     errors,
     arcoTags: api.tags.size,
+    ownedIds,
   };
 }
 
@@ -227,7 +235,30 @@ export function renderReport(comparison) {
   lines.push("");
   lines.push("这些是本库自己的清单:Arco 的元数据里没有对应的东西。");
   lines.push("");
-  for (const m of additions) lines.push(`- \`${m.id}\` —— ${m.name}`);
+  const ownedAdditions = additions.filter((m) => comparison.ownedIds?.has(m.id));
+  const epAdditions = additions.filter((m) => !comparison.ownedIds?.has(m.id));
+  if (ownedAdditions.length) {
+    lines.push(
+      `其中 ${ownedAdditions.map((m) => `\`${m.id}\``).join("、")} 这 ${ownedAdditions.length} 个在 ` +
+        "Element Plus 里也没有对应物 —— 它们是**库自有组件**:公开,但由**本库自己的规矩**来量," +
+        "不是拿 Arco 或 Element Plus 的表来量。见 [docs/library-owned.md](./library-owned.md)。",
+    );
+    lines.push("");
+  }
+  if (epAdditions.length) {
+    lines.push(
+      `另外这 ${epAdditions.length} 个在 Element Plus 里有对应物 —— 它们量的是 Element Plus 那一份:`,
+    );
+    lines.push("");
+    for (const m of epAdditions) lines.push(`- \`${m.id}\` —— ${m.name}`);
+    lines.push("");
+  }
+  if (ownedAdditions.length) {
+    lines.push("库自有组件:");
+    lines.push("");
+    for (const m of ownedAdditions) lines.push(`- \`${m.id}\` —— ${m.name}`);
+    lines.push("");
+  }
   lines.push("");
   lines.push("## 逐组件");
   lines.push("");

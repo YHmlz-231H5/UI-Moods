@@ -22,6 +22,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { readEpApi, resolveEp, inheritedFrom } from "./ep-api.mjs";
+import { readOwned } from "./library-owned.mjs";
 
 /**
  * The key two event names are compared by.
@@ -66,6 +67,13 @@ export function compareEpApi(root, options = {}) {
   const parity = JSON.parse(readFileSync(join(root, "schemas", "ep-parity.json"), "utf8"));
   const epRoot = options.epRoot ?? join(root, "node_modules", "element-plus");
   const api = readEpApi(epRoot);
+
+  // The components neither Element Plus nor Arco Design has a counterpart
+  // for. They are measured against this library's own rule, not against
+  // Element Plus — so the report has to say which ones those are, or "no gaps
+  // left" would read as "every component is aligned".
+  const owned = readOwned(root);
+  const ownedIds = new Set(Object.keys(owned?.components ?? {}));
 
   const manifests = [];
   for (const dir of readdirSync(join(root, "components")).sort()) {
@@ -269,7 +277,7 @@ export function compareEpApi(root, options = {}) {
     ...r.events.filter((x) => x.status === "gap").map((x) => ({ ...x, kind: "event", id: r.id })),
   ]);
 
-  return { version: api.version, results, totals, gaps, errors, tables, skipGroups };
+  return { version: api.version, results, totals, gaps, errors, tables, skipGroups, ownedIds };
 }
 
 /**
@@ -379,6 +387,16 @@ export function renderReport(comparison) {
     );
   }
   lines.push("");
+  const ownedHere = results.filter((r) => r.ep === "—" && comparison.ownedIds?.has(r.id)).map((r) => r.id);
+  if (ownedHere.length) {
+    lines.push(
+      `这份对照比的是**有 Element Plus 对应物的那部分**。本库另有 ${ownedHere.length} 个组件` +
+        "在 Element Plus 与 Arco Design 里都没有对应物 —— 它们是**库自有组件**:公开,但由" +
+        "**本库自己的规矩**来量,不是拿 Element Plus 的 API 表来量。见 " +
+        "[docs/library-owned.md](./library-owned.md)。",
+    );
+    lines.push("");
+  }
   lines.push("## 逐组件");
   lines.push("");
   lines.push("| 本库清单 | Element Plus | 来源 | 属性 | 覆盖 | 改名 | 等价 | 跳过 | 差口 |");
@@ -475,6 +493,14 @@ export function renderReport(comparison) {
       : "没有。",
   );
   lines.push("");
+  const ownedUnmapped = unmapped.filter((u) => comparison.ownedIds?.has(u));
+  if (ownedUnmapped.length) {
+    lines.push(
+      `其中 ${ownedUnmapped.map((u) => `\`${u}\``).join("、")} 这 ${ownedUnmapped.length} 个在 Arco Design 里` +
+        "也没有对应物,所以它们是**库自有组件** —— 这份对照没有拿来卡它们,量它们的是本库自己的规矩。",
+    );
+    lines.push("");
+  }
   if (tables.length) {
     lines.push("## 没有追进去的子表");
     lines.push("");

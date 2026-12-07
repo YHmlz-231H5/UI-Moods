@@ -43,6 +43,8 @@
 | 插槽 | 171 | 0 | 0 | 35 | 0 | 206 |
 | 事件 | 88 | 1 | 2 | 210 | 0 | 301 |
 
+这份对照比的是**有 Element Plus 对应物的那部分**。本库另有 9 个组件在 Element Plus 与 Arco Design 里都没有对应物 —— 它们是**库自有组件**:公开,但由**本库自己的规矩**来量,不是拿 Element Plus 的 API 表来量。见 [docs/library-owned.md](./library-owned.md)。
+
 ## 逐组件
 
 | 本库清单 | Element Plus | 来源 | 属性 | 覆盖 | 改名 | 等价 | 跳过 | 差口 |
@@ -1827,6 +1829,8 @@ Element Plus 叫一个名字、本库叫另一个名字的,对照表里写着换
 ## 没有对应组件的地方
 
 以下清单在 Element Plus 里没有单独的组件: `banner`、`border`、`chat`、`code`、`color`、`date-strip`、`footer`、`infinite-scroll`、`list`、`status-bar`、`typography`。它们要么是 Element Plus 的辅助函数(`border`、`color`),要么是把两个 Element Plus 组件合成一份清单(`input` 同时画 `um-input`、`um-textarea`、`um-select`),要么是本库自己的编排层(`typography`)。
+
+其中 `banner`、`border`、`chat`、`code`、`color`、`date-strip`、`footer`、`infinite-scroll`、`status-bar` 这 9 个在 Arco Design 里也没有对应物,所以它们是**库自有组件** —— 这份对照没有拿来卡它们,量它们的是本库自己的规矩。
 
 ## 没有追进去的子表
 

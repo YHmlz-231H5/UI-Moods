@@ -428,7 +428,7 @@ cannot be rendered. The copy carries no generated pages — `specimen.html` and
 the app screens are build output — so `validate` inside an installed copy
 reports them missing. Run `validate` in the clone.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 685 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 689 files,
 1.4 MB — and `npm install ./ui-moods-1.1.0.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
@@ -1233,8 +1233,36 @@ The table in `schemas/arco-parity.json` maps in both directions: each manifest
 names the Arco tags it covers, and each Arco component this library does not
 carry is named with the reason. An Arco component nobody has answered for is
 a gap, and so is a manifest with no entry in the table. The run today: **113
-of Arco's 118 tags covered, 5 not carried, 0 gaps** — and 19 manifests here
+of Arco's 118 tags covered, 5 not carried, 0 gaps** — and 22 manifests here
 that Arco does not have.
+
+**Nine components are the library's own.** `no gaps` does not mean *every
+component is aligned* — it means every component that **has** a counterpart is
+fully covered by it. Nine of the ninety have no counterpart in either library:
+`banner`, `border`, `chat`, `code`, `color`, `date-strip`, `footer`,
+`infinite-scroll` and `status-bar`. They are public — a host may use them —
+but there is no other library's API table to hold them to, so what holds them
+is **this library's own rule**: the manifest and the stylesheet must agree, the
+stylesheet holds no literal, every pixel comes from a theme role, and the
+browser measures the result.
+
+The membership is written down in
+[`schemas/library-owned.json`](./schemas/library-owned.json) and read out in
+[`docs/library-owned.md`](./docs/library-owned.md). A gate keeps the two ends
+together — a component listed as the library's own must have no counterpart in
+either table, and a component with no counterpart in either table **must** be
+listed, or a component could drift out of both comparisons and stop being
+measured by anything at all:
+
+```bash
+npm run audit-owned            # write docs/library-owned.md, fail if the membership does not add up
+```
+
+The same reasoning applies to states a reference library does not have:
+`um-space` is an Element Plus component, and its `block` state — the one that
+makes a vertical stack fill its parent — is an addition this library makes. An
+addition is not a gap. The comparison asks whether everything the reference
+declares is carried, not whether this library carries nothing else.
 
 A prop name is only half of a prop. The same comparison is made again for the
 **values** each prop accepts. Element Plus writes them in the prop's own type

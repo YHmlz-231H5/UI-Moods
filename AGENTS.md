@@ -404,6 +404,21 @@ switcher over all 32 themes.
   raw `font-size`, and `validate` fails the build if it does. A brand colour
   used as text takes `color-*-text`, never `color-*` — the raw one is a fill
   colour and it is not guaranteed to read as text.
+- **A component with no counterpart in either reference library is the
+  library's own, and it has to be written down.** `schemas/library-owned.json`
+  lists them, `docs/library-owned.md` reads them out, and `validate` holds the
+  two ends together: a component listed there must have no Element Plus
+  counterpart and no Arco counterpart, and a component with no counterpart in
+  either table **must** be listed. Do not add a component and leave it out of
+  both parity tables — that is a component no comparison measures at all. What
+  holds a library-owned component is this library's own rule (manifest and
+  stylesheet agree, no literal, every pixel from a theme role, and the browser
+  measures the result), not another library's API table.
+- **An addition is not a gap.** The comparison asks whether everything the
+  reference library declares is carried here — not whether this library
+  carries nothing else. `um-space` is an Element Plus component and its
+  `block` state is this library's own addition; that is allowed, and it is
+  not something the parity tables have to answer for.
 - A **mask** cuts out everything the element paints, its children included. A
   masked element takes its subtree with it: the hole cut in the progress ring's
   groove would have taken the word written inside the ring with it. So the

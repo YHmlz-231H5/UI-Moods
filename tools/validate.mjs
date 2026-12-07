@@ -21,6 +21,7 @@ import { checkVModel } from "./lib/v-model-check.mjs";
 import { checkEpApi } from "./lib/ep-api-check.mjs";
 import { checkEpValues } from "./lib/ep-value-parity.mjs";
 import { checkArco } from "./lib/arco-coverage.mjs";
+import { checkOwned } from "./lib/library-owned.mjs";
 import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
@@ -792,6 +793,22 @@ if (arcoResult.skipped.length) {
       `${arcoResult.stats.covered} of ${arcoResult.stats.arcoTags} tags covered, ` +
       `${arcoResult.stats.notCarried} not carried, ${arcoResult.stats.gaps} gaps left — ` +
       `docs/arco-coverage.md)`,
+  );
+}
+
+// library-owned: the components neither Element Plus nor Arco Design has a
+// counterpart for. They are public, but what holds them is this library's own
+// rule — so the membership has to be written down, and it has to add up.
+const ownedResult = checkOwned(root);
+if (ownedResult.errors.length > 0) {
+  failed++;
+  console.log(`library-owned: FAIL (${ownedResult.errors.length} errors)`);
+  for (const e of ownedResult.errors) console.log(`  - ${e}`);
+} else {
+  console.log(
+    `library-owned: PASS (${ownedResult.stats.owned} of ${ownedResult.stats.total} components ` +
+      `are the library's own, ${ownedResult.stats.aligned} are measured against another library — ` +
+      `docs/library-owned.md)`,
   );
 }
 

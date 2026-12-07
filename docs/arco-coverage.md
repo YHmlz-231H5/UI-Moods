@@ -26,28 +26,36 @@ Element Plus 的对照问的是「API 一样吗」,这份对照问的是另一�
 
 这些是本库自己的清单:Arco 的元数据里没有对应的东西。
 
-- `banner` —— Banner
-- `border` —— Border
-- `chat` —— Chat
-- `code` —— Code
-- `color` —— Color
+其中 `banner`、`border`、`chat`、`code`、`color`、`date-strip`、`footer`、`infinite-scroll`、`status-bar` 这 9 个在 Element Plus 里也没有对应物 —— 它们是**库自有组件**:公开,但由**本库自己的规矩**来量,不是拿 Arco 或 Element Plus 的表来量。见 [docs/library-owned.md](./library-owned.md)。
+
+另外这 13 个在 Element Plus 里有对应物 —— 它们量的是 Element Plus 那一份:
+
 - `color-picker-panel` —— Color Picker Panel
 - `date-picker-panel` —— Date Picker Panel
-- `date-strip` —— Date strip
 - `date-time-picker` —— Date Time Picker
-- `footer` —— Footer
 - `icon` —— Icon
-- `infinite-scroll` —— Infinite Scroll
 - `message` —— Message
 - `message-box` —— Message Box
 - `segmented` —— Segmented
-- `status-bar` —— StatusBar
 - `text` —— Text
 - `time-select` —— Time Select
 - `tour` —— Tour
 - `virtual-select` —— Virtual Select
 - `virtual-table` —— Virtualized Table
 - `virtual-tree` —— Virtualized Tree
+
+库自有组件:
+
+- `banner` —— Banner
+- `border` —— Border
+- `chat` —— Chat
+- `code` —— Code
+- `color` —— Color
+- `date-strip` —— Date strip
+- `footer` —— Footer
+- `infinite-scroll` —— Infinite Scroll
+- `status-bar` —— StatusBar
+
 
 ## 逐组件
 
