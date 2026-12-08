@@ -923,12 +923,13 @@ the component is made of, a space the host is expected to fill — are named in
 
 And one more, which asks a question about the **documents** rather than the
 rendered result: `node tools/doc-links-check.mjs`. Every relative link in the
-documents that ship with the package — the README, `AGENTS.md` and the seventeen
-files under `docs/` — has to point at a file that is there. A link that points
+documents that ship with the package — the README, `AGENTS.md`, the files
+under `docs/` and the files under `examples/` — has to point at a file that
+is there. A link that points
 at nothing is a broken promise, and it is the kind of thing that survives for
 years because nobody follows it. `validate` fails on it.
 
-**78 relative links in 17 documents, 0 broken.**
+**82 relative links in 22 documents, 0 broken.**
 
 And the other half of that question: `node tools/package-links-check.mjs`. A
 link can resolve in the repository and still be a dead end for a host, if the
@@ -941,7 +942,7 @@ this one: it carried the README and the host guide, and both of them pointed
 at `./AGENTS.md` and `./reports/m3`, which it did not carry. `validate` fails
 on a dead end.
 
-**78 links that point at a file that is there: 32 ship, 46 are build output,
+**82 links that point at a file that is there: 36 ship, 46 are build output,
 0 dead ends.**
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2

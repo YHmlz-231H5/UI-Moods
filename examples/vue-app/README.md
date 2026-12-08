@@ -37,6 +37,20 @@ builds against the working tree rather than against a published version. To
 try it against the published package instead, change that one line in
 `package.json`.
 
+**From an installed copy, that line points at nothing.** The example ships
+inside the package, and there `file:../..` means the package's own parent
+directory — `node_modules`. Copy the example out, point the one line at the
+package you actually installed, and it builds:
+
+```json
+"dependencies": { "ui-moods": "file:./ui-moods-1.1.1.tgz", "vue": "^3.5.46" }
+```
+
+Measured on this tree, that build finishes clean: four files, about 581 KB —
+379 KB of CSS carrying all thirty-two moods, 196 KB of JavaScript. The
+component layer's own rules, every mood and the library's JavaScript are
+really in the bundle, not just referenced.
+
 ## What it shows
 
 - The components are Vue components, but they are plain markup with a `um-`

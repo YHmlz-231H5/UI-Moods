@@ -12,7 +12,15 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-/** The documents a host receives. */
+/**
+ * The documents a host receives.
+ *
+ * The package carries the README, AGENTS.md, everything under `docs/` and
+ * everything under `examples/` — so the links in all of them are part of
+ * what the host gets. A document that ships but is not checked is a place
+ * where a dead link can live, which is how the examples' own links went
+ * unchecked for as long as they were there.
+ */
 export function shippedDocuments(root) {
   const files = [join(root, "README.md"), join(root, "AGENTS.md")];
   const docsDir = join(root, "docs");
@@ -20,6 +28,18 @@ export function shippedDocuments(root) {
     for (const name of readdirSync(docsDir).sort()) {
       if (name.endsWith(".md")) files.push(join(docsDir, name));
     }
+  }
+  const examplesDir = join(root, "examples");
+  if (existsSync(examplesDir)) {
+    const walk = (dir) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+        if (entry.name === "node_modules" || entry.name === "dist") continue;
+        const p = join(dir, entry.name);
+        if (entry.isDirectory()) walk(p);
+        else if (entry.name.endsWith(".md")) files.push(p);
+      }
+    };
+    walk(examplesDir);
   }
   return files.filter((f) => existsSync(f));
 }
