@@ -1,6 +1,6 @@
 {
   "name": "ui-moods",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A standardised UI component library with 32 switchable style skins — plus the style specimen registry and app reference library it grew out of.",
   "type": "module",
   "bin": {

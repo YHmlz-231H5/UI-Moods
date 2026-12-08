@@ -429,8 +429,8 @@ cannot be rendered. The copy carries no generated pages — `specimen.html` and
 the app screens are build output — so `validate` inside an installed copy
 reports them missing. Run `validate` in the clone.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 691 files,
-1.4 MB — and `npm install ./ui-moods-1.1.0.tgz` copies the library into the
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 691 files,
+1.4 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
 carries no build output — the specimen pages, the app screens and the

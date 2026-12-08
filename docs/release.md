@@ -30,7 +30,7 @@ stylesheet, the split stylesheet, the types and the Vue barrel.
 
 ```bash
 # 1. Bump the version
-npm version 1.1.0            # updates package.json + creates the tag
+npm version 1.1.1            # updates package.json + creates the tag
 
 # 2. Regenerate every generated artifact
 npm run build:all            # the moods and the app packs
@@ -53,8 +53,8 @@ node tools/audit-render.mjs host          # the host's own page, unchanged
 
 # 5. Commit and tag
 git add -A
-git commit -m "release: ui-moods v1.1.0"
-git tag v1.1.0
+git commit -m "release: ui-moods v1.1.1"
+git tag v1.1.1
 
 # 6. Push (once a remote is configured)
 git push origin main --tags

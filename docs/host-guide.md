@@ -74,9 +74,9 @@ npm install "git+file:///绝对路径/ui-moods"
 
 ```bash
 cd ui-moods
-npm pack                      # → ui-moods-1.1.0.tgz
+npm pack                      # → ui-moods-1.1.1.tgz
 cd ../你的宿主
-npm install ./ui-moods-1.1.0.tgz
+npm install ./ui-moods-1.1.1.tgz
 ```
 
 tarball 里**没有构建产物**:标本页、应用屏、站点都不在包里 —— 它们是生成物,
@@ -165,8 +165,8 @@ UMTheme.get();            // 现在是哪一套
 ### 换版本就是换一条安装路径里的那一条
 
 ```bash
-# 把 1.1.0 换成你要装的那个版本号
-npm install ./ui-moods-1.1.0.tgz          # tarball
+# 把 1.1.1 换成你要装的那个版本号
+npm install ./ui-moods-1.1.1.tgz          # tarball
 npm install "git+file:///路径/ui-moods"    # git 依赖(重新解析)
 ```
 
@@ -188,7 +188,7 @@ node tools/audit-render.mjs rtl   # 从右往左读的时候,边还跟着走吗
 圆角、字号一律走 `tokens/roles.json` 派生的 `--um-*` 变量,所以换 mood 换的是
 **值**,不是**类**。
 
-但有一条要说清楚:**这个库还没发过 npm 公共包,版本号是 `1.1.0`,标签也是自己
+但有一条要说清楚:**这个库还没发过 npm 公共包,版本号是 `1.1.1`,标签也是自己
 打的。** 在第一条公开的稳定版之前,把仓库的 `main` 当成"当前那一份"来用,比把
 某个版本号当成承诺更稳妥。
 
