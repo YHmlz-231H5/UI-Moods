@@ -90,6 +90,21 @@ build-apps --all`、`npx ui-moods build-docs` 自己生成。
 `ui-moods` 把 `ajv` 和 `js-yaml` 作为依赖带进宿主,`vue` 是 peer dependency ——
 宿主自带 Vue。
 
+### 5. 副本里带着整套仪器
+
+包不只是样式:它带着**库自己的仪器**。宿主在自己项目里就能跑:
+
+```bash
+npx ui-moods validate                  # 契约还成立吗
+npx ui-moods audit-render contrast     # 浏览器画出来的颜色读得出来吗
+```
+
+`audit-render` 量的是**这个库自己的页面**——也就是你装进 `node_modules` 的那一份。
+想知道库在**你的**页面里画成什么样,库不替你量宿主的页面:那是你页面的事。
+
+这一条是实测的:装出来的 tarball 副本里跑同一批仪器(十六台探针 + 像素对比度),
+**全过**,而且每一台的读数与仓库里**完全一致** —— 宿主拿到的那份 CSS 自己量得干净。
+
 ## 二、用
 
 ### 纯 HTML

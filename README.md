@@ -444,6 +444,12 @@ them, so a host that wants them builds them in place: `npx ui-moods
 build-specimen <id> ...`, `npx ui-moods build-apps --all`, `npx ui-moods
 build-docs`.
 
+It carries the instruments too: `npx ui-moods validate` and `npx ui-moods
+audit-render <probe>` run in the host's own project, and they measure the
+copy the host received. Measured: the same batch of instruments inside an
+installed tarball — all green, and every reading identical to the
+repository's.
+
 **The short version of all of it** — install, theme, upgrade — is in
 [`docs/host-guide.md`](./docs/host-guide.md). This section is the long version.
 
