@@ -425,11 +425,16 @@ CLI stops at `Cannot find package 'ajv'`.
 *A git dependency.* `npm install "git+file:///path/to/ui-moods"` copies the
 repository, and the copy installs `ajv` and `js-yaml` with it. `vue` is a peer
 dependency and npm does not install it: add it yourself, or the Vue wrappers
-cannot be rendered. The copy carries no generated pages — `specimen.html` and
-the app screens are build output — so `validate` inside an installed copy
-reports them missing. Run `validate` in the clone.
+cannot be rendered. The copy carries no generated pages — the specimen pages,
+the app screens and the documentation site are build output — so `validate`
+inside a fresh copy reports them missing, one line each, with the command
+that makes them. The copy carries the tools that make them, so a host can
+build in place (`npx ui-moods build-specimen <id> ...`, `npx ui-moods
+build-apps --all`, `npx ui-moods build-docs`) and `validate` then exits 0.
+That was measured on this tree, not assumed: a copy of it builds and
+validates clean.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 691 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 698 files,
 1.4 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball

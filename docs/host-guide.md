@@ -70,6 +70,10 @@ npm install "git+file:///绝对路径/ui-moods"
 
 这条是**拷贝**:装出来的是那一刻的源码快照,克隆里的改动不会跟着过来。
 
+拷贝里**没有构建产物**:标本页、应用屏、站点都不在包内 —— 它们是生成物。
+但拷贝带着造它们的工具,所以在拷贝里就地生成之后,`npx ui-moods validate`
+是 exit 0 的。这一条是实测的,不是推断:本仓库的拷贝建完之后全部闸都过。
+
 ### 4. tarball
 
 ```bash
@@ -207,9 +211,11 @@ node tools/audit-render.mjs rtl   # 从右往左读的时候,边还跟着走吗
 
 ## 六、还会遇到的问题
 
-- **`validate` 报装出来的包缺标本页和应用屏。** 那是生成物,不在包里。
-  要用就在克隆里 `build-specimen` / `build-apps --all` 生成,或者在宿主里
-  直接引 `components/um-components.css` 和 `themes/`,那两个是源码,一直在包里。
+- **`validate` 在装出来的副本里报缺标本页、应用屏和站点。** 那是生成物,不在包里。
+  副本带着工具,在副本里就地生成(`npx ui-moods build-specimen <id> …`、
+  `npx ui-moods build-apps --all`、`npx ui-moods build-docs`)之后,`validate`
+  就是 exit 0。或者在宿主里直接引 `components/um-components.css` 和 `themes/`,
+  那两个是源码,一直在包里。
 - **宿主用自己的类名写了颜色。** 库不会改它,但换皮肤时它会跟着变 —— 想让它
   不变,就别读 `--um-*`。
 - **组件在页面里被别的规则盖住了。** 库不写裸元素选择器,所以是你的规则赢;

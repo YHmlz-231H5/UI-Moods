@@ -61,6 +61,8 @@
     "templates/",
     "docs/",
     "examples/",
+    "AGENTS.md",
+    "reports/",
     "site/assets/site.css",
     "site/assets/site.js",
     "moods/*/tokens.json",
