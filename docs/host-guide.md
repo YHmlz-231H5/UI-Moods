@@ -165,7 +165,8 @@ UMTheme.get();            // 现在是哪一套
 ### 换版本就是换一条安装路径里的那一条
 
 ```bash
-npm install ./ui-moods-1.1.1.tgz          # tarball
+# 把 1.1.0 换成你要装的那个版本号
+npm install ./ui-moods-1.1.0.tgz          # tarball
 npm install "git+file:///路径/ui-moods"    # git 依赖(重新解析)
 ```
 
@@ -195,7 +196,7 @@ node tools/audit-render.mjs rtl   # 从右往左读的时候,边还跟着走吗
 
 | 装进宿主的东西 | 大小 |
 | --- | --- |
-| `css/all.css`(整个组件层) | 505 KB,gzip 后 99 KB |
+| `css/all.css`(整个组件层) | 531 KB,gzip 后 100 KB |
 | `css/base.css` + 一份 `css/<组件>.css` | 只装你用到的那几个 |
 | `themes/all.css`(32 套全带上) | 124 KB,gzip 后 20 KB |
 | `themes/<id>.css`(只要一套) | 4 KB 量级 |
@@ -219,6 +220,7 @@ node tools/audit-render.mjs rtl   # 从右往左读的时候,边还跟着走吗
 ## 七、去哪儿问
 
 - 组件清单和它们的类:`docs/component-parity.md`
+- **库自有组件**(Element Plus 与 Arco 都没有对应物的那几个):`docs/library-owned.md`
 - 与 Element Plus 的逐条 API 对照:`docs/ep-api-parity.md`
 - 与 Arco Design 的组件面对照:`docs/arco-coverage.md`
 - 主题变量怎么派生的:`docs/css-var-mapping.md`

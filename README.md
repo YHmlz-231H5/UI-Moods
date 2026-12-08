@@ -429,7 +429,7 @@ cannot be rendered. The copy carries no generated pages — `specimen.html` and
 the app screens are build output — so `validate` inside an installed copy
 reports them missing. Run `validate` in the clone.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 689 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.0.tgz` — 691 files,
 1.4 MB — and `npm install ./ui-moods-1.1.0.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
@@ -897,7 +897,7 @@ allowlist that describes a problem that is no longer there is a bug in itself.
 
 And a fourth, which asks the question the card's own stylesheet answers in one
 sentence: **an empty part takes no space.**
-`node tools/audit-empty-parts.mjs` renders every one of the eighty-five Vue
+`node tools/audit-empty-parts.mjs` renders every one of the ninety Vue
 wrappers with nothing in it, asks the browser what each part actually
 occupies, and reports the parts that stand there with nothing to say. The Vue
 layer writes every part out, because the host may fill any of them — so the
@@ -909,6 +909,15 @@ The parts that are *meant* to stand empty — a shape the library draws, a box
 the component is made of, a space the host is expected to fill — are named in
 `schemas/empty-parts-allowlist.json` with the reason next to each one, and
 `validate` fails on anything else.
+
+And one more, which asks a question about the **documents** rather than the
+rendered result: `node tools/doc-links-check.mjs`. Every relative link in the
+documents that ship with the package — the README, `AGENTS.md` and the seventeen
+files under `docs/` — has to point at a file that is there. A link that points
+at nothing is a broken promise, and it is the kind of thing that survives for
+years because nobody follows it. `validate` fails on it.
+
+**78 relative links in 17 documents, 0 broken.**
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather

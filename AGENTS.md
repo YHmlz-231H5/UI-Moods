@@ -419,6 +419,13 @@ switcher over all 32 themes.
   carries nothing else. `um-space` is an Element Plus component and its
   `block` state is this library's own addition; that is allowed, and it is
   not something the parity tables have to answer for.
+- **A link in a document is a promise.** The documents ship with the package,
+  so the links in them are part of what a host receives. Every relative link
+  has to point at a file that is there: `node tools/doc-links-check.mjs` reads
+  all of them and `validate` fails on a broken one. If you move or rename a
+  file, the links that pointed at it move with it — a link that points at
+  nothing is the kind of thing that survives for years because nobody
+  follows it.
 - A **mask** cuts out everything the element paints, its children included. A
   masked element takes its subtree with it: the hole cut in the progress ring's
   groove would have taken the word written inside the ring with it. So the

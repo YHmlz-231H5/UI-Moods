@@ -22,6 +22,7 @@ import { checkEpApi } from "./lib/ep-api-check.mjs";
 import { checkEpValues } from "./lib/ep-value-parity.mjs";
 import { checkArco } from "./lib/arco-coverage.mjs";
 import { checkOwned } from "./lib/library-owned.mjs";
+import { checkDocLinks } from "./lib/doc-links.mjs";
 import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
@@ -809,6 +810,20 @@ if (ownedResult.errors.length > 0) {
     `library-owned: PASS (${ownedResult.stats.owned} of ${ownedResult.stats.total} components ` +
       `are the library's own, ${ownedResult.stats.aligned} are measured against another library — ` +
       `docs/library-owned.md)`,
+  );
+}
+
+// the documents a host receives: every relative link in them has to point at
+// something that is there
+const docLinksResult = checkDocLinks(root);
+if (docLinksResult.problems.length > 0) {
+  failed++;
+  console.log(`doc-links: FAIL (${docLinksResult.problems.length} broken links)`);
+  for (const p of docLinksResult.problems) console.log(`  - ${p}`);
+} else {
+  console.log(
+    `doc-links: PASS (${docLinksResult.checked} relative links in ` +
+      `${docLinksResult.documents} documents)`,
   );
 }
 
