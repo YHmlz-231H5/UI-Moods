@@ -23,6 +23,7 @@ import { checkEpValues } from "./lib/ep-value-parity.mjs";
 import { checkArco } from "./lib/arco-coverage.mjs";
 import { checkOwned } from "./lib/library-owned.mjs";
 import { checkDocLinks } from "./lib/doc-links.mjs";
+import { checkPackageLinks } from "./lib/package-links.mjs";
 import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
@@ -824,6 +825,21 @@ if (docLinksResult.problems.length > 0) {
   console.log(
     `doc-links: PASS (${docLinksResult.checked} relative links in ` +
       `${docLinksResult.documents} documents)`,
+  );
+}
+
+// the same links, seen from the package: a link that resolves in the
+// repository can still be a dead end in node_modules, if the file behind it
+// is not in the package
+const packageLinksResult = checkPackageLinks(root);
+if (packageLinksResult.problems.length > 0) {
+  failed++;
+  console.log(`package-links: FAIL (${packageLinksResult.problems.length} dead ends)`);
+  for (const p of packageLinksResult.problems) console.log(`  - ${p}`);
+} else {
+  console.log(
+    `package-links: PASS (${packageLinksResult.checked} links point at files that are there: ` +
+      `${packageLinksResult.shipped} ship, ${packageLinksResult.build} are build output)`,
   );
 }
 

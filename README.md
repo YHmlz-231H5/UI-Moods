@@ -924,6 +924,20 @@ years because nobody follows it. `validate` fails on it.
 
 **78 relative links in 17 documents, 0 broken.**
 
+And the other half of that question: `node tools/package-links-check.mjs`. A
+link can resolve in the repository and still be a dead end for a host, if the
+file behind it is not in the package — the reader follows it inside
+`node_modules` and finds nothing, with no clone beside it to look in. So
+every relative link in a shipped document has to point at a file the package
+carries, or at a build product the package's own tools can make (the
+specimen pages, the app screens, the documentation site). The package caught
+this one: it carried the README and the host guide, and both of them pointed
+at `./AGENTS.md` and `./reports/m3`, which it did not carry. `validate` fails
+on a dead end.
+
+**78 links that point at a file that is there: 32 ship, 46 are build output,
+0 dead ends.**
+
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather
 than a ritual.

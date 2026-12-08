@@ -426,6 +426,13 @@ switcher over all 32 themes.
   file, the links that pointed at it move with it — a link that points at
   nothing is the kind of thing that survives for years because nobody
   follows it.
+- **A link that resolves in the repository can still be a dead end for a
+  host.** The documents ship with the package, so a link has to point at a
+  file the package carries — or at a build product the package's own tools
+  can make. `node tools/package-links-check.mjs` reads the package's `files`
+  list and says so. The package caught this one by itself: it carried the
+  README and the host guide, and both pointed at `./AGENTS.md` and
+  `./reports/m3`, which it did not carry.
 - A **mask** cuts out everything the element paints, its children included. A
   masked element takes its subtree with it: the hole cut in the progress ring's
   groove would have taken the word written inside the ring with it. So the
