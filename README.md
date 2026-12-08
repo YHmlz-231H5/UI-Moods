@@ -435,7 +435,7 @@ That was measured on this tree, not assumed: a copy of it builds and
 validates clean.
 
 *A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 698 files,
-1.4 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
+1.5 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
 carries no build output — the specimen pages, the app screens and the
