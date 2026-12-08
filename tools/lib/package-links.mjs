@@ -67,6 +67,42 @@ export function isBuildProduct(path) {
 }
 
 /**
+ * The `.npmignore` files inside the package.
+ *
+ * npm reads them, so a directory entry in `files` is not the whole story:
+ * `examples/` is in the list, and `examples/vue-app/.npmignore` keeps that
+ * example project's own `node_modules` and `dist` out. A link into one of
+ * those is a link to nothing, and the gate has to say so.
+ *
+ * The patterns are read the way npm reads them — a name covers the file or
+ * the directory and everything under it, and `*` stands for one segment.
+ */
+function isIgnored(root, relPath) {
+  const segments = relPath.split("/");
+  for (let depth = 0; depth < segments.length; depth++) {
+    const dir = segments.slice(0, depth).join("/");
+    const ignoreFile = join(root, dir, ".npmignore");
+    if (!existsSync(ignoreFile)) continue;
+    const patterns = readFileSync(ignoreFile, "utf8")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#"));
+    const rest = segments.slice(depth).join("/");
+    for (const pattern of patterns) {
+      const clean = pattern.replace(/^\//, "").replace(/\/+$/, "");
+      if (!clean) continue;
+      if (clean.includes("*")) {
+        const re = new RegExp(`^${clean.split("*").map(escapeRe).join("[^/]*")}$`);
+        if (re.test(rest.split("/")[0]) || re.test(rest)) return true;
+      } else if (rest === clean || rest.startsWith(`${clean}/`)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
  * The check: every relative link in a shipped document points at a file the
  * package carries, or at a file the package's tools can make.
  */
@@ -95,7 +131,7 @@ export function checkPackageLinks(root) {
       const rel = relative(root, resolved).replace(/\\/g, "/");
       if (rel.startsWith("..")) continue;
       checked++;
-      if (ships(rel)) {
+      if (ships(rel) && !isIgnored(root, rel)) {
         shipped++;
         continue;
       }
