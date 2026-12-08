@@ -273,8 +273,9 @@ A modifier class that *names* a side keeps it: `.um-drawer--left` is a drawer
 on the left, in either direction, because the name is the contract.
 
 The library is checked in both directions by a probe that renders every
-example twice and holds the two readings against each other: **4 420 boxes
-read in two directions, zero failures**.
+example twice and holds the two readings against each other — and does the
+same for the app packs' sixty screens: **8 053 boxes read in two directions,
+zero failures, none unmeasurable**.
 
 ### The CSS is the product; Vue is a thin layer on top
 
@@ -494,13 +495,13 @@ The rules the component layer obeys, and `validate` enforces:
   measurements**, all green.
 - **The rendered pages hold too.** A probe loads every component's live
   examples, walks the whole document once per mood and measures what the
-  browser actually painted: **61 088 measurements, zero failures**. A second
+  browser actually painted: **61 568 measurements, zero failures**. A second
   probe measures the *geometry* — whether the boxes the browser laid out are
   the boxes the markup asked for — a third measures the app packs, and a
   fourth measures the *published* package: the same measurement against
   the split stylesheet, so a host that links one file per component is measured
   the same way as one that links the whole sheet.
-- **Motion is a reader's choice.** 367 of the library's elements move when the
+- **Motion is a reader's choice.** 377 of the library's elements move when the
   reader does something. When the reader has asked the system for reduced
   motion, **none of them do**: the durations drop to a hundredth of a
   millisecond, which is short enough that nothing visibly moves and long
@@ -515,7 +516,7 @@ The rules the component layer obeys, and `validate` enforces:
   a container — a timeline node nobody can see.
 - **The library reads in both directions.** A side is written logically, so
   `dir="rtl"` moves it without a second stylesheet, and a shape that points
-  along the reading direction turns with it. 4 420 boxes are read in two
+  along the reading direction turns with it. 8 053 boxes are read in two
   directions and not one of them fails to follow.
 
 ### How a colour is derived
@@ -851,19 +852,19 @@ The rendered library is measured in a headless browser by
 
 | probe | question | current run |
 | --- | --- | --- |
-| `contrast` | do the colours read? | 61 088 measurements, 0 failures |
-| `geometry` | are the boxes where the markup asked for them? | 140 544 measurements, 0 failures |
-| `package` | does the published split stylesheet measure the same? | 61 088 measurements, 0 failures |
-| `motion` | does the library stop moving when the reader asks? | 4 771 measurements, 0 failures |
-| `validity` | did the browser keep every rule the library declared? | 2 065 rules, 0 failures |
+| `contrast` | do the colours read? | 61 568 measurements, 0 failures |
+| `geometry` | are the boxes where the markup asked for them? | 141 344 measurements, 0 failures |
+| `package` | does the published split stylesheet measure the same? | 61 568 measurements, 0 failures |
+| `motion` | does the library stop moving when the reader asks? | 4 789 measurements, 0 failures |
+| `validity` | did the browser keep every rule the library declared? | 2 080 rules, 0 failures |
 | `state` | does a selected thing look different from an unselected one? | 47 states, 0 failures |
-| `rtl` | does the library still read from the right? | 4 420 boxes, 0 failures |
-| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 45 632 measurements, 0 failures |
-| `a11y` | does the markup hold together — do the names point at something that is there? | 1 201 measurements, 0 failures |
+| `rtl` | does the library still read from the right? | 8 053 boxes, 0 failures |
+| `keyboard` | can a reader who never touches a mouse find it, name it, and see where they are? | 45 824 measurements, 0 failures |
+| `a11y` | does the markup hold together — do the names point at something that is there? | 1 204 measurements, 0 failures |
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 10 measurements, 0 failures |
 | `host` | does the library change the host's own page? | 77 measurements, 0 failures |
-| `moods` | do the thirty-two specimen pages read? | 45 344 measurements, 0 failures |
+| `moods` | do the thirty-two specimen pages read? | 45 408 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 726 measurements, 0 failures |
 | `apps-a11y` | does the markup on the sixty app screens hold together? | 457 measurements, 0 failures |

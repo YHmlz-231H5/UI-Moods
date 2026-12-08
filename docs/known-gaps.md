@@ -88,7 +88,7 @@ changes what the old "single matrix template" caveat means:
   does not run them.
 - **The specimens are measured now** — `tools/probe/moods.html` loads all 32
   specimen pages and measures what the browser painted, with the same module
-  the app probe uses: **45 344 measurements, 0 failures**. The first run
+  the app probe uses: **45 408 measurements, 0 failures**. The first run
   reported 4 402, which is how the three-deep translucent stacks in the frosted
   moods were found — a caption that read on the page and vanished inside a
   card. The last nineteen were the glass card's title, the chips on the hero
@@ -162,7 +162,7 @@ from the specimen's:
   what the token-only contract can honestly promise.
 - **One mood per app** — an app pack binds to exactly one mood. It cannot
   show a light and a dark variant of the same product.
-- **Block vocabulary, not a component API** — the 48 block types cover the
+- **Block vocabulary, not a component API** — the 47 block types cover the
   common mobile patterns but are not a general-purpose component library.
   Patterns outside the vocabulary need a new block type in
   `tools/lib/blocks.mjs`.
@@ -220,17 +220,20 @@ The component library is new, and the honest limits are these:
   renamed, 21 equivalent, 1 102 skipped), 206 slots (171 covered, 35 skipped),
   301 events (88 covered, 1 renamed, 2 equivalent, 210 skipped) — 0 gaps on
   all three axes**.
-- **87 components so far, covering all 82 Element Plus components** — the
+- **90 components so far, covering all 82 Element Plus components** — the
   library started with fifteen (button, input, textarea, select, field, switch,
   checkbox, radio, slider, badge, tag, alert, card, progress, empty, divider,
   skeleton) and now covers the whole Element Plus surface: Basic, Form, Data,
   Navigation, Feedback and Others, plus the one Configuration component. The
   `input` manifest covers Input and Select; the `field` manifest covers Form
   and Form Item; and two of the manifests — `checkbox-group` and
-  `radio-group` — are forms Element Plus does not list separately. The one
-  manifest that has no Element Plus counterpart at all is `list`: the row
-  layout — a leading part, a body and a trailing one — which Element Plus
-  does not have and Arco does.
+  `radio-group` — are forms Element Plus does not list separately. **Eleven**
+  manifests have no Element Plus counterpart at all: nine of them — `banner`,
+  `border`, `chat`, `code`, `color`, `date-strip`, `footer`, `infinite-scroll`
+  and `status-bar` — have no counterpart in Arco either, so they are the
+  **library's own** and are measured against this library's own rule rather
+  than against another library's API; `list` and `typography` do have an Arco
+  counterpart, so they are measured against that one.
   `docs/component-parity.md` lists all 82 against what is here, and names the
   three places where the answer is not "the same as EP's".
 - **Arco Design is compared too, and the surface matches** — the second
@@ -239,50 +242,58 @@ The component library is new, and the honest limits are these:
   `schemas/arco-parity.json` maps both ways — each manifest names the Arco
   tags it covers, and each Arco component this library does not carry is
   named with its reason. The run today: **113 of Arco's 118 published tags
-  covered, 5 not carried, 0 gaps**, and 19 manifests here that Arco does not
-  have (the segmented control, the tour, the three virtual lists, the text and
-  icon helpers). The five Arco components that are not carried are a comment
+  covered, 5 not carried, 0 gaps**, and 22 manifests here that Arco does not
+  have — nine of them the library's own (see below), and thirteen that Arco
+  does not have but Element Plus does: the segmented control, the tour, the
+  three virtual lists, the text and icon helpers, the panels, the message and
+  the message box. The five Arco components that are not carried are a comment
   block, the overflow list, and the three parts of the drag and drop lists —
   the overflow list because the items that collapse into a more-mark are
   measured by the browser and not by a stylesheet, and the drag and drop
   parts because the reordering is the host's. The row layout behind the list
   was the one primitive this library was missing; it is here now, as `list`.
+- **Nine components are the library's own** — `banner`, `border`, `chat`,
+  `code`, `color`, `date-strip`, `footer`, `infinite-scroll` and `status-bar`
+  have no counterpart in Element Plus and none in Arco either. They are
+  public — a host may use them like any other component — but there is no
+  other library's API table to hold them to, so what holds them is this
+  library's own rule: the manifest and the stylesheet agree, the stylesheet
+  holds no literal, every pixel comes from a theme role, and the browser
+  measures the result. The membership is decided by the two parity tables and
+  written down in `schemas/library-owned.json`; a gate holds it — a component
+  listed as the library's own must have no counterpart in either table, and a
+  component with no counterpart in either table must be listed, so a component
+  cannot drift out of both comparisons and stop being measured by anything.
+  `docs/library-owned.md` reads it out.
 - **No JavaScript, so no composed components** — a dialog, a dropdown and a
   tooltip need behaviour that `:checked` and `:focus-within` can only partly
   provide. The library ships the parts that can be expressed in CSS and leaves
   the rest to the host.
-- **The app packs are being moved onto the components, and the move is
-  partial** — the table in `schemas/app-migration.json` says where each of the
-  48 block types stands, and `node tools/app-migration.mjs` writes the report
-  that `validate` checks against the code. The run today: **43 block types on
-  the component layer** (the row layout, the notice, the card, the progress
-  bar, the price panel, the carousel's slides, the field, the settings row, the
-  search bar, the segmented row, the tab strip, the run of steps, the slider,
-  the timeline, the empty state, the skeleton, the page's heading, the section
-  heading, the figure on a tile, the label and the value, the order card, the
-  state chip, the filter chip, the media cell, the app bar, the tab bar, the
-  score, the score ring, the sheet, the picture, the banner, the
-  conversation, the week of days, the map, the board and the file list — 711 of
-  the 776 block instances), **none left
-  planned** — every block
-  is either the component's own markup or the app pack's own, with the reason
-  written down — and **5 the app pack's own**,
-  each with the reason written down (the phone's own status bar, the form, the
-  code block, the app's footer and the gap). The
-  shared screen stylesheet is 11 625 bytes shorter than it was
-  before the app packs stood on the component layer. The two
-  layers can still drift: a block that is the app pack's own is painted by
-  `templates/app/app.css`, and the component layer knows nothing about it.
+- **The app packs have been moved onto the components, and the move is
+  finished** — the table in `schemas/app-migration.json` says where each of the
+  47 block types stands, and `node tools/app-migration.mjs` writes the report
+  that `validate` checks against the code. The run today: **all 47 block types
+  are on the component layer, all 776 of the 776 block instances**, **none left
+  planned** and **none left the app pack's own**. The five that were the app
+  pack's own have moved: the phone's status bar, the code block and the app's
+  footer are now the library's `um-status-bar`, `um-code` and `um-footer`; the
+  form is the library's `um-space` with a `block` state; and the one empty
+  spacer was dropped rather than moved, because a component that draws nothing
+  has no place in the library. What that cost on screen — the status bar's band
+  grew by 1.8 to 6.4 pixels in fourteen app packs, because its height is now
+  the theme's own — is measured pixel by pixel and written down in
+  `docs/app-migration-notes.md`.
 - **What is left is measured, not guessed** — `node tools/own-audit.mjs` reads
   the migration table, the app packs' own stylesheet and the sixty built
   screens, and writes `docs/migration-backlog.md`: every block still the app
   pack's own, how often it appears, which pack classes it paints, and how many
   bytes of hand-written CSS those classes carry. `validate` checks that the
-  report is up to date. What it says now is that the status bar is the largest
-  thing left — it is painted on all sixty screens and carries 438 bytes, and
-  the clock, the signal and the battery are the phone's own. The banner
-  (thirteen screens, 1 415 bytes) and the charts follow it: a chart is data,
-  and drawing it is the host's.
+  report is up to date. It says there is nothing left to migrate: **0 block
+  types the app pack's own**. The 11 724 bytes that are still the app packs'
+  own are the things a stylesheet should not draw for them — the bars of a
+  chart, the pin of a map, the bubble of a message — because the library does
+  not publish charts, maps or glyphs. Drawing those is the host's work, and
+  the migration table says so for every one of them.
 - **The guarantees assume a known surface** — the contract measures text
   against the page, an overlay, a container and the library's own control
   fills. A host that stacks a component inside a surface the library does not
@@ -295,7 +306,7 @@ The component library is new, and the honest limits are these:
   has a hole in it that only shows up on one surface.
 - **The rendered pages are measured, the host's page is not** — the probe
   measures what the library renders on its own documentation pages, across all
-  32 moods: 61 088 measurements, zero failures. A host that puts the library
+  32 moods: 61 568 measurements, zero failures. A host that puts the library
   on a surface the library does not know is outside that measurement.
 - **The library does not change the host's page, and that is measured both ways**
   — a component library that is dropped into somebody else's system has one
@@ -313,14 +324,14 @@ The component library is new, and the honest limits are these:
   host's own layout is the host's to arrange.
 - **The Vue layer's parts are measured empty, the host's filled ones are not**
   — every wrapper is rendered with nothing in it and the browser is asked what
-  each part occupies: 87 wrappers, 102 parts allowed to stand empty, nothing
+  each part occupies: 90 wrappers, 102 parts allowed to stand empty, nothing
   else. The four that were not — the card's header and footer, the drawer's
   footer and the colour picker's footer — were each a strip with a rule and
   nothing under it. What is outside it: a part that is filled but whose
   content does not fit is the text's own business, and the geometry probe
   measures that.
 - **The layout probe does not look inside a drawing** — the geometry probe
-  measures the boxes the browser laid out: 140 544 measurements across 87
+  measures the boxes the browser laid out: 141 344 measurements across 90
   components and 32 moods, zero failures. The inside of an SVG is not
   measured, because an SVG carries a coordinate system of its own and two
   shapes crossing in it is how a picture is drawn. The drawing's own box is
@@ -328,18 +339,19 @@ The component library is new, and the honest limits are these:
   is wrong *inside* the drawing — a picture cropped so that half of it is gone
   — is the picture's own business, and the library measures the frame, not the
   art.
-- **Right-to-left is measured on the library's own markup only** — the probe
-  renders every documented example twice and holds the two readings against
-  each other: 4 420 boxes, zero failures. What is outside it: the mood
-  specimens and the 60 app-pack screens are still written left-to-right, and
-  the library cannot tell a host that a *placement* should follow the reading
-  direction. The modifiers that name a side — `.um-drawer--left`,
-  `.um-tooltip--left`, `.um-input-number--left` — stay physical on purpose,
-  because the name is the contract.
+- **Right-to-left is measured on the library's markup and on the app packs' sixty
+  screens** — the probe renders every documented example twice and holds the two
+  readings against each other, and it does the same for the sixty app-pack
+  screens: 8 053 boxes, zero failures, none unmeasurable. What is outside it:
+  the mood specimens are still written left-to-right, and the library cannot
+  tell a host that a *placement* should follow the reading direction. The
+  modifiers that name a side — `.um-drawer--left`, `.um-tooltip--left`,
+  `.um-input-number--left` — stay physical on purpose, because the name is
+  the contract.
 - **The package is checked, but it is not published** — the tarball is
-  correct: 214 public names resolve through the `exports` map, the Vue package
+  correct: 220 public names resolve through the `exports` map, the Vue package
   imports through those names and renders, and the split stylesheet in `css/`
-  measures the same 61 088 times with the same zero failures as the whole
+  measures the same 61 568 times with the same zero failures as the whole
   sheet. What has not happened is `npm publish`; until it does, the library is
   consumed from the repository or from a local `npm install ./path`.
 - **Motion is reduced, not removed** — when a reader has asked for reduced
@@ -406,13 +418,13 @@ The component library is new, and the honest limits are these:
   example whether it is named, whether the keyboard can reach it and whether
   the reader can see where they are, and
   `node tools/audit-render.mjs apps-keyboard` asks the same three questions of
-  the eight hundred and one controls on the sixty app screens. The
+  the eight hundred and sixty-three controls on the sixty app screens. The
   markup is measured too: `node tools/audit-render.mjs a11y` reads every
   component's documentation page and asks six questions of it — does a
   reference point at anything, does a name point at something the reader can
   see, is an id written down twice, is the role a role, is there a control
   inside an `aria-hidden` tree, and does a role that has to be named have a
-  name — **1 194 measurements, 0 failures** over the eighty-four pages, and
+  name — **1 204 measurements, 0 failures** over the ninety pages, and
   `apps-a11y` asks the same of the sixty screens, **457 measurements, 0
   failures**.
 - **The audit is axe-core now, and the six questions were not enough** — the

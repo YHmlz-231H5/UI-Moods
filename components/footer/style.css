@@ -45,6 +45,15 @@
   color: var(--um-text-secondary);
 }
 
+/* The focus ring. The links in the foot are the host's own markup — an <a> a
+   reader can follow — and the shared layer paints a ring for the controls it
+   knows, which does not include them. So the foot paints their focus itself:
+   a reader who tabs to a link has to see where they are. */
+.um-footer__links a:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+
 /* The small print is muted, so it says what it says without asking to be
    read first. */
 .um-footer__copy {

@@ -118,7 +118,7 @@ language in every mood, and it is the only path whose contrast is measured.
    rendered pages are measured by `node tools/audit-render.mjs`, which drives
    `tools/probe/contrast.html` in a headless browser, walks every component's
    examples once per mood and reports what the browser actually painted. The
-   current run is **61 088 measurements with zero failures**, and a change that
+   current run is **61 568 measurements with zero failures**, and a change that
    moves it is a change to the library's promise. The same command with the
    word `geometry` measures the *layout* instead — whether the boxes the
    browser laid out are the boxes the markup asked for — the word `a11y`
@@ -161,7 +161,7 @@ language in every mood, and it is the only path whose contrast is measured.
     fires. The rule is generated from the manifests (`tools/lib/motion.mjs`),
     so it covers every component without anyone remembering to add it. The
     rendered audit measures both states: `node tools/audit-render.mjs motion`
-    is the baseline (367 elements move) and
+    is the baseline (377 elements move) and
     `node tools/audit-render.mjs motion --reduced-motion` is the contract
     (none of them do).
 
