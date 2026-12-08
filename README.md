@@ -434,7 +434,7 @@ build-apps --all`, `npx ui-moods build-docs`) and `validate` then exits 0.
 That was measured on this tree, not assumed: a copy of it builds and
 validates clean.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 698 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 700 files,
 1.5 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball

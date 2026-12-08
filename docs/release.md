@@ -77,7 +77,7 @@ login this session cannot answer:
 ```bash
 npm login             # or: npm adduser
 npm run build:package # the published files are generated
-npm pack --dry-run    # 698 files, 1.5 MB — check what went in
+npm pack --dry-run    # 700 files, 1.5 MB — check what went in
 npm publish
 ```
 
