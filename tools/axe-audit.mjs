@@ -324,9 +324,14 @@ try {
   for (const p of list) {
     // The colour scheme is the browser's, not the page's: the shell answers
     // `prefers-color-scheme`, so the audit has to ask for each scheme in turn.
+    // The other pages keep the browser's own default, as they always did.
     await client.send(
       "Emulation.setEmulatedMedia",
-      { features: [{ name: "prefers-color-scheme", value: p.scheme ?? "light" }] },
+      {
+        features: p.scheme
+          ? [{ name: "prefers-color-scheme", value: p.scheme }]
+          : [],
+      },
       sessionId,
     );
     await client.send("Page.navigate", { url: `${base}${p.path}` }, sessionId);

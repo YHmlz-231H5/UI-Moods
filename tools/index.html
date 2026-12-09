@@ -217,6 +217,37 @@
       return span;
     }
 
+    /* Copying needs two doors. The async clipboard is the good one, but it
+       only exists in a secure context — and the preview is often opened over
+       plain http on a host that is not localhost, where it is simply absent.
+       So there is a second door: a hidden field and the old copy command. */
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {
+        /* fall through to the second door */
+      }
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "-1000px";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+      field.remove();
+      return copied;
+    }
+
     function copyTokensButton(moodId) {
       const btn = el("button", "card__copy");
       btn.type = "button";
@@ -228,7 +259,11 @@
         label.textContent = "复制中…";
         try {
           const tokens = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
-          await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
+          const ok = await copyText(JSON.stringify(tokens, null, 2));
+          if (!ok) {
+            label.textContent = "复制失败";
+            return;
+          }
           label.textContent = "已复制";
           btn.classList.add("is-done");
         } catch {
