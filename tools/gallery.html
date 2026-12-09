@@ -4,99 +4,83 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UI Moods · Gallery</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f6f7f4;
-      color: #1f2937;
-      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-    header {
-      background: linear-gradient(135deg, #23473a, #2e7d5b);
-      color: #f4faf6;
-      padding: 28px 32px;
-    }
-    header h1 { margin: 0; font-size: 24px; }
-    header p { margin: 6px 0 0; opacity: 0.85; font-size: 13px; }
-    /* The way between the surfaces of the preview: the registry, the mood
-       gallery, the component library and the comparison report. */
-    .pnav {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      padding: 10px 32px;
-      background: #fff;
-      border-bottom: 1px solid #e3e7df;
-    }
-    .pnav__link {
-      font-size: 13px; font-weight: 600; text-decoration: none;
-      color: #5c6b5e; padding: 6px 12px; border-radius: 999px;
-    }
-    .pnav__link:hover { background: #eef2ec; color: #1f2937; }
-    .pnav__link.is-current { background: #2e7d5b; color: #fff; }
-    #grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-      padding: 24px 32px;
-    }
-    .card {
-      background: #fff;
-      border: 1px solid #e3e7df;
-      border-radius: 14px;
-      padding: 18px 20px;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30,50,40,0.1); }
-    /* A card links to the specimen it names: the page is opened in the same
-       tab, so the reader's own scrollbar scrolls it. */
-    .card__link {
-      display: block;
-      color: inherit; text-decoration: none;
-    }
-    .card__link:hover .card-name { text-decoration: underline; }
-    .card-name { font-size: 17px; font-weight: 700; }
-    .card-zh { font-size: 12px; color: #8b9385; margin: 2px 0 10px; }
-    .card-tags { font-size: 11px; color: #5c6b5e; line-height: 1.5; }
-    .pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 1px 8px;
-      border-radius: 999px;
-      margin-right: 6px;
-      background: #e7f2ea;
-      color: #1d5c42;
-    }
-    .card__copy {
-      font: inherit; font-size: 11px;
-      margin-top: 12px; padding: 4px 10px;
-      border: 1px solid #dde2d9; border-radius: 999px;
-      background: #fafbf9; color: #5c6b5e; cursor: pointer;
-    }
-    .card__copy:hover { background: #eef2ec; color: #1f2937; }
-  </style>
+  <meta name="description" content="UI Moods 风格画廊 —— 32 套风格皮肤，每一套都有自己的令牌与标本页。" />
+  <link rel="stylesheet" href="/lib/shell.css" />
 </head>
 <body>
-  <header>
-    <h1>UI Moods · Gallery</h1>
-    <p>Style Specimen Registry — 浏览标本、切换主题、复制 tokens</p>
+  <header class="topbar shell">
+    <div class="shell__inner topbar__row">
+      <a class="wordmark" href="/index.html">
+        <span class="wordmark__mark" aria-hidden="true">U</span>
+        UI Moods
+        <span class="wordmark__sub">32 skins</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/index.html">库首页</a>
+        <a href="/gallery.html" aria-current="page">风格画廊</a>
+        <a href="/site/index.html">组件文档站</a>
+        <a href="/reports/m3/scenario-3-repo.html">效果对比</a>
+      </nav>
+      <div class="topbar__end">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="q" type="search" placeholder="搜索风格或关键词" aria-label="搜索风格或关键词" />
+          <kbd>/</kbd>
+        </label>
+      </div>
+    </div>
   </header>
 
-  <nav class="pnav" aria-label="Library sections">
-    <a class="pnav__link" href="/index.html">库首页</a>
-    <a class="pnav__link is-current" href="/gallery.html">风格画廊</a>
-    <a class="pnav__link" href="/site/index.html">组件文档站</a>
-    <a class="pnav__link" href="/reports/m3/scenario-3-repo.html">效果对比</a>
-  </nav>
+  <main>
+    <section class="hero shell">
+      <div class="shell__inner">
+        <p class="eyebrow">Mood Gallery</p>
+        <h1 class="gallery__title">三十二套皮肤，一次看全</h1>
+        <p class="lede">
+          每一格都是那套风格自己的画面 —— 由它自己的令牌画出，不是截图，不是占位图。
+          点进去是完整的组件标本。
+        </p>
+      </div>
+    </section>
 
-  <main id="grid"></main>
+    <div class="toolbar shell">
+      <div class="shell__inner toolbar__row">
+        <div class="chips" id="filters"></div>
+        <div class="toolbar__end">
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+    </div>
 
-  <script>
+    <section class="shell">
+      <div class="shell__inner">
+        <div class="grid grid--gallery" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot shell">
+    <div class="shell__inner foot__row">
+      <span>UI Moods · 一套组件实现，32 套可切换的风格皮肤。</span>
+      <a href="/index.html">库首页</a>
+      <a href="/site/index.html">组件文档站</a>
+      <span class="foot__end">tokens/roles.json 是唯一参数源</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { renderMoodThumb, paletteFromTokens } from "/lib/artwork.mjs";
+
     const grid = document.getElementById("grid");
+    const filters = document.getElementById("filters");
+    const count = document.getElementById("count");
+    const q = document.getElementById("q");
 
-    function addText(parent, text) {
-      parent.appendChild(document.createTextNode(text));
-    }
+    let MOODS = [];
+    let filter = "all";
+    const PALETTES = new Map();
 
     function el(tag, cls, text) {
       const n = document.createElement(tag);
@@ -105,47 +89,136 @@
       return n;
     }
 
-    (async () => {
-      const index = await (await fetch("/moods.json")).json();
-      for (const mood of index.moods) {
+    /* The picture of a mood is drawn by the library's own artwork module,
+       from that mood's own tokens — the same code the app screens use. */
+    function paletteFor(moodId) {
+      if (!PALETTES.has(moodId)) {
+        PALETTES.set(
+          moodId,
+          (async () => {
+            try {
+              const t = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
+              return paletteFromTokens(t);
+            } catch {
+              return paletteFromTokens({});
+            }
+          })(),
+        );
+      }
+      return PALETTES.get(moodId);
+    }
+
+    function paintThumb(slot, moodId) {
+      paletteFor(moodId).then((palette) => {
+        if (!slot.isConnected) return;
+        slot.innerHTML = renderMoodThumb(palette, { seed: moodId, uid: `g${moodId}` });
+      });
+    }
+
+    function matches(mood, needle) {
+      if (!needle) return true;
+      const hay = [mood.name, mood.nameZh, mood.id, (mood.keywords || []).join(" ")]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(needle);
+    }
+
+    function renderFilters() {
+      filters.innerHTML = "";
+      const opts = [["all", "全部", ""], ["light", "浅色", "chip--light"], ["dark", "深色", "chip--dark"]];
+      for (const [val, label, cls] of opts) {
+        const b = el("button", `chip ${cls}${val === filter ? " is-active" : ""}`, label);
+        b.type = "button";
+        b.appendChild(el("span", "chip__dot"));
+        b.addEventListener("click", () => {
+          filter = val;
+          renderFilters();
+          render();
+        });
+        filters.appendChild(b);
+      }
+    }
+
+    function copyTokensButton(moodId) {
+      const btn = el("button", "card__copy");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `复制 ${moodId} 的 tokens.json`);
+      btn.innerHTML =
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制 tokens</span>`;
+      btn.addEventListener("click", async () => {
+        const label = btn.querySelector("span");
+        label.textContent = "复制中…";
+        try {
+          const tokens = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
+          await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
+          label.textContent = "已复制";
+          btn.classList.add("is-done");
+        } catch {
+          label.textContent = "复制失败";
+        }
+        setTimeout(() => {
+          label.textContent = "复制 tokens";
+          btn.classList.remove("is-done");
+        }, 2000);
+      });
+      return btn;
+    }
+
+    function render() {
+      const needle = q.value.trim().toLowerCase();
+      grid.innerHTML = "";
+      const list = MOODS.filter(
+        (m) => (filter === "all" || m.appearance === filter) && matches(m, needle),
+      );
+      count.textContent = `${list.length} / ${MOODS.length}`;
+      if (!list.length) {
+        grid.appendChild(el("div", "empty", "没有匹配的风格。"));
+        return;
+      }
+      for (const mood of list) {
         const card = el("div", "card");
 
         const link = el("a", "card__link");
         link.href = `/moods/${mood.id}/specimen.html`;
 
-        const name = el("div", "card-name");
-        addText(name, mood.name);
-        const zh = el("div", "card-zh");
-        addText(zh, mood.nameZh);
-        const tags = el("div", "card-tags");
-        const pill = el("span", "pill");
-        addText(pill, mood.appearance);
-        tags.appendChild(pill);
-        addText(tags, (mood.keywords || []).join(" / "));
+        const thumb = el("span", "card__thumb");
+        const body = el("span", "card__body");
+        const title = el("span", "card__title");
+        title.appendChild(document.createTextNode(mood.name));
+        const arrow = el("span", "card__arrow");
+        arrow.innerHTML =
+          `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+        title.appendChild(arrow);
+        body.appendChild(title);
+        body.appendChild(el("span", "card__zh", mood.nameZh));
+        const tags = el("span", "card__tags");
+        tags.appendChild(el("span", `card__dot card__dot--${mood.appearance}`));
+        tags.appendChild(
+          document.createTextNode(`${mood.appearance} · ${(mood.keywords || []).slice(0, 3).join(" / ")}`),
+        );
+        body.appendChild(tags);
 
-        link.append(name, zh, tags);
+        link.append(thumb, body);
         card.appendChild(link);
-
-        // The tokens of one mood, on the clipboard. The button sits beside
-        // the link, not inside it: a control inside a link is a control the
-        // keyboard cannot reach without leaving the link.
-        const copy = el("button", "card__copy", "复制 tokens.json");
-        copy.type = "button";
-        copy.addEventListener("click", async () => {
-          copy.textContent = "复制中…";
-          try {
-            const tokens = await (await fetch(`/moods/${mood.id}/tokens.json`)).json();
-            await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
-            copy.textContent = "已复制 ✓";
-          } catch {
-            copy.textContent = "复制失败";
-          }
-          setTimeout(() => { copy.textContent = "复制 tokens.json"; }, 2000);
-        });
-        card.appendChild(copy);
-
+        card.appendChild(copyTokensButton(mood.id));
         grid.appendChild(card);
+        paintThumb(thumb, mood.id);
       }
+    }
+
+    q.addEventListener("input", render);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== q) {
+        e.preventDefault();
+        q.focus();
+      }
+    });
+
+    (async () => {
+      const index = await (await fetch("/moods.json")).json();
+      MOODS = index.moods || [];
+      renderFilters();
+      render();
     })();
   </script>
 </body>

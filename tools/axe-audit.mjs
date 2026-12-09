@@ -110,6 +110,21 @@ function appPages() {
 }
 
 /**
+ * The preview shell: the registry home and the mood gallery. They are the
+ * chrome around the library, not the library, but a reader meets them first,
+ * so they are audited like any other page — in both colour schemes, because
+ * the shell answers the system's dark mode.
+ */
+function shellPages() {
+  const out = [];
+  for (const [path, label] of [["/index.html", "shell/index"], ["/gallery.html", "shell/gallery"]]) {
+    const file = join(root, "tools", path.replace(/^\//, ""));
+    if (existsSync(file)) out.push({ path, label });
+  }
+  return out;
+}
+
+/**
  * The list of pages to visit, and the theme each is visited in.
  *
  * The specimen already stands for every mood — there is one specimen per mood
@@ -130,6 +145,12 @@ function plan() {
   }
   if (!only || only === "moods") out.push(...moodPages().map((p) => ({ ...p, theme: null })));
   if (!only || only === "apps") out.push(...appPages().map((p) => ({ ...p, theme: null })));
+  if (!only || only === "shell") {
+    for (const p of shellPages()) {
+      out.push({ ...p, theme: null, scheme: "light" });
+      out.push({ ...p, theme: null, scheme: "dark" });
+    }
+  }
   return out;
 }
 
@@ -301,8 +322,18 @@ try {
 
   const list = plan();
   for (const p of list) {
+    // The colour scheme is the browser's, not the page's: the shell answers
+    // `prefers-color-scheme`, so the audit has to ask for each scheme in turn.
+    await client.send(
+      "Emulation.setEmulatedMedia",
+      { features: [{ name: "prefers-color-scheme", value: p.scheme ?? "light" }] },
+      sessionId,
+    );
     await client.send("Page.navigate", { url: `${base}${p.path}` }, sessionId);
     await new Promise((r) => setTimeout(r, 320));
+    // The shell draws its pictures from thirty-two token files; give them a
+    // moment, or the audit would look at an empty page.
+    if (p.scheme) await new Promise((r) => setTimeout(r, 900));
     if (p.theme) {
       await client.send(
         "Runtime.evaluate",

@@ -551,8 +551,9 @@ switcher over all 32 themes.
 - The six questions above are the questions the markup can fail. **axe-core asks
   several hundred**, and the difference is not a number:
   `node tools/axe-audit.mjs` runs it over the ninety component pages, the
-  site's overview, the thirty-two specimens, the sixty app screens and the
-  site's chrome in all thirty-two moods — 229 pages. The current run is
+  site's overview, the thirty-two specimens, the sixty app screens, the
+  site's chrome in all thirty-two moods, and the preview shell's two pages in
+  both colour schemes — 233 pages. The current run is
   **0 violations beyond 34 accepted findings**, and the accepted findings are
   design rather than defect (a watermark that reads at 4.5:1 is not a watermark;
   a placeholder is a hint). Each one is written down in

@@ -1,0 +1,589 @@
+/* ==========================================================================
+   ui-moods · the preview shell's own design system.
+
+   This is the chrome around the library: the registry home and the mood
+   gallery. It is NOT the component layer — the library's own roles live in
+   components/um-components.css and are named --um-*. The shell names its own
+   things --shell-* and reads nothing but them, so a host that links the
+   library never picks this up by accident.
+
+   The system, in one paragraph: a bone canvas, an ink colour for words, a
+   hairline for structure, one deep blue for interaction, and no other
+   colour at all. Hierarchy comes from type size, spacing and hairlines —
+   never from boxes, shadows or fills. One typeface does the work: a tight
+   grotesque for words, a monospace for numbers that must line up.
+   ========================================================================== */
+
+:root {
+  /* --- colour ---------------------------------------------------------- */
+  --shell-canvas: #fbfaf9;
+  --shell-surface: #ffffff;
+  --shell-ink: #121316;
+  --shell-ink-2: #35383f;
+  --shell-muted: #5f636b;
+  --shell-faint: #6f737c;
+  --shell-hairline: #e8e5df;
+  --shell-hairline-2: #d8d4cb;
+  --shell-accent: #1f2a5a;
+  --shell-accent-2: #38479b;
+  --shell-accent-soft: #eef0f8;
+  --shell-focus: #3d51c4;
+  /* The light/dark dots must stay visible on either canvas. */
+  --shell-dot-light: #e8e6df;
+  --shell-dot-light-ring: rgba(0, 0, 0, 0.16);
+  --shell-dot-dark: #2b2e34;
+  --shell-dot-dark-ring: rgba(255, 255, 255, 0.22);
+
+  /* --- type ------------------------------------------------------------ */
+  --shell-font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --shell-mono: "Cascadia Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* --- space (8px rhythm, with the 4px half-step) ---------------------- */
+  --shell-1: 4px;
+  --shell-2: 8px;
+  --shell-3: 12px;
+  --shell-4: 16px;
+  --shell-5: 20px;
+  --shell-6: 24px;
+  --shell-8: 32px;
+  --shell-10: 40px;
+  --shell-12: 48px;
+  --shell-16: 64px;
+
+  /* --- shape ----------------------------------------------------------- */
+  --shell-radius-sm: 8px;
+  --shell-radius: 12px;
+  --shell-radius-lg: 18px;
+  --shell-hair: 1px;
+
+  /* --- motion ---------------------------------------------------------- */
+  --shell-dur: 180ms;
+  --shell-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* --- the page frame -------------------------------------------------- */
+  --shell-topbar: 64px;
+  --shell-gutter: clamp(20px, 5vw, 56px);
+  --shell-max: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shell-canvas: #0d0e11;
+    --shell-surface: #141619;
+    --shell-ink: #ecedef;
+    --shell-ink-2: #c9cbd0;
+    --shell-muted: #8e929b;
+    --shell-faint: #82868f;
+    --shell-hairline: #23262b;
+    --shell-hairline-2: #31353b;
+    --shell-accent: #aebfff;
+    --shell-accent-2: #8ea4ff;
+    --shell-accent-soft: #1a1f33;
+    --shell-focus: #8ea4ff;
+    --shell-dot-light: #cfccc4;
+    --shell-dot-light-ring: rgba(255, 255, 255, 0.28);
+    --shell-dot-dark: #545a63;
+    --shell-dot-dark-ring: rgba(255, 255, 255, 0.30);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  /* A scrollbar is part of the page, not the browser's business: thin, no
+     track, and a thumb that only darkens when the pointer is over it. */
+  scrollbar-width: thin;
+  scrollbar-color: #c9c5bc transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--shell-canvas);
+  color: var(--shell-ink);
+  font-family: var(--shell-font);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #c9c5bc;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #a29d92; background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+@media (prefers-color-scheme: dark) {
+  html { scrollbar-color: #3a3e45 transparent; }
+  ::-webkit-scrollbar-thumb { background: #3a3e45; }
+  ::-webkit-scrollbar-thumb:hover { background: #4d525a; }
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--shell-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.shell { padding-inline: var(--shell-gutter); }
+.shell__inner { max-width: var(--shell-max); margin: 0 auto; }
+
+/* --- the top bar ----------------------------------------------------------
+   Sticky, hairline, no fill of its own: the page canvas shows through it
+   and a blur keeps the content behind it from reading as part of the bar. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--shell-topbar);
+  display: flex;
+  align-items: center;
+  gap: var(--shell-6);
+  background: color-mix(in srgb, var(--shell-canvas) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: var(--shell-hair) solid var(--shell-hairline);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--shell-2);
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.wordmark__mark {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--shell-ink);
+  color: var(--shell-canvas);
+  display: inline-grid; place-items: center;
+  font-size: 11px; font-weight: 700;
+  align-self: center;
+  letter-spacing: 0;
+}
+.wordmark__sub {
+  font-family: var(--shell-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--shell-faint);
+  text-transform: uppercase;
+}
+
+.nav { display: flex; align-items: center; gap: var(--shell-5); margin-left: var(--shell-2); }
+.nav a {
+  position: relative;
+  font-size: 13.5px;
+  color: var(--shell-muted);
+  padding: var(--shell-2) 2px;
+  white-space: nowrap;
+  transition: color var(--shell-dur) var(--shell-ease);
+}
+.nav a:hover { color: var(--shell-ink); }
+.nav a[aria-current="page"] { color: var(--shell-ink); }
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--shell-ink);
+  border-radius: 2px;
+}
+
+.topbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--shell-3); }
+
+/* The three horizontal rows of the page are rows, not decoration: each one
+   is a flex row that may wrap, and each one is laid out here so a narrow
+   viewport can change it. */
+.topbar__row { display: flex; align-items: center; gap: var(--shell-6); width: 100%; }
+.toolbar__row { display: flex; align-items: center; gap: var(--shell-4); width: 100%; flex-wrap: wrap; }
+.foot__row { display: flex; flex-wrap: wrap; gap: var(--shell-4) var(--shell-6); align-items: baseline; width: 100%; }
+
+/* Below this width the bar cannot hold a wordmark, four sections and a
+   search field side by side. So it becomes two lines: the mark and the
+   search stay, the sections get a line of their own and scroll sideways. */
+@media (max-width: 860px) {
+  :root { --shell-topbar: auto; }
+  .topbar { height: auto; padding-block: var(--shell-2); }
+  .topbar__row { flex-wrap: wrap; row-gap: var(--shell-2); }
+  .nav {
+    order: 3;
+    flex: 0 0 100%;
+    margin-left: 0;
+    gap: var(--shell-4);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { height: 0; }
+  .nav a { padding-block: 4px; }
+  .topbar__end { margin-left: auto; }
+  .search { min-width: 0; width: 140px; }
+  .search kbd { display: none; }
+  .toolbar { position: static; }
+}
+
+/* A search field that reads as a slot, not a box: a hairline under a
+   placeholder, with the shortcut on the right. */
+.search {
+  position: relative;
+  display: flex; align-items: center; gap: var(--shell-2);
+  min-width: 220px;
+  padding: 6px 2px;
+  border-bottom: var(--shell-hair) solid var(--shell-hairline-2);
+  transition: border-color var(--shell-dur) var(--shell-ease);
+}
+.search:focus-within { border-bottom-color: var(--shell-ink); }
+.search svg { width: 15px; height: 15px; color: var(--shell-faint); flex: none; }
+.search input {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: 13px;
+  color: var(--shell-ink);
+  background: none; border: 0; outline: none;
+}
+.search input::placeholder { color: var(--shell-faint); }
+.search kbd {
+  font-family: var(--shell-mono);
+  font-size: 10px;
+  color: var(--shell-faint);
+  border: var(--shell-hair) solid var(--shell-hairline);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.ghost {
+  font: inherit; font-size: 13px;
+  color: var(--shell-ink-2);
+  background: none;
+  border: var(--shell-hair) solid var(--shell-hairline-2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color var(--shell-dur) var(--shell-ease), color var(--shell-dur) var(--shell-ease);
+}
+.ghost:hover { border-color: var(--shell-ink); color: var(--shell-ink); }
+
+/* --- the hero -------------------------------------------------------------
+   The page states what it is, then shows the thing itself: a wall of the
+   thirty-two skins, each drawn from its own tokens. The wall is the
+   product's argument — one implementation, thirty-two skins — so it belongs
+   in the first screen rather than below the fold. */
+.hero { padding-block: clamp(48px, 7vw, 96px) clamp(32px, 4vw, 56px); }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+@media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; align-items: start; } }
+
+.eyebrow {
+  margin: 0 0 var(--shell-4);
+  font-family: var(--shell-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--shell-faint);
+}
+
+.hero h1 {
+  margin: 0 0 var(--shell-4);
+  font-size: clamp(32px, 1.9rem + 2.2vw, 52px);
+  line-height: 1.08;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  /* CJK: one character is about one em, so the measure is set in em —
+     `ch` is the width of a zero and would cut the line short. */
+  max-width: 14em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(14.5px, 0.9rem + 0.2vw, 16.5px);
+  line-height: 1.75;
+  color: var(--shell-ink-2);
+}
+
+.gallery__title { max-width: 16em; }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--shell-8);
+  margin-top: var(--shell-10);
+  padding-top: var(--shell-5);
+  border-top: var(--shell-hair) solid var(--shell-hairline);
+}
+.stats div { display: flex; flex-direction: column; gap: 2px; }
+.stats b {
+  font-family: var(--shell-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.stats span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--shell-muted);
+}
+
+/* The skin wall: thirty-two squares, each one four colours of that mood. */
+.wall { margin: 0; }
+.wall__head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: var(--shell-3);
+}
+.wall__title {
+  font-family: var(--shell-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--shell-faint);
+}
+.wall__grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--shell-2);
+}
+@media (max-width: 900px) { .wall__grid { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 560px) { .wall__grid { grid-template-columns: repeat(4, 1fr); } }
+
+.swatch {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  overflow: hidden;
+  border: var(--shell-hair) solid var(--shell-hairline);
+  transition: transform var(--shell-dur) var(--shell-ease), border-color var(--shell-dur) var(--shell-ease);
+}
+.swatch:hover { transform: translateY(-2px); border-color: var(--shell-ink); }
+.swatch__c { position: absolute; width: 50%; height: 50%; }
+.swatch__c--1 { inset: 0 auto auto 0; }
+.swatch__c--2 { inset: 0 0 auto auto; }
+.swatch__c--3 { inset: auto auto 0 0; }
+.swatch__c--4 { inset: auto 0 0 auto; }
+.swatch__name {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 12px 6px 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), transparent);
+  opacity: 0;
+  transition: opacity var(--shell-dur) var(--shell-ease);
+}
+.swatch:hover .swatch__name, .swatch:focus-visible .swatch__name { opacity: 1; }
+
+/* --- the toolbar ----------------------------------------------------------
+   One row: what you are looking at, what you can search, how you filter it.
+   The switch is a segmented control with a sliding indicator, because a
+   segmented control is what it is. */
+.toolbar {
+  position: sticky;
+  top: var(--shell-topbar);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--shell-4);
+  flex-wrap: wrap;
+  padding-block: var(--shell-3);
+  background: color-mix(in srgb, var(--shell-canvas) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: var(--shell-hair) solid var(--shell-hairline);
+}
+
+.seg {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shell-ink) 6%, transparent);
+}
+.seg__btn {
+  position: relative;
+  z-index: 1;
+  font: inherit; font-size: 13px;
+  color: var(--shell-muted);
+  background: none; border: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color var(--shell-dur) var(--shell-ease);
+}
+.seg__btn.is-active { color: var(--shell-ink); }
+.seg__ind {
+  position: absolute;
+  top: 3px; left: 3px;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: var(--shell-surface);
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.08);
+  transition: transform var(--shell-dur) var(--shell-ease), width var(--shell-dur) var(--shell-ease);
+}
+@media (prefers-color-scheme: dark) {
+  .seg__ind { background: #22252a; box-shadow: none; border: 1px solid var(--shell-hairline-2); }
+}
+
+.chips { display: flex; gap: var(--shell-2); }
+.chip {
+  font: inherit; font-size: 12px;
+  color: var(--shell-muted);
+  background: none;
+  border: var(--shell-hair) solid transparent;
+  border-radius: 999px;
+  padding: 4px 12px 4px 9px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color var(--shell-dur) var(--shell-ease), border-color var(--shell-dur) var(--shell-ease);
+}
+.chip:hover { color: var(--shell-ink); }
+.chip.is-active { color: var(--shell-ink); border-color: var(--shell-hairline-2); }
+.chip__dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+.chip.is-active .chip__dot { opacity: 1; }
+.chip--light .chip__dot { background: var(--shell-dot-light); box-shadow: inset 0 0 0 1px var(--shell-dot-light-ring); }
+.chip--dark .chip__dot { background: var(--shell-dot-dark); box-shadow: inset 0 0 0 1px var(--shell-dot-dark-ring); }
+
+.toolbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--shell-3); }
+.count { font-family: var(--shell-mono); font-size: 11px; color: var(--shell-faint); letter-spacing: 0.04em; }
+
+/* --- the grid -------------------------------------------------------------
+   Cards are flat: a hairline and the artwork. The shadow only exists while
+   the pointer is on the card, because that is the only moment the card is
+   an object rather than a picture. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--shell-5);
+  padding-block: var(--shell-8) var(--shell-16);
+}
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--shell-4); } }
+@media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
+
+/* The gallery holds fewer, larger pictures: three columns, then two, then
+   one — the same rhythm as the registry, one step wider. */
+.grid--gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .grid--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid--gallery { grid-template-columns: 1fr; } }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--shell-surface);
+  border: var(--shell-hair) solid var(--shell-hairline);
+  border-radius: var(--shell-radius);
+  overflow: hidden;
+  transition: transform var(--shell-dur) var(--shell-ease), border-color var(--shell-dur) var(--shell-ease),
+    box-shadow var(--shell-dur) var(--shell-ease);
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--shell-hairline-2);
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.04), 0 14px 32px -18px rgba(18, 19, 22, 0.28);
+}
+.card:focus-within { border-color: var(--shell-ink); }
+
+.card__link { display: flex; flex-direction: column; color: inherit; }
+
+.card__thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--shell-canvas);
+  border-bottom: var(--shell-hair) solid var(--shell-hairline);
+}
+.card__thumb svg { display: block; width: 100%; height: 100%; transition: transform 320ms var(--shell-ease); }
+.card:hover .card__thumb svg { transform: scale(1.035); }
+
+.card__body { padding: var(--shell-4) var(--shell-4) var(--shell-3); display: flex; flex-direction: column; gap: 2px; }
+.card__title {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--shell-2);
+  font-size: 15px; font-weight: 620; letter-spacing: -0.012em;
+}
+.card__arrow {
+  width: 14px; height: 14px; flex: none;
+  color: var(--shell-ink);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity var(--shell-dur) var(--shell-ease), transform var(--shell-dur) var(--shell-ease);
+}
+.card:hover .card__arrow, .card:focus-within .card__arrow { opacity: 1; transform: none; }
+.card__zh { font-size: 12.5px; color: var(--shell-muted); }
+.card__tags {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: var(--shell-3);
+  font-family: var(--shell-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--shell-faint);
+}
+.card__dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.card__dot--light { background: var(--shell-dot-light); box-shadow: inset 0 0 0 1px var(--shell-dot-light-ring); }
+.card__dot--dark { background: var(--shell-dot-dark); box-shadow: inset 0 0 0 1px var(--shell-dot-dark-ring); }
+
+/* The copy button sits on the artwork, outside the link: a control inside a
+   link is a control the keyboard cannot reach without leaving the link. */
+.card__copy {
+  position: absolute;
+  top: var(--shell-2); right: var(--shell-2);
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 11px;
+  color: var(--shell-ink);
+  background: color-mix(in srgb, var(--shell-surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border: var(--shell-hair) solid var(--shell-hairline);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--shell-dur) var(--shell-ease), border-color var(--shell-dur) var(--shell-ease);
+}
+.card:hover .card__copy, .card__copy:focus-visible { opacity: 1; }
+.card__copy:hover { border-color: var(--shell-ink); }
+.card__copy svg { width: 12px; height: 12px; }
+.card__copy.is-done { color: var(--shell-accent); border-color: var(--shell-accent); }
+
+.empty {
+  grid-column: 1 / -1;
+  padding: var(--shell-16) 0;
+  text-align: center;
+  color: var(--shell-muted);
+  font-size: 14px;
+}
+
+/* --- the footer ----------------------------------------------------------
+   A footnote, not a footer page: where this thing came from, and what it is. */
+.foot {
+  border-top: var(--shell-hair) solid var(--shell-hairline);
+  padding-block: var(--shell-6) var(--shell-10);
+  display: flex; flex-wrap: wrap; gap: var(--shell-4) var(--shell-6);
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--shell-muted);
+}
+.foot a { color: var(--shell-ink); border-bottom: var(--shell-hair) solid var(--shell-hairline-2); }
+.foot a:hover { border-bottom-color: var(--shell-ink); }
+.foot__end { margin-left: auto; font-family: var(--shell-mono); font-size: 11px; color: var(--shell-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

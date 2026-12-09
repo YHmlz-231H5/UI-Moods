@@ -67,8 +67,15 @@ walked instead of typed: home → gallery → a specimen → the documentation, 
 back out again. A specimen opens as a page, not inside a frame — a specimen in
 a frame is a specimen whose lower half cannot be reached.
 
+The chrome around those pages has a design system of its own:
+`tools/lib/shell.css`, with `--shell-*` tokens of its own. It is **not** the
+component layer — it never reads a `--um-*` role, so a host that installs the
+library does not pick up the preview's skin by accident. One bone canvas, one
+ink colour, one accent, structure drawn in hairlines, a thin scrollbar, and a
+whole page that flips with the system's dark mode.
+
 A link that leads nowhere is not a small thing in a preview; it is the journey
-stopping. So `validate` resolves every link on every preview page — **9 311
+stopping. So `validate` resolves every link on every preview page — **9 319
 of them** — against the paths the server actually serves, and fails on the
 ones that lead nowhere.
 
@@ -915,7 +922,7 @@ And a third, which asks a question the probes above were not built to ask:
 `node tools/axe-audit.mjs` runs **axe-core** over every page the repository
 serves — the ninety component pages, the site's own overview, the
 thirty-two specimens and the sixty app screens, plus the site's chrome in all
-thirty-two moods. The probes ask six questions about the markup and get the
+thirty-two moods and the preview shell's two pages in both colour schemes. The probes ask six questions about the markup and get the
 answers right; axe asks several hundred, and the difference is not a number.
 It found a chip on the brand fill whose label was **1.37:1** — the page named
 a variable that no mood declares, so the browser dropped the declaration and
