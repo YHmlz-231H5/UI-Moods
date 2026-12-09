@@ -39,6 +39,7 @@ body {
 }
 
 .site-header__brand {
+  flex: none;
   font-size: var(--um-font-size-title);
   font-weight: var(--um-font-weight-bold);
   color: var(--um-text-primary);
@@ -58,9 +59,27 @@ body {
 /* The way out of the documentation site: the registry home, the mood gallery
    and this site itself. A documentation page that cannot be left is a page
    with no way back to the thing it documents. */
-.site-nav { display: flex; align-items: center; gap: var(--um-space-xs); }
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  /* The nav must not be squeezed: a flex item that is allowed to shrink
+     wraps its own text one character per line, and a label that reads
+     "库
+     首
+     页" is not a label. It may shrink, and scroll sideways, but it never
+     wraps its own text. */
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar { display: none; }
 
 .site-nav__link {
+  flex: none;
+  white-space: nowrap;
   font-size: var(--um-font-size-caption);
   color: var(--um-text-secondary);
   text-decoration: none;
@@ -77,6 +96,17 @@ body {
   color: var(--um-color-primary-on-soft);
   background: var(--um-color-primary-soft-8);
   font-weight: var(--um-font-weight-medium);
+}
+
+/* A narrow window gives the header two rows: the brand and the theme picker
+   stay on the first, the way out of the site moves to the second. */
+@media (max-width: 860px) {
+  :root { --site-header: 96px; }
+  /* The narrow layout stacks: the sidebar is no longer sticky, it is a band
+     under the header. A sticky header there would sit on top of that band
+     and hide its first heading. So the header scrolls away with the page. */
+  .site-header { position: static; flex-wrap: wrap; align-content: center; row-gap: 4px; }
+  .site-nav { order: 3; flex-basis: 100%; }
 }
 
 /* --- theme switcher -------------------------------------------------------- */
