@@ -465,7 +465,7 @@ build-apps --all`, `npx ui-moods build-docs`) and `validate` then exits 0.
 That was measured on this tree, not assumed: a copy of it builds and
 validates clean.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 703 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 705 files,
 1.5 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
@@ -937,7 +937,29 @@ next to the rule, and the audit prints how many nodes each of them accounted
 for. An entry that accepted nothing is reported as stale, because an
 allowlist that describes a problem that is no longer there is a bug in itself.
 
-And a fourth, which asks the question the card's own stylesheet answers in one
+And a fourth, which asks the questions the markup cannot answer: **what does
+the page do when a reader uses it?**
+`node tools/shell-audit.mjs` drives the preview shell the way a reader drives
+it — the real Tab key, the real arrow keys, a 320-pixel viewport, and a
+registry that is really not there — and asks six things of the two pages a
+reader meets first:
+
+| question | what it found |
+| --- | --- |
+| Does every stop in the tab order draw a focus ring, and is it visible while it has the focus? | the search field's ring was eaten by its own `outline: none` — **one stop in forty had no ring at all** |
+| Is the segmented control a real tablist — `aria-controls` that resolves, arrow keys that move, one stop in the tab order? | it claimed `role="tab"` and had neither a panel nor a key handler |
+| Is each mood's tokens fetched once, or once per feature? | the page asked for **every file twice** — 64 requests where 32 would do |
+| At 320 pixels, does anything stick out of the page? | it did, by 370 pixels, once the top bar stopped fitting |
+| When the registry cannot be read, does the page say so? | it said nothing, and sat there with four dashes |
+| Is the count of results announced when it changes? | it was not |
+
+The first version of the third check was wrong, and the instrument caught
+itself being wrong: a second `fetch()` of the same file never appears in the
+browser's resource timeline, because it is served from the cache. A page that
+asks for a file twice looks exactly like one that asks once. So the fetches
+are counted at the door instead — a wrapper installed before any page script
+runs, which counts and otherwise keeps its hands to itself.
+And a fifth, which asks the question the card's own stylesheet answers in one
 sentence: **an empty part takes no space.**
 `node tools/audit-empty-parts.mjs` renders every one of the ninety Vue
 wrappers with nothing in it, asks the browser what each part actually

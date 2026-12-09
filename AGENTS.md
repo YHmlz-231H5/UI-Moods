@@ -560,6 +560,21 @@ switcher over all 32 themes.
   `schemas/a11y-allowlist.json` with the reason next to the rule, and the audit
   prints how many nodes each accepted, so an entry that has stopped applying is
   reported as stale.
+- **axe reads the markup of a page at rest; a reader does not read a page at
+  rest.** The preview shell — the two pages a reader meets first — is audited
+  by `node tools/shell-audit.mjs`, which drives it the way a reader drives it:
+  the real Tab key, the real arrow keys, a 320-pixel viewport, and a registry
+  that is really blocked. Six questions: does every stop in the tab order draw
+  a focus ring, and is it visible while it has the focus; is the segmented
+  control a real tablist; is each mood's tokens fetched once; does anything
+  stick out at 320 pixels; does the page say so when the registry is missing;
+  is the count of results announced. The current run is **60 stops on each
+  page, 0 without a ring, 0 invisible, 34 files asked for once each, 0px of
+  overflow at 320** — and the audit is **self-proved**: each of the six
+  defects is injected on purpose and caught, and the pages are put back.
+  One of those six was a defect in the audit itself: a second `fetch()` of the
+  same file never reaches the resource timeline, because it is served from the
+  cache — so the fetches are counted at the door instead.
 - **A contrast probe that reads the cascade cannot see a sibling.** The probes
   walk an element's ancestors, so they know every surface the library paints
   itself — and they are blind to an absolutely positioned picture drawn over

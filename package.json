@@ -116,6 +116,7 @@
     "audit-scrim": "node tools/audit-scrim.mjs",
     "audit-render": "node tools/audit-render.mjs",
     "audit-axe": "node tools/axe-audit.mjs",
+    "audit-shell": "node tools/shell-audit.mjs",
     "audit-paint-model": "node tools/paint-model-audit.mjs",
     "audit-pixel-contrast": "node tools/pixel-contrast-audit.mjs",
     "audit-empty-parts": "node tools/audit-empty-parts.mjs",

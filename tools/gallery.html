@@ -80,6 +80,7 @@
 
     let MOODS = [];
     let filter = "all";
+    const TOKENS = new Map();
     const PALETTES = new Map();
 
     function el(tag, cls, text) {
@@ -90,19 +91,29 @@
     }
 
     /* The picture of a mood is drawn by the library's own artwork module,
-       from that mood's own tokens — the same code the app screens use. */
+       from that mood's own tokens — the same code the app screens use. One
+       mood's tokens are fetched exactly once. */
+    function tokensFor(moodId) {
+      if (!TOKENS.has(moodId)) {
+        TOKENS.set(
+          moodId,
+          (async () => {
+            try {
+              return await (await fetch(`/moods/${moodId}/tokens.json`)).json();
+            } catch {
+              return {};
+            }
+          })(),
+        );
+      }
+      return TOKENS.get(moodId);
+    }
+
     function paletteFor(moodId) {
       if (!PALETTES.has(moodId)) {
         PALETTES.set(
           moodId,
-          (async () => {
-            try {
-              const t = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
-              return paletteFromTokens(t);
-            } catch {
-              return paletteFromTokens({});
-            }
-          })(),
+          tokensFor(moodId).then((t) => paletteFromTokens(t)),
         );
       }
       return PALETTES.get(moodId);
@@ -180,7 +191,7 @@
         const label = btn.querySelector("span");
         label.textContent = "复制中…";
         try {
-          const tokens = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
+          const tokens = await tokensFor(moodId);
           const ok = await copyText(JSON.stringify(tokens, null, 2));
           if (!ok) {
             label.textContent = "复制失败";
@@ -250,7 +261,17 @@
     });
 
     (async () => {
-      const index = await (await fetch("/moods.json")).json();
+      let index;
+      try {
+        index = await (await fetch("/moods.json")).json();
+      } catch {
+        // A page that cannot read the registry has to say so, not sit there
+        // with an empty grid.
+        grid.innerHTML = "";
+        grid.appendChild(el("div", "empty", "注册表读不到：/moods.json 没有应答。"));
+        count.textContent = "—";
+        return;
+      }
       MOODS = index.moods || [];
       renderFilters();
       render();

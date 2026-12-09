@@ -66,19 +66,19 @@
       <div class="shell__inner toolbar__row">
         <div class="seg" role="tablist" aria-label="内容">
           <span class="seg__ind" aria-hidden="true"></span>
-          <button class="seg__btn is-active" role="tab" aria-selected="true" data-mode="moods">风格标本</button>
-          <button class="seg__btn" role="tab" aria-selected="false" data-mode="apps">行业应用</button>
+          <button class="seg__btn is-active" role="tab" id="tab-moods" aria-selected="true" aria-controls="grid" data-mode="moods">风格标本</button>
+          <button class="seg__btn" role="tab" id="tab-apps" aria-selected="false" aria-controls="grid" tabindex="-1" data-mode="apps">行业应用</button>
         </div>
         <div class="chips" id="filters"></div>
         <div class="toolbar__end">
-          <span class="count" id="count"></span>
+          <span class="count" id="count" aria-live="polite"></span>
         </div>
       </div>
     </div>
 
     <section class="shell">
       <div class="shell__inner">
-        <div class="grid" id="grid"></div>
+        <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-moods" tabindex="-1"></div>
       </div>
     </section>
   </main>
@@ -109,7 +109,6 @@
     let mode = "moods";
     let filter = "all";
     const MOOD_APPEARANCE = {};
-    const PALETTES = new Map();
 
     const appearanceOf = (item) => (mode === "apps" ? MOOD_APPEARANCE[item.mood] || "light" : item.appearance);
 
@@ -123,19 +122,34 @@
     /* --- palettes ---------------------------------------------------------
        The wall and the cards are drawn by the same artwork module the app
        screens use, from the moods' own tokens. Nothing here is an image
-       file, and nothing here invents a colour. */
+       file, and nothing here invents a colour.
+
+       One mood's tokens are fetched exactly once: the wall, the card, the
+       counter and the copy button all read the same promise. */
+    const TOKENS = new Map();
+    const PALETTES = new Map();
+
+    function tokensFor(moodId) {
+      if (!TOKENS.has(moodId)) {
+        TOKENS.set(
+          moodId,
+          (async () => {
+            try {
+              return await (await fetch(`/moods/${moodId}/tokens.json`)).json();
+            } catch {
+              return {};
+            }
+          })(),
+        );
+      }
+      return TOKENS.get(moodId);
+    }
+
     function paletteFor(moodId) {
       if (!PALETTES.has(moodId)) {
         PALETTES.set(
           moodId,
-          (async () => {
-            try {
-              const t = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
-              return paletteFromTokens(t);
-            } catch {
-              return paletteFromTokens({});
-            }
-          })(),
+          tokensFor(moodId).then((t) => paletteFromTokens(t)),
         );
       }
       return PALETTES.get(moodId);
@@ -258,7 +272,7 @@
         const label = btn.querySelector("span");
         label.textContent = "复制中…";
         try {
-          const tokens = await (await fetch(`/moods/${moodId}/tokens.json`)).json();
+          const tokens = await tokensFor(moodId);
           const ok = await copyText(JSON.stringify(tokens, null, 2));
           if (!ok) {
             label.textContent = "复制失败";
@@ -354,20 +368,46 @@
       segInd.style.transform = `translateX(${active.offsetLeft - 3}px)`;
     }
 
+    const panel = document.getElementById("grid");
+
+    function selectTab(btn, focus = false) {
+      mode = btn.dataset.mode;
+      filter = "all";
+      for (const b of segBtns) {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+      }
+      panel.setAttribute("aria-labelledby", btn.id);
+      renderFilters();
+      render();
+      moveIndicator();
+      if (focus) btn.focus();
+    }
+
     for (const btn of segBtns) {
       btn.addEventListener("click", () => {
-        mode = btn.dataset.mode;
-        filter = "all";
-        for (const b of segBtns) {
-          const on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-selected", String(on));
-        }
-        renderFilters();
-        render();
-        moveIndicator();
+        selectTab(btn);
       });
     }
+
+    /* A tablist has to behave like a tablist: the arrow keys move between
+       the tabs, Home and End go to the ends, and only the active tab is in
+       the tab order — so a keyboard user meets two stops, not two plus
+       whatever the page puts behind them. */
+    seg.addEventListener("keydown", (e) => {
+      const i = segBtns.indexOf(document.activeElement);
+      if (i === -1) return;
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = segBtns[(i + 1) % segBtns.length];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = segBtns[(i - 1 + segBtns.length) % segBtns.length];
+      else if (e.key === "Home") next = segBtns[0];
+      else if (e.key === "End") next = segBtns[segBtns.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      selectTab(next, true);
+    });
 
     q.addEventListener("input", render);
     document.addEventListener("keydown", (e) => {
@@ -379,7 +419,19 @@
     window.addEventListener("resize", moveIndicator);
 
     (async () => {
-      const mIdx = await (await fetch("/moods.json")).json();
+      let mIdx;
+      try {
+        mIdx = await (await fetch("/moods.json")).json();
+      } catch {
+        // A page that cannot read the registry has to say so, not sit there
+        // with four dashes in it.
+        grid.innerHTML = "";
+        grid.appendChild(el("div", "empty", "注册表读不到：/moods.json 没有应答。"));
+        for (const id of ["s-moods", "s-apps", "s-screens", "s-tokens"]) {
+          document.getElementById(id).textContent = "—";
+        }
+        return;
+      }
       MOODS = mIdx.moods || [];
       for (const m of MOODS) MOOD_APPEARANCE[m.id] = m.appearance;
       let aIdx = { apps: [] };
@@ -401,17 +453,13 @@
 
       const counts = await Promise.all(
         MOODS.map(async (m) => {
-          try {
-            const t = await (await fetch(`/moods/${m.id}/tokens.json`)).json();
-            return (
-              Object.keys(t.colors || {}).length +
-              Object.keys(t.radii || {}).length +
-              Object.keys(t.typography || {}).length +
-              Object.keys(t.effects || {}).length
-            );
-          } catch {
-            return 0;
-          }
+          const t = await tokensFor(m.id);
+          return (
+            Object.keys(t.colors || {}).length +
+            Object.keys(t.radii || {}).length +
+            Object.keys(t.typography || {}).length +
+            Object.keys(t.effects || {}).length
+          );
         }),
       );
       document.getElementById("s-tokens").textContent = counts.reduce((a, b) => a + b, 0);
