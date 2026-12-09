@@ -14,6 +14,9 @@
     - CSS uses var(--mood-*) only. The style block with id "mood-tokens" is
       the single injection point: build-specimen replaces it from tokens.json.
     - Placeholders retro / Retro / seventies · paper · warm · chunky are filled by build-specimen.
+      <a class="s-nav__link" href="../pastel/specimen.html">← Pastel</a>
+    <a class="s-nav__link" href="../sakura/specimen.html">Sakura →</a> is filled with the two neighbouring moods in registry order,
+      so the page says where it sits in the registry.
     - No inline executable scripts (community mood safety).
   -->
   <style id="mood-tokens">
@@ -125,6 +128,33 @@
        is unreadable. A section that wants its own link colour states one, and
        a section-specific rule is the more specific one, so it wins. */
     a { color: var(--mood-colors-accent-text); }
+    /* A specimen is a page in a registry, so it carries the way back into it:
+       the registry root, this mood's own tokens, the component library, and
+       the two moods that sit next to this one in the registry order. Every
+       colour here is a mood role — the nav belongs to the mood, not to the
+       preview chrome around it. */
+    .s-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 36px;
+      background: var(--mood-colors-bg);
+      border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
+      font-size: var(--mood-typography-label-size);
+    }
+    .s-nav__link {
+      color: var(--mood-colors-accent-text);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: var(--mood-radii-button);
+    }
+    .s-nav__link:hover { background: var(--mood-colors-surface); }
+    .s-nav__link:focus-visible {
+      outline: 2px solid var(--mood-colors-focus);
+      outline-offset: 2px;
+    }
+    .s-nav__spacer { flex: 1; }
     .hero {
       padding: 48px 36px;
       border-bottom: var(--mood-borders-width) var(--mood-borders-style) var(--mood-colors-border);
@@ -312,6 +342,15 @@
   </style>
 </head>
 <body>
+  <nav class="s-nav" aria-label="Specimen navigation">
+    <a class="s-nav__link" href="../../">← 全部风格</a>
+    <a class="s-nav__link" href="tokens.json">tokens.json</a>
+    <a class="s-nav__link" href="../../site/index.html">组件文档站</a>
+    <span class="s-nav__spacer"></span>
+<a class="s-nav__link" href="../pastel/specimen.html">← Pastel</a>
+    <a class="s-nav__link" href="../sakura/specimen.html">Sakura →</a>
+  </nav>
+
   <div class="hero">
     <div class="label">Mood Specimen · retro</div>
     <h1>Retro</h1>

@@ -19,6 +19,20 @@
     }
     header h1 { margin: 0; font-size: 24px; }
     header p { margin: 6px 0 0; opacity: 0.85; font-size: 13px; }
+    /* The way between the surfaces of the preview: the registry, the mood
+       gallery, the component library and the comparison report. */
+    .pnav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 10px 32px;
+      background: #fff;
+      border-bottom: 1px solid #e3e7df;
+    }
+    .pnav__link {
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      color: #5c6b5e; padding: 6px 12px; border-radius: 999px;
+    }
+    .pnav__link:hover { background: #eef2ec; color: #1f2937; }
+    .pnav__link.is-current { background: #2e7d5b; color: #fff; }
     #grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -30,10 +44,16 @@
       border: 1px solid #e3e7df;
       border-radius: 14px;
       padding: 18px 20px;
-      cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30,50,40,0.1); }
+    /* A card links to the specimen it names: the page is opened in the same
+       tab, so the reader's own scrollbar scrolls it. */
+    .card__link {
+      display: block;
+      color: inherit; text-decoration: none;
+    }
+    .card__link:hover .card-name { text-decoration: underline; }
     .card-name { font-size: 17px; font-weight: 700; }
     .card-zh { font-size: 12px; color: #8b9385; margin: 2px 0 10px; }
     .card-tags { font-size: 11px; color: #5c6b5e; line-height: 1.5; }
@@ -47,30 +67,13 @@
       background: #e7f2ea;
       color: #1d5c42;
     }
-    .hidden { display: none !important; }
-    #viewer { position: fixed; inset: 0; background: #f6f7f4; z-index: 10; display: flex; flex-direction: column; }
-    .viewer-head {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 12px 20px;
-      background: #fff;
-      border-bottom: 1px solid #e3e7df;
+    .card__copy {
+      font: inherit; font-size: 11px;
+      margin-top: 12px; padding: 4px 10px;
+      border: 1px solid #dde2d9; border-radius: 999px;
+      background: #fafbf9; color: #5c6b5e; cursor: pointer;
     }
-    .viewer-head h2 { margin: 0; flex: 1; font-size: 16px; }
-    .viewer-head button {
-      font: inherit;
-      font-size: 13px;
-      padding: 7px 14px;
-      border: 1px solid #c9d2c2;
-      border-radius: 9px;
-      background: #fff;
-      color: #1f2937;
-      cursor: pointer;
-    }
-    .viewer-head button.primary { background: #2e7d5b; border-color: #2e7d5b; color: #fff; }
-    #frame { flex: 1; width: 100%; border: 0; }
-    #copied { font-size: 12px; color: #2e7d5b; }
+    .card__copy:hover { background: #eef2ec; color: #1f2937; }
   </style>
 </head>
 <body>
@@ -79,79 +82,71 @@
     <p>Style Specimen Registry — 浏览标本、切换主题、复制 tokens</p>
   </header>
 
-  <main id="grid"></main>
+  <nav class="pnav" aria-label="Library sections">
+    <a class="pnav__link" href="/index.html">库首页</a>
+    <a class="pnav__link is-current" href="/gallery.html">风格画廊</a>
+    <a class="pnav__link" href="/site/index.html">组件文档站</a>
+    <a class="pnav__link" href="/reports/m3/scenario-3-repo.html">效果对比</a>
+  </nav>
 
-  <div id="viewer" class="hidden">
-    <div class="viewer-head">
-      <button id="back" type="button">← 返回</button>
-      <h2 id="viewer-title"></h2>
-      <span id="copied"></span>
-      <button id="copy-tokens" class="primary" type="button">复制 tokens.json</button>
-    </div>
-    <iframe id="frame" title="specimen preview"></iframe>
-  </div>
+  <main id="grid"></main>
 
   <script>
     const grid = document.getElementById("grid");
-    const viewer = document.getElementById("viewer");
-    const title = document.getElementById("viewer-title");
-    const frame = document.getElementById("frame");
-    const copyBtn = document.getElementById("copy-tokens");
-    const copied = document.getElementById("copied");
-    const back = document.getElementById("back");
 
     function addText(parent, text) {
       parent.appendChild(document.createTextNode(text));
     }
 
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
     (async () => {
       const index = await (await fetch("/moods.json")).json();
       for (const mood of index.moods) {
-        const card = document.createElement("div");
-        card.className = "card";
+        const card = el("div", "card");
 
-        const name = document.createElement("div");
-        name.className = "card-name";
+        const link = el("a", "card__link");
+        link.href = `/moods/${mood.id}/specimen.html`;
+
+        const name = el("div", "card-name");
         addText(name, mood.name);
-        const zh = document.createElement("div");
-        zh.className = "card-zh";
+        const zh = el("div", "card-zh");
         addText(zh, mood.nameZh);
-        const tags = document.createElement("div");
-        tags.className = "card-tags";
-        const pill = document.createElement("span");
-        pill.className = "pill";
+        const tags = el("div", "card-tags");
+        const pill = el("span", "pill");
         addText(pill, mood.appearance);
         tags.appendChild(pill);
         addText(tags, (mood.keywords || []).join(" / "));
 
-        card.append(name, zh, tags);
-        card.addEventListener("click", () => openMood(mood));
+        link.append(name, zh, tags);
+        card.appendChild(link);
+
+        // The tokens of one mood, on the clipboard. The button sits beside
+        // the link, not inside it: a control inside a link is a control the
+        // keyboard cannot reach without leaving the link.
+        const copy = el("button", "card__copy", "复制 tokens.json");
+        copy.type = "button";
+        copy.addEventListener("click", async () => {
+          copy.textContent = "复制中…";
+          try {
+            const tokens = await (await fetch(`/moods/${mood.id}/tokens.json`)).json();
+            await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
+            copy.textContent = "已复制 ✓";
+          } catch {
+            copy.textContent = "复制失败";
+          }
+          setTimeout(() => { copy.textContent = "复制 tokens.json"; }, 2000);
+        });
+        card.appendChild(copy);
+
         grid.appendChild(card);
       }
     })();
-
-    function openMood(mood) {
-      grid.classList.add("hidden");
-      viewer.classList.remove("hidden");
-      title.textContent = `${mood.name} · ${mood.nameZh}`;
-      frame.src = `/moods/${mood.id}/specimen.html`;
-      copied.textContent = "";
-      copyBtn.onclick = async () => {
-        try {
-          const tokens = await (await fetch(`/moods/${mood.id}/tokens.json`)).json();
-          await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
-          copied.textContent = "已复制 ✓";
-        } catch {
-          copied.textContent = "复制失败（请手动打开 tokens.json）";
-        }
-      };
-    }
-
-    back.addEventListener("click", () => {
-      viewer.classList.add("hidden");
-      grid.classList.remove("hidden");
-      frame.src = "about:blank";
-    });
   </script>
 </body>
 </html>

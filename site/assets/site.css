@@ -55,6 +55,30 @@ body {
 
 .site-header__spacer { flex: 1; }
 
+/* The way out of the documentation site: the registry home, the mood gallery
+   and this site itself. A documentation page that cannot be left is a page
+   with no way back to the thing it documents. */
+.site-nav { display: flex; align-items: center; gap: var(--um-space-xs); }
+
+.site-nav__link {
+  font-size: var(--um-font-size-caption);
+  color: var(--um-text-secondary);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: var(--um-radius-small);
+}
+
+.site-nav__link:hover {
+  color: var(--um-color-primary-text);
+  background: var(--um-fill-light);
+}
+
+.site-nav__link.is-current {
+  color: var(--um-color-primary-on-soft);
+  background: var(--um-color-primary-soft-8);
+  font-weight: var(--um-font-weight-medium);
+}
+
 /* --- theme switcher -------------------------------------------------------- */
 .switcher { display: flex; align-items: center; gap: var(--um-space-xs); }
 .switcher__label {

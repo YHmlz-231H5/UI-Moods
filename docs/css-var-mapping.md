@@ -1095,7 +1095,7 @@ picture of a mood shows the mood's contrast.
 The mood layer now draws the same picture *legibly*: the derived variables of
 §3.0 carry the text, and a solid fill carries its own on-colour. The app
 packs measure **3 336 measurements, 0 failures**, and the specimen pages
-**45 408 measurements, 0 failures**.
+**45 566 measurements, 0 failures**.
 
 ### The tenth instrument: the pictures
 

@@ -92,14 +92,23 @@ function section(title, html) {
   return `      <h2 class="site-heading">${esc(title)}</h2>\n${html}`;
 }
 
-function sidebar(activeId) {
+/**
+ * The component links in the sidebar.
+ *
+ * The prefix is not the same on every page: the overview sits one level
+ * below the package root and links to `component/<id>.html`, while a
+ * component page sits one level deeper and links to `../component/<id>.html`.
+ * The overview used to link with the deeper prefix, so every one of its
+ * ninety links pointed one directory too high and came back 404.
+ */
+function sidebar(activeId, siblingPrefix) {
   const groups = CATEGORIES.map((c) => {
     const items = manifests.filter((m) => m.category === c.id);
     if (!items.length) return "";
     const links = items
       .map(
         (m) =>
-          `<li><a href="../component/${m.id}.html"${m.id === activeId ? ' aria-current="page"' : ""}>${esc(m.name)}${m.nameZh ? ` <span class="meta">${esc(m.nameZh)}</span>` : ""}</a></li>`,
+          `<li><a href="${siblingPrefix}${m.id}.html"${m.id === activeId ? ' aria-current="page"' : ""}>${esc(m.name)}${m.nameZh ? ` <span class="meta">${esc(m.nameZh)}</span>` : ""}</a></li>`,
       )
       .join("\n          ");
     return `<div class="site-sidebar__group">
@@ -112,9 +121,21 @@ function sidebar(activeId) {
   return groups;
 }
 
-function header(depthPrefix) {
+/**
+ * The header, with the way out of the documentation site.
+ *
+ * `home` is the registry home the preview server serves at `/`, `gallery` is
+ * the mood gallery, and `site` is the overview of this documentation. Each
+ * page passes the prefixes that reach them from where it sits.
+ */
+function header(depthPrefix, paths) {
   return `<header class="site-header">
       <a class="site-header__brand" href="${depthPrefix}index.html">UI Moods<span>Component Library</span></a>
+      <nav class="site-nav" aria-label="Sections">
+        <a class="site-nav__link" href="${paths.home}index.html">库首页</a>
+        <a class="site-nav__link" href="${paths.gallery}gallery.html">风格画廊</a>
+        <a class="site-nav__link is-current" href="${paths.site}index.html">组件文档站</a>
+      </nav>
       <div class="site-header__spacer"></div>
       <div class="switcher">
         <label class="switcher__label" for="um-theme-picker">Theme</label>
@@ -125,7 +146,7 @@ function header(depthPrefix) {
     </header>`;
 }
 
-function page({ title, description, depthPrefix, body, activeId }) {
+function page({ title, description, depthPrefix, paths, body, activeId }) {
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -143,10 +164,10 @@ function page({ title, description, depthPrefix, body, activeId }) {
   <link rel="stylesheet" href="${depthPrefix}site/assets/site.css" />
 </head>
 <body>
-  ${header(depthPrefix)}
+  ${header(depthPrefix, paths)}
   <div class="site-body">
     <nav class="site-sidebar" aria-label="Components">
-      ${sidebar(activeId)}
+      ${sidebar(activeId, paths.sibling)}
     </nav>
     <main class="site-main">
 ${body}
@@ -206,6 +227,7 @@ writeFileSync(join(siteDir, "index.html"), page({
   title: "Component Library",
   description: "UI Moods component library — one implementation, 32 skins.",
   depthPrefix: "../",
+  paths: { home: "../", gallery: "../", site: "", sibling: "component/" },
   body: overviewBody,
   activeId: null,
 }), "utf8");
@@ -276,6 +298,7 @@ ${a11yBlock ? `      ${a11yBlock}\n` : "      <p class=\"meta\">No specific requ
     title: m.name,
     description: m.summary,
     depthPrefix: "../../",
+    paths: { home: "../../", gallery: "../../", site: "../", sibling: "../component/" },
     body,
     activeId: m.id,
   }), "utf8");

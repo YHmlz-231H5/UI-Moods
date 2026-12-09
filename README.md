@@ -48,6 +48,30 @@ npx ui-moods validate
 npx ui-moods bundle glass > glass.prompt.md
 ```
 
+### Browsing it in a browser
+
+`npx ui-moods serve` is a static file server, not a bundler: there is no
+build step, no dev server, no hot reload — it serves the generated pages
+straight out of the repository on <http://localhost:4173>.
+
+| path | what it is |
+| --- | --- |
+| `/` | the registry home — the 32 moods and the 14 app packs, searchable |
+| `/gallery.html` | the mood gallery — one card per mood |
+| `/site/index.html` | the component documentation — one page per component, with a live theme picker |
+| `/moods/<id>/specimen.html` | one mood's specimen |
+| `/apps/<id>/screens/index.html` | one app pack's screens |
+
+Every one of those pages carries the same nav bar, so the library can be
+walked instead of typed: home → gallery → a specimen → the documentation, and
+back out again. A specimen opens as a page, not inside a frame — a specimen in
+a frame is a specimen whose lower half cannot be reached.
+
+A link that leads nowhere is not a small thing in a preview; it is the journey
+stopping. So `validate` resolves every link on every preview page — **9 311
+of them** — against the paths the server actually serves, and fails on the
+ones that lead nowhere.
+
 Using the **component library** in your own project is a different door:
 
 ```html
@@ -434,7 +458,7 @@ build-apps --all`, `npx ui-moods build-docs`) and `validate` then exits 0.
 That was measured on this tree, not assumed: a copy of it builds and
 validates clean.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 700 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 703 files,
 1.5 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
@@ -875,7 +899,7 @@ The rendered library is measured in a headless browser by
 | `frames` | do the overlays stay inside the example they belong to? | 3 overlays, 0 failures |
 | `switcher` | does the one piece of JavaScript the project ships do what it says? | 10 measurements, 0 failures |
 | `host` | does the library change the host's own page? | 77 measurements, 0 failures |
-| `moods` | do the thirty-two specimen pages read? | 45 408 measurements, 0 failures |
+| `moods` | do the thirty-two specimen pages read? | 45 566 measurements, 0 failures |
 | `apps` | do the sixty app screens read? | 3 336 measurements, 0 failures |
 | `apps-keyboard` | can the keyboard reach the controls on the sixty app screens? | 1 726 measurements, 0 failures |
 | `apps-a11y` | does the markup on the sixty app screens hold together? | 457 measurements, 0 failures |
@@ -889,7 +913,7 @@ checked against.
 
 And a third, which asks a question the probes above were not built to ask:
 `node tools/axe-audit.mjs` runs **axe-core** over every page the repository
-serves — the eighty-four component pages, the site's own overview, the
+serves — the ninety component pages, the site's own overview, the
 thirty-two specimens and the sixty app screens, plus the site's chrome in all
 thirty-two moods. The probes ask six questions about the markup and get the
 answers right; axe asks several hundred, and the difference is not a number.
@@ -944,6 +968,21 @@ on a dead end.
 
 **82 links that point at a file that is there: 36 ship, 46 are build output,
 0 dead ends.**
+
+And the third of that family, which asks about the **preview** rather than the
+documents: `node tools/preview-links-check.mjs`. The preview is where a reader
+walks the library — the registry home, the mood gallery, the documentation,
+the thirty-two specimens — and every link on those pages has to reach a page
+the server can answer with. The links are resolved the way a browser resolves
+them: against the path the page is *served* at, not the path it sits at on
+disk, and against the same rule the server itself uses, so the check cannot
+pass a link the server would answer with 404.
+
+That check earned its place the moment it was written: the overview page's
+sidebar linked one directory too high, and all ninety of its links came back
+404.
+
+**9 311 links on 125 preview pages, all of them reach a page.**
 
 Every probe exits 0 when it found nothing, 1 when it found something, and 2
 when the run itself went wrong — so it can be a step in a pipeline rather

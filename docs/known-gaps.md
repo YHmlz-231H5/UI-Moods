@@ -88,7 +88,7 @@ changes what the old "single matrix template" caveat means:
   does not run them.
 - **The specimens are measured now** — `tools/probe/moods.html` loads all 32
   specimen pages and measures what the browser painted, with the same module
-  the app probe uses: **45 408 measurements, 0 failures**. The first run
+  the app probe uses: **45 566 measurements, 0 failures**. The first run
   reported 4 402, which is how the three-deep translucent stacks in the frosted
   moods were found — a caption that read on the page and vanished inside a
   card. The last nineteen were the glass card's title, the chips on the hero

@@ -136,6 +136,7 @@
     "audit-owned": "node tools/library-owned-check.mjs",
     "check-doc-links": "node tools/doc-links-check.mjs",
     "check-package-links": "node tools/package-links-check.mjs",
+    "check-preview-links": "node tools/preview-links-check.mjs",
     "audit-app-migration": "node tools/app-migration.mjs",
     "audit-own": "node tools/own-audit.mjs"
   },

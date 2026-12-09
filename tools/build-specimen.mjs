@@ -124,6 +124,51 @@ const shell = readFileSync(join(root, "templates", "mood", "specimen.html"), "ut
 const sectionsDir = join(root, "templates", "mood", "sections");
 const sections = readSections(sectionsDir);
 
+/**
+ * The registry order, and the two moods that sit next to each one.
+ *
+ * A specimen is a page in a registry, so it says where it is: the mood before
+ * it and the mood after it. The order is the registry's own order (moods.json),
+ * not the alphabetical order of the directory — the registry is the sequence a
+ * reader walks through, so the links must walk it too.
+ */
+const registry = readRegistry();
+
+function readRegistry() {
+  const path = join(root, "moods.json");
+  if (!existsSync(path)) return [];
+  const index = JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+  return (index.moods ?? []).map((m) => ({ id: m.id, name: m.name, nameZh: m.nameZh }));
+}
+
+/** The sibling links for one mood — empty at the two ends of the registry. */
+function siblingLinks(id) {
+  const at = registry.findIndex((m) => m.id === id);
+  if (at < 0) return "";
+  const parts = [];
+  const prev = registry[at - 1];
+  const next = registry[at + 1];
+  if (prev) {
+    parts.push(
+      `<a class="s-nav__link" href="../${prev.id}/specimen.html">← ${escapeHtml(prev.name)}</a>`,
+    );
+  }
+  if (next) {
+    parts.push(
+      `<a class="s-nav__link" href="../${next.id}/specimen.html">${escapeHtml(next.name)} →</a>`,
+    );
+  }
+  return parts.join("\n    ");
+}
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 let failed = 0;
 for (const id of ids) {
   const moodDir = join(root, "moods", id);
@@ -134,7 +179,8 @@ for (const id of ids) {
     continue;
   }
   const tokens = JSON.parse(readFileSync(tokensPath, "utf8").replace(/^\uFEFF/, ""));
-  const html = injectArtwork(buildSpecimen(tokens, injectSections(shell, sections)));
+  const withSiblings = shell.replaceAll("{{siblings}}", () => siblingLinks(id));
+  const html = injectArtwork(buildSpecimen(tokens, injectSections(withSiblings, sections)));
   writeFileSync(join(moodDir, "specimen.html"), html, "utf8");
   console.log(`moods/${id}/specimen.html: written`);
 }

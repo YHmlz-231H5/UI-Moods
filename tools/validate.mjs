@@ -24,6 +24,7 @@ import { checkArco } from "./lib/arco-coverage.mjs";
 import { checkOwned } from "./lib/library-owned.mjs";
 import { checkDocLinks } from "./lib/doc-links.mjs";
 import { checkPackageLinks } from "./lib/package-links.mjs";
+import { checkPreviewLinks } from "./lib/preview-links.mjs";
 import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
@@ -840,6 +841,22 @@ if (packageLinksResult.problems.length > 0) {
   console.log(
     `package-links: PASS (${packageLinksResult.checked} links point at files that are there: ` +
       `${packageLinksResult.shipped} ship, ${packageLinksResult.build} are build output)`,
+  );
+}
+
+// the preview itself: the pages a reader walks through have to lead to the
+// next page, or the library is a set of pages instead of a journey
+const previewLinksResult = checkPreviewLinks(root);
+if (previewLinksResult.dead.length > 0) {
+  failed++;
+  console.log(`preview-links: FAIL (${previewLinksResult.dead.length} dead links)`);
+  for (const d of previewLinksResult.dead) {
+    console.log(`  - ${d.page} → ${d.href} — ${d.why}`);
+  }
+} else {
+  console.log(
+    `preview-links: PASS (${previewLinksResult.checked} links on ` +
+      `${previewLinksResult.pages} preview pages, all of them reach a page)`,
   );
 }
 

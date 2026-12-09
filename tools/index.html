@@ -30,6 +30,20 @@
       background: #fff;
       border-bottom: 1px solid #e3e7df;
     }
+    /* The way between the surfaces of the preview: the registry, the mood
+       gallery, the component library and the comparison report. */
+    .pnav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 10px 32px;
+      background: #fff;
+      border-bottom: 1px solid #e3e7df;
+    }
+    .pnav__link {
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      color: #5c6b5e; padding: 6px 12px; border-radius: 999px;
+    }
+    .pnav__link:hover { background: #eef2ec; color: #1f2937; }
+    .pnav__link.is-current { background: #2e7d5b; color: #fff; }
     .tabs { display: flex; gap: 4px; background: #f0f2ee; padding: 3px; border-radius: 10px; }
     .tabs button {
       font: inherit; font-size: 13px; font-weight: 600;
@@ -67,15 +81,25 @@
       background: #fff;
       border: 1px solid #e3e7df;
       border-radius: 14px;
-      padding: 18px 20px;
-      cursor: pointer;
-      text-align: left;
-      font: inherit;
-      color: inherit;
-      width: 100%;
+      overflow: hidden;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30,50,40,0.1); }
+    /* A card is a link, not a button: the specimen it opens is a page of the
+       registry, and a page you can reach with the keyboard, put in the
+       history and open in a new tab is worth more than a click handler. */
+    .card__link {
+      display: flex; flex-direction: column;
+      color: inherit; text-decoration: none;
+    }
+    .card__actions { padding: 0 18px 16px; }
+    .card__copy {
+      font: inherit; font-size: 11px;
+      padding: 4px 10px;
+      border: 1px solid #dde2d9; border-radius: 999px;
+      background: #fafbf9; color: #5c6b5e; cursor: pointer;
+    }
+    .card__copy:hover { background: #eef2ec; color: #1f2937; }
     .card-name { font-size: 17px; font-weight: 700; }
     .card-zh { font-size: 12px; color: #8b9385; margin: 2px 0 10px; }
     .card-tags { font-size: 11px; color: #5c6b5e; line-height: 1.5; }
@@ -83,8 +107,7 @@
 
     /* A card thumbnail is drawn by code from the mood's own tokens — the
        gallery ships no images. */
-    .card.has-thumb { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-    .card-thumb {
+    .card.has-thumb { padding: 0; overflow: hidden; display: flex; flex-direction: column; }    .card-thumb {
       display: block;
       width: 100%;
       aspect-ratio: 320 / 190;
@@ -110,41 +133,6 @@
     .pill.app { background: #e8eef7; color: #2b4a76; }
     .empty-state { text-align: center; padding: 60px 20px; color: #8b9385; font-size: 14px; }
     .hidden { display: none !important; }
-    /* viewer — must sit above the sticky toolbar (z-index 20) so the gallery chrome
-       never bleeds through the detail overlay. */
-    #viewer { position: fixed; inset: 0; background: #f6f7f4; z-index: 50; display: flex; flex-direction: column; }
-    .viewer-head {
-      display: flex; align-items: center; gap: 14px;
-      padding: 12px 20px;
-      background: #fff;
-      border-bottom: 1px solid #e3e7df;
-    }
-    .viewer-head h2 { margin: 0; flex: 1; font-size: 16px; }
-    .viewer-head button {
-      font: inherit; font-size: 13px;
-      padding: 7px 14px;
-      border: 1px solid #c9d2c2;
-      border-radius: 9px;
-      background: #fff;
-      color: #1f2937;
-      cursor: pointer;
-    }
-    .viewer-head button.primary { background: #2e7d5b; border-color: #2e7d5b; color: #fff; }
-    #frame { flex: 1; width: 100%; border: 0; background: #eef0ec; }
-    #copied { font-size: 12px; color: #2e7d5b; }
-    /* app screen grid inside viewer */
-    .screens-wrap { flex: 1; overflow: auto; padding: 24px; }
-    .screens-grid { display: flex; gap: 20px; flex-wrap: wrap; }
-    .screen-item { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-    .screen-item iframe {
-      width: 390px; height: 780px;
-      border: 1px solid #dde2d9; border-radius: 16px;
-      background: #fff;
-      transform: scale(0.72);
-      transform-origin: top center;
-      margin-bottom: -210px;
-    }
-    .screen-item span { font-size: 12px; font-weight: 600; color: #4b5a4d; }
   </style>
 </head>
 <body>
@@ -158,6 +146,13 @@
       <div class="stat"><b id="s-tokens">–</b><span>设计令牌 Tokens</span></div>
     </div>
   </header>
+
+  <nav class="pnav" aria-label="Library sections">
+    <a class="pnav__link is-current" href="/index.html">库首页</a>
+    <a class="pnav__link" href="/gallery.html">风格画廊</a>
+    <a class="pnav__link" href="/site/index.html">组件文档站</a>
+    <a class="pnav__link" href="/reports/m3/scenario-3-repo.html">效果对比</a>
+  </nav>
 
   <div class="toolbar">
     <div class="tabs">
@@ -178,28 +173,12 @@
     </div>
   </main>
 
-  <div id="viewer" class="hidden">
-    <div class="viewer-head">
-      <button id="back" type="button">← 返回</button>
-      <h2 id="viewer-title"></h2>
-      <span id="copied"></span>
-      <button id="copy-tokens" class="primary" type="button">复制 tokens.json</button>
-    </div>
-    <iframe id="frame" title="specimen preview"></iframe>
-  </div>
-
   <script type="module">
     import { renderMoodThumb, renderAppThumb, paletteFromTokens } from "/lib/artwork.mjs";
 
     const grid = document.getElementById("grid");
     const appList = document.getElementById("app-list");
     const screensView = document.getElementById("screens-view");
-    const viewer = document.getElementById("viewer");
-    const title = document.getElementById("viewer-title");
-    const frame = document.getElementById("frame");
-    const copyBtn = document.getElementById("copy-tokens");
-    const copied = document.getElementById("copied");
-    const back = document.getElementById("back");
     const q = document.getElementById("q");
     const filters = document.getElementById("filters");
 
@@ -271,16 +250,21 @@
       }
     }
 
+    /* A card links to the page it shows: the specimen of a mood, the screen
+       gallery of an app pack. The page is opened in the same tab, so the
+       reader's own scrollbar scrolls it — a specimen inside a frame is a
+       specimen whose lower half cannot be reached. */
     function renderMoods(needle) {
       grid.innerHTML = "";
       const list = MOODS.filter((m) => (filter === "all" || m.appearance === filter) &&
         matches(m, needle, ["name", "nameZh", "keywords", "id"]));
       if (!list.length) { grid.appendChild(el("div", "empty-state", "没有匹配的风格。")); return; }
       for (const mood of list) {
-        const card = el("button", "card has-thumb");
-        card.type = "button";
+        const card = el("div", "card has-thumb");
+        const link = el("a", "card__link");
+        link.href = `/moods/${mood.id}/specimen.html`;
         const thumb = el("span", "card-thumb");
-        card.appendChild(thumb);
+        link.appendChild(thumb);
         const body = el("span", "card-body");
         body.appendChild(el("span", "card-name", mood.name));
         body.appendChild(el("span", "card-zh", mood.nameZh));
@@ -289,11 +273,34 @@
         tags.appendChild(pill);
         tags.appendChild(document.createTextNode((mood.keywords || []).join(" / ")));
         body.appendChild(tags);
-        card.appendChild(body);
-        card.addEventListener("click", () => openMood(mood));
+        link.appendChild(body);
+        card.appendChild(link);
+        card.appendChild(copyTokensButton(mood));
         grid.appendChild(card);
         paintThumb(thumb, mood.id, "mood", mood.id);
       }
+    }
+
+    /* The tokens of one mood, on the clipboard. The button sits beside the
+       link, not inside it: a control inside a link is a control the keyboard
+       cannot reach without leaving the link, and the two do different jobs. */
+    function copyTokensButton(mood) {
+      const wrap = el("span", "card__actions");
+      const btn = el("button", "card__copy", "复制 tokens.json");
+      btn.type = "button";
+      btn.addEventListener("click", async () => {
+        btn.textContent = "复制中…";
+        try {
+          const tokens = await (await fetch(`/moods/${mood.id}/tokens.json`)).json();
+          await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
+          btn.textContent = "已复制 ✓";
+        } catch {
+          btn.textContent = "复制失败";
+        }
+        setTimeout(() => { btn.textContent = "复制 tokens.json"; }, 2000);
+      });
+      wrap.appendChild(btn);
+      return wrap;
     }
 
     function renderApps(needle) {
@@ -302,10 +309,11 @@
         matches(a, needle, ["name", "nameZh", "description", "id"]));
       if (!list.length) { appList.appendChild(el("div", "empty-state", "没有匹配的行业应用包。")); return; }
       for (const app of list) {
-        const card = el("button", "card has-thumb app-card");
-        card.type = "button";
+        const card = el("div", "card has-thumb app-card");
+        const link = el("a", "card__link");
+        link.href = `/apps/${app.id}/screens/index.html`;
         const thumb = el("span", "card-thumb");
-        card.appendChild(thumb);
+        link.appendChild(thumb);
         const body = el("span", "card-body");
         body.appendChild(el("span", "card-name", app.name));
         body.appendChild(el("span", "card-zh", app.nameZh));
@@ -314,8 +322,8 @@
         tags.appendChild(document.createTextNode(`${app.screens || 0} 个界面`));
         body.appendChild(tags);
         body.appendChild(el("span", "card-desc", app.description || ""));
-        card.appendChild(body);
-        card.addEventListener("click", () => openApp(app));
+        link.appendChild(body);
+        card.appendChild(link);
         appList.appendChild(card);
         paintThumb(thumb, app.mood, "app", app.id);
       }
@@ -334,84 +342,6 @@
       }
     }
 
-    function openMood(mood) {
-      grid.classList.add("hidden");
-      screensView.classList.add("hidden");
-      viewer.classList.remove("hidden");
-      title.textContent = `${mood.name} · ${mood.nameZh}`;
-      frame.src = `/moods/${mood.id}/specimen.html`;
-      copied.textContent = "";
-      copyBtn.onclick = async () => {
-        try {
-          const tokens = await (await fetch(`/moods/${mood.id}/tokens.json`)).json();
-          await navigator.clipboard.writeText(JSON.stringify(tokens, null, 2));
-          copied.textContent = "已复制 ✓";
-        } catch {
-          copied.textContent = "复制失败（请手动打开 tokens.json）";
-        }
-      };
-    }
-
-    let appToken = 0;
-
-    async function openApp(app) {
-      const token = ++appToken;
-      viewer.classList.remove("hidden");
-      title.textContent = `${app.name} · ${app.nameZh}`;
-      copied.textContent = "";
-      copyBtn.style.display = "none";
-      document.getElementById("frame").style.display = "none";
-      let wrap = document.getElementById("screens-wrap");
-      if (!wrap) {
-        wrap = el("div", "screens-wrap");
-        wrap.id = "screens-wrap";
-        viewer.appendChild(wrap);
-      }
-      wrap.innerHTML = "";
-      const gridEl = el("div", "screens-grid");
-      wrap.appendChild(gridEl);
-
-      // app.json is the authoritative screen list. The pack's generated
-      // index.html is only a human-facing cover of the same thing, so the
-      // gallery never parses generated markup.
-      let screens = [];
-      try {
-        const data = await (await fetch(`/apps/${app.id}/app.json`)).json();
-        screens = (data.screens || []).map((s) => ({
-          id: s.id,
-          label: s.title || s.id,
-        }));
-      } catch {
-        if (token !== appToken) return;
-        gridEl.appendChild(el("div", "empty-state", "无法读取该应用包的屏幕列表。"));
-        return;
-      }
-      // A slow fetch must not overwrite the pack the user actually opened.
-      if (token !== appToken) return;
-      for (const s of screens) {
-        const item = el("div", "screen-item");
-        const ifr = el("iframe");
-        ifr.setAttribute("src", `/apps/${app.id}/screens/${s.id}.html`);
-        ifr.setAttribute("loading", "lazy");
-        item.appendChild(ifr);
-        item.appendChild(el("span", "", s.label));
-        gridEl.appendChild(item);
-      }
-    }
-
-    back.addEventListener("click", () => {
-      viewer.classList.add("hidden");
-      grid.classList.remove("hidden");
-      screensView.classList.remove("hidden");
-      document.getElementById("frame").style.display = "";
-      copyBtn.style.display = "";
-      frame.src = "about:blank";
-      // Release the screen previews and invalidate any pack still loading.
-      const wrap = document.getElementById("screens-wrap");
-      if (wrap) wrap.innerHTML = "";
-      appToken++;
-      render();
-    });
 
     document.getElementById("tab-moods").addEventListener("click", () => {
       mode = "moods"; filter = "all";
