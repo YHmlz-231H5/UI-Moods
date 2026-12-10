@@ -941,12 +941,13 @@ And a fourth, which asks the questions the markup cannot answer: **what does
 the page do when a reader uses it?**
 `node tools/shell-audit.mjs` drives the preview shell the way a reader drives
 it — the real Tab key, the real arrow keys, a 320- and a 640-pixel viewport,
-and a registry that is really not there — and asks ten things of the two
+and a registry that is really not there — and asks eleven things of the two
 pages a reader meets first:
 
 | question | what it found |
 | --- | --- |
 | Does every stop in the tab order draw a focus ring, and is it visible while it has the focus? | the search field's ring was eaten by its own `outline: none` — **one stop in forty had no ring at all** |
+| Is the focused control actually on the screen? | a control can be fully opaque and still sit above the fold — the skip link was one of them |
 | Is the segmented control a real tablist — `aria-controls` that resolves, arrow keys that move, one stop in the tab order? | it claimed `role="tab"` and had neither a panel nor a key handler |
 | Is each mood's tokens fetched once, or once per feature? | the page asked for **every file twice** — 64 requests where 32 would do |
 | At 320 pixels, does anything stick out of the page? | it did, by 370 pixels, once the top bar stopped fitting |

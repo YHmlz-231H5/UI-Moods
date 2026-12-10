@@ -165,6 +165,10 @@ const FOCUS_PROBE = `(() => {
     outlineWidth: cs.outlineWidth,
     outlineColor: cs.outlineColor,
     visible: cs.visibility !== "hidden" && cs.display !== "none" && parseFloat(cs.opacity) > 0.05,
+    // "Visible" is not enough: a control can be fully opaque and still sit
+    // above the fold, out of sight. A focus ring nobody can see is not a
+    // focus ring.
+    onScreen: r.bottom > 0 && r.top < innerHeight && r.width > 0 && r.height > 0,
     size: { w: Math.round(r.width), h: Math.round(r.height) },
   };
 })()`;
@@ -258,20 +262,33 @@ try {
     for (let i = 0; i < 60; i++) {
       await key("Tab", "Tab", 9);
       await new Promise((r) => setTimeout(r, 40));
-      const s = await evaluate(FOCUS_PROBE);
+      let s = await evaluate(FOCUS_PROBE);
       if (s.none) break;
+      // A control that fades in takes a moment. A stop that looks invisible
+      // right after the key press is looked at again, slowly, before it is
+      // called a defect.
+      if (!s.visible || !s.onScreen) {
+        await new Promise((r) => setTimeout(r, 260));
+        const again = await evaluate(FOCUS_PROBE);
+        if (!again.none) s = again;
+      }
       stops.push(s);
     }
     const noRing = stops.filter((s) => !s.ring);
     const invisible = stops.filter((s) => !s.visible);
+    const offScreen = stops.filter((s) => !s.onScreen);
     reading.stops = stops.length;
     reading.stopsWithoutRing = noRing.length;
     reading.stopsInvisible = invisible.length;
+    reading.stopsOffScreen = offScreen.length;
     if (noRing.length) {
       failures.push(`${p.label}: ${noRing.length} of ${stops.length} tab stops draw no focus ring (${noRing.slice(0, 3).map((s) => s.label || s.cls).join(" / ")})`);
     }
     if (invisible.length) {
       failures.push(`${p.label}: ${invisible.length} tab stops are invisible while focused (${invisible.slice(0, 3).map((s) => s.label || s.cls).join(" / ")})`);
+    }
+    if (offScreen.length) {
+      failures.push(`${p.label}: ${offScreen.length} tab stops are off the screen while they have the focus (${offScreen.slice(0, 3).map((s) => s.label || s.cls).join(" / ")})`);
     }
 
     /* 2. The way past the top. The skin wall is thirty-two links; a reader
