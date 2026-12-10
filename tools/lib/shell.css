@@ -136,6 +136,55 @@ a { color: inherit; text-decoration: none; }
 .shell { padding-inline: var(--shell-gutter); }
 .shell__inner { max-width: var(--shell-max); margin: 0 auto; }
 
+/* --- the way past the top ------------------------------------------------
+   The registry home is a hundred and sixty links long. A reader who uses
+   the keyboard would have to press Tab forty times to get from the top to
+   the first card, and the skin wall — thirty-two moods, each one a link —
+   is most of that. So the first thing on the page is a way past it: a
+   link that is not there until the keyboard asks for it. */
+.skip {
+  position: fixed;
+  top: var(--shell-2);
+  left: var(--shell-2);
+  z-index: 60;
+  padding: var(--shell-2) var(--shell-4);
+  font-size: 13px;
+  color: var(--shell-canvas);
+  background: var(--shell-ink);
+  border-radius: var(--shell-radius-sm);
+  box-shadow: 0 10px 30px -12px rgba(18, 19, 22, 0.5);
+  transform: translateY(calc(-100% - var(--shell-4)));
+  transition: transform var(--shell-dur) var(--shell-ease);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* The way back to the top of a long page. */
+.to-top {
+  position: fixed;
+  right: var(--shell-5);
+  bottom: var(--shell-5);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--shell-ink-2);
+  background: color-mix(in srgb, var(--shell-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border: var(--shell-hair) solid var(--shell-hairline-2);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -18px rgba(18, 19, 22, 0.5);
+  transition: transform var(--shell-dur) var(--shell-ease), border-color var(--shell-dur) var(--shell-ease);
+}
+.to-top:hover { border-color: var(--shell-ink); transform: translateY(-2px); }
+.to-top svg { width: 13px; height: 13px; }
+.to-top[hidden] { display: none; }
+
 /* --- the top bar ----------------------------------------------------------
    Sticky, hairline, no fill of its own: the page canvas shows through it
    and a blur keeps the content behind it from reading as part of the bar. */
@@ -572,6 +621,22 @@ a { color: inherit; text-decoration: none; }
   color: var(--shell-muted);
   font-size: 14px;
 }
+.empty__text { display: block; margin-bottom: var(--shell-4); }
+
+/* The way out of a filtered page: a button that puts everything back. */
+.chip--clear {
+  color: var(--shell-ink);
+  border-color: var(--shell-hairline-2);
+}
+.chip--clear::before {
+  content: "×";
+  font-size: 13px;
+  line-height: 1;
+  margin-right: 2px;
+}
+.chip--clear:hover { border-color: var(--shell-ink); }
+.chip--clear[hidden] { display: none; }
+.toolbar__clear { display: flex; align-items: center; }
 
 /* --- the footer ----------------------------------------------------------
    A footnote, not a footer page: where this thing came from, and what it is. */
@@ -594,6 +659,37 @@ a { color: inherit; text-decoration: none; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* --- printing ------------------------------------------------------------
+   A preview page printed on paper should be a list, not a wall of dark
+   pictures: the chrome goes, the pictures go, and what is left is the
+   name of each mood and where it lives. */
+@media print {
+  .topbar,
+  .toolbar,
+  .wall,
+  .to-top,
+  .skip,
+  .card__copy,
+  .card__arrow {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  .hero { padding-block: 0 var(--shell-4); }
+  .hero__grid { grid-template-columns: 1fr; }
+  .card {
+    break-inside: avoid;
+    border-color: #bbb;
+    box-shadow: none;
+  }
+  .card__thumb { display: none; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: var(--shell-2); }
+  .foot { border-top-color: #bbb; }
 }
 
 /* A reader who asks for more contrast wants the hairlines to stop being

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/lib/shell.css" />
 </head>
 <body>
+  <a class="skip" href="#grid">跳到内容</a>
   <header class="topbar shell">
     <div class="shell__inner topbar__row">
       <a class="wordmark" href="/index.html">
@@ -70,6 +71,7 @@
           <button class="seg__btn" role="tab" id="tab-apps" aria-selected="false" aria-controls="grid" tabindex="-1" data-mode="apps">行业应用</button>
         </div>
         <div class="chips" id="filters"></div>
+        <div class="toolbar__clear" id="clear-slot"></div>
         <div class="toolbar__end">
           <span class="count" id="count" aria-live="polite"></span>
         </div>
@@ -92,8 +94,14 @@
     </div>
   </footer>
 
+  <button class="to-top" id="to-top" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span>回到顶部</span>
+  </button>
+
   <script type="module">
     import { renderMoodThumb, renderAppThumb, paletteFromTokens } from "/lib/artwork.mjs";
+    import { el, copyTokensButton, setupClear, setupToTop } from "/lib/shell.mjs";
 
     const grid = document.getElementById("grid");
     const wall = document.getElementById("wall");
@@ -111,13 +119,6 @@
     const MOOD_APPEARANCE = {};
 
     const appearanceOf = (item) => (mode === "apps" ? MOOD_APPEARANCE[item.mood] || "light" : item.appearance);
-
-    function el(tag, cls, text) {
-      const n = document.createElement(tag);
-      if (cls) n.className = cls;
-      if (text !== undefined) n.textContent = text;
-      return n;
-    }
 
     /* --- palettes ---------------------------------------------------------
        The wall and the cards are drawn by the same artwork module the app
@@ -231,65 +232,6 @@
       return span;
     }
 
-    /* Copying needs two doors. The async clipboard is the good one, but it
-       only exists in a secure context — and the preview is often opened over
-       plain http on a host that is not localhost, where it is simply absent.
-       So there is a second door: a hidden field and the old copy command. */
-    async function copyText(text) {
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch {
-        /* fall through to the second door */
-      }
-      const field = document.createElement("textarea");
-      field.value = text;
-      field.setAttribute("readonly", "");
-      field.style.position = "fixed";
-      field.style.top = "-1000px";
-      field.style.opacity = "0";
-      document.body.appendChild(field);
-      field.select();
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-      field.remove();
-      return copied;
-    }
-
-    function copyTokensButton(moodId) {
-      const btn = el("button", "card__copy");
-      btn.type = "button";
-      btn.setAttribute("aria-label", `复制 ${moodId} 的 tokens.json`);
-      btn.innerHTML =
-        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制 tokens</span>`;
-      btn.addEventListener("click", async () => {
-        const label = btn.querySelector("span");
-        label.textContent = "复制中…";
-        try {
-          const tokens = await tokensFor(moodId);
-          const ok = await copyText(JSON.stringify(tokens, null, 2));
-          if (!ok) {
-            label.textContent = "复制失败";
-            return;
-          }
-          label.textContent = "已复制";
-          btn.classList.add("is-done");
-        } catch {
-          label.textContent = "复制失败";
-        }
-        setTimeout(() => {
-          label.textContent = "复制 tokens";
-          btn.classList.remove("is-done");
-        }, 2000);
-      });
-      return btn;
-    }
 
     function renderMoods(needle) {
       grid.innerHTML = "";
@@ -299,7 +241,13 @@
       );
       count.textContent = `${list.length} / ${MOODS.length}`;
       if (!list.length) {
-        grid.appendChild(el("div", "empty", "没有匹配的风格。"));
+        const empty = el("div", "empty");
+        empty.appendChild(el("span", "empty__text", "没有匹配的风格。"));
+        const undo = el("button", "ghost", "清除筛选");
+        undo.type = "button";
+        undo.addEventListener("click", () => clearFilters());
+        empty.appendChild(undo);
+        grid.appendChild(empty);
         return;
       }
       for (const mood of list) {
@@ -317,7 +265,7 @@
         );
         body.appendChild(tags);
         const card = cardShell(`/moods/${mood.id}/specimen.html`, thumb, body);
-        card.appendChild(copyTokensButton(mood.id));
+        card.appendChild(copyTokensButton(mood.id, tokensFor));
         grid.appendChild(card);
         paintThumb(thumb, mood.id, "mood", mood.id);
       }
@@ -356,6 +304,17 @@
       const needle = q.value.trim().toLowerCase();
       if (mode === "moods") renderMoods(needle);
       else renderApps(needle);
+      clearControl?.sync();
+    }
+
+    /* --- the way out ------------------------------------------------------
+       A page that says "没有匹配的风格" and stops there has told the reader
+       what happened and left them to guess how to undo it. */
+    function clearFilters() {
+      q.value = "";
+      filter = "all";
+      renderFilters();
+      render();
     }
 
     /* --- the segmented control --------------------------------------------
@@ -369,6 +328,12 @@
     }
 
     const panel = document.getElementById("grid");
+
+    const clearControl = setupClear({
+      slot: document.getElementById("clear-slot"),
+      isFiltered: () => q.value.trim() !== "" || filter !== "all",
+      onClear: clearFilters,
+    });
 
     function selectTab(btn, focus = false) {
       mode = btn.dataset.mode;
@@ -410,6 +375,7 @@
     });
 
     q.addEventListener("input", render);
+    setupToTop(document.getElementById("to-top"));
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && document.activeElement !== q) {
         e.preventDefault();

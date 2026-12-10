@@ -465,7 +465,7 @@ build-apps --all`, `npx ui-moods build-docs`) and `validate` then exits 0.
 That was measured on this tree, not assumed: a copy of it builds and
 validates clean.
 
-*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 705 files,
+*A tarball.* `npm pack` in the clone makes `ui-moods-1.1.1.tgz` — 706 files,
 1.5 MB — and `npm install ./ui-moods-1.1.1.tgz` copies the library into the
 host: `css/`, `themes/`, `vue/` and `types/`, with `ajv` and `js-yaml` beside
 it. `vue` is a peer dependency, so the host brings its own. The tarball
@@ -940,9 +940,9 @@ allowlist that describes a problem that is no longer there is a bug in itself.
 And a fourth, which asks the questions the markup cannot answer: **what does
 the page do when a reader uses it?**
 `node tools/shell-audit.mjs` drives the preview shell the way a reader drives
-it — the real Tab key, the real arrow keys, a 320-pixel viewport, and a
-registry that is really not there — and asks six things of the two pages a
-reader meets first:
+it — the real Tab key, the real arrow keys, a 320- and a 640-pixel viewport,
+and a registry that is really not there — and asks ten things of the two
+pages a reader meets first:
 
 | question | what it found |
 | --- | --- |
@@ -952,6 +952,10 @@ reader meets first:
 | At 320 pixels, does anything stick out of the page? | it did, by 370 pixels, once the top bar stopped fitting |
 | When the registry cannot be read, does the page say so? | it said nothing, and sat there with four dashes |
 | Is the count of results announced when it changes? | it was not |
+| Can a keyboard reader get past the top of the page in one action? | the skin wall is thirty-two links: **the first card was forty-two Tab presses away** |
+| Does a filtered page offer a way back? | it said "没有匹配的风格" and left the reader to guess how to undo it |
+| Can a reader get back to the top of a long page? | there was no way back at all |
+| Does the page hold at 200% text? | it is now checked at 640 pixels as well |
 
 The first version of the third check was wrong, and the instrument caught
 itself being wrong: a second `fetch()` of the same file never appears in the

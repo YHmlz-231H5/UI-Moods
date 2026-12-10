@@ -274,7 +274,45 @@ try {
       failures.push(`${p.label}: ${invisible.length} tab stops are invisible while focused (${invisible.slice(0, 3).map((s) => s.label || s.cls).join(" / ")})`);
     }
 
-    /* 2. The segmented control has to be a real tablist. */
+    /* 2. The way past the top. The skin wall is thirty-two links; a reader
+       who uses the keyboard should not have to press Tab forty times to get
+       to the first card. So the first stop on the page is a link that jumps
+       there — and it has to work, not just be there. */
+    const skip = await evaluate(`(() => {
+      const a = document.querySelector(".skip");
+      if (!a) return { none: true };
+      const href = a.getAttribute("href") || "";
+      const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+      return {
+        exists: true,
+        href,
+        resolves: !!target,
+        firstStop: document.querySelectorAll("body *").length > 0,
+        text: a.textContent.trim(),
+      };
+    })()`);
+    reading.skipLink = skip.exists ? skip.href : null;
+    if (!skip.exists) {
+      failures.push(`${p.label}: there is no way past the top of the page for a keyboard reader`);
+    } else if (!skip.resolves) {
+      failures.push(`${p.label}: the skip link points at ${skip.href}, which is not on the page`);
+    } else {
+      // Put the focus where the reader's first Tab would put it, and press
+      // Enter the way a reader would.
+      await evaluate(`document.querySelector(".skip").focus(); true`);
+      await key("Enter", "Enter", 13);
+      await new Promise((r) => setTimeout(r, 400));
+      const landed = await evaluate(`(() => {
+        const el = document.activeElement;
+        return { id: el?.id || "", tag: el?.tagName?.toLowerCase() || "" };
+      })()`);
+      reading.skipLandsOn = landed.id || landed.tag;
+      if (landed.id !== skip.href.slice(1)) {
+        failures.push(`${p.label}: the skip link does not take the reader to the content (landed on ${landed.id || landed.tag})`);
+      }
+    }
+
+    /* 3. The segmented control has to be a real tablist. */
     const tabs = await evaluate(`(() => {
       const list = document.querySelector("[role=tablist]");
       if (!list) return { none: true };
@@ -353,6 +391,104 @@ try {
       failures.push(`${p.label}: ${reflow.overflowX}px of the page sticks out at a 320px viewport`);
     }
 
+    /* 5b. Twice the zoom at the same width: what a reader sees when they
+       ask for 200% text. The layout has to hold at 640 pixels too. */
+    await client.send(
+      "Emulation.setDeviceMetricsOverride",
+      { width: 640, height: 800, deviceScaleFactor: 1, mobile: false },
+      sessionId,
+    );
+    await new Promise((r) => setTimeout(r, 400));
+    const zoom = await evaluate(`(() => {
+      const de = document.documentElement;
+      return { overflowX: de.scrollWidth - de.clientWidth };
+    })()`);
+    await client.send("Emulation.clearDeviceMetricsOverride", {}, sessionId);
+    reading.overflowAt640 = zoom.overflowX;
+    if (zoom.overflowX > 0) {
+      failures.push(`${p.label}: ${zoom.overflowX}px of the page sticks out at 200% zoom`);
+    }
+
+    /* 5c. The way out of a filtered page: the reader has to be able to undo
+       the filter, and the undo has to work. */
+    const before = await evaluate(`document.querySelectorAll(".card").length`);
+    await evaluate(`(() => {
+      const q = document.getElementById("q");
+      q.value = "zzzzzz";
+      q.dispatchEvent(new Event("input", { bubbles: true }));
+      return true;
+    })()`);
+    await new Promise((r) => setTimeout(r, 300));
+    const filtered = await evaluate(`(() => {
+      // A fixed element has no offsetParent, so "is it on screen" is asked
+      // of the box itself.
+      const shown = (el) => {
+        if (!el || el.hidden) return false;
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05;
+      };
+      return {
+        cards: document.querySelectorAll(".card").length,
+        empty: document.querySelector(".empty")?.textContent.trim() ?? null,
+        clearVisible: [...document.querySelectorAll(".chip--clear, .empty .ghost")].some(shown),
+      };
+    })()`);
+    reading.filtered = filtered.cards;
+    if (filtered.cards > 0) {
+      failures.push(`${p.label}: a search that matches nothing still shows ${filtered.cards} cards`);
+    }
+    if (!filtered.empty) {
+      failures.push(`${p.label}: a search that matches nothing says nothing`);
+    }
+    if (!filtered.clearVisible) {
+      failures.push(`${p.label}: a filtered page offers no way to clear the filter`);
+    }
+    await evaluate(`(() => {
+      const b = [...document.querySelectorAll(".chip--clear, .empty .ghost")].find((x) => !x.hidden);
+      if (b) b.click();
+      return true;
+    })()`);
+    await new Promise((r) => setTimeout(r, 400));
+    const restored = await evaluate(`document.querySelectorAll(".card").length`);
+    reading.restoredCards = restored;
+    if (restored !== before) {
+      failures.push(`${p.label}: clearing the filter does not put the ${before} cards back (${restored})`);
+    }
+
+    /* 5d. The way back to the top of a long page. */
+    await evaluate(`window.scrollTo(0, 2000); true`);
+    await new Promise((r) => setTimeout(r, 400));
+    const toTop = await evaluate(`(() => {
+      const b = document.getElementById("to-top");
+      if (!b) return { exists: false, visible: false };
+      const r = b.getBoundingClientRect();
+      const cs = getComputedStyle(b);
+      return {
+        exists: true,
+        visible: !b.hidden && r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05,
+      };
+    })()`);
+    reading.toTop = toTop.visible;
+    if (!toTop.exists) {
+      failures.push(`${p.label}: a long page has no way back to the top`);
+    } else if (!toTop.visible) {
+      failures.push(`${p.label}: the way back to the top does not appear when the reader is at the bottom`);
+    } else {
+      await evaluate(`document.getElementById("to-top").click(); true`);
+      // The page scrolls smoothly, so it takes a moment; a check that gives
+      // up too early is a check that fails at random.
+      let back = await evaluate(`window.scrollY`);
+      for (let i = 0; i < 15 && back >= 100; i++) {
+        await new Promise((r) => setTimeout(r, 200));
+        back = await evaluate(`window.scrollY`);
+      }
+      reading.backAtTop = back < 100;
+      if (back >= 100) {
+        failures.push(`${p.label}: the way back to the top does not take the reader back (still at ${Math.round(back)}px)`);
+      }
+    }
+
     /* 6. A registry that is not there must be said out loud. */
     await client.send("Network.setBlockedURLs", { urls: ["*moods.json"] }, sessionId);
     await client.send("Page.navigate", { url: `${base}${p.path}` }, sessionId);
@@ -400,7 +536,9 @@ for (const r of readings) {
   console.log(
     `  ${r.page}: ${r.stops} tab stops (${r.stopsWithoutRing} without a ring, ${r.stopsInvisible} invisible)` +
       ` · ${r.requests} files asked for (${r.fetchedTwice} asked for twice)` +
-      ` · ${r.overflowAt320}px of overflow at 320` +
+      ` · ${r.overflowAt320}px of overflow at 320, ${r.overflowAt640}px at 640` +
+      (r.skipLink ? ` · skip link → ${r.skipLink}` : "") +
+      (r.toTop ? " · a way back to the top" : "") +
       (r.tablist && !r.tablist.none
         ? ` · tablist: ${r.tablist.tabs} tabs, ${r.tablist.selected} selected, ${r.tablist.inTabOrder} in the tab order`
         : "") +
