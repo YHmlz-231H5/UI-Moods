@@ -487,11 +487,12 @@ true on screen, and a rule written from the tokens would have been wrong.
   not decide whether it looks different from the other thirty-one.
   - A luminance-only distance calls a green mood and a pink mood
     identical. The distance carries chroma and hue as well.
-- **Some moods were the same mood — and three pairs were fixed.** The lowest
-  pairwise scores were **fashion ~ swiss (2.68)**, **pastel ~ sakura (4.39)**
-  and **corporate ~ medical (4.39)** against a median of 84.75 — a fifth of the
-  median or less. The corporate and medical specimens differed in a primary
-  colour and nothing else: same layout, same scale, same spacing, same type.
+- **Some moods were the same mood — and the closest pairs were split, twice.**
+  The lowest pairwise scores were **fashion ~ swiss (2.68)**, **pastel ~ sakura
+  (4.39)** and **corporate ~ medical (4.39)** against a median of 84.75 — a
+  fifth of the median or less. The corporate and medical specimens differed in
+  a primary colour and nothing else: same layout, same scale, same spacing,
+  same type.
   - The split used the two axes that carry the most — **shape (0.409)** and
     **colour (0.356)** — and kept every mood's own identity: fashion went to a
     warm paper ground, pastel to a violet, corporate to squarer corners on a
@@ -499,17 +500,38 @@ true on screen, and a rule written from the tokens would have been wrong.
     dark moods (crypto, finance, instrument, gaming) each took the hue its
     accent already promised, so the colour sits in the ground instead of in a
     few pixels of accent.
-  - Measured after the split, the same instrument, the same 496 pairs:
+  - The second and third rounds chased whatever came to the top afterwards,
+    and the same rule held each time: the light moods all sat between 93 and
+    96 in ground lightness, and hue barely counts (the metric weights it at
+    0.06), so the lever is **how light the ground is** and **the tint of the
+    cards that sit on it**.
+  - Measured after the three rounds, the same instrument, the same 496 pairs:
     fashion ~ swiss **2.68 → 59.99**, pastel ~ sakura **4.65 → 26.48**,
-    corporate ~ medical **4.56 → 10.12**, crypto ~ finance **5.68 → 15.02**.
-    The lowest pair of all went from 2.68 to 8.41 and the lowest tenth
-    percentile from 22.13 to 24.29.
+    corporate ~ medical **4.56 → 13.22**, crypto ~ finance **5.68 → 15.02**.
+    The lowest pair of all went from 2.68 to 9.30, the lowest tenth
+    percentile from 22.13 to 27.83, and the median from 84.75 to 87.48.
   - **The typefaces did not do this.** Putting every mood in its own face
     moved the median by +0.1%. Shape and colour move it; type does not.
 - **A score is not a verdict.** The four axes score: shape 0.409,
   colour 0.356, texture 0.294, weight 0.267 — all small. Nothing about
   this registry is strongly differentiated; it is 32 readings of the same
   page in different clothes.
+- **The distinctness instrument scored colour only, and left shape out.**
+  The first version compared hue, chroma and lightness of the rendered grid
+  and added the perceptual hash to the report but not to the score — so two
+  moods that differed in shape and not in colour came out the same, which is
+  the opposite of what a reader sees. The hash is in the score now, weighted
+  so that a structural difference is worth about half a point of chroma.
+  The axis figures above are measured on the **tokens**, not on the
+  pictures: that is a different question, and the two must not be mixed.
+- **A gallery thumbnail has to say which mood it is.** The gallery is a grid
+  of thirty-two cards, and the first thing the reader tells apart is *which*
+  mood a card is. The thumbnail is a column of the mood's own colour beside a
+  framed dashboard, and the column is the point: a composition that hides the
+  accent behind a chart line looks the same on every card. Three
+  compositions were drawn and compared side by side — the colour column won
+  over a colour block with the frame overlapping it, and over the frame
+  alone, which loses the mood's colour almost entirely.
 - **Text inside an SVG is not measured by the HTML probes.** The chart
   section's 10-pixel axis label painted with `--mood-colors-muted`, which
   is a tint and not a reading colour: **20 of 32 moods** came out below

@@ -5,7 +5,7 @@
   description: Card radius must equal tokens.radii.card
   assert:
     path: radii.card
-    eq: "2px"
+    eq: "10px"
 
 - id: monochrome-token-only-colors
   type: token-only

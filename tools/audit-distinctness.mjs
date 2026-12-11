@@ -189,6 +189,34 @@ function hueDist(a, b) {
   return d;
 }
 
+/** How many of the 64 lightness comparisons two pictures disagree on. */
+function hamming(a, b) {
+  let x = a ^ b;
+  let n = 0;
+  while (x) {
+    n += Number(x & 1n);
+    x >>= 1n;
+  }
+  return n;
+}
+
+/**
+ * The colour-aware distance.
+ *
+ * The hash is part of the score because a picture is not only its colour. A
+ * rounded card and a square one are told apart at a glance even when both
+ * are painted in the same grey, and the first version of this metric scored
+ * them as identical because it looked at colour alone. The hash carries the
+ * structure — the arrangement of light and dark, which is where the shape
+ * lives.
+ *
+ * The weight is calibrated so that a structural difference of one full hash
+ * bit is worth about half a point of chroma: enough to separate two moods
+ * that differ in shape and not in colour, not enough to let a difference in
+ * layout override a difference in colour.
+ */
+const STRUCTURE_WEIGHT = 30;
+
 /** The colour-aware distance. */
 function distance(a, b) {
   let dl = 0;
@@ -206,12 +234,14 @@ function distance(a, b) {
   dc /= n;
   dh /= n;
   drgb /= n;
+  const structure = (hamming(a.hash, b.hash) / 64) * STRUCTURE_WEIGHT;
   return {
     dL: dl,
     dC: dc,
     dH: dh,
     dRGB: drgb,
-    score: dl * 1.0 + dc * 1.0 + dh * 0.06 + drgb * 0.3,
+    structure,
+    score: dl * 1.0 + dc * 1.0 + dh * 0.06 + drgb * 0.3 + structure,
   };
 }
 
@@ -297,7 +327,8 @@ for (const p of pairs.slice(-10).reverse()) {
   console.log(
     `  ${p.a.padEnd(12)} ~ ${p.b.padEnd(12)} 总分 ${p.score.toFixed(2).padStart(7)}  ` +
       `ΔL ${p.dL.toFixed(1).padStart(5)}  ΔC ${p.dC.toFixed(1).padStart(5)}  ` +
-      `ΔH ${p.dH.toFixed(1).padStart(6)}  ΔRGB ${p.dRGB.toFixed(1).padStart(5)}`,
+      `ΔH ${p.dH.toFixed(1).padStart(6)}  ΔRGB ${p.dRGB.toFixed(1).padStart(5)}  ` +
+      `结构 ${p.structure.toFixed(1).padStart(5)}`,
   );
 }
 

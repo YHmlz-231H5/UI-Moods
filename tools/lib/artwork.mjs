@@ -430,69 +430,130 @@ export function renderArtwork(palette, seed = "", opts = {}) {
 }
 
 /**
- * Render a miniature UI scene for a mood card.
+ * A polyline with an area fill under it, the way a product screenshot draws
+ * one. The points come from the seed, so every mood gets its own shape and
+ * the same mood always gets the same shape.
+ */
+function dashChart(palette, r, x, y, w, h) {
+  const points = 7;
+  const step = w / (points - 1);
+  const pts = [];
+  let v = 0.35 + r() * 0.25;
+  for (let i = 0; i < points; i++) {
+    v = Math.max(0.12, Math.min(0.92, v + (r() - 0.45) * 0.42));
+    pts.push([n(x + i * step), n(y + h - v * h)]);
+  }
+  const line = pts.map(([px, py], i) => `${i ? "L" : "M"}${px} ${py}`).join(" ");
+  const area = `${line} L${n(x + w)} ${n(y + h)} L${n(x)} ${n(y + h)} Z`;
+
+  const grid = [0, 1, 2, 3]
+    .map((i) => {
+      const gy = n(y + (h / 3) * i);
+      return `<line x1="${n(x)}" y1="${gy}" x2="${n(x + w)}" y2="${gy}" ${stroke(palette.border, 1, 0.55)}/>`;
+    })
+    .join("");
+
+  const marks = pts
+    .filter((_, i) => i === points - 1 || i === 3)
+    .map(([px, py]) => `<circle cx="${px}" cy="${py}" r="3.2" ${paint(palette.accent)}/>`)
+    .join("");
+
+  return (
+    grid +
+    `<path d="${area}" ${paint(palette.accent, 0.16)}/>` +
+    `<path d="${line}" ${stroke(palette.accent, 2, 0.95)}/>` +
+    marks
+  );
+}
+
+/**
+ * Render a miniature dashboard for a mood card.
  *
- * This is the gallery thumbnail: a stylised application screen built from the
- * mood's own tokens, so a card shows how the style actually looks applied to
- * an interface rather than an abstract swatch.
+ * This is the gallery thumbnail: a stylised interface built from the mood's
+ * own tokens, so a card shows how the style actually looks applied to a
+ * product rather than an abstract swatch.
+ *
+ * The composition is a column of the mood's own colour on the left and a
+ * framed dashboard on the right, and the column is the point. A gallery is a
+ * grid of thirty-two cards, and the first thing the reader has to tell apart
+ * is *which* mood a card is — a thumbnail that hides the accent behind a
+ * chart line looks the same on every card. The frame beside it says "this
+ * style applied to a product", which is what the card is claiming.
+ *
+ * Three compositions were drawn and compared side by side: a colour column
+ * beside a framed dashboard (this one), a colour block with the frame
+ * overlapping it, and the frame alone. The block reads as decoration and
+ * makes the frame look soft where it overlaps; the frame alone loses the
+ * mood's colour almost entirely.
  */
 export function renderMoodThumb(palette, opts = {}) {
   const width = opts.width ?? 320;
-  const height = opts.height ?? 190;
-  const uid = `g${opts.uid ?? "t"}`;
+  const height = opts.height ?? 200;
   const r = rng(opts.seed ?? "thumb");
-  // The hero strip of a thumbnail picks its own composition from the seed, so
-  // two moods never share the same picture.
-  const heroVariants = ["mesh", "strata", "waves", "orbit", "arch", "petal", "rings"];
-  const heroVariant = heroVariants[hashSeed(`${opts.seed ?? "thumb"}:hero`) % heroVariants.length];
-  const { defs, body } = compose(heroVariant, palette, r, 288, 66, `${uid}h`);
+
+  const colW = Math.round(width * 0.2);
+  const panelX = colW + 10;
+  const panelY = 14;
+  const panelW = width - panelX - 12;
+  const panelH = height - 28;
+
+  // The frame's own padding, and the three bands inside it: a heading, a
+  // chart, and a row of figures.
+  const pad = 12;
+  const ix = panelX + pad;
+  const iy = panelY + pad;
+  const iw = panelW - pad * 2;
+  const ih = panelH - pad * 2;
+  const headH = 26;
+  const chartH = Math.round(ih * 0.52);
+  const tileH = ih - headH - chartH - 10;
+
+  const head =
+    `<rect x="${n(ix)}" y="${n(iy)}" width="46" height="6" rx="3" ${paint(palette.muted, 0.85)}/>` +
+    `<rect x="${n(ix + iw - 58)}" y="${n(iy - 3)}" width="58" height="11" rx="4" ${paint(palette.textStrong, 0.95)}/>`;
+
+  const chartBlock = dashChart(palette, r, ix, n(iy + headH + 4), iw, n(chartH - 8));
+
+  const gap = 8;
+  const tw = n((iw - gap * 2) / 3);
+  const tiles = [0, 1, 2]
+    .map((i) => {
+      const tx = n(ix + i * (tw + gap));
+      const ty = n(iy + headH + chartH + 4);
+      const big = i === 0;
+      return (
+        `<rect x="${tx}" y="${ty}" width="${tw}" height="${tileH}" rx="8" ${paint(palette.panel)}/>` +
+        `<rect x="${n(tx + 8)}" y="${n(ty + 8)}" width="${n(tw * (big ? 0.42 : 0.3))}" height="8" rx="3" ` +
+        `${paint(big ? palette.accent : palette.textStrong, big ? 0.95 : 0.8)}/>` +
+        `<rect x="${n(tx + 8)}" y="${n(ty + 22)}" width="${n(tw * 0.5)}" height="5" rx="2.5" ${paint(palette.muted, 0.7)}/>`
+      );
+    })
+    .join("");
+
+  const frame =
+    `<rect x="${n(panelX)}" y="${n(panelY)}" width="${n(panelW)}" height="${n(panelH)}" rx="14" ${paint(palette.surface)}/>` +
+    `<rect x="${n(panelX + 0.5)}" y="${n(panelY + 0.5)}" width="${n(panelW - 1)}" height="${n(panelH - 1)}" rx="14" ` +
+    `fill="none" style="stroke:${palette.border}" stroke-width="1"/>` +
+    head +
+    chartBlock +
+    tiles;
 
   return (
-    `<svg class="thumb-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" ` +
+    `<svg class="thumb-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice" ` +
     `role="img" aria-hidden="true" focusable="false">` +
-    `<defs>${defs}` +
-    `<clipPath id="${uid}c"><rect x="16" y="52" width="288" height="66" rx="12"/></clipPath>` +
-    `</defs>` +
-
     // page ground — full bleed. The card that holds this thumbnail owns the
     // corner radius; a radius of its own would fight it and leave a seam.
     `<rect x="0" y="0" width="${width}" height="${height}" ${paint(palette.bg)}/>` +
 
-    // app bar
-    `<circle cx="26" cy="26" r="11" ${paint(palette.accent, 0.28)}` +
-    ` style="stroke:${palette.accent}" stroke-width="1.4"/>` +
-    `<rect x="44" y="19" width="62" height="9" rx="4.5" ${paint(palette.textStrong, 0.92)}/>` +
-    `<rect x="44" y="33" width="40" height="6" rx="3" ${paint(palette.muted, 0.7)}/>` +
-    `<circle cx="278" cy="26" r="4" ${paint(palette.muted, 0.5)}/>` +
-    `<circle cx="292" cy="26" r="4" ${paint(palette.accent, 0.9)}/>` +
+    // The column of the mood's own colour. Its lower half is washed with the
+    // page colour, so the column has a top and a bottom and does not read as
+    // one flat slab.
+    `<rect x="0" y="0" width="${colW}" height="${height}" ${paint(palette.accent)}/>` +
+    `<rect x="0" y="${n(height * 0.42)}" width="${colW}" height="${n(height * 0.58)}" ${paint(palette.bg, 0.14)}/>` +
+    `<rect x="${n(colW * 0.24)}" y="${n(height * 0.2)}" width="${n(colW * 0.52)}" height="8" rx="4" ${paint(palette.onAccent, 0.9)}/>` +
+    `<rect x="${n(colW * 0.24)}" y="${n(height * 0.2 + 18)}" width="${n(colW * 0.34)}" height="5" rx="2.5" ${paint(palette.onAccent, 0.6)}/>` +
 
-    // hero artwork — the panel wash gives transparent compositions a surface.
-    // The composition is drawn at the origin, so it has to be moved onto the
-    // clip rect; otherwise only its top-left corner is visible.
-    `<g clip-path="url(#${uid}c)">` +
-    `<g transform="translate(16,52)">` +
-    `<rect x="0" y="0" width="288" height="66" ${paint(palette.panel)}/>` +
-    `${body}</g></g>` +
-    `<rect x="16" y="52" width="288" height="66" rx="12" fill="none" ` +
-    `style="stroke:${palette.border}" stroke-width="1"/>` +
-
-    // stat card
-    `<rect x="16" y="130" width="138" height="46" rx="10" ${paint(palette.surface)}/>` +
-    `<rect x="28" y="141" width="46" height="11" rx="5.5" ${paint(palette.accent)}/>` +
-    `<rect x="28" y="158" width="64" height="6" rx="3" ${paint(palette.muted, 0.5)}/>` +
-
-    // chart card
-    `<rect x="166" y="130" width="138" height="46" rx="10" ${paint(palette.surface)}/>` +
-    [0, 1, 2, 3, 4]
-      .map((i) => {
-        const bh = n(8 + r() * 22);
-        return (
-          `<rect x="${n(178 + i * 24)}" y="${n(170 - bh)}" width="10" height="${bh}" ` +
-          `rx="4" ${paint(palette.accent, i === 3 ? 0.45 : 0.95)}/>`
-        );
-      })
-      .join("") +
-
+    frame +
     `</svg>`
   );
 }
