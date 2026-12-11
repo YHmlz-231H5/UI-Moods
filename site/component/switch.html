@@ -258,7 +258,8 @@
 &lt;/label&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-switch</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -277,8 +278,10 @@
       <tr><td><code>.um-switch--inline-prompt</code></td><td>Inline prompt</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>checked</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Turns the setting on. It is the native checked attribute, not a class.</td></tr>
@@ -291,8 +294,10 @@
       <tr><td><span class="api__name"><code>inline-prompt</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the state inside the track instead of on a thumb beside it. The active and inactive slots are what it writes.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>label</code></span></td><td>The text beside the switch.</td></tr>
@@ -302,14 +307,17 @@
       <tr><td><span class="api__name"><code>inactive-action</code></span></td><td>The mark beside the switch while it is off: what the switch will do. It sits on the page rather than on the track, so it takes the body colour.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when the switch is flipped. It is the browser's own event on the checkbox underneath — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the switch is flipped, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>checkbox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>

@@ -375,7 +375,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-carousel</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -398,8 +399,10 @@
       <tr><td><code>.um-carousel--indicator-none</code></td><td>No indicator</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The prefix of the ids of the slides. Every slide needs an id of its own, because that id is what the buttons point at, and two carousels on one page cannot share ids.</td></tr>
@@ -412,13 +415,16 @@
       <tr><td><span class="api__name"><code>indicator-position</code></span></td><td><code>enum = outside | none</code></td><td><code>outside</code></td><td>Where the indicator is. There are no dots here: the caption under the slide is the indicator, because it is the thing that says which slide the reader is on. The outside run is the base class on its own — the caption sits under the slide, outside it; the none run takes the mark off the caption and adds um-carousel--indicator-none.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The slides, one figure per slide. Each figure holds the body, the caption and, at its foot, the buttons that move to its neighbours.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>

@@ -1205,7 +1205,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-date-picker-panel</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -1243,8 +1244,10 @@
       <tr><td><code>.um-date-picker-panel--unlink-panels</code></td><td>Unlinked months</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>month</code></span></td><td><code>string</code></td><td><code>2026-11</code></td><td>The month to draw, written as YYYY-MM. The panel has no navigation of its own, so the host decides which month this is.</td></tr>
@@ -1264,8 +1267,10 @@
       <tr><td><span class="api__name"><code>show-week-number</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether each week says which week of the year it is. It adds um-date-picker-panel--week-number, and the numbers are a column of their own on the start side of the grid.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>What goes in a day of the panel. It is called once per day with that day's date, and what it fills sits beside the number, so a day the host filled is still marked as today or as selected.</td></tr>
@@ -1275,14 +1280,17 @@
       <tr><td><span class="api__name"><code>next-year</code></span></td><td>The mark in the button that goes forward a year. The drawn pair of chevrons steps aside for it, so the host's own mark is what the reader sees, and the button holds the mark: one bigger than the button is capped by it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>click</code></span></td><td>Fires when one of the buttons is pressed. It is the browser's own event — the library installs no listener, and the panel does not keep a month, so what a press means is the host's business.</td></tr>
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the clear action is pressed. The panel holds no value of its own, so what is cleared is the value the host holds.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code></p>

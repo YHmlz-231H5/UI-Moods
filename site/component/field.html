@@ -254,7 +254,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-field</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -273,8 +274,10 @@
       <tr><td><code>.um-field--hide-required-asterisk</code></td><td>Hide required asterisk</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>error</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Puts the field in its error state.</td></tr>
@@ -285,8 +288,10 @@
       <tr><td><span class="api__name"><code>hide-required-asterisk</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Takes the asterisk after the label away. The asterisk follows the control — a control that says it is required gets one — so this is the way to say that the form does not want it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>label</code></span></td><td>The label text, above the control.</td></tr>
@@ -295,6 +300,7 @@
       <tr><td><span class="api__name"><code>error</code></span></td><td>The error text, below the control. It is shown in the error state, where it replaces the helper text.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The field is a plain container; the accessibility work is done by the label and the control. Use a real &lt;label for&gt; that points at the control's id, and aria-describedby when the message carries something the user needs to hear. The library paints the error state but does not announce it — that is the host's job.</p>

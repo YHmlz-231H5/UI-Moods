@@ -249,7 +249,8 @@
 &lt;div class=&quot;um-skeleton um-skeleton--rect&quot;&gt;&lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-skeleton</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -267,8 +268,10 @@
       <tr><td><code>.um-skeleton--animated</code></td><td>Animated</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>shape</code></span></td><td><code>enum = text | circle | block</code></td><td><code>text</code></td><td>Which placeholder shape to draw.</td></tr>
@@ -278,13 +281,16 @@
       <tr><td><span class="api__name"><code>width</code></span></td><td><code>number</code></td><td><code>100</code></td><td>How wide the placeholder is, as a percentage of its container. A line of text usually wants a width under 100.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The real content. It takes the placeholder's place while nothing is loading.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>A skeleton is a placeholder, not content: mark it aria-hidden so a screen reader does not read a row of empty boxes, and put aria-busy=&quot;true&quot; on the region that is loading. The real content replaces it when it arrives — nothing else is needed.</p>

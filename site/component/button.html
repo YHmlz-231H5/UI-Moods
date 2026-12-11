@@ -292,7 +292,8 @@
 &lt;/button&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-button</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -321,8 +322,10 @@
       <tr><td><code>.um-button--dark</code></td><td>Dark effect</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = primary | default | text | success | warning | danger | info</code></td><td><code>default</code></td><td>Which action this is.</td></tr>
@@ -340,21 +343,26 @@
       <tr><td><span class="api__name"><code>dark</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Paints the button as if it sat on a dark surface: a solid fill in the brand colour, with the label in the foreground derived for that fill. A component cannot own a second palette, so this is the one surface the library can offer that reads on a dark page.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The label of the button.</td></tr>
       <tr><td><span class="api__name"><code>loading</code></span></td><td>The mark that replaces the label while the button is busy. The library's own ring is drawn when the slot is empty.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>click</code></span></td><td>Fires when the button is pressed. It is the browser's own event on the element — the library installs no listener.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>button</code></p>
         <p><strong>Keyboard:</strong> <code>Enter</code> <code>Space</code></p>

@@ -293,27 +293,33 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-config-provider</code></td><td>The base class. Every instance carries it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The density of the subtree. The whole control scale collapses onto that rung — the heights of the controls and the sizes of the type inside the provider. md is the default, and it changes nothing.</td></tr>
       <tr><td><span class="api__name"><code>radius</code></span></td><td><code>enum = soft | square</code></td><td><code>soft</code></td><td>The radius mode of the subtree. square collapses the box radii onto a flat edge; soft is the default, and it changes nothing.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>Everything the provider governs.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The provider carries no role of its own: it is a plain wrapper, and the elements inside it keep the roles they already had. The density is a visual change, and it changes nothing an assistive technology reads — the same sentence is announced in the same place whether the controls around it are small or large. A smaller control is still a control, and the focus ring around it is still the theme's own.</p>

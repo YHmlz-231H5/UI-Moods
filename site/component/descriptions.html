@@ -359,7 +359,8 @@
 &lt;/dl&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-descriptions</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -379,8 +380,10 @@
       <tr><td><code>.um-descriptions--align-end</code></td><td>Aligned to the end</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | bordered</code></td><td><code>plain</code></td><td>Whether the list is framed. The base class is already the plain form.</td></tr>
@@ -391,8 +394,10 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>The size of the pairs. The medium size is the base class on its own.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The pairs, one div per pair, each holding a dt and a dd. The classes go on them, so the caller does not have to write them.</td></tr>
@@ -402,6 +407,7 @@
       <tr><td><span class="api__name"><code>item</code></span></td><td>One label and its value.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The list is a real dl, and each pair is a div holding a dt and a dd. A screen reader then reads the label and its value as a term and its definition, and lets the reader step from pair to pair — a grid of divs cannot do that. The div wrapper is part of the HTML standard: a dl may hold div groups.</p>

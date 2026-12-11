@@ -463,7 +463,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-table</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -502,8 +503,10 @@
       <tr><td><code>.um-table__cell--sort-desc</code></td><td>Sorted descending</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = striped | bordered</code></td><td>—</td><td>Which extra treatment the table carries. The two modifiers are independent and may be used together.</td></tr>
@@ -523,8 +526,10 @@
       <tr><td><span class="api__name"><code>sortable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the table has a column that can be sorted. The header cell of that column carries um-table__cell--sortable as well, and it is the one that carries the mark; sorting the rows is the host's script. It adds um-table--sortable.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The rows of the table. Each one is a row of cells.</td></tr>
@@ -535,6 +540,7 @@
       <tr><td><span class="api__name"><code>expand</code></span></td><td>What a record opens up to. It is given the number of the record. The area under a record is not drawn until the record is marked as open, or until the table is told to open them all.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>table</code></p>

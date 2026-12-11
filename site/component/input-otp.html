@@ -331,7 +331,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-input-otp</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -347,8 +348,10 @@
       <tr><td><code>:disabled</code></td><td>Disabled</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The code, as one string. Each character goes into the box at that position; a class cannot carry a code.</td></tr>
@@ -362,15 +365,19 @@
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>string</code></td><td>—</td><td>The bound code. It answers to `v-model` as well as to `value`, and the binding wins when it is there.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>separator</code></span></td><td>The mark between two boxes. It is written after every box but the last one.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires on every keystroke in any of the boxes. It is the browser's own event on the input — the library installs no listener.</td></tr>
@@ -378,6 +385,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the code changes, carrying the whole code — it is one string spread over the boxes, so the whole of it is published rather than the one character that changed. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Backspace</code></p>

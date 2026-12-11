@@ -425,7 +425,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-date-strip</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -444,8 +445,10 @@
       <tr><td><code>.um-date-strip__day--marked</code></td><td>Marked</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name every radio in the strip shares. It is what makes the days one group: the browser keeps exactly one of them picked.</td></tr>
@@ -460,21 +463,26 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td>—</td><td>The name of the whole strip, read out before the days. A strip with no name of its own needs an accessible name from somewhere.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>day</code></span></td><td>The content of one day of the strip. It is written instead of the date, and it is given the date it belongs to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when the selection moves to a day. It is the browser's own event on the radio — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the selection moves to a day, carrying the date of the day that is now picked. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>radiogroup</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code> <code>Arrow keys</code></p>

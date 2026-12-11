@@ -319,7 +319,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-statistic</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -336,8 +337,10 @@
       <tr><td><code>um-statistic__suffix</code></td><td>Suffix</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = success | warning | danger</code></td><td>—</td><td>Which state the number reports. Without a variant the number is the ordinary text colour.</td></tr>
@@ -346,8 +349,10 @@
       <tr><td><span class="api__name"><code>size</code></span></td><td><code>enum = sm | md | lg</code></td><td><code>md</code></td><td>How big the figure is. The middle size is the number a dashboard leads with, and the base class is already that size.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>title</code></span></td><td>What the number counts. It fills the same part as the title prop.</td></tr>
@@ -355,6 +360,7 @@
       <tr><td><span class="api__name"><code>suffix</code></span></td><td>What stands behind the number.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>A statistic is read, not operated: nothing in it is focusable. The number is text, so it is announced as it is written. When the number is shortened for the eye — `9.9K` — the reader needs the full value, so put it in an aria-label on the content element; a screen reader cannot expand an abbreviation it does not know.</p>

@@ -302,7 +302,8 @@
 &lt;/figure&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-image</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -328,8 +329,10 @@
       <tr><td><code>.um-image__image--error</code></td><td>Error</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>src</code></span></td><td><code>string</code></td><td>—</td><td>Where the picture is. An empty source leaves the placeholder standing in.</td></tr>
@@ -345,8 +348,10 @@
       <tr><td><span class="api__name"><code>surface</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Stands the frame on the container surface rather than on a recessed fill, for a picture that is drawn rather than loaded.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The picture, as an img element of the caller's own. The class goes on it, so the caller does not have to write it. A picture that is drawn rather than loaded goes in the figure slot instead.</td></tr>
@@ -355,6 +360,7 @@
       <tr><td><span class="api__name"><code>error</code></span></td><td>What stands in for a picture that failed to load. It goes in the error part, and the placeholder gives way to it.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>figure</code></p>

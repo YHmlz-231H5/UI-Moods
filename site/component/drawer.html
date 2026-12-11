@@ -454,7 +454,8 @@
 &lt;/aside&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-drawer</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -474,8 +475,10 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>direction</code></span></td><td><code>enum = right | left | top | bottom</code></td><td><code>right</code></td><td>Which edge the panel slides out from. The right edge is the base class on its own; the other three add um-drawer--left, um-drawer--top or um-drawer--bottom.</td></tr>
@@ -488,8 +491,10 @@
       <tr><td><span class="api__name"><code>with-header</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the panel has a header at all. Without one there is no title and no close button.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>title</code></span></td><td>What is inside the heading.</td></tr>
@@ -498,8 +503,10 @@
       <tr><td><span class="api__name"><code>footer</code></span></td><td>The actions in the footer.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>close</code></span></td><td>Fires when the close button is pressed. A drawer is not a dialog, so the browser has no close of its own: the panel stays where it is until the host takes it away.</td></tr>
@@ -507,6 +514,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the panel appears or is taken away, carrying the new state. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>complementary</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code></p>

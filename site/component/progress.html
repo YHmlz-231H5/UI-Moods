@@ -307,7 +307,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-progress</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -325,8 +326,10 @@
       <tr><td><code>.um-progress--circle</code></td><td>Circle</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = success | warning | danger</code></td><td>—</td><td>Which state the fill paints. The base class is already the primary progress, so a plain um-progress needs no modifier at all.</td></tr>
@@ -341,14 +344,17 @@
       <tr><td><span class="api__name"><code>text-inside</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the percentage inside the bar instead of under it. The bar is then painted with the fill form of the tone rather than the graphic form, because the graphic form only promises 3:1 and a word needs more.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The content of the bar. It sits on the fill, so it has to read against it.</td></tr>
       <tr><td><span class="api__name"><code>label</code></span></td><td>The text under the bar.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>progressbar</code></p>

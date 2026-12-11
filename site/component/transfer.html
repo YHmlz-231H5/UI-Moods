@@ -448,7 +448,8 @@
 &lt;/form&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-transfer</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -479,8 +480,10 @@
       <tr><td><code>.um-transfer--virtual-scroll</code></td><td>Virtual scroll</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name the ticked options are submitted under. It is the native name attribute, and the source and the target list use different names so the host can tell them apart.</td></tr>
@@ -494,8 +497,10 @@
       <tr><td><span class="api__name"><code>virtual-scroll</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the rows far from the reader are left out of the layout. The browser is told how tall such a row is, so the scrollbar is right without every row being built. It adds um-transfer--virtual-scroll.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>source</code></span></td><td>The options of the panel on the left.</td></tr>
@@ -507,14 +512,17 @@
       <tr><td><span class="api__name"><code>right-empty</code></span></td><td>What the panel on the right says when it holds no option at all.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when an option is ticked or unticked. It is the browser's own event on the input — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>submit</code></span></td><td>Fires when the form is submitted, which is how a move happens: the buttons carry the direction in their value and the ticked items in the form's own fields.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code> <code>Enter</code></p>

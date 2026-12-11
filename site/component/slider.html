@@ -210,7 +210,8 @@
         <pre class="example__code" id="code-ex-2" hidden><code>&lt;input class=&quot;um-slider&quot; type=&quot;range&quot; aria-label=&quot;Value&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;60&quot; disabled /&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-slider</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -222,8 +223,10 @@
       <tr><td><code>.um-slider--show-stops</code></td><td>Show stops</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>min</code></span></td><td><code>number</code></td><td><code>0</code></td><td>The lowest value the slider accepts.</td></tr>
@@ -237,9 +240,11 @@
       <tr><td><span class="api__name"><code>model-value</code></span></td><td><code>number</code></td><td>—</td><td>The slider's own value, bound with v-model in Vue. Leave it out and the `value` prop is the value; bind it and the slider answers to the binding.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires while the value is being dragged or stepped. It is the browser's own event — the library installs no listener.</td></tr>
@@ -247,6 +252,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>slider</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Home</code> <code>End</code> <code>Page Up</code> <code>Page Down</code></p>

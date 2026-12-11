@@ -575,7 +575,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-tabs</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -599,8 +600,10 @@
       <tr><td><code>.um-tabs--addable</code></td><td>Addable</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name the radios share. Two tab groups with different names can be open at the same time.</td></tr>
@@ -614,8 +617,10 @@
       <tr><td><span class="api__name"><code>addable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the bar of tabs carries the mark that adds a tab. The mark stands at the end of the row, and it is a real button, so the keyboard reaches it; writing the new radio and the new panel is the host's script. It adds um-tabs--addable.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>panel</code></span></td><td>The content of one tab. It goes inside the panel section.</td></tr>
@@ -623,8 +628,10 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td>The label of one tab. It is called once per tab with its index, the way the panel slot is.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when another tab is picked. It is the radio group's own change event — the library installs no listener.</td></tr>
@@ -633,6 +640,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when another tab is picked, carrying the number of the tab that is now on screen. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>radiogroup</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Space</code></p>

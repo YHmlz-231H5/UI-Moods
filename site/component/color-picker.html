@@ -361,7 +361,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-color-picker</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -385,8 +386,10 @@
       <tr><td><code>.um-color-picker--show-alpha</code></td><td>Show alpha</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td><code>#2f6feb</code></td><td>The colour in the control, as a hexadecimal value. It is the platform's own value on the colour button and the text in the value field.</td></tr>
@@ -403,9 +406,11 @@
       <tr><td><span class="api__name"><code>alpha</code></span></td><td><code>number</code></td><td><code>100</code></td><td>The opacity the slider shows, from 0 to 100. It is the slider's own value: the library has no colour maths, so the host composes the colour it wants from this and the value.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires when the colour changes. It is the browser's own event on the colour button and on the value field — the library installs no listener.</td></tr>
@@ -415,6 +420,7 @@
       <tr><td><span class="api__name"><code>alpha</code></span></td><td>Fires when the opacity slider moves, carrying the new number. The library does no colour maths, so it reports the opacity and leaves the colour to the host.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Space</code></p>

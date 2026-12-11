@@ -354,7 +354,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-mention</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -386,8 +387,10 @@
       <tr><td><code>.um-mention--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = bordered | plain | round</code></td><td><code>bordered</code></td><td>The shape of the field.</td></tr>
@@ -408,8 +411,10 @@
       <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The count sits under the field at the end of the line, the way a word limit reads.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The names in the list. Each one is a list item holding a button.</td></tr>
@@ -419,8 +424,10 @@
       <tr><td><span class="api__name"><code>loading</code></span></td><td>The mark that says the names are on their way. It is drawn when the slot is empty and the caller's own when it is not.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires when the text in the field changes.</td></tr>
@@ -430,6 +437,7 @@
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the clear button. The value goes with it, so the field is empty afterwards.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The field is a real text input, so the keyboard, the autofill and the screen reader all behave the way the reader expects. The names in the list are real buttons, so each one can be reached with the keyboard and pressed with Space — the library installs no listener and asks for no script. Give the input an accessible name: an aria-label, or a visible label above it. The list is not a listbox here: nothing tracks which name is active, so it is an ordinary list of buttons, and the reader reaches them by tabbing.</p>

@@ -272,7 +272,8 @@
 &lt;span&gt;Syncing&lt;/span&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-icon</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -288,8 +289,10 @@
       <tr><td><code>um-icon--lg</code></td><td>Size: lg</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>enum = check | close | chevron-down | chevron-right | dot | plus | minus</code></td><td><code>check</code></td><td>Which mark this is.</td></tr>
@@ -297,13 +300,16 @@
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td>—</td><td>The name of the mark, for the case where the icon carries meaning on its own. An icon with a label is announced as an image; an icon without one is hidden from the screen reader.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The glyph inside the frame. The library draws its own shapes from the `name` prop; a glyph brought here takes their place, so the two never sit on top of each other. The frame holds it: a drawing that carries a size of its own is scaled to the frame instead of hanging over what stands beside it.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>img</code></p>

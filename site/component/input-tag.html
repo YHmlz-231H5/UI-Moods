@@ -464,7 +464,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-input-tag</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -493,8 +494,10 @@
       <tr><td><code>.um-input-tag--collapse-tags</code></td><td>Collapse tags</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = primary | success | warning | danger | info</code></td><td>—</td><td>Which colour the tags carry. The base class on its own is the neutral tag.</td></tr>
@@ -511,8 +514,10 @@
       <tr><td><span class="api__name"><code>collapse-tags</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Folds the chosen tags away: only the first of them is shown, so the field keeps one line. How many were folded is the host's to say.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The tags already chosen. Each one is a tag holding its text and its remove button.</td></tr>
@@ -521,8 +526,10 @@
       <tr><td><span class="api__name"><code>tag</code></span></td><td>The words of one tag. The wrapper writes three tags of its own when the caller has not written any, and this slot is what fills them; the caller's own tags carry their own words.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires when the text in the field changes.</td></tr>
@@ -530,6 +537,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>
         <p>The empty part of the field is a real text input, so the keyboard and the autofill behave the way the reader expects. Each remove button is a real button with its own accessible name — &quot;Remove Frontend&quot;, not &quot;Remove&quot; — because a reader who hears ten of them in a row needs to know which is which. Give the input an accessible name: an aria-label, or a visible label above the field.</p>

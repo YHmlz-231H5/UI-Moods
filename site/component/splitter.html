@@ -266,7 +266,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-splitter</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -283,8 +284,10 @@
       <tr><td><code>.um-splitter--collapsible</code></td><td>Collapsible</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>layout</code></span></td><td><code>enum = horizontal | vertical</code></td><td><code>horizontal</code></td><td>How the two panes are laid out. The horizontal run is the base class on its own; the vertical run adds um-splitter--vertical.</td></tr>
@@ -292,8 +295,10 @@
       <tr><td><span class="api__name"><code>collapsible</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the panes can be folded away. It adds um-splitter--collapsible, which says so on the divider: the grip takes the brand colour, because it is the control that moves. The library has no script, so the control that folds a pane is the host's, and the two fold controls go into the start-collapsible and end-collapsible slots.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>start</code></span></td><td>The first pane: the one on the left in the horizontal run and the one on top in the vertical one.</td></tr>
@@ -303,6 +308,7 @@
       <tr><td><span class="api__name"><code>end-collapsible</code></span></td><td>The control that folds the end pane away. It is the host's own button, and the library only holds the space it sits in.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>separator</code></p>

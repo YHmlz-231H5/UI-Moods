@@ -243,7 +243,8 @@
 &lt;/a&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-backtop</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -256,8 +257,10 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = solid | soft</code></td><td><code>solid</code></td><td>Which fill the button has. The solid fill is the base class on its own; the soft fill adds um-backtop--soft.</td></tr>
@@ -268,13 +271,16 @@
       <tr><td><span class="api__name"><code>right</code></span></td><td><code>string</code></td><td><code>var(--um-space-lg)</code></td><td>How far the button sits from the right edge of the viewport. It is a physical offset and not the inline end: the button lives in a corner of the screen, and a corner does not move when the reader's direction does. It is a length and not a number of pixels, so the offset can be a measure of the mood's own spacing.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>What the button holds. Without it the button carries the arrow the stylesheet draws, which says nothing of its own and is hidden from the screen reader.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code></p>

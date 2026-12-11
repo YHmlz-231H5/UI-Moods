@@ -390,7 +390,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-tree</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -417,8 +418,10 @@
       <tr><td><code>.um-tree--show-checkbox</code></td><td>Show checkbox</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>open</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Opens the branch. It is the native open attribute on the details, so the browser keeps the state.</td></tr>
@@ -433,8 +436,10 @@
       <tr><td><span class="api__name"><code>show-checkbox</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether every branch carries the box the reader ticks. It adds um-tree--show-checkbox.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>children</code></span></td><td>The level below: one node per branch inside this one.</td></tr>
@@ -442,14 +447,17 @@
       <tr><td><span class="api__name"><code>empty</code></span></td><td>What the level below says when there is nothing in it. Without it the level below is empty.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>toggle</code></span></td><td>Fires when a branch opens or closes. It is the browser's own event on the details — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>check</code></span></td><td>Fires when a tick box is ticked or unticked. It is the browser's own event on the input — the library installs no listener.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>

@@ -688,7 +688,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-calendar</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -712,8 +713,10 @@
       <tr><td><code>.um-calendar__cell--range-end</code></td><td>End of the range</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = bordered | plain</code></td><td><code>bordered</code></td><td>The shape of the panel. The bordered run is the base class on its own; the plain run adds um-calendar--plain.</td></tr>
@@ -727,14 +730,17 @@
       <tr><td><span class="api__name"><code>range</code></span></td><td><code>array</code></td><td>—</td><td>The range the grid draws, as the two days that end it: the first and the last. The days between them are one run, and the two ends are marked. While a range is given the single selected day is not marked as well — the range says what has been chosen.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>date-cell</code></span></td><td>The content of one day of the grid. It is written instead of the day number, and it is given the date it belongs to.</td></tr>
       <tr><td><span class="api__name"><code>header</code></span></td><td>The heading of the panel, above the weekday names. It is the caller's, because the month and the way it is named are the caller's too — the grid only draws the days.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>grid</code></p>

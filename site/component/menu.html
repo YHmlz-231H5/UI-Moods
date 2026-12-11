@@ -381,7 +381,8 @@
 &lt;/ul&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-menu</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -402,8 +403,10 @@
       <tr><td><code>.um-menu--menu-trigger-hover</code></td><td>Hover trigger</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>direction</code></span></td><td><code>enum = vertical | horizontal</code></td><td><code>vertical</code></td><td>Which way the entries run. The vertical menu is the base class on its own; the horizontal menu adds um-menu--horizontal.</td></tr>
@@ -417,8 +420,10 @@
       <tr><td><span class="api__name"><code>menu-trigger</code></span></td><td><code>enum = click | hover</code></td><td><code>click</code></td><td>How a group opens. The click trigger is the base class on its own, and the group opens when its title is pressed, because the group is a &lt;details&gt; and the browser owns that. The hover trigger adds um-menu--menu-trigger-hover, and the group also opens while the pointer is on it or while the focus is inside it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>icon</code></span></td><td>The glyph in front of an entry. It goes inside the icon slot, which is empty by default. The slot is one em square and it holds the space: the glyph is the host's to size, and a mark drawn larger than the slot on purpose — the way a phone's tab bar draws its marks — is not shrunk to fit it.</td></tr>
@@ -426,8 +431,10 @@
       <tr><td><span class="api__name"><code>title</code></span></td><td>The title of the group. It goes in the group's summary, beside the marker.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>open</code></span></td><td>Fires when a group opens. It is the browser's own toggle event on the group's &lt;details&gt;, caught on the way down.</td></tr>
@@ -435,6 +442,7 @@
       <tr><td><span class="api__name"><code>select</code></span></td><td>Fires when an entry is pressed. It carries the text of the entry and the event itself.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>

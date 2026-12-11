@@ -215,7 +215,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-status-bar</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -223,21 +224,26 @@
       <tr><td><code>um-status-bar__icons</code></td><td>Marks</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>time</code></span></td><td><code>string</code></td><td>—</td><td>The time the bar shows, when the caller did not write one into the clock slot.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>clock</code></span></td><td>The time. It goes in `.um-status-bar__clock`.</td></tr>
       <tr><td><span class="api__name"><code>icons</code></span></td><td>The device's marks. They go in `.um-status-bar__icons`.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The bar is furniture, not a landmark: it carries no role, because a reader who is told about a status bar is being told about the phone rather than about the page. The time is ordinary text and is read as such. The marks are decoration — the signal, the network and the battery say nothing a screen reader can add — so they are hidden from it, and the page that needs them named writes the names itself.</p>

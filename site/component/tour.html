@@ -285,7 +285,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-tour</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -310,8 +311,10 @@
       <tr><td><code>:focus-visible</code></td><td>Focus visible</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>placement</code></span></td><td><code>enum = bottom | top | left | right</code></td><td><code>bottom</code></td><td>Where the card sits relative to the thing it points at. The card below is the base class on its own; the other three add um-tour--top, um-tour--left and um-tour--right.</td></tr>
@@ -322,8 +325,10 @@
       <tr><td><span class="api__name"><code>total</code></span></td><td><code>number</code></td><td><code>3</code></td><td>How many steps the walkthrough has. It is how many dots there are.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The thing the walkthrough points at. The ring is drawn around it.</td></tr>
@@ -332,14 +337,17 @@
       <tr><td><span class="api__name"><code>action</code></span></td><td>The label of the button that moves the walkthrough on.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>close</code></span></td><td>Fires when the reader presses the button that takes the walkthrough away. The library installs no listener — the walkthrough is the host's, and so is what happens to the page when it ends.</td></tr>
       <tr><td><span class="api__name"><code>update:step</code></span></td><td>Fires when the action moves the walkthrough on, carrying the step it moved to. The last step stays where it is. This is the event `v-model:step` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>

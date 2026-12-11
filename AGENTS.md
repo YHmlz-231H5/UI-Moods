@@ -412,6 +412,20 @@ rather than guessed:
   twice is a document that lies about where a thing is, and a radio group
   that shares a name with another copy is one group, so choosing an option in
   one cell clears it in the next.
+- The site has to be **readable on a phone**, and "readable" is measured, not
+  assumed. Three things were measured and fixed:
+  - A column flex container sizes its items to their content unless its
+    items are told to stretch. With `align-items: flex-start` left over
+    from the row layout, the narrow layout gave the page a width of **807
+    pixels on a 375-pixel screen** — one long class name in an API table
+    was enough. The narrow layout stretches its items.
+  - A table of class names is wider than a phone, so it **scrolls inside
+    its own frame**, and the frame is given the keyboard: a scrollable
+    region the keyboard cannot reach is a region the keyboard cannot read.
+  - The ninety-component sidebar is **a band, not a wall** on a narrow
+    screen. Fully expanded it was 4 782 pixels tall and pushed the page's
+    content 4 878 pixels down; capped at 60vh it is 540 pixels, and the
+    content starts at 636.
 
 ## Rules
 

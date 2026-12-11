@@ -565,6 +565,17 @@ code {
   font-weight: var(--um-font-weight-bold);
 }
 .api td code { white-space: nowrap; }
+/* A table that is wider than the page is a table the reader cannot read, so
+   the table scrolls inside its own frame rather than pushing the page wide.
+   The frame is given the keyboard, because a scrollable region the keyboard
+   cannot reach is a region the keyboard cannot read. */
+.api-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--um-space-lg);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  border-radius: var(--um-radius-small);
+}
+.api-scroll .api { margin-bottom: 0; border: none; }
 .api tbody tr:last-child td { border-bottom: none; }
 .api__name { color: var(--um-color-primary-text); font-weight: var(--um-font-weight-medium); }
 
@@ -579,7 +590,10 @@ code {
    what the reader sees is a shape the library can never draw. A table in a
    200-pixel cell measured 4.02:1 where the same table in a 460-pixel cell
    measured 4.52:1 — not because the mood changed, but because the mood's
-   colour had been squeezed out from under the words. */
+   colour had been squeezed out from under the words.
+   The floor is a floor for the *cell*, and the wall scrolls sideways when
+   the screen is narrower than the cell — a floor that pushed the page wide
+   would trade one unreadable thing for another. */
 .skin-strip__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
@@ -718,15 +732,32 @@ code {
 }
 
 @media (max-width: 860px) {
-  .site-body { flex-direction: column; }
+  .site-body {
+    flex-direction: column;
+    /* The body's items stretch across it when the page is a column. The
+       stretch is the default, and it is what keeps the column the width of
+       the screen: with `align-items: flex-start` the items size to their
+       content instead, and a long class name in an API table gave the page
+       a width of 807 pixels on a 375-pixel screen. */
+    align-items: stretch;
+  }
   .site-sidebar {
     position: static;
     width: 100%;
     flex: none;
-    max-height: none;
+    max-height: 60vh;
     border-right: none;
     border-bottom: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
   }
   .site-main { padding: var(--um-space-md); }
   .pager { flex-direction: column; }
+  /* The banner is one column on a narrow screen, and the preview under it
+     gets the whole width. */
+  .site-hero { flex-direction: column; gap: var(--um-space-md); }
+  .site-hero__text,
+  .site-hero__preview { flex: 1 1 auto; width: 100%; }
+  /* The skin wall keeps its floor width and scrolls sideways inside its own
+     frame, so the page stays the width of the screen. */
+  .skin-strip { overflow-x: auto; }
+  .skin-strip__grid { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
 }

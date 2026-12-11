@@ -258,7 +258,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-text</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -277,8 +278,10 @@
       <tr><td><code>.um-text--clamp</code></td><td>Clamped</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = regular | primary | secondary | placeholder | success | warning | danger | info</code></td><td><code>regular</code></td><td>Which colour the run is written in.</td></tr>
@@ -289,13 +292,16 @@
       <tr><td><span class="api__name"><code>tag</code></span></td><td><code>enum = span | div | p</code></td><td><code>span</code></td><td>Which element the run is written as.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The words themselves.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The run adds nothing to what the reader's own screen reader already says: it is type, and type is read as it is written. The one thing here that changes the document is the tag, and the tag is the host's to choose — a run that reads as a heading has to be marked up as a heading, or it stays invisible to someone navigating by heading. The placeholder colour is the one exception to the 4.5:1 bar, and it is a deliberate one: a placeholder is a hint and not content, so the role is contracted at 2.5:1 and the field it sits in is expected to carry a visible label.</p>

@@ -359,7 +359,8 @@
 &lt;/fieldset&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-checkbox-group</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -378,8 +379,10 @@
       <tr><td><code>.um-checkbox-group--button</code></td><td>Button</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>name</code></span></td><td><code>string</code></td><td>—</td><td>The name every option in the group submits under. It is the native name attribute, so the form posts every ticked option as one field.</td></tr>
@@ -393,8 +396,10 @@
       <tr><td><span class="api__name"><code>type</code></span></td><td><code>enum = checkbox | button</code></td><td><code>checkbox</code></td><td>How the options are drawn. The checkbox run leaves the options as they are; the button run turns each one into a chip with a frame of its own.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>legend</code></span></td><td>The legend text, above the options.</td></tr>
@@ -402,14 +407,17 @@
       <tr><td><span class="api__name"><code>default</code></span></td><td>The options in the group. The group owns the fieldset, the legend and the panel; the options themselves are the caller's own markup, so a group may hold as many of them as the form needs.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when an option is ticked or unticked. It is the browser's own event on the input — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when an option is ticked or unticked, carrying the list of values that are now ticked. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Space</code></p>

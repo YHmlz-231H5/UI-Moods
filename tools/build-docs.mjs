@@ -95,6 +95,22 @@ function table(headers, rows) {
 }
 
 /**
+ * The API table, in a frame that can scroll.
+ *
+ * A class name is one word and does not break, so a table of them is wider
+ * than a phone. The table scrolls inside its own frame rather than pushing
+ * the page wide, and the frame is given the keyboard: a scrollable region
+ * the keyboard cannot reach is a region the keyboard cannot read.
+ */
+function apiTable(headers, rows, label) {
+  const html = table(headers, rows);
+  if (!html) return "";
+  return `<div class="api-scroll" tabindex="0" role="group" aria-label="${esc(label)}">
+      ${html}
+    </div>`;
+}
+
+/**
  * A titled section — but only if it has something to say.
  *
  * A heading with an empty table under it is worse than no heading: the reader
@@ -512,10 +528,10 @@ ${previewHtml}
 ${m.notes ? `      <div class="note">${esc(m.notes)}</div>\n` : ""}
       <h2 class="site-heading" id="examples">示例 <span class="meta">${examples.length}</span></h2>
 ${exampleBlocks}
-${section("Classes", table(["Class", "Meaning"], classCells(m)), "classes")}
-${section("Props", table(["Name", "Type", "Default", "Description"], propRows), "props")}
-${section("Slots", table(["Name", "Description"], slotRows), "slots")}
-${section("Events", table(["Name", "Description"], eventRows), "events")}
+${section("Classes", apiTable(["Class", "Meaning"], classCells(m), "类名表"), "classes")}
+${section("Props", apiTable(["Name", "Type", "Default", "Description"], propRows, "属性表"), "props")}
+${section("Slots", apiTable(["Name", "Description"], slotRows, "插槽表"), "slots")}
+${section("Events", apiTable(["Name", "Description"], eventRows, "事件表"), "events")}
       <h2 class="site-heading" id="a11y">Accessibility</h2>
 ${a11yBlock ? `      ${a11yBlock}\n` : "      <p class=\"meta\">No specific requirements beyond the native element's.</p>\n"}
       <h2 class="site-heading" id="skins">全部皮肤 <span class="meta">${allThemes.length}</span></h2>

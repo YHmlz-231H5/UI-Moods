@@ -228,7 +228,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-empty</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -236,9 +237,11 @@
       <tr><td><code>um-empty__title</code></td><td>Title</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>art</code></span></td><td>The illustration. It goes in `.um-empty__art`; a decorative one is hidden from the screen reader.</td></tr>
@@ -248,6 +251,7 @@
       <tr><td><span class="api__name"><code>default</code></span></td><td>The loose text under the headline.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The empty state is a message, not a picture: the title is the message and it has to be real text. The art is decoration, so mark it aria-hidden and the screen reader will not read out a stray character. When the empty state appears because the reader changed a filter, wrap it in role=&quot;status&quot; so the change is announced; when it was there when the page loaded, it needs no live region.</p>

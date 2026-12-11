@@ -441,7 +441,8 @@
 &lt;/ul&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-list</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -461,8 +462,10 @@
       <tr><td><code>.um-list--hoverable</code></td><td>Hoverable</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = plain | inset | bordered</code></td><td><code>plain</code></td><td>How the list sits on the page. The plain run is the base class on its own: the rows sit straight on the page with no frame around them. The inset run adds um-list--inset: the rows are set in from the edge of the panel they stand in, and the frame around them is that panel's own. The bordered run adds um-list--bordered: the list gets a frame and a surface of its own.</td></tr>
@@ -471,8 +474,10 @@
       <tr><td><span class="api__name"><code>hoverable</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether a row takes the light fill while the pointer is on it. It is off by default: a row that highlights under the pointer says the row can be acted on, and a row that cannot be should not say so.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The rows. Each one is the caller's own li, and the wrapper puts um-list__item on it.</td></tr>
@@ -482,6 +487,7 @@
       <tr><td><span class="api__name"><code>meta</code></span></td><td>The trailing part of the one row the wrapper writes when the caller wrote no rows of their own.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>

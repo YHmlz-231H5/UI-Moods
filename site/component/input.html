@@ -306,7 +306,8 @@
 &lt;input class=&quot;um-input um-input--dark&quot; type=&quot;text&quot; placeholder=&quot;Dark&quot; aria-label=&quot;Dark&quot; /&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-input</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -332,8 +333,10 @@
       <tr><td><code>.um-input--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>control</code></span></td><td><code>enum = input | textarea | select</code></td><td><code>input</code></td><td>Which member of the family this is. Each one is its own class: um-input, um-textarea, um-select.</td></tr>
@@ -352,8 +355,10 @@
       <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The content of the control. For the select it is the options; the input and the textarea hold their own value and take no content.</td></tr>
@@ -363,8 +368,10 @@
       <tr><td><span class="api__name"><code>append</code></span></td><td>The content at the end of the field, away from the text.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires on the input and the textarea while the value is typed. It is the browser's own event — the library installs no listener.</td></tr>
@@ -375,6 +382,7 @@
       <tr><td><span class="api__name"><code>clear</code></span></td><td>Fires when the reader presses the button that empties the field. The library installs no listener — the field is emptied by the host that owns the value.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>Every control keeps its native element, so the roles, the keyboard behaviour and the form submission all come from the platform: textbox for the input and the textarea, combobox for the select. The select's arrow is drawn with two CSS gradients instead of the native one, because the native arrow ignores the theme; the option list is still the platform's. A disabled control uses the real disabled attribute, so it is skipped by the tab order.</p>
 

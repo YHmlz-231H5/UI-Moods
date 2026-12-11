@@ -269,7 +269,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-result</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -283,8 +284,10 @@
       <tr><td><code>um-result__extra</code></td><td>Extra</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = success | warning | danger | info</code></td><td>—</td><td>The tone of the plate behind the icon. Without a variant the plate takes the brand colour.</td></tr>
@@ -292,8 +295,10 @@
       <tr><td><span class="api__name"><code>subtitle</code></span></td><td><code>string</code></td><td>—</td><td>The line under the title.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>icon</code></span></td><td>The icon. The slot is empty and takes an SVG from the host.</td></tr>
@@ -303,6 +308,7 @@
       <tr><td><span class="api__name"><code>extra</code></span></td><td>The actions.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The title should be a real heading element — the class sets its size, so the document outline stays right. The icon is decoration: mark the slot aria-hidden, because an icon that repeats the title is read twice. The buttons in the actions area are real buttons, so they are focusable and reachable by keyboard.</p>

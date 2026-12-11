@@ -383,7 +383,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-rate</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -407,8 +408,10 @@
       <tr><td><code>.um-rate--show-text</code></td><td>Show text</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>number</code></td><td><code>0</code></td><td>How many stars are filled. It is the checked radio's value, not a class — a class cannot carry a number.</td></tr>
@@ -422,15 +425,18 @@
       <tr><td><span class="api__name"><code>show-text</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Writes the score beside the stars as words rather than as a bare number. The library has no list of its own, so the wrapper writes the score as a plain phrase; a caller who writes the markup writes the words they want.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when the reader picks another star. It is the browser's own event on the radio underneath — the library installs no listener.</td></tr>
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when the value changes, carrying the new value. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>radiogroup</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>ArrowLeft</code> <code>ArrowRight</code></p>

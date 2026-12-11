@@ -293,7 +293,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-autocomplete</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -326,8 +327,10 @@
       <tr><td><code>.um-autocomplete--show-word-limit</code></td><td>Show word limit</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>value</code></span></td><td><code>string</code></td><td>—</td><td>The text in the field. It is the input's own value — a class cannot carry a word.</td></tr>
@@ -351,8 +354,10 @@
       <tr><td><span class="api__name"><code>show-word-limit</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Counts the characters written in the field. The number is the host's own text — a class cannot count characters — so the count stays empty until the host writes it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>prefix</code></span></td><td>The mark in front of the text.</td></tr>
@@ -363,8 +368,10 @@
       <tr><td><span class="api__name"><code>loading</code></span></td><td>The mark that says the suggestions are on their way. It is drawn when the slot is empty and the caller's own when it is not.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>input</code></span></td><td>Fires on every keystroke in the field. It is the browser's own event on the input — the library installs no listener.</td></tr>
@@ -376,6 +383,7 @@
       <tr><td><span class="api__name"><code>select</code></span></td><td>Fires when the committed value is one of the suggestions — that is, when the reader has picked a suggestion rather than typed something else.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>combobox</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>ArrowDown</code> <code>ArrowUp</code> <code>Enter</code> <code>Escape</code></p>

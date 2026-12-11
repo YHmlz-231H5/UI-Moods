@@ -420,7 +420,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-alert</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -443,8 +444,10 @@
       <tr><td><code>.um-alert--effect-plain</code></td><td>Plain effect</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>variant</code></span></td><td><code>enum = primary | success | warning | danger | info</code></td><td>—</td><td>Which kind of message this is.</td></tr>
@@ -454,8 +457,10 @@
       <tr><td><span class="api__name"><code>effect</code></span></td><td><code>enum = light | dark | plain</code></td><td><code>light</code></td><td>How the panel itself is painted. The light run is the base class on its own: a filled panel. The dark run fills it with the variant's own colour, so the words on it take the foreground derived for that fill. The plain run drops the fill altogether.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The body of the alert: the text under the title.</td></tr>
@@ -464,13 +469,16 @@
       <tr><td><span class="api__name"><code>glyph</code></span></td><td>The host's own mark, standing in the disc in front of the body. The library draws the disc; the mark inside it is the host's.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>close</code></span></td><td>Fires when the reader presses the close button. The library installs no listener — the host decides what closing means, and the alert itself stays on the page until the host takes it away.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The alert is a plain container, so it carries no role of its own. When it appears without the user asking for it, give it role=&quot;alert&quot; (urgent) or role=&quot;status&quot; (informational) so it is announced; an alert that was already on the page when it loaded does not need one. The mark chip is a label, so hide it with aria-hidden when the title already says the same thing.</p>
 

@@ -293,7 +293,8 @@
 &lt;/ul&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-chat</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -304,8 +305,10 @@
       <tr><td><code>.um-chat__item--mine</code></td><td>Mine</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>text</code></span></td><td><code>string</code></td><td>—</td><td>The words of the one message the wrapper writes when the caller wrote none.</td></tr>
@@ -313,13 +316,16 @@
       <tr><td><span class="api__name"><code>mine</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether that message is the reader's own. It stands at the end of the line and takes the brand fill.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The messages. Each one is an li, and the wrapper puts the message's class on it the way it puts the row's class on a list row.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>A conversation is a list: the column is a ul and a message is an li, so the reader is told how many messages there are. The messages themselves are not focusable — they are read in order, like any other text, and the host that wants a message to be reachable puts a control in it.</p>

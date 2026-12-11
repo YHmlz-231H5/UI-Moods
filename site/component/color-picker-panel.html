@@ -481,7 +481,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-color-picker-panel</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -507,8 +508,10 @@
       <tr><td><code>.um-color-picker-panel--show-alpha</code></td><td>Show alpha</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>predefine</code></span></td><td><code>string</code></td><td><code>Blue #2f6feb,Green #12b886,Amber #f59f00,Red #e03131,Violet #7048e8</code></td><td>The colours the panel offers, as a comma-separated list. Each entry is written as &quot;name #rrggbb&quot;, so the radio announces the name rather than a string of digits; an entry that is only a colour is announced as it is written.</td></tr>
@@ -522,15 +525,19 @@
       <tr><td><span class="api__name"><code>alpha</code></span></td><td><code>number</code></td><td><code>100</code></td><td>The opacity the slider shows, from 0 to 100. It is the slider's own value: the library has no colour maths, so the host composes the colour it wants from this and the value.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>footer</code></span></td><td>The row under the swatches, where a host puts whatever acts on the colour.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when a colour is picked or the value field is edited. It is the browser's own event on the radios and on the field — the library installs no listener.</td></tr>
@@ -538,6 +545,7 @@
       <tr><td><span class="api__name"><code>update:modelValue</code></span></td><td>Fires when a colour is picked, carrying the colour that was picked. This is the event `v-model` listens to.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>group</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Arrow keys</code> <code>Space</code></p>

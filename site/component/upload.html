@@ -378,7 +378,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-upload</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -407,8 +408,10 @@
       <tr><td><code>.um-upload--show-file-list</code></td><td>Show file list</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>multiple</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Lets more than one file be chosen at a time. It is the native multiple attribute.</td></tr>
@@ -421,8 +424,10 @@
       <tr><td><span class="api__name"><code>show-file-list</code></span></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the chosen files are shown under the trigger. The list is there unless the host says otherwise.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>trigger</code></span></td><td>The text on the trigger. The button is drawn, so a trigger with no text needs an accessible name of its own.</td></tr>
@@ -432,13 +437,16 @@
       <tr><td><span class="api__name"><code>file</code></span></td><td>The content of one file row. The wrapper writes one row of its own when the caller has not written the list, and this slot is what fills it; the caller's own rows carry their own content.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="events">Events</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="事件表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>change</code></span></td><td>Fires when files are chosen. It is the browser's own event on the input — the library installs no listener, and it cannot read the chosen files without one.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>button</code></p>
         <p><strong>Keyboard:</strong> <code>Tab</code> <code>Enter</code> <code>Space</code></p>

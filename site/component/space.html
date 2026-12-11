@@ -235,7 +235,8 @@
 &lt;/div&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-space</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -250,8 +251,10 @@
       <tr><td><code>.um-space--block</code></td><td>Block</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>direction</code></span></td><td><code>enum = horizontal | vertical</code></td><td><code>horizontal</code></td><td>Which way the run goes. The horizontal run is the base class on its own; the vertical run adds um-space--vertical.</td></tr>
@@ -261,13 +264,16 @@
       <tr><td><span class="api__name"><code>block</code></span></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether the run takes the width of its parent instead of hugging its content. It adds um-space--block.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The things in the run. Each one is wrapped in an item, so the gap lands between them and not inside them.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p>The container carries no role: it is a layout, and a layout that announced itself would only get in the way of the things inside it. The space between the items is a gap, so nothing about the reading order changes — the items are read in the order they are written, which is the order a screen reader walks the document in anyway. The component paints no surface of its own, so whatever the items sit on is still whatever the page put there.</p>

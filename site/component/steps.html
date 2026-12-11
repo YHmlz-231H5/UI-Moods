@@ -335,7 +335,8 @@
 &lt;/ol&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-steps</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -358,8 +359,10 @@
       <tr><td><code>.um-steps--finish-danger</code></td><td>Finished in danger</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>direction</code></span></td><td><code>enum = horizontal | vertical</code></td><td><code>horizontal</code></td><td>Which way the steps run. The horizontal run is the base class on its own; the vertical run adds um-steps--vertical.</td></tr>
@@ -371,8 +374,10 @@
       <tr><td><span class="api__name"><code>finish-status</code></span></td><td><code>enum = success | error | danger</code></td><td><code>success</code></td><td>The status the steps that are behind the reader take. A step that is behind the reader is one that comes before the step being worked on; the wrapper marks it with um-steps__item--finished, and the class it adds here says what colour that mark takes. A step that carries a status of its own keeps it.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>icon</code></span></td><td>The number or mark in the round slot. It is text in the markup, so it can be a number, a word or a tick.</td></tr>
@@ -381,6 +386,7 @@
       <tr><td><span class="api__name"><code>description</code></span></td><td>The line under the title that says what the step is.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>list</code></p>

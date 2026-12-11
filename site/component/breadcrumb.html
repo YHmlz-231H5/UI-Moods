@@ -280,7 +280,8 @@
 &lt;/nav&gt;</code></pre>
       </div>
       <h2 class="site-heading" id="classes">Classes</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="类名表">
+      <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
       <tr><td><code>um-breadcrumb</code></td><td>The base class. Every instance carries it.</td></tr>
@@ -292,21 +293,26 @@
       <tr><td><code>[aria-current=&quot;page&quot;]</code></td><td>Current page</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="props">Props</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="属性表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>separator</code></span></td><td><code>enum = chevron | slash</code></td><td><code>chevron</code></td><td>The mark between the steps. The chevron is the base class on its own; the slash adds um-breadcrumb--slash.</td></tr>
       <tr><td><span class="api__name"><code>label</code></span></td><td><code>string</code></td><td><code>Breadcrumb</code></td><td>The accessible name of the nav element. Every breadcrumb on a page needs its own, or the screen reader announces them all as the same thing.</td></tr>
       </tbody>
     </table>
+    </div>
       <h2 class="site-heading" id="slots">Slots</h2>
-<table class="api">
+<div class="api-scroll" tabindex="0" role="group" aria-label="插槽表">
+      <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
       <tr><td><span class="api__name"><code>default</code></span></td><td>The steps of the trail. Each one is an &lt;a&gt; for a step the reader can go back to and a &lt;span&gt; for the page the reader is on; the wrapper writes the separators between them.</td></tr>
       </tbody>
     </table>
+    </div>
 
       <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>navigation</code></p>
