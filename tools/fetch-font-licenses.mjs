@@ -82,6 +82,8 @@ const PACKAGE = {
 
 const work = mkdtempSync(join(tmpdir(), "um-ofl-"));
 const parts = [];
+/** The families whose copyright notice could not be reproduced. */
+const unresolved = [];
 
 // The notices already read, kept in the temporary directory.
 //
@@ -119,10 +121,18 @@ for (const family of manifest.families.map((f) => f.family)) {
     }
   }
   if (!licence) {
+    // The licence asks for the copyright notice of the font to be
+    // reproduced. A line that says "the authors" is not that notice, so it
+    // says so, and the run fails — a licence file that looks complete and is
+    // not is worse than one that admits it is missing a line.
     licence =
-      `Copyright (c) the ${family} authors.\n\n` +
+      `NOTICE NOT REPRODUCED FOR ${family}.\n` +
+      `The upstream licence file for this family could not be fetched, so its\n` +
+      `copyright notice is missing from this file. Fetch it and re-run this\n` +
+      `tool before distributing the package.\n\n` +
       `This Font Software is licensed under the SIL Open Font License, Version 1.1.\n` +
       `The licence text below governs it.`;
+    unresolved.push(family);
   }
   // The copyright notice is the part that is specific to this family; the
   // licence body is the same for every one of them and is written once.
@@ -161,6 +171,14 @@ if (body) {
 
 writeFileSync(join(root, "fonts", "OFL.txt"), out.join("\n"), "utf8");
 console.log(`\nfonts/OFL.txt written: ${parts.length} families`);
+
+if (unresolved.length) {
+  console.error(
+    `\n${unresolved.length} 个族的版权行没有取到：${unresolved.join(", ")}\n` +
+      "它们的段落里写着 NOTICE NOT REPRODUCED —— 在重新取到之前不要分发这个包。",
+  );
+  process.exitCode = 1;
+}
 
 try {
   rmSync(work, { recursive: true, force: true });
