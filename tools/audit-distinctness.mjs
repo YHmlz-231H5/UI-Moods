@@ -7,21 +7,8 @@
 // page readable" and not "does this mood paint its own typeface", but "if
 // you saw two of these side by side, could you tell them apart".
 //
-// The measurement
-// ---------------
-//
-// Every specimen is captured and reduced to a 16×16 grid of its colour —
-// lightness, chroma and hue per cell — plus a 64-bit dHash of its lightness.
-// Two moods are then scored by the weighted sum of the differences:
-//
-//   ΔL  lightness distance      weight 1.00
-//   ΔC  chroma distance        weight 1.00
-//   ΔH  hue distance (degrees) weight 0.06
-//   ΔRGB                       weight 0.30
-//
-// The first version of this metric compared luminance only, and it called a
-// green mood and a pink mood identical. Hue and chroma are in it for a
-// reason.
+// The measurement lives in tools/lib/distinctness.mjs — one definition, so
+// that a number quoted anywhere in this repository means the same thing.
 //
 // The instrument proves itself before it measures anything: a picture against
 // itself must score zero, a green mood against a pink one must not score
@@ -30,9 +17,9 @@
 // The gate
 // --------
 //
-// The floor is the number this registry has to stay above. It was 2.68
-// before the three closest pairs were split — fashion and swiss differed in
-// a red accent and nothing else — and it is 8 now. A change that pushes the
+// The floor is the number this registry has to stay above. It was 3.62
+// before the closest pairs were split — fashion and swiss differed in a red
+// accent and nothing else — and it is higher now. A change that pushes the
 // lowest pair below the floor has made two moods the same mood again.
 //
 // The run takes about three minutes: it is not wired into `validate`, which
@@ -42,7 +29,6 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inflateSync } from "node:zlib";
 import {
   connect,
   findChrome,
@@ -51,201 +37,28 @@ import {
   startServer,
   waitForServer,
 } from "./lib/browser.mjs";
+import { decodePng, distance, fingerprint } from "./lib/distinctness.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** The floor the lowest pair has to stay above. */
-const FLOOR = 8;
+/**
+ * The floor the lowest pair has to stay above.
+ *
+ * It was 3.62 on the first instrument, which scored hue, saturation and
+ * lightness as three separate numbers. The perceptual instrument that
+ * replaced it measured the same tree at 8.94 — the lowest pair was
+ * monochrome ~ nordic, two grey papers one accent hue apart. Seven rounds
+ * of splits took that pair to 17.29, and the floor is set at 15: low
+ * enough to leave room for an ordinary tweak, high enough that a change
+ * that quietly turns two moods back into one mood fails the gate.
+ */
+const FLOOR = 15;
 
 const browser = findChrome();
 if (!browser) {
   console.log("audit-distinctness: SKIPPED (no browser found)");
   process.exit(0);
 }
-
-// --- the picture -----------------------------------------------------------
-
-function decodePng(buf) {
-  let off = 8;
-  let width = 0;
-  let height = 0;
-  let colorType = 0;
-  const idat = [];
-  while (off < buf.length) {
-    const len = buf.readUInt32BE(off);
-    const type = buf.toString("ascii", off + 4, off + 8);
-    const data = buf.subarray(off + 8, off + 8 + len);
-    if (type === "IHDR") {
-      width = data.readUInt32BE(0);
-      height = data.readUInt32BE(4);
-      colorType = data[9];
-    } else if (type === "IDAT") idat.push(data);
-    else if (type === "IEND") break;
-    off += 12 + len;
-  }
-  const channels = colorType === 6 ? 4 : colorType === 2 ? 3 : 1;
-  const raw = inflateSync(Buffer.concat(idat));
-  const stride = width * channels;
-  const out = Buffer.alloc(height * stride);
-  let pos = 0;
-  for (let y = 0; y < height; y++) {
-    const filter = raw[pos++];
-    const line = raw.subarray(pos, pos + stride);
-    pos += stride;
-    const cur = out.subarray(y * stride, (y + 1) * stride);
-    const prev = y > 0 ? out.subarray((y - 1) * stride, y * stride) : Buffer.alloc(stride);
-    for (let x = 0; x < stride; x++) {
-      const a = x >= channels ? cur[x - channels] : 0;
-      const b = prev[x];
-      const c = x >= channels ? prev[x - channels] : 0;
-      let v = line[x];
-      if (filter === 1) v += a;
-      else if (filter === 2) v += b;
-      else if (filter === 3) v += (a + b) >> 1;
-      else if (filter === 4) {
-        const p = a + b - c;
-        const pa = Math.abs(p - a);
-        const pb = Math.abs(p - b);
-        const pc = Math.abs(p - c);
-        v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
-      }
-      cur[x] = v & 0xff;
-    }
-  }
-  return { width, height, channels, data: out };
-}
-
-function rgbToHsl(r, g, b) {
-  r /= 255;
-  g /= 255;
-  b /= 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  let h = 0;
-  let s = 0;
-  const l = (max + min) / 2;
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-    else if (max === g) h = (b - r) / d + 2;
-    else h = (r - g) / d + 4;
-    h *= 60;
-  }
-  return { h, s: s * 100, l: l * 100 };
-}
-
-/** A 16×16 grid of the picture's colour, plus a 64-bit dHash of its lightness. */
-function fingerprint(png) {
-  const { width, height, channels, data } = png;
-  const G = 16;
-  const rl = new Float64Array(G * G);
-  const rs = new Float64Array(G * G);
-  const rh = new Float64Array(G * G);
-  const cnt = new Float64Array(G * G);
-  const gr = new Float64Array(G * G);
-  const gg = new Float64Array(G * G);
-  const gb = new Float64Array(G * G);
-  for (let y = 0; y < height; y++) {
-    const gy = Math.min(G - 1, Math.floor((y / height) * G));
-    for (let x = 0; x < width; x++) {
-      const gx = Math.min(G - 1, Math.floor((x / width) * G));
-      const i = (y * width + x) * channels;
-      const R = data[i];
-      const Gc = data[i + 1];
-      const B = data[i + 2];
-      const hsl = rgbToHsl(R, Gc, B);
-      const k = gy * G + gx;
-      rl[k] += hsl.l;
-      rs[k] += hsl.s;
-      rh[k] += hsl.h;
-      cnt[k]++;
-      gr[k] += R;
-      gg[k] += Gc;
-      gb[k] += B;
-    }
-  }
-  for (let i = 0; i < rl.length; i++) {
-    const n = cnt[i] || 1;
-    rl[i] /= n;
-    rs[i] /= n;
-    rh[i] /= n;
-    gr[i] /= n;
-    gg[i] /= n;
-    gb[i] /= n;
-  }
-  let hash = 0n;
-  for (let y = 0; y < 8; y++) {
-    for (let x = 0; x < 8; x++) {
-      hash = (hash << 1n) | (rl[y * G + x] > rl[y * G + x + 1] ? 1n : 0n);
-    }
-  }
-  return { rl, rs, rh, gr, gg, gb, hash };
-}
-
-function hueDist(a, b) {
-  let d = Math.abs(a - b);
-  if (d > 180) d = 360 - d;
-  return d;
-}
-
-/** How many of the 64 lightness comparisons two pictures disagree on. */
-function hamming(a, b) {
-  let x = a ^ b;
-  let n = 0;
-  while (x) {
-    n += Number(x & 1n);
-    x >>= 1n;
-  }
-  return n;
-}
-
-/**
- * The colour-aware distance.
- *
- * The hash is part of the score because a picture is not only its colour. A
- * rounded card and a square one are told apart at a glance even when both
- * are painted in the same grey, and the first version of this metric scored
- * them as identical because it looked at colour alone. The hash carries the
- * structure — the arrangement of light and dark, which is where the shape
- * lives.
- *
- * The weight is calibrated so that a structural difference of one full hash
- * bit is worth about half a point of chroma: enough to separate two moods
- * that differ in shape and not in colour, not enough to let a difference in
- * layout override a difference in colour.
- */
-const STRUCTURE_WEIGHT = 30;
-
-/** The colour-aware distance. */
-function distance(a, b) {
-  let dl = 0;
-  let dc = 0;
-  let dh = 0;
-  let drgb = 0;
-  for (let i = 0; i < a.rl.length; i++) {
-    dl += Math.abs(a.rl[i] - b.rl[i]);
-    dc += Math.abs(a.rs[i] - b.rs[i]);
-    dh += hueDist(a.rh[i], b.rh[i]);
-    drgb += (Math.abs(a.gr[i] - b.gr[i]) + Math.abs(a.gg[i] - b.gg[i]) + Math.abs(a.gb[i] - b.gb[i])) / 3;
-  }
-  const n = a.rl.length;
-  dl /= n;
-  dc /= n;
-  dh /= n;
-  drgb /= n;
-  const structure = (hamming(a.hash, b.hash) / 64) * STRUCTURE_WEIGHT;
-  return {
-    dL: dl,
-    dC: dc,
-    dH: dh,
-    dRGB: drgb,
-    structure,
-    score: dl * 1.0 + dc * 1.0 + dh * 0.06 + drgb * 0.3 + structure,
-  };
-}
-
-// --- the run ---------------------------------------------------------------
 
 const index = JSON.parse(readFileSync(join(root, "moods.json"), "utf8"));
 const ids = index.moods.map((m) => m.id);
@@ -326,9 +139,8 @@ console.log("\n== 最难分辨的 10 对 ==");
 for (const p of pairs.slice(-10).reverse()) {
   console.log(
     `  ${p.a.padEnd(12)} ~ ${p.b.padEnd(12)} 总分 ${p.score.toFixed(2).padStart(7)}  ` +
-      `ΔL ${p.dL.toFixed(1).padStart(5)}  ΔC ${p.dC.toFixed(1).padStart(5)}  ` +
-      `ΔH ${p.dH.toFixed(1).padStart(6)}  ΔRGB ${p.dRGB.toFixed(1).padStart(5)}  ` +
-      `结构 ${p.structure.toFixed(1).padStart(5)}`,
+      `平均 ${p.mean.toFixed(1).padStart(5)}  P90 ${p.p90.toFixed(1).padStart(5)}  ` +
+      `P98 ${p.p98.toFixed(1).padStart(5)}  结构 ${p.structure.toFixed(1).padStart(5)}`,
   );
 }
 

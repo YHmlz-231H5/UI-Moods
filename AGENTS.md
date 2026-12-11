@@ -487,42 +487,67 @@ true on screen, and a rule written from the tokens would have been wrong.
   not decide whether it looks different from the other thirty-one.
   - A luminance-only distance calls a green mood and a pink mood
     identical. The distance carries chroma and hue as well.
-- **Some moods were the same mood — and the closest pairs were split, twice.**
-  The lowest pairwise scores were **fashion ~ swiss (2.68)**, **pastel ~ sakura
-  (4.39)** and **corporate ~ medical (4.39)** against a median of 84.75 — a
-  fifth of the median or less. The corporate and medical specimens differed in
-  a primary colour and nothing else: same layout, same scale, same spacing,
-  same type.
-  - The split used the two axes that carry the most — **shape (0.409)** and
+- **Some moods were the same mood — and the closest pairs were split, seven
+  times.** The first measurement, on the first instrument, put the lowest
+  pairs at **fashion ~ swiss (2.68)**, **pastel ~ sakura (4.39)** and
+  **corporate ~ medical (4.39)** against a median of 84.75 — a fifth of the
+  median or less. The corporate and medical specimens differed in a primary
+  colour and nothing else: same layout, same scale, same spacing, same
+  type.
+  - The splits used the two axes that carry the most — **shape (0.409)** and
     **colour (0.356)** — and kept every mood's own identity: fashion went to a
     warm paper ground, pastel to a violet, corporate to squarer corners on a
     cold blue-grey, medical to rounder corners on a clear teal, and the four
     dark moods (crypto, finance, instrument, gaming) each took the hue its
     accent already promised, so the colour sits in the ground instead of in a
     few pixels of accent.
-  - The second and third rounds chased whatever came to the top afterwards,
-    and the same rule held each time: the light moods all sat between 93 and
-    96 in ground lightness, and hue barely counts (the metric weights it at
-    0.06), so the lever is **how light the ground is** and **the tint of the
-    cards that sit on it**.
-  - Measured after the three rounds, the same instrument, the same 496 pairs:
-    fashion ~ swiss **2.68 → 59.99**, pastel ~ sakura **4.65 → 26.48**,
-    corporate ~ medical **4.56 → 13.22**, crypto ~ finance **5.68 → 15.02**.
-    The lowest pair of all went from 2.68 to 9.30, the lowest tenth
-    percentile from 22.13 to 27.83, and the median from 84.75 to 87.48.
+  - The later rounds chased whatever came to the top afterwards. The light
+    moods all sat between 93 and 96 in ground lightness, so the lever is
+    **how light the ground is** and **the tint of the cards that sit on it**.
+  - Measured on the same 496 pairs with the perceptual instrument below, on
+    the tree at `c57dcea` and on the tree now: the lowest pair
+    **8.94 → 17.29**, the 10th percentile **19.62 → 27.31**, the median
+    **58.51 → 67.09**. Both sides were measured by the same module; a
+    number from the old instrument and a number from the new one are not
+    comparable, so the old readings (fashion ~ swiss 2.68 → 59.99) are
+    history, not a current measurement.
   - **The typefaces did not do this.** Putting every mood in its own face
     moved the median by +0.1%. Shape and colour move it; type does not.
+- **The distinctness metric is perceptual, and it lives in one file.**
+  `tools/lib/distinctness.mjs` reduces a specimen to a 16×16 grid, converts
+  every cell to CIE Lab, and compares two moods cell by cell with ΔE76. The
+  score is `mean + 0.6 × p90 + 0.4 × p98 + structure`, where the structure
+  term is a 64-bit dHash of the picture's lightness.
+  - The percentile is there because a reader does not average a page. The
+    mean over a grid is mostly ground, and a small accent bar barely moves
+    it; but the accent is exactly what the eye goes to. The ninety-eighth
+    percentile asks "the most different part of these two pages differs this
+    much", which is the question a reader is actually asking.
+  - The first instrument compared hue, saturation and lightness as three
+    separate numbers and weighted hue at 0.06. That rewarded being
+    *saturated* rather than being *distinguishable*: a white page and a pink
+    page scored 96 points apart on saturation while looking like one page,
+    and the first split it produced made the registry more colourful and no
+    easier to tell apart.
+  - One definition, reused: the audit, the before/after comparison and the
+    quick subset probe all import the same module, so a number quoted
+    anywhere in this repository means the same thing.
+- **Rounds five to seven were a spread, not a split.** Moving nine grounds
+  in round four moved two moods into somebody else's territory — nordic
+  landed next to monochrome, travel next to corporate — so the light moods
+  were then given their own paper tone one pair at a time, with the muted
+  colours following their ground so that no text got darker than it was.
+  - **Twenty moods cannot all be far apart on a near-white ground.** The
+    closest two papers in this registry are about 3.5 ΔE apart, and no
+    arrangement of twenty near-whites does better. What is left is a
+    physical limit rather than an untried split: ios ~ travel (17.29) and
+    corporate ~ y2k (17.33) are blue papers whose identity is the blue.
 - **A score is not a verdict.** The four axes score: shape 0.409,
   colour 0.356, texture 0.294, weight 0.267 — all small. Nothing about
   this registry is strongly differentiated; it is 32 readings of the same
   page in different clothes.
-- **The distinctness instrument scored colour only, and left shape out.**
-  The first version compared hue, chroma and lightness of the rendered grid
-  and added the perceptual hash to the report but not to the score — so two
-  moods that differed in shape and not in colour came out the same, which is
-  the opposite of what a reader sees. The hash is in the score now, weighted
-  so that a structural difference is worth about half a point of chroma.
-  The axis figures above are measured on the **tokens**, not on the
+  - The axis figures above are measured on the **tokens**, not on the
+    pictures: that is a different question, and the two must not be mixed.
   pictures: that is a different question, and the two must not be mixed.
 - **A gallery thumbnail has to say which mood it is.** The gallery is a grid
   of thirty-two cards, and the first thing the reader tells apart is *which*
