@@ -433,13 +433,23 @@ The style registry is thirty-two moods. This section records what the browser
 actually paints for them, because several things the tokens say were not
 true on screen, and a rule written from the tokens would have been wrong.
 
-- **A mood's typeface is a wish, not a fact.** The library ships no font
-  files and forbids a CDN, so every `typography.family` is a name the
-  machine may or may not have. Measured on a clean Windows machine:
-  **3 of 32** moods painted their declared face; the other 29 fell back,
-  and **18 of them landed on the same face** — Microsoft YaHei UI. A mood
-  that names Orbitron and renders in the same font as the mood that names
-  Inter is not a different style.
+- **A mood's typeface is a wish, not a fact — unless the library ships it.**
+  The library forbids a CDN, so a `typography.family` that the library does not
+  ship is a name the machine may or may not have. Measured on a clean Windows
+  machine, before the typefaces were self-hosted: **3 of 32** moods painted
+  their declared face, and **18 of them landed on the same face** — Microsoft
+  YaHei UI. A mood that names Orbitron and renders in the same font as the
+  mood that names Inter is not a different style.
+  - The typefaces now live in `fonts/` — **25 families, 40 files, 946 KB**,
+    fetched by `tools/fetch-fonts.mjs` and declared in `fonts/fonts.css`.
+    The `@font-face` urls are relative to the stylesheet, so the same file
+    works from a specimen, from the documentation site, and from
+    `node_modules`. **Link `fonts/fonts.css` before the stylesheet that uses
+    it**; the specimen, the app packs and the documentation site do.
+  - **27 of 32** moods now paint their declared face. The five that do not
+    declare a face only macOS has — Futura (bauhaus), Didot (fashion),
+    `-apple-system` (ios), Hiragino Sans (sakura), Helvetica Neue (swiss) —
+    and are waiting for a licensed stand-in.
   - The proof is `CSS.getPlatformFontsForNode`, which asks the browser
     which platform font painted a node. **The computed `font-family` is
     not evidence.** Chromium reports an unmatched family as the machine's
@@ -448,10 +458,26 @@ true on screen, and a rule written from the tokens would have been wrong.
     declaration does. A reading taken from the computed value cannot
     distinguish "found" from "not found", and it made one mood look like
     a hit that was not one.
+  - The browser reports the **font file's own name**, not the name the CSS
+    asked for: the file of M PLUS Rounded 1c is `Rounded Mplus 1c`, and a
+    variable face reports the weight it instantiated — `Newsreader 16pt 16pt`,
+    `Outfit Thin`, `Klee One SemiBold`. Comparing the two strings as they
+    are calls a lot of the hits misses; `tools/lib/style-audit.mjs` strips
+    the style and size words and compares what is left.
   - A `<link>` to a font CSS that was **injected after the page loaded**
     is a race. The reading said "Orbitron" on one run and "Noto Sans SC"
     on the next, which is why the first font experiment in this repository
     measured nothing. Wait for the face, then read back what was painted.
+- **A family name with a digit in it cannot be written unquoted.**
+  `font-family: Source Sans 3, Inter, system-ui, sans-serif` is not a valid
+  declaration: a family name is a sequence of identifiers, and an identifier
+  cannot start with a digit. The browser drops the whole rule, and the page
+  paints in whatever it painted in before — the medical mood declared
+  Source Sans 3 and painted **Noto Sans SC**, the machine's default, on
+  every machine. `cssFamilyList()` in `tools/lib/mapping.mjs` quotes every
+  real family and leaves the generic keywords (`sans-serif`, `system-ui`,
+  `-apple-system`) alone, because quoting a generic keyword breaks the
+  fallback chain.
 - **Type does not carry the distinctness; colour and shape do.** The
   thirty-two specimens were scored pairwise on hue, lightness, chroma and
   a perceptual hash — 496 pairs. Replacing every fallback with the mood's
@@ -488,6 +514,13 @@ true on screen, and a rule written from the tokens would have been wrong.
   the text inside an `<svg>`. The HTML probes walk text nodes; a `<text>`
   inside a drawing is a different thing, and the mood probe never looked
   at one. Run it after touching a mood's tokens or a section partial.
+- **A typeface the library ships and the browser does not paint is a
+  failure, not a report.** The audit fails when a mood's declared face is
+  in `fonts/manifest.json` and the browser still painted something else.
+  That gate is what catches the quiet ones: an unquoted family name, a
+  stylesheet nobody linked, a file that did not load. It was proved by
+  breaking one url in `fonts/fonts.css` and watching the audit name the
+  mood, then putting the url back and watching it pass.
 
 ## Rules
 

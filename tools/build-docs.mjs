@@ -322,7 +322,12 @@ function page({ title, description, depthPrefix, paths, body, activeId, toc, rai
   <!-- The two files that make the whole thing work.
        The first is the library; the second carries all thirty-two moods at
        once, so the picker below changes an attribute instead of loading a
-       file — the switch has no network request to wait for. -->
+       file — the switch has no network request to wait for.
+
+       The faces come first: the moods declare typefaces, and the typefaces
+       are self-hosted in fonts/. Without this the site paints in whatever
+       the machine happens to have, which is not what the moods say. -->
+  <link rel="stylesheet" href="${depthPrefix}fonts/fonts.css" />
   <link rel="stylesheet" id="um-theme" href="${depthPrefix}themes/all.css" />
   <link rel="stylesheet" href="${depthPrefix}components/um-components.css" />
   <link rel="stylesheet" href="${depthPrefix}site/assets/site.css" />

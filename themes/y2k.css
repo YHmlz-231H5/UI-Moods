@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Verdana, Trebuchet MS, system-ui, sans-serif;
+  --um-font-family: "Verdana", "Trebuchet MS", system-ui, sans-serif;
   --um-shadow-base: 0 8px 24px rgba(123,47,247,0.18);
   --um-shadow-button: 0 4px 12px rgba(123,47,247,0.22);
   --um-border-width: 1px;

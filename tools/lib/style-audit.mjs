@@ -22,7 +22,7 @@
 //    section's 10-pixel axis label painted with the `muted` tint in twenty
 //    of the thirty-two moods, the worst of them at 2.63:1.
 
-import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -107,6 +107,48 @@ const SVG_PROBE = `(() => {
  *
  * @returns {Promise<{rows: Array, errors: Array, honored: number}>}
  */
+/**
+ * Does the face the browser painted count as the face the mood declared?
+ *
+ * The browser reports the name of the file it painted, and that name is the
+ * font's own name, not the name the CSS asked for: the file of M PLUS Rounded
+ * 1c is called "Rounded Mplus 1c", and a variable face reports the weight it
+ * happened to instantiate — "Newsreader 16pt 16pt", "Outfit Thin", "Klee One
+ * SemiBold". Comparing the two strings as they are calls a lot of the hits
+ * misses.
+ *
+ * So the comparison drops the style and size words the browser appends, and
+ * then asks whether the words that are left are the same words.
+ */
+const STYLE_WORDS = new Set([
+  "light", "thin", "extralight", "ultralight", "regular", "book", "normal",
+  "medium", "semibold", "demibold", "bold", "extrabold", "ultrabold", "black",
+  "heavy", "italic", "oblique", "roman", "condensed", "expanded",
+]);
+
+/** The words of a font name, without the style and size words. */
+function nameWords(name) {
+  const words = [];
+  for (const raw of name.toLowerCase().split(/[^a-z0-9]+/)) {
+    if (!raw) continue;
+    if (STYLE_WORDS.has(raw)) continue;
+    if (/^\d+(pt)?$/.test(raw)) continue;
+    // "Mplus" is the one word the font file spells without the space.
+    if (raw === "mplus") words.push("m", "plus");
+    else words.push(raw);
+  }
+  return new Set(words);
+}
+
+/** True when the painted face is the declared face, name differences aside. */
+export function familyMatches(painted, declared) {
+  const a = nameWords(String(painted).replace(/["']/g, ""));
+  const b = nameWords(String(declared).replace(/["']/g, ""));
+  if (!a.size || !b.size) return false;
+  if ([...b].every((w) => a.has(w))) return true;
+  return [...a].every((w) => b.has(w));
+}
+
 export async function checkStyle() {
   const browser = findChrome();
   if (!browser) return { rows: [], errors: [], honored: 0, skipped: true };
@@ -152,6 +194,14 @@ export async function checkStyle() {
   }
 
   const rows = [];
+  // The families the repository ships. A mood that declares one of them is
+  // asking for a face the library has in its own hands.
+  const manifestPath = join(root, "fonts", "manifest.json");
+  const shippedFamilies = new Set(
+    existsSync(manifestPath)
+      ? (JSON.parse(readFileSync(manifestPath, "utf8")).families ?? []).map((f) => f.family)
+      : [],
+  );
   for (const mood of index.moods) {
     const tokens = JSON.parse(
       readFileSync(join(root, "moods", mood.id, "tokens.json"), "utf8").replace(/^\uFEFF/, ""),
@@ -169,8 +219,9 @@ export async function checkStyle() {
     rows.push({
       id: mood.id,
       declared,
+      shipped: shippedFamilies.has(declared),
       painted,
-      honored: painted.some((p) => p.replace(/"/g, "").toLowerCase().includes(declared.toLowerCase())),
+      honored: painted.some((p) => familyMatches(p, declared)),
       svgCount: texts.length,
       svgWorst: worst,
       svgTexts: texts,
@@ -178,6 +229,7 @@ export async function checkStyle() {
   }
 
   const errors = [];
+  const fontErrors = [];
   for (const r of rows) {
     for (const t of r.svgTexts) {
       if (t.ratio < 4.5) {
@@ -185,6 +237,19 @@ export async function checkStyle() {
           `moods/${r.id}: "${t.text}" at ${t.size}px is ${t.ratio}:1 on the ${t.token} token`,
         );
       }
+    }
+    // A face the repository ships, that the browser still did not paint.
+    //
+    // This is the gate that catches the quiet failures: a family name that
+    // CSS cannot read unquoted (`Source Sans 3` is not a valid family name),
+    // a stylesheet that was not linked, a file that did not load. The mood
+    // still looks fine on the machine that has the face installed, and looks
+    // wrong everywhere else — so the only honest place to catch it is here,
+    // against the file the library actually ships.
+    if (r.shipped && !r.honored) {
+      fontErrors.push(
+        `moods/${r.id}: 声明的 ${r.declared} 已经在 fonts/ 里自托管，但浏览器没有画它（实绘 ${r.painted.join("/") || "无"}）`,
+      );
     }
   }
 
@@ -195,5 +260,10 @@ export async function checkStyle() {
     rmSync(profileDir, { recursive: true, force: true });
   } catch {}
 
-  return { rows, errors, honored: rows.filter((r) => r.honored).length };
+  return {
+    rows,
+    errors,
+    fontErrors,
+    honored: rows.filter((r) => r.honored).length,
+  };
 }

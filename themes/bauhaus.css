@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Futura, Century Gothic, system-ui, sans-serif;
+  --um-font-family: "Futura", "Century Gothic", system-ui, sans-serif;
   --um-shadow-base: 4px 4px 0 0 #1c1c1c;
   --um-shadow-button: 3px 3px 0 0 #1c1c1c;
   --um-border-width: 3px;

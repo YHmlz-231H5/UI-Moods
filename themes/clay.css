@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: DM Sans, system-ui, sans-serif;
+  --um-font-family: "DM Sans", system-ui, sans-serif;
   --um-shadow-base: 0 10px 28px rgba(70,50,30,0.1), 0 1px 0 rgba(255,255,255,0.35) inset;
   --um-shadow-button: inset 0 -2px 0 rgba(80,60,40,0.08), 0 1px 0 rgba(255,255,255,0.4);
   --um-border-width: 0;

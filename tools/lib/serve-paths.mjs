@@ -47,6 +47,10 @@ export function resolveServedPath(root, pathname) {
     pathname.startsWith("/components/") ||
     pathname.startsWith("/css/") ||
     pathname.startsWith("/themes/") ||
+    // The typefaces the moods declare, self-hosted. A page that paints a
+    // mood needs the face behind it, and the face is a file in the
+    // repository like any other.
+    pathname.startsWith("/fonts/") ||
     pathname.startsWith("/tokens/") ||
     pathname.startsWith("/site/") ||
     pathname.startsWith("/types/")

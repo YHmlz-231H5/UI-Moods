@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: IBM Plex Mono, JetBrains Mono, Consolas, monospace;
+  --um-font-family: "IBM Plex Mono", "JetBrains Mono", "Consolas", monospace;
   --um-shadow-base: 0 4px 18px rgba(0,0,0,0.5);
   --um-shadow-button: none;
   --um-border-width: 1px;

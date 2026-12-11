@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Nunito Sans, Inter, system-ui, sans-serif;
+  --um-font-family: "Nunito Sans", "Inter", system-ui, sans-serif;
   --um-shadow-base: 0 8px 24px rgba(47,125,79,0.12);
   --um-shadow-button: 0 2px 8px rgba(47,125,79,0.14);
   --um-border-width: 1px;

@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: JetBrains Mono, ui-monospace, monospace;
+  --um-font-family: "JetBrains Mono", ui-monospace, monospace;
   --um-shadow-base: none;
   --um-shadow-button: none;
   --um-border-width: 1px;

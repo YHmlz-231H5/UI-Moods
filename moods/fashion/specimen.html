@@ -17,8 +17,14 @@
       <a class="s-nav__link" href="../eco/specimen.html">← Eco</a>
     <a class="s-nav__link" href="../finance/specimen.html">Finance →</a> is filled with the two neighbouring moods in registry order,
       so the page says where it sits in the registry.
+    - The typefaces the moods declare are self-hosted:  points at
+      fonts/fonts.css, which carries the @font-face rules. Without it the
+      specimen paints in whatever the machine happens to have, which is how
+      twenty-nine of the thirty-two moods were painting a font that was not
+      theirs.
     - No inline executable scripts (community mood safety).
   -->
+  
   <style id="mood-tokens">
     :root {
       --mood-colors-bg: #ffffff;
@@ -37,7 +43,7 @@
       --mood-colors-on-ok-solid: #ffffff;
       --mood-colors-on-warn-solid: #000000;
       --mood-colors-on-danger-solid: #ffffff;
-      --mood-typography-family: Didot, Bodoni MT, Georgia, serif;
+      --mood-typography-family: "Didot", "Bodoni MT", "Georgia", serif;
       --mood-typography-display-size: 52px;
       --mood-typography-title-size: 18px;
       --mood-typography-body-size: 14px;

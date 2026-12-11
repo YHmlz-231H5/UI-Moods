@@ -31,7 +31,30 @@ function readSections(sectionsDir) {
     .join("\n\n");
 }
 
-function buildSpecimen(tokens, shell) {
+/**
+ * The typeface the specimen needs, and the link that brings it.
+ *
+ * The faces are self-hosted in fonts/, and every mood that declares one gets
+ * a `<link>` to the stylesheet that declares it. The stylesheet holds the
+ * @font-face rules for every family, and a url inside it is relative to the
+ * stylesheet itself — so the specimen links `../../fonts/fonts.css` and the
+ * faces are found next to it, whatever depth the page sits at.
+ *
+ * A mood whose family is a system face (Georgia, Verdana) needs no link: the
+ * machine has it, or falls back the way it always did.
+ */
+function fontLinkFor(tokens, depth) {
+  const declared = (tokens.typography?.family ?? "").split(",")[0].replace(/['"]/g, "").trim();
+  const manifestPath = join(root, "fonts", "manifest.json");
+  if (!existsSync(manifestPath)) return "";
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const shipped = manifest.families.some((f) => f.family === declared);
+  if (!shipped) return "";
+  const prefix = "../".repeat(depth);
+  return `  <link rel="stylesheet" href="${prefix}fonts/fonts.css" />`;
+}
+
+function buildSpecimen(tokens, shell, depth = 2) {
   const vars = buildCssVars(tokens);
   const rootBlock = `    :root {\n${vars}\n    }`;
 
@@ -41,7 +64,8 @@ function buildSpecimen(tokens, shell) {
     .replaceAll(
       "{{keywords}}",
       () => (Array.isArray(tokens.meta?.keywords) ? tokens.meta.keywords.join(" · ") : ""),
-    );
+    )
+    .replaceAll("{{fontLink}}", () => fontLinkFor(tokens, depth));
 
   const styleRe = /(<style id="mood-tokens">)[\s\S]*?(<\/style>)/;
   if (!styleRe.test(html)) {
@@ -180,7 +204,7 @@ for (const id of ids) {
   }
   const tokens = JSON.parse(readFileSync(tokensPath, "utf8").replace(/^\uFEFF/, ""));
   const withSiblings = shell.replaceAll("{{siblings}}", () => siblingLinks(id));
-  const html = injectArtwork(buildSpecimen(tokens, injectSections(withSiblings, sections)));
+  const html = injectArtwork(buildSpecimen(tokens, injectSections(withSiblings, sections), 2));
   writeFileSync(join(moodDir, "specimen.html"), html, "utf8");
   console.log(`moods/${id}/specimen.html: written`);
 }

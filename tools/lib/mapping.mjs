@@ -32,6 +32,67 @@ export function kebabCase(value) {
   return value.replace(/[A-Z]/g, (ch) => "-" + ch.toLowerCase());
 }
 
+/**
+ * The generic family keywords.
+ *
+ * These are not family names: `sans-serif` is a instruction to the browser,
+ * not a request for a font called "sans-serif". Quoting one turns it into a
+ * request for a font that does not exist, and the fallback chain stops
+ * working — the page paints in whatever the browser's last resort is.
+ */
+const GENERIC_FAMILIES = new Set([
+  "serif",
+  "sans-serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "system-ui",
+  "ui-serif",
+  "ui-sans-serif",
+  "ui-monospace",
+  "ui-rounded",
+  "math",
+  "emoji",
+  "fangsong",
+  "-apple-system",
+  "inherit",
+  "initial",
+  "unset",
+  "revert",
+]);
+
+/**
+ * A family list, written the way CSS can actually read it.
+ *
+ * A family name is a sequence of identifiers, and an identifier cannot start
+ * with a digit — so `font-family: Source Sans 3, Inter, system-ui, sans-serif`
+ * is not a valid declaration at all. The browser drops the whole rule, and
+ * the page paints in whatever it painted in before. Measured on this
+ * repository: the medical mood declared Source Sans 3 and painted Noto Sans
+ * SC — the machine's default — for exactly this reason, while the other
+ * thirty-one moods were fine because none of them had a digit in the name.
+ *
+ * Quoting every real family fixes it and changes nothing else. The generic
+ * keywords stay unquoted, because quoting them would break the fallback.
+ */
+export function cssFamilyList(value) {
+  return String(value)
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      if (/^["'].*["']$/.test(part)) return part;
+      if (GENERIC_FAMILIES.has(part.toLowerCase())) return part;
+      return `"${part.replace(/["\\]/g, "\\$&")}"`;
+    })
+    .join(", ");
+}
+
+/** Is this token a family list? */
+function isFamilyToken(group, key) {
+  return group === "typography" && key === "family";
+}
+
 const REF_RE = /^\{([a-zA-Z][a-zA-Z0-9_]*)\.([a-zA-Z][a-zA-Z0-9_]*)\}$/;
 
 /**
@@ -293,7 +354,8 @@ export function buildCssVars(tokens) {
     for (const [key, value] of Object.entries(obj)) {
       if (SKIP_FIELDS.has(key)) continue;
       if (typeof value !== "string" && typeof value !== "number") continue;
-      lines.push(`      --mood-${group}-${kebabCase(key)}: ${value};`);
+      const out = isFamilyToken(group, key) ? cssFamilyList(value) : value;
+      lines.push(`      --mood-${group}-${kebabCase(key)}: ${out};`);
     }
   }
   for (const [name, value] of componentVars(tokens)) {

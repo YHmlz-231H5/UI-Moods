@@ -1,0 +1,300 @@
+{
+  "generated": "2026-12-11T09:45:23.895Z",
+  "license": "OFL-1.1",
+  "families": [
+    {
+      "family": "M PLUS Rounded 1c",
+      "form": "static",
+      "moods": [
+        "anime"
+      ],
+      "files": [
+        "m-plus-rounded-1c-400.woff2",
+        "m-plus-rounded-1c-500.woff2",
+        "m-plus-rounded-1c-700.woff2"
+      ],
+      "bytes": 66832
+    },
+    {
+      "family": "Newsreader",
+      "form": "variable",
+      "moods": [
+        "archive"
+      ],
+      "files": [
+        "newsreader-var.woff2"
+      ],
+      "bytes": 58084
+    },
+    {
+      "family": "Outfit",
+      "form": "variable",
+      "moods": [
+        "aurora"
+      ],
+      "files": [
+        "outfit-var.woff2"
+      ],
+      "bytes": 32292
+    },
+    {
+      "family": "Jost",
+      "form": "variable",
+      "moods": [
+        "bauhaus"
+      ],
+      "files": [
+        "jost-var.woff2"
+      ],
+      "bytes": 26576
+    },
+    {
+      "family": "Barlow Condensed",
+      "form": "static",
+      "moods": [
+        "blueprint"
+      ],
+      "files": [
+        "barlow-condensed-400.woff2",
+        "barlow-condensed-500.woff2",
+        "barlow-condensed-600.woff2",
+        "barlow-condensed-700.woff2"
+      ],
+      "bytes": 87340
+    },
+    {
+      "family": "Archivo Black",
+      "form": "static",
+      "moods": [
+        "brutal"
+      ],
+      "files": [
+        "archivo-black-400.woff2"
+      ],
+      "bytes": 18604
+    },
+    {
+      "family": "DM Sans",
+      "form": "variable",
+      "moods": [
+        "clay"
+      ],
+      "files": [
+        "dm-sans-var.woff2"
+      ],
+      "bytes": 36932
+    },
+    {
+      "family": "Inter",
+      "form": "variable",
+      "moods": [
+        "corporate",
+        "ios",
+        "monochrome",
+        "nordic"
+      ],
+      "files": [
+        "inter-var.woff2"
+      ],
+      "bytes": 48368
+    },
+    {
+      "family": "IBM Plex Mono",
+      "form": "static",
+      "moods": [
+        "crypto",
+        "night"
+      ],
+      "files": [
+        "ibm-plex-mono-400.woff2",
+        "ibm-plex-mono-500.woff2",
+        "ibm-plex-mono-600.woff2",
+        "ibm-plex-mono-700.woff2"
+      ],
+      "bytes": 60024
+    },
+    {
+      "family": "Nunito Sans",
+      "form": "variable",
+      "moods": [
+        "eco"
+      ],
+      "files": [
+        "nunito-sans-var.woff2"
+      ],
+      "bytes": 31076
+    },
+    {
+      "family": "Playfair Display",
+      "form": "variable",
+      "moods": [
+        "fashion"
+      ],
+      "files": [
+        "playfair-display-var.woff2"
+      ],
+      "bytes": 38404
+    },
+    {
+      "family": "IBM Plex Sans",
+      "form": "variable",
+      "moods": [
+        "finance"
+      ],
+      "files": [
+        "ibm-plex-sans-var.woff2"
+      ],
+      "bytes": 45712
+    },
+    {
+      "family": "Poppins",
+      "form": "static",
+      "moods": [
+        "food"
+      ],
+      "files": [
+        "poppins-400.woff2",
+        "poppins-500.woff2",
+        "poppins-600.woff2",
+        "poppins-700.woff2"
+      ],
+      "bytes": 31448
+    },
+    {
+      "family": "Klee One",
+      "form": "static",
+      "moods": [
+        "forest"
+      ],
+      "files": [
+        "klee-one-400.woff2",
+        "klee-one-600.woff2"
+      ],
+      "bytes": 71676
+    },
+    {
+      "family": "Rajdhani",
+      "form": "static",
+      "moods": [
+        "gaming"
+      ],
+      "files": [
+        "rajdhani-400.woff2",
+        "rajdhani-500.woff2",
+        "rajdhani-600.woff2",
+        "rajdhani-700.woff2"
+      ],
+      "bytes": 61480
+    },
+    {
+      "family": "Space Grotesk",
+      "form": "variable",
+      "moods": [
+        "glass"
+      ],
+      "files": [
+        "space-grotesk-var.woff2"
+      ],
+      "bytes": 22288
+    },
+    {
+      "family": "JetBrains Mono",
+      "form": "variable",
+      "moods": [
+        "instrument"
+      ],
+      "files": [
+        "jetbrains-mono-var.woff2"
+      ],
+      "bytes": 31432
+    },
+    {
+      "family": "Cormorant Garamond",
+      "form": "variable",
+      "moods": [
+        "luxury"
+      ],
+      "files": [
+        "cormorant-garamond-var.woff2"
+      ],
+      "bytes": 37640
+    },
+    {
+      "family": "Source Sans 3",
+      "form": "variable",
+      "moods": [
+        "medical"
+      ],
+      "files": [
+        "source-sans-3-var.woff2"
+      ],
+      "bytes": 28872
+    },
+    {
+      "family": "Orbitron",
+      "form": "variable",
+      "moods": [
+        "neon"
+      ],
+      "files": [
+        "orbitron-var.woff2"
+      ],
+      "bytes": 11800
+    },
+    {
+      "family": "Quicksand",
+      "form": "variable",
+      "moods": [
+        "pastel"
+      ],
+      "files": [
+        "quicksand-var.woff2"
+      ],
+      "bytes": 28244
+    },
+    {
+      "family": "Noto Sans JP",
+      "form": "variable",
+      "moods": [
+        "sakura"
+      ],
+      "files": [
+        "noto-sans-jp-var.woff2"
+      ],
+      "bytes": 24624
+    },
+    {
+      "family": "Montserrat",
+      "form": "variable",
+      "moods": [
+        "travel"
+      ],
+      "files": [
+        "montserrat-var.woff2"
+      ],
+      "bytes": 37956
+    },
+    {
+      "family": "VT323",
+      "form": "static",
+      "moods": [
+        "vaporwave"
+      ],
+      "files": [
+        "vt323-400.woff2"
+      ],
+      "bytes": 17936
+    },
+    {
+      "family": "Share Tech Mono",
+      "form": "static",
+      "moods": [
+        "verdant"
+      ],
+      "files": [
+        "share-tech-mono-400.woff2"
+      ],
+      "bytes": 13500
+    }
+  ]
+}

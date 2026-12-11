@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Quicksand, Nunito, system-ui, sans-serif;
+  --um-font-family: "Quicksand", "Nunito", system-ui, sans-serif;
   --um-shadow-base: 0 10px 30px rgba(120,100,140,0.10);
   --um-shadow-button: 0 4px 12px rgba(120,100,140,0.12);
   --um-border-width: 1px;

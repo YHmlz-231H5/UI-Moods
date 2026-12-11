@@ -16,6 +16,12 @@
     screen's own tokens come from — so the two layers cannot disagree about
     what a mood looks like.
   -->
+  <!--
+    The faces come first: the mood declares a typeface, and the typefaces are
+    self-hosted in fonts/. Without this the screen paints in whatever the
+    machine happens to have.
+  -->
+  <link rel="stylesheet" href="../../../fonts/fonts.css" />
   <link rel="stylesheet" href="../../../themes/finance.css" />
   <link rel="stylesheet" href="../../../components/um-components.css" />
   <style id="mood-tokens">
@@ -36,7 +42,7 @@
       --mood-colors-on-ok-solid: #0e1116;
       --mood-colors-on-warn-solid: #0e1116;
       --mood-colors-on-danger-solid: #0e1116;
-      --mood-typography-family: IBM Plex Sans, Inter, system-ui, sans-serif;
+      --mood-typography-family: "IBM Plex Sans", "Inter", system-ui, sans-serif;
       --mood-typography-display-size: 40px;
       --mood-typography-title-size: 16px;
       --mood-typography-body-size: 14px;

@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Poppins, Nunito, system-ui, sans-serif;
+  --um-font-family: "Poppins", "Nunito", system-ui, sans-serif;
   --um-shadow-base: 0 10px 30px rgba(232,89,12,0.14);
   --um-shadow-button: 0 4px 12px rgba(232,89,12,0.18);
   --um-border-width: 1px;

@@ -79,6 +79,12 @@ function renderScreen(app, screen, tokens, appCss, prefix, moodId) {
     screen's own tokens come from — so the two layers cannot disagree about
     what a mood looks like.
   -->
+  <!--
+    The faces come first: the mood declares a typeface, and the typefaces are
+    self-hosted in fonts/. Without this the screen paints in whatever the
+    machine happens to have.
+  -->
+  <link rel="stylesheet" href="${prefix}fonts/fonts.css" />
   <link rel="stylesheet" href="${prefix}themes/${moodId}.css" />
   <link rel="stylesheet" href="${prefix}components/um-components.css" />
   <style id="mood-tokens">

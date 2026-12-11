@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Outfit, Inter, system-ui, sans-serif;
+  --um-font-family: "Outfit", "Inter", system-ui, sans-serif;
   --um-shadow-base: 0 14px 44px rgba(0,20,40,0.6);
   --um-shadow-button: 0 0 16px rgba(94,234,212,0.3);
   --um-border-width: 1px;

@@ -4,16 +4,20 @@
 //   node tools/audit-style.mjs
 //
 // The typeface each mood actually painted, and the readability of the text
-// inside its drawings. The library ships no font files and forbids a CDN, so
-// the first reading is a report about the machine; the second is a gate.
+// inside its drawings.
+//
+// The typefaces are self-hosted in fonts/, so the first reading is a gate and
+// not a report about the machine: a mood whose declared face is in the
+// repository and still does not get painted is a broken library, and the
+// audit fails. The moods that declare a face only macOS has are the ones
+// still waiting for their stand-in.
 //
 // The exit code is 1 when a mood's own copy stops being readable inside a
-// drawing. A typeface the machine does not have is not a failure — it is the
-// machine, not the library.
+// drawing, and when a self-hosted face fails to be painted.
 
 import { checkStyle } from "./lib/style-audit.mjs";
 
-const { rows, errors, honored, skipped } = await checkStyle();
+const { rows, errors, fontErrors, honored, skipped } = await checkStyle();
 
 if (skipped) {
   console.log("audit-style: SKIPPED (no browser found)");
@@ -47,11 +51,16 @@ if (errors.length) {
   const worstAll = Math.min(...rows.map((r) => r.svgWorst?.ratio ?? 99));
   console.log(`audit-style: PASS (${rows.length} 套，图形内文字最低 ${worstAll}:1)`);
 }
+
+if (fontErrors.length) {
+  console.log(`\n自托管字体没有生效 (${fontErrors.length} 处):`);
+  for (const e of fontErrors) console.log(`  - ${e}`);
+}
 console.log(
   `字体: ${honored}/${rows.length} 套命中自己声明的字体。` +
     (honored === rows.length
       ? "全部命中。"
-      : "其余落进回退链 —— 本库不附带字体文件、且禁用 CDN，所以这是机器上有没有装的问题，不是库的问题。"),
+      : "其余声明的是本机没有的字体（macOS 专属），等换上仓库里已自托管的替代字体。"),
 );
 
-process.exit(errors.length ? 1 : 0);
+process.exit(errors.length || fontErrors.length ? 1 : 0);

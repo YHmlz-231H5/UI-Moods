@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Share Tech Mono, 'JetBrains Mono', ui-monospace, monospace;
+  --um-font-family: "Share Tech Mono", 'JetBrains Mono', ui-monospace, monospace;
   --um-shadow-base: inset 0 0 0 1px rgba(57,255,138,0.04);
   --um-shadow-button: none;
   --um-border-width: 1px;

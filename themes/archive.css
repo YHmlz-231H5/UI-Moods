@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Newsreader, Georgia, serif;
+  --um-font-family: "Newsreader", "Georgia", serif;
   --um-shadow-base: 0 1px 0 #efe6d8, 0 8px 20px rgba(80,60,30,0.05);
   --um-shadow-button: none;
   --um-border-width: 1px;

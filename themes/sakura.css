@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Hiragino Sans, PingFang SC, Microsoft YaHei, sans-serif;
+  --um-font-family: "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
   --um-shadow-base: 0 8px 28px rgba(224,96,126,0.14);
   --um-shadow-button: 0 3px 10px rgba(224,96,126,0.16);
   --um-border-width: 1px;

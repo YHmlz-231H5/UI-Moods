@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Barlow Condensed, 'Space Grotesk', sans-serif;
+  --um-font-family: "Barlow Condensed", 'Space Grotesk', sans-serif;
   --um-shadow-base: 0 0 0 1px rgba(160,200,255,0.18);
   --um-shadow-button: none;
   --um-border-width: 1px;

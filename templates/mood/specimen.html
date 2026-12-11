@@ -16,8 +16,14 @@
     - Placeholders {{id}} / {{name}} / {{keywords}} are filled by build-specimen.
       {{siblings}} is filled with the two neighbouring moods in registry order,
       so the page says where it sits in the registry.
+    - The typefaces the moods declare are self-hosted: {{fontLink}} points at
+      fonts/fonts.css, which carries the @font-face rules. Without it the
+      specimen paints in whatever the machine happens to have, which is how
+      twenty-nine of the thirty-two moods were painting a font that was not
+      theirs.
     - No inline executable scripts (community mood safety).
   -->
+  {{fontLink}}
   <style id="mood-tokens">
     /* TEMPLATE DEFAULTS — replaced by build-specimen from tokens.json */
     :root {

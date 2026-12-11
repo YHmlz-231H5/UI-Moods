@@ -10,6 +10,7 @@
 
 import { readFileSync } from "node:fs";
 import { mix, weakenShadow, foregroundOn, mixUntil, fadeUntil, flattenStack, parseColor, toHex, veil } from "./ramp.mjs";
+import { cssFamilyList } from "./mapping.mjs";
 
 /** Read the role contract. */
 export function loadContract(path) {
@@ -215,7 +216,11 @@ function themeDeclarations(values, contract) {
   const prefix = contract.prefix ?? "--um";
   const lines = [];
   for (const [name, value] of values) {
-    lines.push(`  ${prefix}-${name}: ${value};`);
+    // The family list is quoted on the way out: a family whose name carries a
+    // digit cannot be written unquoted without making the whole declaration
+    // invalid, and an invalid declaration is a declaration the browser drops.
+    const out = name === "font-family" ? cssFamilyList(value) : value;
+    lines.push(`  ${prefix}-${name}: ${out};`);
   }
   const absent = contract.optionalAbsent ?? {};
   for (const name of contract.optional ?? []) {

@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Cormorant Garamond, Georgia, serif;
+  --um-font-family: "Cormorant Garamond", "Georgia", serif;
   --um-shadow-base: 0 18px 50px rgba(20,20,15,0.06);
   --um-shadow-button: none;
   --um-border-width: 0.5px;

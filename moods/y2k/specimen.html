@@ -16,8 +16,14 @@
     - Placeholders y2k / Y2K / y2k · chrome · bubble · gradient are filled by build-specimen.
       <a class="s-nav__link" href="../verdant/specimen.html">← Verdant</a> is filled with the two neighbouring moods in registry order,
       so the page says where it sits in the registry.
+    - The typefaces the moods declare are self-hosted:  points at
+      fonts/fonts.css, which carries the @font-face rules. Without it the
+      specimen paints in whatever the machine happens to have, which is how
+      twenty-nine of the thirty-two moods were painting a font that was not
+      theirs.
     - No inline executable scripts (community mood safety).
   -->
+  
   <style id="mood-tokens">
     :root {
       --mood-colors-bg: #e9f2ff;
@@ -36,7 +42,7 @@
       --mood-colors-on-ok-solid: #0b0b18;
       --mood-colors-on-warn-solid: #0b0b18;
       --mood-colors-on-danger-solid: #0b0b18;
-      --mood-typography-family: Verdana, Trebuchet MS, system-ui, sans-serif;
+      --mood-typography-family: "Verdana", "Trebuchet MS", system-ui, sans-serif;
       --mood-typography-display-size: 44px;
       --mood-typography-title-size: 17px;
       --mood-typography-body-size: 14px;

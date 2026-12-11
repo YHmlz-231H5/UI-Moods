@@ -91,6 +91,18 @@ Using the **component library** in your own project is a different door:
 <button class="um-button um-button--primary">Save</button>
 ```
 
+The typefaces the moods declare are **self-hosted in `fonts/`** — the library
+forbids a CDN, so the faces travel with the package instead of being fetched
+from a font host. Link them before the stylesheet that uses them:
+
+```html
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="themes/glass.css">
+```
+
+Without that line the theme still renders, in whatever typeface the machine
+happens to have.
+
 See [Using it in your own project](#using-it-in-your-own-project).
 
 > Distribution model (v1): **GitHub-first, npm-ready**. `npx ui-moods …` works

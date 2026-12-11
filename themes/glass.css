@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Space Grotesk, system-ui, sans-serif;
+  --um-font-family: "Space Grotesk", system-ui, sans-serif;
   --um-shadow-base: 0 12px 36px rgba(5,5,20,0.4);
   --um-shadow-button: inset 0 1px 0 rgba(255,255,255,0.16);
   --um-border-width: 1px;

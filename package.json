@@ -53,6 +53,7 @@
     "components/",
     "css/",
     "themes/",
+    "fonts/",
     "vue/",
     "types/",
     "tokens/",

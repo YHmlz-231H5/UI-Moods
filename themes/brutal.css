@@ -41,7 +41,7 @@
   --um-font-weight-regular: 400;
   --um-font-weight-medium: 500;
   --um-font-weight-bold: 600;
-  --um-font-family: Archivo Black, Arial Black, system-ui, sans-serif;
+  --um-font-family: "Archivo Black", "Arial Black", system-ui, sans-serif;
   --um-shadow-base: 6px 6px 0 0 #000000;
   --um-shadow-button: 4px 4px 0 0 #000000;
   --um-border-width: 2px;
