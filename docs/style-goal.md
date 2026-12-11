@@ -1,0 +1,173 @@
+# Style goal · v1.2
+
+*What this file is:* the goal for the style side of UI-Moods — the moods,
+their tokens, their type, and the instruments that measure them. It states
+where the style side stands today, what "done" means, and how each milestone
+will be checked. Every number in it was measured by a tool in this
+repository, and the tool that measured it is named.
+
+Scope: the **style** side — 32 moods, their tokens, their specimens, the
+theme and app pack generated from them, and the instruments that measure
+those. The component library's API coverage is tracked elsewhere
+(`docs/library-owned.md`, `docs/ep-api-parity.md`).
+
+---
+
+## The goal
+
+> Turn UI-Moods from *32 skins that look good* into *32 style systems that
+> can be shipped*: every skin is readable in the artefacts a user actually
+> sees, is distinguishable from its neighbours there, and can be applied by
+> an agent without the agent inventing a colour — and every one of those
+> properties is held by a gate that CI runs.
+
+Three words carry the goal: **readable**, **distinguishable**, **applicable**.
+Each has an instrument, each has a floor, and each floor is checked in CI.
+
+### Why this goal, and not the previous one
+
+The previous goal was "ship the library". That goal is met — the library is
+out — and it no longer says anything about whether what it ships is good.
+The style side now has its properties measured, so the interesting work is
+the part that is **not yet true**:
+
+| Property | Measured today | Floor | State |
+| --- | --- | --- | --- |
+| Readable — the 102-role contract, all 32 moods | worst pair 4.55:1 | 4.5:1 | **held** (`tools/audit-contrast.mjs`) |
+| Readable — what the browser really paints | worst 4.47:1 on a travel link | 4.5:1 | **one regression found and fixed** (`tools/pixel-contrast-audit.mjs`) |
+| Distinguishable — two specimens side by side | 496 pairs, lowest **17.29**, median 67.09 | 15 | **held** (`tools/audit-distinctness.mjs`) |
+| Distinguishable — two *screens* side by side | not measured | 25 | **no instrument exists** |
+| Applicable — every mood answers the same questions | 22 of 32 moods have a different component shape | 0 odd | **not held** (`tools/audit-vocabulary.mjs`) |
+| Applicable — a gate runs on every change | CI runs `validate` only | every gate | **not held** (`npm run verify` exists now, CI switched) |
+
+### A correction worth recording
+
+An earlier draft of this goal listed "15 pairs of unreadable secondary text"
+as a gap. That reading was wrong, and the way it was wrong is the point: it
+measured the **mood token layer** (`colors.muted` on `colors.bg`) and called
+the result a defect of the product.
+
+The shipped system does not paint that pair. `tokens/roles.json` derives
+`text-secondary` from `colors.muted` with a `contrast` operation, moved
+toward the text colour until it clears 4.5:1 against every surface it can
+land on. The contract's own note says it plainly: *"The mood owns a muted
+colour chosen for looks, and it is often below 4.5:1 as text. The library
+does not change the mood; it moves this role toward the text colour just far
+enough to read."* The same applies to `color-primary-text` — the contract
+already says that brutal's yellow is *"readable as a fill, unreadable as
+text"*.
+
+The rule this repository keeps re-learning, now written down: **measure the
+layer that paints.** A number about a token that no surface ever uses is a
+number about nothing.
+
+---
+
+## Milestones
+
+### M1 · The semantic layer answers one question the same way everywhere
+
+An agent reading `moods/<id>/tokens.json` must get the same answer for
+"what does a danger button look like in this mood" whichever mood it opens.
+
+Today it does not:
+
+- **Three dialects of the danger button.** 16 moods draw it as an outline
+  (transparent ground, danger text, danger border); 6 draw it solid (danger
+  ground, text on it); `archive` draws it as a soft tint with its own
+  `dangerSoft` and `dangerBorder`; and `clay` and `luxury` declare no
+  danger button at all.
+- **The solid variant uses the wrong foreground.** Those 6 moods point the
+  button at `{colors.onAccent}` — the foreground for the *accent* fill, not
+  for the danger fill. On `anime` that is white on `#ff5c6a`: **3.00:1**. On
+  `y2k`, **3.21:1**. Both are unreadable, and both are readable if the
+  foreground is `onDangerSolid` (4.90:1 and 6.08:1).
+- **22 of 32 moods have a different component shape** from the majority —
+  a `radius` here, a `backdropFilter` there, a missing slot somewhere else.
+
+**Acceptance.** `tools/audit-vocabulary.mjs` reports **0 odd shapes and 1
+dialect** across the 32 moods; every mood declares a danger button, and its
+foreground clears 4.5:1 on its own fill.
+
+*Open decision:* which of the dialects becomes the registry's. The
+comparison is on `danger-compare.html`; the measurement already rules two of
+the four out — the outline variant's text reads at 3.58:1 on `clay`'s
+ground, and the plain soft variant at 3.12:1 on `corporate`'s. What is left
+is **solid** (a red button) and **soft with a derived text colour** (a
+quiet tinted button that still reads).
+
+### M2 · Distinguishability is measured where people look
+
+A specimen is a poster. A product is a screen. The metric must cover both,
+with the same definition.
+
+- The distinctness instrument runs over the app pack's 60 screens and the
+  component pages, using the same module (`tools/lib/distinctness.mjs`).
+- The app floor is **25**: a screen pair below it fails the gate, the way a
+  specimen pair below 15 does now.
+- The pairs the instrument finds are split the way the last seven rounds
+  were split — by token edits, keeping each mood's identity.
+
+**Acceptance.** `tools/audit-distinctness.mjs --scope apps` prints the worst
+ten screen pairs and exits non-zero when the lowest is under the floor.
+
+### M3 · One command proves it, and CI runs it
+
+A contributor must be able to run one command and know the style side is
+intact — locally and in CI.
+
+- `npm run verify` runs, in order: `validate`, the vocabulary audit, the
+  102-role contract, the pixel contrast audit, axe over every page, and the
+  distinctness measurement. Cheap checks first, so a broken registry fails
+  in seconds rather than minutes.
+- CI runs `npm run verify` — with Chrome installed, because four of the six
+  gates paint pages in a real browser. A gate that cannot run is not a gate.
+
+This milestone exists because of a concrete miss: a palette change of mine
+put a travel link at **4.47:1** — under the 4.5 bar — and every gate CI ran
+was green. The pixel audit found it; CI never called it.
+
+**Acceptance.** One green run, locally and in CI, from a clean checkout.
+
+### M4 · The system is handed over, not just shipped
+
+- The contribution guide documents the full path for adding a mood: the
+  template, the token roles, the checklist, and the gates a new mood has to
+  pass.
+- The host guide documents how an agent should pick a role and apply a mood.
+- The type strategy is written down: 26 families are self-hosted as latin
+  subsets, and CJK glyphs are deliberately left to the system stack. A
+  document that says so is a decision; a document that stays silent is a
+  surprise waiting to happen.
+- Publishing the package is a separate decision, taken when M1–M3 hold.
+
+**Acceptance.** A contributor follows the guide and lands a new mood that
+passes `npm run verify` without asking a question.
+
+---
+
+## How this goal is kept honest
+
+- **One definition per measurement.** The distinctness metric lives in
+  `tools/lib/distinctness.mjs` and is imported by every probe that quotes a
+  number. A figure from two instruments is not a comparison.
+- **Every instrument proves itself before it measures.** The distinctness
+  audit checks a picture against itself (must be 0), a green mood against a
+  pink one (must not be 0), and a neon mood against a brutal one (must be
+  high). The vocabulary audit checks that it can find a role the contract
+  never names. A number that cannot fail is not a measurement.
+- **A floor is a regression guard, not a target.** The floors above are set
+  below today's measurement so an ordinary change does not fail the gate,
+  and above the measurement that motivated them so a regression does.
+- **Nothing is claimed before it is measured.** The table above is what the
+  instruments report today, including the rows this goal has not fixed yet.
+
+---
+
+## What this goal does not ask for
+
+- A runtime theme switcher. The library ships tokens; what renders them is
+  the host's business.
+- 3D, particles or effect showcases. A mood has to be readable first.
+- More moods. Thirty-two is enough to be a registry; the twenty-third mood
+  is worth less than the first twenty being right.

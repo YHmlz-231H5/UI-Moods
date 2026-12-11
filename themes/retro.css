@@ -102,11 +102,11 @@
   --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 4px 4px 0 0 #3d3128;
   --um-shadow-lighter: 4px 4px 0 0 #3d3128;
-  --um-color-primary-text: #964f1d;
-  --um-color-success-text: #556920;
+  --um-color-primary-text: #944e1d;
+  --um-color-success-text: #556820;
   --um-color-warning-text: #7a5c1d;
-  --um-color-danger-text: #974e2b;
-  --um-color-info-text: #6e5f50;
+  --um-color-danger-text: #954e2b;
+  --um-color-info-text: #6d5e50;
   --um-color-primary-graphic: #c5631e;
   --um-focus-ring: #a5561d;
   --um-color-success-graphic: #678722;

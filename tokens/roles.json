@@ -605,7 +605,8 @@
       ],
       "target": 4.5,
       "mode": "atleast",
-      "doc": "The brand colour used as text — a text button, a link. Moved toward the text colour just far enough to read. It has to read on the page, on a floating overlay and inside a container5 on the overlay in four themes. The brutal accent is a bright yellow on a light page: readable as a fill, unreadable as text."
+      "doc": "The brand colour used as text — a text button, a link. Moved toward the text colour just far enough to read. It has to read on the page, on a floating overlay and inside a container5 on the overlay in four themes. The brutal accent is a bright yellow on a light page: readable as a fill, unreadable as text.",
+      "margin": 0.05
     },
     "color-success-text": {
       "op": "contrast",
@@ -618,7 +619,8 @@
       ],
       "target": 4.5,
       "mode": "atleast",
-      "doc": "The success colour used as text. Derived against the page, the overlay and the container together"
+      "doc": "The success colour used as text. Derived against the page, the overlay and the container together",
+      "margin": 0.05
     },
     "color-warning-text": {
       "op": "contrast",
@@ -631,7 +633,8 @@
       ],
       "target": 4.5,
       "mode": "atleast",
-      "doc": "The warning colour used as text. Derived against the page, the overlay and the container together"
+      "doc": "The warning colour used as text. Derived against the page, the overlay and the container together",
+      "margin": 0.05
     },
     "color-danger-text": {
       "op": "contrast",
@@ -644,7 +647,8 @@
       ],
       "target": 4.5,
       "mode": "atleast",
-      "doc": "The danger colour used as text. Derived against the page, the overlay and the container together"
+      "doc": "The danger colour used as text. Derived against the page, the overlay and the container together",
+      "margin": 0.05
     },
     "color-info-text": {
       "op": "contrast",
@@ -657,7 +661,8 @@
       ],
       "target": 4.5,
       "mode": "atleast",
-      "doc": "The info colour used as text. Derived against the page, the overlay and the container together"
+      "doc": "The info colour used as text. Derived against the page, the overlay and the container together",
+      "margin": 0.05
     },
     "color-primary-graphic": {
       "op": "contrast",

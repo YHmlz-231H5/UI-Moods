@@ -101,10 +101,10 @@
   --um-bg-scrim: rgba(0, 0, 0, 0.55);
   --um-shadow-light: 0 10px 30px rgba(28, 28, 30, 0.040);
   --um-shadow-lighter: 0 10px 30px rgba(28, 28, 30, 0.020);
-  --um-color-primary-text: #0666d0;
-  --um-color-success-text: #29783e;
+  --um-color-primary-text: #0665ce;
+  --um-color-success-text: #29773d;
   --um-color-warning-text: #945c0e;
-  --um-color-danger-text: #c4332b;
+  --um-color-danger-text: #c2332b;
   --um-color-info-text: #68686c;
   --um-color-primary-graphic: #007aff;
   --um-focus-ring: #0273ef;

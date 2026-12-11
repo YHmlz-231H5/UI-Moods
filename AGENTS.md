@@ -433,6 +433,19 @@ The style registry is thirty-two moods. This section records what the browser
 actually paints for them, because several things the tokens say were not
 true on screen, and a rule written from the tokens would have been wrong.
 
+- **The goal and its gates live in `docs/style-goal.md`, and one command runs
+  them.** The goal is that every mood is readable in the artefacts a user
+  sees, distinguishable from its neighbours there, and applicable by an agent
+  without the agent inventing a colour — and that each of those has a gate.
+  `npm run verify` runs all of them: `validate`, the vocabulary audit, the
+  102-role contract, the pixel-contrast audit over what the browser really
+  paints, axe over every page, and the distinctness measurement over the
+  registry. CI runs the same command, with Chrome installed, because four of
+  the six gates paint pages in a real browser. **A gate that cannot run is
+  not a gate** — which is why the goal's file says what each instrument
+  measured and names the instrument, and why a number quoted anywhere means
+  the same thing everywhere.
+
 - **A mood's typeface is a wish, not a fact — unless the library ships it.**
   The library forbids a CDN, so a `typography.family` that the library does not
   ship is a name the machine may or may not have. Measured on a clean Windows
