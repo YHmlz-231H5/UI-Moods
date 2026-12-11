@@ -29,6 +29,7 @@ import { checkAppMigration } from "./lib/app-migration.mjs";
 import { checkOwnAudit } from "./lib/own-audit.mjs";
 import { checkScrim } from "./lib/scrim-audit.mjs";
 import { checkEmptyParts } from "./lib/empty-parts.mjs";
+import { checkStyle } from "./lib/style-audit.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ajv = new Ajv({ strict: false, allErrors: true });
@@ -610,6 +611,46 @@ function validateRegistry() {
     if (seen.has(m.id)) errors.push(`moods.json lists "${m.id}" more than once`);
     seen.add(m.id);
   }
+
+  // The registry and the mood's own tokens must agree.
+  //
+  // `moods.json` is what a reader and a host see; `moods/<id>/tokens.json` is
+  // what the mood actually is. The registry carries a copy of the name, the
+  // Chinese name, the appearance and the keywords, and a copy that has
+  // drifted is a copy that lies — the blueprint mood listed four keywords in
+  // the registry and five in its own tokens, and nothing said so.
+  //
+  // The tokens are the authority. The registry is a copy, and a copy that
+  // disagrees with its source is the defect.
+  for (const m of index.moods || []) {
+    const tokensPath = join(root, "moods", m.id, "tokens.json");
+    if (!existsSync(tokensPath)) continue;
+    const tokens = loadJson(tokensPath);
+    const meta = tokens.meta ?? {};
+    if (m.name !== meta.name) {
+      errors.push(`moods.json "${m.id}": name "${m.name}" but tokens.json says "${meta.name}"`);
+    }
+    if (m.nameZh !== meta.nameZh) {
+      errors.push(`moods.json "${m.id}": nameZh "${m.nameZh}" but tokens.json says "${meta.nameZh}"`);
+    }
+    if (m.appearance !== meta.appearance) {
+      errors.push(
+        `moods.json "${m.id}": appearance "${m.appearance}" but tokens.json says "${meta.appearance}"`,
+      );
+    }
+    if (m.version !== tokens.version) {
+      errors.push(
+        `moods.json "${m.id}": version "${m.version}" but tokens.json says "${tokens.version}"`,
+      );
+    }
+    const indexed = (m.keywords ?? []).join("|");
+    const owned = (meta.keywords ?? []).join("|");
+    if (indexed !== owned) {
+      errors.push(
+        `moods.json "${m.id}": keywords "${indexed}" but tokens.json says "${owned}"`,
+      );
+    }
+  }
   return errors;
 }
 
@@ -930,6 +971,26 @@ if (emptyParts.findings.length > 0 || emptyParts.failed.length > 0) {
   console.log(
     `empty-parts: PASS (${emptyParts.rendered} wrappers rendered empty, ` +
       `${emptyParts.allowed} parts allowed to stand empty — tools/audit-empty-parts.mjs)`,
+  );
+}
+
+// the style layer: the typeface each mood painted, and the text inside its
+// drawings. The HTML probes never looked inside an <svg>, and that is where
+// the chart's 10-pixel axis label was living below the bar in twenty of the
+// thirty-two moods.
+const styleAudit = await checkStyle();
+if (styleAudit.skipped) {
+  console.log("style: SKIPPED (no browser found)");
+} else if (styleAudit.errors.length > 0) {
+  failed++;
+  console.log(`style: FAIL (${styleAudit.errors.length} errors)`);
+  for (const e of styleAudit.errors) console.log(`  - ${e}`);
+} else {
+  const worst = Math.min(...styleAudit.rows.map((r) => r.svgWorst?.ratio ?? 99));
+  console.log(
+    `style: PASS (${styleAudit.rows.length} moods, text inside a drawing ` +
+      `${worst.toFixed(2)}:1 worst, ${styleAudit.honored}/${styleAudit.rows.length} ` +
+      `painted their declared typeface — tools/audit-style.mjs)`,
   );
 }
 

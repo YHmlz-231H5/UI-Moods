@@ -427,6 +427,68 @@ rather than guessed:
     content 4 878 pixels down; capped at 60vh it is 540 pixels, and the
     content starts at 636.
 
+## The style side, measured
+
+The style registry is thirty-two moods. This section records what the browser
+actually paints for them, because several things the tokens say were not
+true on screen, and a rule written from the tokens would have been wrong.
+
+- **A mood's typeface is a wish, not a fact.** The library ships no font
+  files and forbids a CDN, so every `typography.family` is a name the
+  machine may or may not have. Measured on a clean Windows machine:
+  **3 of 32** moods painted their declared face; the other 29 fell back,
+  and **18 of them landed on the same face** — Microsoft YaHei UI. A mood
+  that names Orbitron and renders in the same font as the mood that names
+  Inter is not a different style.
+  - The proof is `CSS.getPlatformFontsForNode`, which asks the browser
+    which platform font painted a node. **The computed `font-family` is
+    not evidence.** Chromium reports an unmatched family as the machine's
+    default CJK face: `font-family: "Definitely Not A Real Font 12345,
+    monospace"` computes to `"Noto Sans SC"`, exactly as a real
+    declaration does. A reading taken from the computed value cannot
+    distinguish "found" from "not found", and it made one mood look like
+    a hit that was not one.
+  - A `<link>` to a font CSS that was **injected after the page loaded**
+    is a race. The reading said "Orbitron" on one run and "Noto Sans SC"
+    on the next, which is why the first font experiment in this repository
+    measured nothing. Wait for the face, then read back what was painted.
+- **Type does not carry the distinctness; colour and shape do.** The
+  thirty-two specimens were scored pairwise on hue, lightness, chroma and
+  a perceptual hash — 496 pairs. Replacing every fallback with the mood's
+  own typeface moved the median score by **+0.1%** and the 10th percentile
+  by **−0.6%**. Type decides whether a mood looks like *itself*; it does
+  not decide whether it looks different from the other thirty-one.
+  - A luminance-only distance calls a green mood and a pink mood
+    identical. The distance carries chroma and hue as well.
+- **Some moods are the same mood.** The lowest pairwise scores are
+  **fashion ~ swiss (2.68)** and **pastel ~ sakura (4.39)** against a
+  median of 84.75 — a fifth of the median or less. The corporate and
+  medical specimens differ in a primary colour and nothing else: same
+  layout, same scale, same spacing, same type.
+- **A score is not a verdict.** The four axes score: shape 0.409,
+  colour 0.356, texture 0.294, weight 0.267 — all small. Nothing about
+  this registry is strongly differentiated; it is 32 readings of the same
+  page in different clothes.
+- **Text inside an SVG is not measured by the HTML probes.** The chart
+  section's 10-pixel axis label painted with `--mood-colors-muted`, which
+  is a tint and not a reading colour: **20 of 32 moods** came out below
+  4.5:1 and the worst was 2.63:1. The mood probe walks HTML text and
+  never looked inside an `<svg>`, so nothing caught it. It now takes
+  `--mood-colors-text-secondary`, and the lowest of the thirty-two is
+  4.71:1.
+- **The registry and the tokens are two copies of one thing.**
+  `moods.json` carries the name, the Chinese name, the appearance, the
+  version and the keywords of every mood, and `moods/<id>/tokens.json`
+  carries them again. The tokens are the authority; the registry is a
+  copy. One drifted — the blueprint mood listed four keywords in the
+  registry and five in its own tokens — and `validate` now compares them
+  field by field.
+- **`tools/audit-style.mjs` asks the two questions the other probes do
+  not.** It reads the typeface each mood actually painted, and it reads
+  the text inside an `<svg>`. The HTML probes walk text nodes; a `<text>`
+  inside a drawing is a different thing, and the mood probe never looked
+  at one. Run it after touching a mood's tokens or a section partial.
+
 ## Rules
 
 - When a task references `mood/<id>@<version>`, load that mood's prompt +
