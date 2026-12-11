@@ -4,10 +4,15 @@
    The site's own layout. It reads the same --um-* variables as the
    components, so switching a theme re-skins the documentation too — the
    docs never show a colour the library cannot actually produce.
+
+   The source of this file is `tools/site/site.css`; `tools/build-docs.mjs`
+   copies it to `site/assets/site.css`. Nothing under `site/` is edited by
+   hand.
    ========================================================================== */
 
 :root {
   --site-sidebar: 248px;
+  --site-rail: 236px;
   --site-header: 56px;
 }
 
@@ -173,6 +178,31 @@ body {
   background: var(--um-bg-container);
 }
 
+/* The search box: ninety components is more than anyone scrolls through, so
+   the list is given a way to be cut down. */
+.site-sidebar__search { margin-bottom: var(--um-space-md); }
+.site-search__input {
+  width: 100%;
+  height: var(--um-height-sm);
+  padding: 0 var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-small);
+  background: var(--um-fill-blank);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+}
+.site-search__input::placeholder { color: var(--um-text-placeholder); }
+.site-search__input:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+.site-sidebar__empty {
+  margin: var(--um-space-xs) 0 0;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+
 .site-sidebar__group { margin-bottom: var(--um-space-md); }
 .site-sidebar__title {
   margin: 0 0 var(--um-space-xs);
@@ -209,7 +239,120 @@ body {
   flex: 1;
   min-width: 0;
   padding: var(--um-space-lg) var(--um-space-lg) var(--um-space-xl);
-  max-width: 960px;
+  max-width: 1080px;
+}
+
+/* --- the right rail -------------------------------------------------------- */
+/* The rail holds the two things a reader reaches for: the way to change the
+   mood, and the way to find the part of the page they want. */
+.site-rail {
+  position: sticky;
+  top: var(--site-header);
+  flex: 0 0 var(--site-rail);
+  width: var(--site-rail);
+  max-height: calc(100vh - var(--site-header));
+  overflow-y: auto;
+  padding: var(--um-space-md);
+  border-left: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  background: var(--um-bg-container);
+}
+
+.rail__block { margin-bottom: var(--um-space-lg); }
+.rail__title {
+  margin: 0 0 var(--um-space-sm);
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  font-weight: var(--um-font-weight-bold);
+  letter-spacing: var(--um-letter-spacing-wide);
+  text-transform: uppercase;
+}
+.rail__title .meta { font-weight: var(--um-font-weight-regular); letter-spacing: normal; }
+
+.skin__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--um-space-xs);
+}
+.skin__chip {
+  display: flex;
+  align-items: center;
+  gap: var(--um-space-xs);
+  min-width: 0;
+  padding: 3px var(--um-space-xs);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  border-radius: var(--um-radius-small);
+  background: var(--um-bg-overlay);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+  text-align: left;
+  cursor: pointer;
+}
+.skin__chip:hover { border-color: var(--um-color-primary); }
+.skin__chip:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+/* The chip that names the mood in force. The on-soft ink on the soft fill is
+   the library's own selected pair, which reads in every one of the thirty-two
+   moods; the primary colour as a fill does not. */
+.skin__chip[aria-current="true"] {
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
+  border-color: var(--um-color-primary);
+  font-weight: var(--um-font-weight-medium);
+}
+/* The dot is painted in that skin's own brand colour: the chip carries the
+   mood's scope, so the colour on it is the mood's colour and not a picture
+   of it. */
+.skin__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--um-radius-round);
+  background: var(--um-color-primary);
+  box-shadow: 0 0 0 1px var(--um-border-light);
+}
+.skin__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rail__hint {
+  margin: var(--um-space-xs) 0 0;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.rail__hint kbd {
+  padding: 0 4px;
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-small);
+  background: var(--um-fill-light);
+  color: var(--um-text-regular);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--um-font-size-caption);
+}
+
+.rail__toc { margin-bottom: var(--um-space-lg); }
+.rail__list { list-style: none; margin: 0; padding: 0; }
+.rail__item a {
+  display: block;
+  padding: 3px var(--um-space-xs);
+  border-left: 2px solid var(--um-border-lighter);
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  text-decoration: none;
+}
+.rail__item a:hover { color: var(--um-color-primary-text); border-left-color: var(--um-color-primary); }
+.rail__item--deep a { padding-left: var(--um-space-md); }
+/* The section being read: the same selected pair the sidebar uses for the
+   current page, so the two marks in the page mean the same thing. */
+.rail__item a.is-current {
+  border-left-color: var(--um-color-primary);
+  background: var(--um-color-primary-soft-8);
+  color: var(--um-color-primary-on-soft);
+  font-weight: var(--um-font-weight-medium);
 }
 
 /* --- typography ------------------------------------------------------------ */
@@ -237,6 +380,7 @@ body {
   font-size: var(--um-font-size-title);
   font-weight: var(--um-font-weight-bold);
 }
+.site-heading .meta { font-weight: var(--um-font-weight-regular); }
 .site-main p { margin: 0 0 var(--um-space-sm); }
 .site-main a { color: var(--um-color-primary-text); }
 
@@ -261,20 +405,110 @@ code {
   font-size: var(--um-font-size-caption);
 }
 
-/* --- examples -------------------------------------------------------------- */
-.example { margin-bottom: var(--um-space-lg); }
-.example__title {
-  margin-bottom: var(--um-space-xs);
-  color: var(--um-text-primary);
-  font-size: var(--um-font-size-body);
-  font-weight: var(--um-font-weight-bold);
+/* --- the banner ------------------------------------------------------------ */
+/* The top of a component page: what the component is, and the component
+   itself, drawn in the mood the page is in. */
+.site-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--um-space-lg);
+  align-items: flex-start;
+  margin-bottom: var(--um-space-lg);
+  padding-bottom: var(--um-space-lg);
+  border-bottom: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
 }
-.example__desc { margin-bottom: var(--um-space-sm); color: var(--um-text-secondary); font-size: var(--um-font-size-caption); }
-.example__demo {
+.site-hero__text { flex: 1 1 320px; min-width: 0; }
+.site-hero__crumb {
+  margin: 0 0 var(--um-space-xs);
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  font-weight: var(--um-font-weight-bold);
+  letter-spacing: var(--um-letter-spacing-wide);
+  text-transform: uppercase;
+}
+.site-hero__preview { flex: 1 1 360px; min-width: 0; }
+.site-hero__preview-label {
+  margin: 0 0 var(--um-space-xs);
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.site-hero__demo {
   padding: var(--um-space-md);
   border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
   border-radius: var(--um-radius-large);
   background: var(--um-bg-overlay);
+}
+.site-hero__facts {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--um-space-lg);
+  margin: 0;
+}
+.site-hero__facts div { text-align: center; }
+.site-hero__facts dt {
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.site-hero__facts dd {
+  margin: 0;
+  color: var(--um-text-primary);
+  font-size: var(--um-font-size-title);
+  font-weight: var(--um-font-weight-bold);
+}
+
+/* --- examples -------------------------------------------------------------- */
+.example {
+  margin-bottom: var(--um-space-lg);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  border-radius: var(--um-radius-large);
+  overflow: hidden;
+  background: var(--um-bg-overlay);
+}
+.example__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--um-space-sm);
+  padding: var(--um-space-sm) var(--um-space-md);
+  border-bottom: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  background: var(--um-fill-lighter);
+}
+.example__heading { flex: 1; min-width: 0; }
+.example__title {
+  margin: 0;
+  color: var(--um-text-primary);
+  font-size: var(--um-font-size-body);
+  font-weight: var(--um-font-weight-bold);
+}
+.example__desc {
+  margin: var(--um-space-xs) 0 0;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.example__toolbar { display: flex; flex: none; gap: var(--um-space-xs); }
+.example__toggle,
+.example__copy {
+  height: var(--um-height-sm);
+  padding: 0 var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-base);
+  border-radius: var(--um-radius-small);
+  background: var(--um-fill-blank);
+  color: var(--um-text-regular);
+  font-family: var(--um-font-family);
+  font-size: var(--um-font-size-caption);
+  cursor: pointer;
+}
+.example__toggle:hover,
+.example__copy:hover {
+  border-color: var(--um-color-primary);
+  color: var(--um-color-primary-text);
+}
+.example__toggle:focus-visible,
+.example__copy:focus-visible {
+  outline: var(--um-focus-ring-width) solid var(--um-focus-ring);
+  outline-offset: var(--um-focus-ring-offset);
+}
+.example__demo {
+  padding: var(--um-space-md);
 }
 /* An example that shows something drawn *over* the page — a drawer, a mask, a
    button that floats in a corner — is drawn fixed, against the viewport, and
@@ -296,10 +530,9 @@ code {
   min-height: 320px;
 }
 .example__code {
-  margin: var(--um-space-sm) 0 0;
-  padding: var(--um-space-sm);
-  border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
-  border-radius: var(--um-radius-small);
+  margin: 0;
+  padding: var(--um-space-sm) var(--um-space-md);
+  border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
   background: var(--um-fill-lighter);
   color: var(--um-text-regular);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -307,6 +540,7 @@ code {
   white-space: pre-wrap;
   overflow-x: auto;
 }
+.example__code code { padding: 0; background: none; color: inherit; font-size: inherit; }
 
 /* --- API tables ------------------------------------------------------------ */
 .api {
@@ -333,6 +567,95 @@ code {
 .api td code { white-space: nowrap; }
 .api tbody tr:last-child td { border-bottom: none; }
 .api__name { color: var(--um-color-primary-text); font-weight: var(--um-font-weight-medium); }
+
+/* --- the wall of skins ----------------------------------------------------- */
+/* The same component in all thirty-two moods at once. Each cell carries its
+   own mood's scope, so what is drawn in it is that mood's own drawing and
+   not a picture of it. */
+.skin-strip { margin-bottom: var(--um-space-lg); }
+/* A cell is given a floor width, not a hairline one.
+   A component crushed into a sliver is not a picture of that component: its
+   parts stop fitting, its own backgrounds stop covering its own text, and
+   what the reader sees is a shape the library can never draw. A table in a
+   200-pixel cell measured 4.02:1 where the same table in a 460-pixel cell
+   measured 4.52:1 — not because the mood changed, but because the mood's
+   colour had been squeezed out from under the words. */
+.skin-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: var(--um-space-sm);
+}
+.skin-strip__cell {
+  padding: var(--um-space-sm);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-page);
+  overflow: hidden;
+  /* The ink of the cell is the ink of that cell's own mood.
+     A colour that is inherited from the page is resolved in the page's scope,
+     so a cell that paints its own background and inherits the page's ink
+     puts two moods on one surface: the body copy of this mood on the page
+     background of the other one, which measured 1.03:1 in archive. Naming
+     the ink here resolves it inside the cell, where it belongs. */
+  color: var(--um-text-regular);
+}
+.skin-strip__label {
+  display: block;
+  margin-bottom: var(--um-space-xs);
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  font-weight: var(--um-font-weight-bold);
+}
+/* A component drawn in a cell must not push the cell out of shape: the cell
+   is a picture of a component, and a picture has a frame. */
+.skin-strip__demo {
+  overflow: auto;
+  max-height: 220px;
+}
+
+/* --- the pager ------------------------------------------------------------- */
+.pager {
+  display: flex;
+  gap: var(--um-space-sm);
+  margin: var(--um-space-xl) 0 var(--um-space-lg);
+}
+.pager__cell {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--um-space-sm) var(--um-space-md);
+  border: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+  border-radius: var(--um-radius-base);
+  background: var(--um-bg-overlay);
+  text-decoration: none;
+}
+.pager__cell:hover { border-color: var(--um-color-primary); }
+.pager__cell--next { text-align: right; }
+.pager__cell.is-empty { visibility: hidden; }
+.pager__dir {
+  display: block;
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+}
+.pager__name {
+  display: block;
+  color: var(--um-text-primary);
+  font-weight: var(--um-font-weight-bold);
+}
+.pager__name .meta { font-weight: var(--um-font-weight-regular); }
+
+/* --- the footer ------------------------------------------------------------ */
+.site-foot {
+  padding-top: var(--um-space-md);
+  border-top: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
+}
+.site-foot__row { margin: 0 0 var(--um-space-xs); }
+.site-foot__label {
+  margin-right: var(--um-space-xs);
+  color: var(--um-text-secondary);
+  font-size: var(--um-font-size-caption);
+  font-weight: var(--um-font-weight-bold);
+}
+.site-foot__row a { margin-right: var(--um-space-sm); }
 
 /* --- overview grid --------------------------------------------------------- */
 .grid {
@@ -388,6 +711,12 @@ code {
 .note strong { font-weight: var(--um-font-weight-bold); }
 
 /* --- narrow screens -------------------------------------------------------- */
+@media (max-width: 1280px) {
+  /* The rail is the first thing to go: the page itself is what the reader
+     came for, and the picker in the header still changes the mood. */
+  .site-rail { display: none; }
+}
+
 @media (max-width: 860px) {
   .site-body { flex-direction: column; }
   .site-sidebar {
@@ -399,4 +728,5 @@ code {
     border-bottom: var(--um-border-width) var(--um-border-style) var(--um-border-lighter);
   }
   .site-main { padding: var(--um-space-md); }
+  .pager { flex-direction: column; }
 }

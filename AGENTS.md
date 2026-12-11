@@ -384,6 +384,35 @@ language in every mood, and it is the only path whose contrast is measured.
 component, with the examples, the API tables and the class list, and a live
 switcher over all 32 themes.
 
+A component page reads like Element Plus's, with the additions this library
+can make: a right-hand rail that holds the 32 skins as a quick switch (the
+chip is painted in that skin's own brand colour, so it is the colour and not
+a picture of it) and the page's own table of contents; a banner that shows
+the component in the mood the page is in; the source of every example behind
+one button, with a copy button beside it; a search box over the ninety
+components; and, at the foot, the same component drawn in all 32 skins at
+once, side by side.
+
+The site's chrome is written in **`tools/site/site.css`** and
+**`tools/site/site.js`**, and `tools/build-docs.mjs` copies them into
+`site/assets/`. Nothing under `site/` is ever edited by hand — the same rule
+that covers `components/um-components.css` covers the documentation site, and
+the source of the chrome lives beside the generator that writes the pages.
+
+Two things about the skin wall are worth keeping, because both were measured
+rather than guessed:
+
+- A cell has a **floor width** (460px), not a hairline one. A component
+  crushed into a sliver is not a picture of that component: its parts stop
+  fitting and its own backgrounds stop covering its own text. A table in a
+  200-pixel cell measured 4.02:1 where the same table in a 460-pixel cell
+  measured 4.52:1 — not because the mood changed, but because the mood's
+  colour had been squeezed out from under the words.
+- Every copy of a component needs **its own identity**: an id written down
+  twice is a document that lies about where a thing is, and a radio group
+  that shares a name with another copy is one group, so choosing an option in
+  one cell clears it in the next.
+
 ## Rules
 
 - When a task references `mood/<id>@<version>`, load that mood's prompt +

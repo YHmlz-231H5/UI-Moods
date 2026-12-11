@@ -32,141 +32,228 @@
     </header>
   <div class="site-body">
     <nav class="site-sidebar" aria-label="Components">
+      <div class="site-sidebar__search">
+        <input id="site-search" class="site-search__input" type="search" placeholder="搜索组件 / 组件名" aria-label="搜索组件" autocomplete="off" />
+        <p class="site-sidebar__empty" hidden>没有匹配的组件</p>
+      </div>
       <div class="site-sidebar__group">
         <h2 class="site-sidebar__title">Basic · 基础</h2>
         <ul class="site-sidebar__list">
-          <li><a href="../component/affix.html">Affix <span class="meta">固钉</span></a></li>
-          <li><a href="../component/border.html">Border <span class="meta">边框</span></a></li>
-          <li><a href="../component/color.html">Color <span class="meta">色板</span></a></li>
-          <li><a href="../component/config-provider.html">Config Provider <span class="meta">全局配置</span></a></li>
-          <li><a href="../component/container.html">Container <span class="meta">容器</span></a></li>
-          <li><a href="../component/footer.html">Footer <span class="meta">页脚</span></a></li>
-          <li><a href="../component/icon.html">Icon <span class="meta">图标</span></a></li>
-          <li><a href="../component/layout.html">Layout <span class="meta">布局</span></a></li>
-          <li><a href="../component/link.html">Link <span class="meta">链接</span></a></li>
-          <li><a href="../component/page-header.html">PageHeader <span class="meta">页头</span></a></li>
-          <li><a href="../component/scrollbar.html">Scrollbar <span class="meta">滚动条</span></a></li>
-          <li><a href="../component/space.html">Space <span class="meta">间距</span></a></li>
-          <li><a href="../component/splitter.html">Splitter <span class="meta">分割面板</span></a></li>
-          <li><a href="../component/status-bar.html">StatusBar <span class="meta">状态栏</span></a></li>
-          <li><a href="../component/text.html">Text <span class="meta">文本</span></a></li>
-          <li><a href="../component/typography.html">Typography <span class="meta">文字排版</span></a></li>
+          <li><a href="../component/affix.html" data-name="Affix 固钉 affix">Affix <span class="meta">固钉</span></a></li>
+          <li><a href="../component/border.html" data-name="Border 边框 border">Border <span class="meta">边框</span></a></li>
+          <li><a href="../component/color.html" data-name="Color 色板 color">Color <span class="meta">色板</span></a></li>
+          <li><a href="../component/config-provider.html" data-name="Config Provider 全局配置 config-provider">Config Provider <span class="meta">全局配置</span></a></li>
+          <li><a href="../component/container.html" data-name="Container 容器 container">Container <span class="meta">容器</span></a></li>
+          <li><a href="../component/footer.html" data-name="Footer 页脚 footer">Footer <span class="meta">页脚</span></a></li>
+          <li><a href="../component/icon.html" data-name="Icon 图标 icon">Icon <span class="meta">图标</span></a></li>
+          <li><a href="../component/layout.html" data-name="Layout 布局 layout">Layout <span class="meta">布局</span></a></li>
+          <li><a href="../component/link.html" data-name="Link 链接 link">Link <span class="meta">链接</span></a></li>
+          <li><a href="../component/page-header.html" data-name="PageHeader 页头 page-header">PageHeader <span class="meta">页头</span></a></li>
+          <li><a href="../component/scrollbar.html" data-name="Scrollbar 滚动条 scrollbar">Scrollbar <span class="meta">滚动条</span></a></li>
+          <li><a href="../component/space.html" data-name="Space 间距 space">Space <span class="meta">间距</span></a></li>
+          <li><a href="../component/splitter.html" data-name="Splitter 分割面板 splitter">Splitter <span class="meta">分割面板</span></a></li>
+          <li><a href="../component/status-bar.html" data-name="StatusBar 状态栏 status-bar">StatusBar <span class="meta">状态栏</span></a></li>
+          <li><a href="../component/text.html" data-name="Text 文本 text">Text <span class="meta">文本</span></a></li>
+          <li><a href="../component/typography.html" data-name="Typography 文字排版 typography">Typography <span class="meta">文字排版</span></a></li>
         </ul>
       </div>
       <div class="site-sidebar__group">
         <h2 class="site-sidebar__title">Form · 表单</h2>
         <ul class="site-sidebar__list">
-          <li><a href="../component/autocomplete.html">Autocomplete <span class="meta">自动补全</span></a></li>
-          <li><a href="../component/button.html">Button <span class="meta">按钮</span></a></li>
-          <li><a href="../component/checkbox.html">Checkbox <span class="meta">复选框</span></a></li>
-          <li><a href="../component/checkbox-group.html">Checkbox Group <span class="meta">复选框组</span></a></li>
-          <li><a href="../component/color-picker.html">Color Picker <span class="meta">颜色选择器</span></a></li>
-          <li><a href="../component/color-picker-panel.html">Color Picker Panel <span class="meta">颜色选择面板</span></a></li>
-          <li><a href="../component/date-picker.html">Date Picker <span class="meta">日期选择器</span></a></li>
-          <li><a href="../component/date-picker-panel.html">Date Picker Panel <span class="meta">日期选择面板</span></a></li>
-          <li><a href="../component/date-time-picker.html">Date Time Picker <span class="meta">日期时间选择器</span></a></li>
-          <li><a href="../component/field.html">Field <span class="meta">表单项</span></a></li>
-          <li><a href="../component/input.html">Input / Textarea / Select <span class="meta">输入框 / 文本域 / 选择器</span></a></li>
-          <li><a href="../component/input-number.html">Input Number <span class="meta">数字输入框</span></a></li>
-          <li><a href="../component/input-otp.html">Input OTP <span class="meta">验证码输入</span></a></li>
-          <li><a href="../component/input-tag.html">Input Tag <span class="meta">标签输入</span></a></li>
-          <li><a href="../component/mention.html">Mention <span class="meta">提及</span></a></li>
-          <li><a href="../component/radio.html">Radio <span class="meta">单选框</span></a></li>
-          <li><a href="../component/radio-group.html">Radio Group <span class="meta">单选框组</span></a></li>
-          <li><a href="../component/rate.html">Rate <span class="meta">评分</span></a></li>
-          <li><a href="../component/slider.html">Slider <span class="meta">滑块</span></a></li>
-          <li><a href="../component/switch.html">Switch <span class="meta">开关</span></a></li>
-          <li><a href="../component/time-picker.html">Time Picker <span class="meta">时间选择器</span></a></li>
-          <li><a href="../component/time-select.html">Time Select <span class="meta">时间选择器</span></a></li>
-          <li><a href="../component/tree-select.html">Tree Select <span class="meta">树选择器</span></a></li>
-          <li><a href="../component/upload.html">Upload <span class="meta">上传</span></a></li>
-          <li><a href="../component/virtual-select.html">Virtual Select <span class="meta">虚拟列表选择器</span></a></li>
+          <li><a href="../component/autocomplete.html" data-name="Autocomplete 自动补全 autocomplete">Autocomplete <span class="meta">自动补全</span></a></li>
+          <li><a href="../component/button.html" data-name="Button 按钮 button">Button <span class="meta">按钮</span></a></li>
+          <li><a href="../component/checkbox.html" data-name="Checkbox 复选框 checkbox">Checkbox <span class="meta">复选框</span></a></li>
+          <li><a href="../component/checkbox-group.html" data-name="Checkbox Group 复选框组 checkbox-group">Checkbox Group <span class="meta">复选框组</span></a></li>
+          <li><a href="../component/color-picker.html" data-name="Color Picker 颜色选择器 color-picker">Color Picker <span class="meta">颜色选择器</span></a></li>
+          <li><a href="../component/color-picker-panel.html" data-name="Color Picker Panel 颜色选择面板 color-picker-panel">Color Picker Panel <span class="meta">颜色选择面板</span></a></li>
+          <li><a href="../component/date-picker.html" data-name="Date Picker 日期选择器 date-picker">Date Picker <span class="meta">日期选择器</span></a></li>
+          <li><a href="../component/date-picker-panel.html" data-name="Date Picker Panel 日期选择面板 date-picker-panel">Date Picker Panel <span class="meta">日期选择面板</span></a></li>
+          <li><a href="../component/date-time-picker.html" data-name="Date Time Picker 日期时间选择器 date-time-picker">Date Time Picker <span class="meta">日期时间选择器</span></a></li>
+          <li><a href="../component/field.html" data-name="Field 表单项 field">Field <span class="meta">表单项</span></a></li>
+          <li><a href="../component/input.html" data-name="Input / Textarea / Select 输入框 / 文本域 / 选择器 input">Input / Textarea / Select <span class="meta">输入框 / 文本域 / 选择器</span></a></li>
+          <li><a href="../component/input-number.html" data-name="Input Number 数字输入框 input-number">Input Number <span class="meta">数字输入框</span></a></li>
+          <li><a href="../component/input-otp.html" data-name="Input OTP 验证码输入 input-otp">Input OTP <span class="meta">验证码输入</span></a></li>
+          <li><a href="../component/input-tag.html" data-name="Input Tag 标签输入 input-tag">Input Tag <span class="meta">标签输入</span></a></li>
+          <li><a href="../component/mention.html" data-name="Mention 提及 mention">Mention <span class="meta">提及</span></a></li>
+          <li><a href="../component/radio.html" data-name="Radio 单选框 radio">Radio <span class="meta">单选框</span></a></li>
+          <li><a href="../component/radio-group.html" data-name="Radio Group 单选框组 radio-group">Radio Group <span class="meta">单选框组</span></a></li>
+          <li><a href="../component/rate.html" data-name="Rate 评分 rate">Rate <span class="meta">评分</span></a></li>
+          <li><a href="../component/slider.html" data-name="Slider 滑块 slider">Slider <span class="meta">滑块</span></a></li>
+          <li><a href="../component/switch.html" data-name="Switch 开关 switch">Switch <span class="meta">开关</span></a></li>
+          <li><a href="../component/time-picker.html" data-name="Time Picker 时间选择器 time-picker">Time Picker <span class="meta">时间选择器</span></a></li>
+          <li><a href="../component/time-select.html" data-name="Time Select 时间选择器 time-select">Time Select <span class="meta">时间选择器</span></a></li>
+          <li><a href="../component/tree-select.html" data-name="Tree Select 树选择器 tree-select">Tree Select <span class="meta">树选择器</span></a></li>
+          <li><a href="../component/upload.html" data-name="Upload 上传 upload">Upload <span class="meta">上传</span></a></li>
+          <li><a href="../component/virtual-select.html" data-name="Virtual Select 虚拟列表选择器 virtual-select">Virtual Select <span class="meta">虚拟列表选择器</span></a></li>
         </ul>
       </div>
       <div class="site-sidebar__group">
         <h2 class="site-sidebar__title">Data · 数据展示</h2>
         <ul class="site-sidebar__list">
-          <li><a href="../component/avatar.html">Avatar <span class="meta">头像</span></a></li>
-          <li><a href="../component/badge.html">Badge <span class="meta">徽标</span></a></li>
-          <li><a href="../component/banner.html">Banner <span class="meta">横幅</span></a></li>
-          <li><a href="../component/calendar.html" aria-current="page">Calendar <span class="meta">日历</span></a></li>
-          <li><a href="../component/card.html">Card <span class="meta">卡片</span></a></li>
-          <li><a href="../component/carousel.html">Carousel <span class="meta">轮播图</span></a></li>
-          <li><a href="../component/cascader.html">Cascader <span class="meta">级联选择器</span></a></li>
-          <li><a href="../component/chat.html">Chat <span class="meta">对话</span></a></li>
-          <li><a href="../component/code.html">Code <span class="meta">代码块</span></a></li>
-          <li><a href="../component/collapse.html">Collapse <span class="meta">折叠面板</span></a></li>
-          <li><a href="../component/date-strip.html">Date strip <span class="meta">日期条</span></a></li>
-          <li><a href="../component/descriptions.html">Descriptions <span class="meta">描述列表</span></a></li>
-          <li><a href="../component/empty.html">Empty <span class="meta">空状态</span></a></li>
-          <li><a href="../component/image.html">Image <span class="meta">图片</span></a></li>
-          <li><a href="../component/infinite-scroll.html">Infinite Scroll <span class="meta">无限滚动</span></a></li>
-          <li><a href="../component/list.html">List <span class="meta">列表</span></a></li>
-          <li><a href="../component/progress.html">Progress <span class="meta">进度条</span></a></li>
-          <li><a href="../component/result.html">Result <span class="meta">结果</span></a></li>
-          <li><a href="../component/segmented.html">Segmented <span class="meta">分段控制器</span></a></li>
-          <li><a href="../component/skeleton.html">Skeleton <span class="meta">骨架屏</span></a></li>
-          <li><a href="../component/statistic.html">Statistic <span class="meta">统计数值</span></a></li>
-          <li><a href="../component/table.html">Table <span class="meta">表格</span></a></li>
-          <li><a href="../component/tag.html">Tag <span class="meta">标签</span></a></li>
-          <li><a href="../component/timeline.html">Timeline <span class="meta">时间线</span></a></li>
-          <li><a href="../component/tour.html">Tour <span class="meta">引导</span></a></li>
-          <li><a href="../component/transfer.html">Transfer <span class="meta">穿梭框</span></a></li>
-          <li><a href="../component/tree.html">Tree <span class="meta">树</span></a></li>
-          <li><a href="../component/virtual-table.html">Virtualized Table <span class="meta">虚拟表格</span></a></li>
-          <li><a href="../component/virtual-tree.html">Virtualized Tree <span class="meta">虚拟树</span></a></li>
+          <li><a href="../component/avatar.html" data-name="Avatar 头像 avatar">Avatar <span class="meta">头像</span></a></li>
+          <li><a href="../component/badge.html" data-name="Badge 徽标 badge">Badge <span class="meta">徽标</span></a></li>
+          <li><a href="../component/banner.html" data-name="Banner 横幅 banner">Banner <span class="meta">横幅</span></a></li>
+          <li><a href="../component/calendar.html" data-name="Calendar 日历 calendar" aria-current="page">Calendar <span class="meta">日历</span></a></li>
+          <li><a href="../component/card.html" data-name="Card 卡片 card">Card <span class="meta">卡片</span></a></li>
+          <li><a href="../component/carousel.html" data-name="Carousel 轮播图 carousel">Carousel <span class="meta">轮播图</span></a></li>
+          <li><a href="../component/cascader.html" data-name="Cascader 级联选择器 cascader">Cascader <span class="meta">级联选择器</span></a></li>
+          <li><a href="../component/chat.html" data-name="Chat 对话 chat">Chat <span class="meta">对话</span></a></li>
+          <li><a href="../component/code.html" data-name="Code 代码块 code">Code <span class="meta">代码块</span></a></li>
+          <li><a href="../component/collapse.html" data-name="Collapse 折叠面板 collapse">Collapse <span class="meta">折叠面板</span></a></li>
+          <li><a href="../component/date-strip.html" data-name="Date strip 日期条 date-strip">Date strip <span class="meta">日期条</span></a></li>
+          <li><a href="../component/descriptions.html" data-name="Descriptions 描述列表 descriptions">Descriptions <span class="meta">描述列表</span></a></li>
+          <li><a href="../component/empty.html" data-name="Empty 空状态 empty">Empty <span class="meta">空状态</span></a></li>
+          <li><a href="../component/image.html" data-name="Image 图片 image">Image <span class="meta">图片</span></a></li>
+          <li><a href="../component/infinite-scroll.html" data-name="Infinite Scroll 无限滚动 infinite-scroll">Infinite Scroll <span class="meta">无限滚动</span></a></li>
+          <li><a href="../component/list.html" data-name="List 列表 list">List <span class="meta">列表</span></a></li>
+          <li><a href="../component/progress.html" data-name="Progress 进度条 progress">Progress <span class="meta">进度条</span></a></li>
+          <li><a href="../component/result.html" data-name="Result 结果 result">Result <span class="meta">结果</span></a></li>
+          <li><a href="../component/segmented.html" data-name="Segmented 分段控制器 segmented">Segmented <span class="meta">分段控制器</span></a></li>
+          <li><a href="../component/skeleton.html" data-name="Skeleton 骨架屏 skeleton">Skeleton <span class="meta">骨架屏</span></a></li>
+          <li><a href="../component/statistic.html" data-name="Statistic 统计数值 statistic">Statistic <span class="meta">统计数值</span></a></li>
+          <li><a href="../component/table.html" data-name="Table 表格 table">Table <span class="meta">表格</span></a></li>
+          <li><a href="../component/tag.html" data-name="Tag 标签 tag">Tag <span class="meta">标签</span></a></li>
+          <li><a href="../component/timeline.html" data-name="Timeline 时间线 timeline">Timeline <span class="meta">时间线</span></a></li>
+          <li><a href="../component/tour.html" data-name="Tour 引导 tour">Tour <span class="meta">引导</span></a></li>
+          <li><a href="../component/transfer.html" data-name="Transfer 穿梭框 transfer">Transfer <span class="meta">穿梭框</span></a></li>
+          <li><a href="../component/tree.html" data-name="Tree 树 tree">Tree <span class="meta">树</span></a></li>
+          <li><a href="../component/virtual-table.html" data-name="Virtualized Table 虚拟表格 virtual-table">Virtualized Table <span class="meta">虚拟表格</span></a></li>
+          <li><a href="../component/virtual-tree.html" data-name="Virtualized Tree 虚拟树 virtual-tree">Virtualized Tree <span class="meta">虚拟树</span></a></li>
         </ul>
       </div>
       <div class="site-sidebar__group">
         <h2 class="site-sidebar__title">Navigation · 导航</h2>
         <ul class="site-sidebar__list">
-          <li><a href="../component/anchor.html">Anchor <span class="meta">锚点</span></a></li>
-          <li><a href="../component/backtop.html">Backtop <span class="meta">回到顶部</span></a></li>
-          <li><a href="../component/breadcrumb.html">Breadcrumb <span class="meta">面包屑</span></a></li>
-          <li><a href="../component/dropdown.html">Dropdown <span class="meta">下拉菜单</span></a></li>
-          <li><a href="../component/menu.html">Menu <span class="meta">菜单</span></a></li>
-          <li><a href="../component/pagination.html">Pagination <span class="meta">分页</span></a></li>
-          <li><a href="../component/steps.html">Steps <span class="meta">步骤条</span></a></li>
-          <li><a href="../component/tabs.html">Tabs <span class="meta">标签页</span></a></li>
+          <li><a href="../component/anchor.html" data-name="Anchor 锚点 anchor">Anchor <span class="meta">锚点</span></a></li>
+          <li><a href="../component/backtop.html" data-name="Backtop 回到顶部 backtop">Backtop <span class="meta">回到顶部</span></a></li>
+          <li><a href="../component/breadcrumb.html" data-name="Breadcrumb 面包屑 breadcrumb">Breadcrumb <span class="meta">面包屑</span></a></li>
+          <li><a href="../component/dropdown.html" data-name="Dropdown 下拉菜单 dropdown">Dropdown <span class="meta">下拉菜单</span></a></li>
+          <li><a href="../component/menu.html" data-name="Menu 菜单 menu">Menu <span class="meta">菜单</span></a></li>
+          <li><a href="../component/pagination.html" data-name="Pagination 分页 pagination">Pagination <span class="meta">分页</span></a></li>
+          <li><a href="../component/steps.html" data-name="Steps 步骤条 steps">Steps <span class="meta">步骤条</span></a></li>
+          <li><a href="../component/tabs.html" data-name="Tabs 标签页 tabs">Tabs <span class="meta">标签页</span></a></li>
         </ul>
       </div>
       <div class="site-sidebar__group">
         <h2 class="site-sidebar__title">Feedback · 反馈</h2>
         <ul class="site-sidebar__list">
-          <li><a href="../component/alert.html">Alert <span class="meta">警告</span></a></li>
-          <li><a href="../component/dialog.html">Dialog <span class="meta">对话框</span></a></li>
-          <li><a href="../component/drawer.html">Drawer <span class="meta">抽屉</span></a></li>
-          <li><a href="../component/loading.html">Loading <span class="meta">加载中</span></a></li>
-          <li><a href="../component/message.html">Message <span class="meta">消息</span></a></li>
-          <li><a href="../component/message-box.html">Message Box <span class="meta">消息框</span></a></li>
-          <li><a href="../component/notification.html">Notification <span class="meta">通知</span></a></li>
-          <li><a href="../component/popconfirm.html">Popconfirm <span class="meta">气泡确认</span></a></li>
-          <li><a href="../component/popover.html">Popover <span class="meta">气泡卡片</span></a></li>
-          <li><a href="../component/tooltip.html">Tooltip <span class="meta">文字提示</span></a></li>
+          <li><a href="../component/alert.html" data-name="Alert 警告 alert">Alert <span class="meta">警告</span></a></li>
+          <li><a href="../component/dialog.html" data-name="Dialog 对话框 dialog">Dialog <span class="meta">对话框</span></a></li>
+          <li><a href="../component/drawer.html" data-name="Drawer 抽屉 drawer">Drawer <span class="meta">抽屉</span></a></li>
+          <li><a href="../component/loading.html" data-name="Loading 加载中 loading">Loading <span class="meta">加载中</span></a></li>
+          <li><a href="../component/message.html" data-name="Message 消息 message">Message <span class="meta">消息</span></a></li>
+          <li><a href="../component/message-box.html" data-name="Message Box 消息框 message-box">Message Box <span class="meta">消息框</span></a></li>
+          <li><a href="../component/notification.html" data-name="Notification 通知 notification">Notification <span class="meta">通知</span></a></li>
+          <li><a href="../component/popconfirm.html" data-name="Popconfirm 气泡确认 popconfirm">Popconfirm <span class="meta">气泡确认</span></a></li>
+          <li><a href="../component/popover.html" data-name="Popover 气泡卡片 popover">Popover <span class="meta">气泡卡片</span></a></li>
+          <li><a href="../component/tooltip.html" data-name="Tooltip 文字提示 tooltip">Tooltip <span class="meta">文字提示</span></a></li>
         </ul>
       </div>
       <div class="site-sidebar__group">
         <h2 class="site-sidebar__title">Others · 其他</h2>
         <ul class="site-sidebar__list">
-          <li><a href="../component/divider.html">Divider <span class="meta">分割线</span></a></li>
-          <li><a href="../component/watermark.html">Watermark <span class="meta">水印</span></a></li>
+          <li><a href="../component/divider.html" data-name="Divider 分割线 divider">Divider <span class="meta">分割线</span></a></li>
+          <li><a href="../component/watermark.html" data-name="Watermark 水印 watermark">Watermark <span class="meta">水印</span></a></li>
         </ul>
       </div>
     </nav>
     <main class="site-main">
-      <h1 class="site-title">Calendar <span class="meta">日历</span></h1>
-      <p class="lede">One month laid out as a seven-column grid. It draws the month and marks the days; which month to show is the host's business, because a grid cannot know which months exist.</p>
-      <p class="meta">
-        <span class="tag">div</span>
-        <span class="tag">data</span>
-        <span class="tag">since 1.1.0</span>
-      </p>
+      <div class="site-hero">
+        <div class="site-hero__text">
+          <p class="site-hero__crumb">Data · 数据展示</p>
+          <h1 class="site-title">Calendar <span class="meta">日历</span></h1>
+          <p class="lede">One month laid out as a seven-column grid. It draws the month and marks the days; which month to show is the host's business, because a grid cannot know which months exist.</p>
+          <p class="meta">
+            <span class="tag">div</span>
+            <span class="tag">data</span>
+            <span class="tag">since 1.1.0</span>
+          </p>
+        </div>
+        <div class="site-hero__preview">
+          <p class="site-hero__preview-label">实时预览 · 随右侧皮肤切换即时变化</p>
+        <div class="site-hero__demo"><div class="um-calendar um-calendar--bordered" role="grid">
+  <div class="um-calendar__header" role="row">
+    <span class="um-calendar__weekday" role="columnheader">Mon</span>
+    <span class="um-calendar__weekday" role="columnheader">Tue</span>
+    <span class="um-calendar__weekday" role="columnheader">Wed</span>
+    <span class="um-calendar__weekday" role="columnheader">Thu</span>
+    <span class="um-calendar__weekday" role="columnheader">Fri</span>
+    <span class="um-calendar__weekday" role="columnheader">Sat</span>
+    <span class="um-calendar__weekday" role="columnheader">Sun</span>
+  </div>
+  <div class="um-calendar__grid" role="rowgroup">
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">1</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">2</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">3</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">4</span></div>
+      <div class="um-calendar__cell" role="gridcell" aria-disabled="true"><span class="um-calendar__number">5</span></div>
+      <div class="um-calendar__cell" role="gridcell" aria-disabled="true"><span class="um-calendar__number">6</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">7</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">8</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">9</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">10</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">11</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">12</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">13</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">14</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">15</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">16</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">17</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">18</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">19</span></div>
+      <div class="um-calendar__cell um-calendar__cell--selected" role="gridcell"><span class="um-calendar__number">20</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">21</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">22</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">23</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">24</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">25</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">26</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">27</span></div>
+      <div class="um-calendar__cell um-calendar__cell--today" role="gridcell"><span class="um-calendar__number">28</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">29</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">30</span></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+    </div>
+  </div>
+</div></div>
+        </div>
+      </div>
       <div class="note">The calendar has no navigation of its own. A month is a grid of days, and a grid cannot know which months exist, so the host owns the month and the host owns the buttons that change it; what the calendar gives the host is a grid it can drop into any panel. The three markers are kept apart on purpose: today is a filled circle with a number on it, so it is a surface with text and takes the brand's on-colour; selected is a ring with nothing on it, so it is a shape and takes the graphic form of the brand colour; disabled is a number that takes the derived disabled colour. The weekday names are written out rather than derived, because a month may start on Monday or on Sunday and a host may name the columns in its own language.</div>
 
-      <h2 class="site-heading">Examples</h2>
-<div class="example">
-        <div class="example__title">A month · 一个月</div>
-        <div class="example__desc">November 2026. The 28th is today, the 20th is the day that was picked, and the 5th and the 6th cannot be picked. The empty cells at the front of the first week are the days of October the month does not have.</div>
+      <h2 class="site-heading" id="examples">示例 <span class="meta">3</span></h2>
+      <div class="example" id="ex-1">
+        <div class="example__head">
+          <div class="example__heading">
+            <h3 class="example__title">A month <span class="meta">一个月</span></h3>
+            <p class="example__desc">November 2026. The 28th is today, the 20th is the day that was picked, and the 5th and the 6th cannot be picked. The empty cells at the front of the first week are the days of October the month does not have.</p>
+          </div>
+          <div class="example__toolbar">
+            <button type="button" class="example__toggle" aria-expanded="false" aria-controls="code-ex-1">源码</button>
+            <button type="button" class="example__copy" data-copy="code-ex-1">复制</button>
+          </div>
+        </div>
         <div class="example__demo">
 <div class="um-calendar um-calendar--bordered" role="grid">
   <div class="um-calendar__header" role="row">
@@ -236,7 +323,7 @@
   </div>
 </div>
         </div>
-        <pre class="example__code">&lt;div class=&quot;um-calendar um-calendar--bordered&quot; role=&quot;grid&quot;&gt;
+        <pre class="example__code" id="code-ex-1" hidden><code>&lt;div class=&quot;um-calendar um-calendar--bordered&quot; role=&quot;grid&quot;&gt;
   &lt;div class=&quot;um-calendar__header&quot; role=&quot;row&quot;&gt;
     &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Mon&lt;/span&gt;
     &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Tue&lt;/span&gt;
@@ -302,11 +389,19 @@
       &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;</pre>
+&lt;/div&gt;</code></pre>
       </div>
-<div class="example">
-        <div class="example__title">Plain · 无边框</div>
-        <div class="example__desc">The same month without the frame and without the rule under the weekday names. Only the modifier class changes; the markup is the same.</div>
+      <div class="example" id="ex-2">
+        <div class="example__head">
+          <div class="example__heading">
+            <h3 class="example__title">Plain <span class="meta">无边框</span></h3>
+            <p class="example__desc">The same month without the frame and without the rule under the weekday names. Only the modifier class changes; the markup is the same.</p>
+          </div>
+          <div class="example__toolbar">
+            <button type="button" class="example__toggle" aria-expanded="false" aria-controls="code-ex-2">源码</button>
+            <button type="button" class="example__copy" data-copy="code-ex-2">复制</button>
+          </div>
+        </div>
         <div class="example__demo">
 <div class="um-calendar um-calendar--plain" role="grid">
   <div class="um-calendar__header" role="row">
@@ -376,7 +471,7 @@
   </div>
 </div>
         </div>
-        <pre class="example__code">&lt;div class=&quot;um-calendar um-calendar--plain&quot; role=&quot;grid&quot;&gt;
+        <pre class="example__code" id="code-ex-2" hidden><code>&lt;div class=&quot;um-calendar um-calendar--plain&quot; role=&quot;grid&quot;&gt;
   &lt;div class=&quot;um-calendar__header&quot; role=&quot;row&quot;&gt;
     &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Mon&lt;/span&gt;
     &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Tue&lt;/span&gt;
@@ -442,11 +537,19 @@
       &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;</pre>
+&lt;/div&gt;</code></pre>
       </div>
-<div class="example">
-        <div class="example__title">A range · 一个区间</div>
-        <div class="example__desc">A range: the days between the two ends are one band, and the two ends are marked so the reader can see where the range begins and where it ends. The band crosses the week boundary, so it is one run and not seven squares.</div>
+      <div class="example" id="ex-3">
+        <div class="example__head">
+          <div class="example__heading">
+            <h3 class="example__title">A range <span class="meta">一个区间</span></h3>
+            <p class="example__desc">A range: the days between the two ends are one band, and the two ends are marked so the reader can see where the range begins and where it ends. The band crosses the week boundary, so it is one run and not seven squares.</p>
+          </div>
+          <div class="example__toolbar">
+            <button type="button" class="example__toggle" aria-expanded="false" aria-controls="code-ex-3">源码</button>
+            <button type="button" class="example__copy" data-copy="code-ex-3">复制</button>
+          </div>
+        </div>
         <div class="example__demo">
 <div class="um-calendar um-calendar--bordered" role="grid">
   <div class="um-calendar__header" role="row">
@@ -516,7 +619,7 @@
   </div>
 </div>
         </div>
-        <pre class="example__code">&lt;div class=&quot;um-calendar um-calendar--bordered&quot; role=&quot;grid&quot;&gt;
+        <pre class="example__code" id="code-ex-3" hidden><code>&lt;div class=&quot;um-calendar um-calendar--bordered&quot; role=&quot;grid&quot;&gt;
   &lt;div class=&quot;um-calendar__header&quot; role=&quot;row&quot;&gt;
     &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Mon&lt;/span&gt;
     &lt;span class=&quot;um-calendar__weekday&quot; role=&quot;columnheader&quot;&gt;Tue&lt;/span&gt;
@@ -582,9 +685,9 @@
       &lt;div class=&quot;um-calendar__cell&quot; role=&quot;gridcell&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;</pre>
+&lt;/div&gt;</code></pre>
       </div>
-      <h2 class="site-heading">Classes</h2>
+      <h2 class="site-heading" id="classes">Classes</h2>
 <table class="api">
       <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -609,7 +712,7 @@
       <tr><td><code>.um-calendar__cell--range-end</code></td><td>End of the range</td></tr>
       </tbody>
     </table>
-      <h2 class="site-heading">Props</h2>
+      <h2 class="site-heading" id="props">Props</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
       <tbody>
@@ -624,7 +727,7 @@
       <tr><td><span class="api__name"><code>range</code></span></td><td><code>array</code></td><td>—</td><td>The range the grid draws, as the two days that end it: the first and the last. The days between them are one run, and the two ends are marked. While a range is given the single selected day is not marked as well — the range says what has been chosen.</td></tr>
       </tbody>
     </table>
-      <h2 class="site-heading">Slots</h2>
+      <h2 class="site-heading" id="slots">Slots</h2>
 <table class="api">
       <thead><tr><th>Name</th><th>Description</th></tr></thead>
       <tbody>
@@ -633,15 +736,343 @@
       </tbody>
     </table>
 
-      <h2 class="site-heading">Accessibility</h2>
+      <h2 class="site-heading" id="a11y">Accessibility</h2>
       <p><strong>Role:</strong> <code>grid</code></p>
         <p>The panel is the grid: the weekday names are a row of column headers and the weeks are rows of grid cells, so the browser says which column a day belongs to and a reader can walk the week across. The day numbers are real text, so the grid can be read without seeing it. A day that cannot be picked carries aria-disabled, so the reader is told that day is unavailable; the other two markers are classes and not attributes, so the reader is not told which day is today or which one is selected: the host has to say that in the markup or in the text around the grid.</p>
 
+      <h2 class="site-heading" id="skins">全部皮肤 <span class="meta">32</span></h2>
+      <p class="meta">同一个组件，在全部 32 套皮肤下并排的样子。右上角的皮肤按钮会立刻换掉整页的配色。</p>
+      <div class="skin-strip">
+        <template class="skin-strip__source"><div class="um-calendar um-calendar--bordered" role="grid">
+  <div class="um-calendar__header" role="row">
+    <span class="um-calendar__weekday" role="columnheader">Mon</span>
+    <span class="um-calendar__weekday" role="columnheader">Tue</span>
+    <span class="um-calendar__weekday" role="columnheader">Wed</span>
+    <span class="um-calendar__weekday" role="columnheader">Thu</span>
+    <span class="um-calendar__weekday" role="columnheader">Fri</span>
+    <span class="um-calendar__weekday" role="columnheader">Sat</span>
+    <span class="um-calendar__weekday" role="columnheader">Sun</span>
+  </div>
+  <div class="um-calendar__grid" role="rowgroup">
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">1</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">2</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">3</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">4</span></div>
+      <div class="um-calendar__cell" role="gridcell" aria-disabled="true"><span class="um-calendar__number">5</span></div>
+      <div class="um-calendar__cell" role="gridcell" aria-disabled="true"><span class="um-calendar__number">6</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">7</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">8</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">9</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">10</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">11</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">12</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">13</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">14</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">15</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">16</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">17</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">18</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">19</span></div>
+      <div class="um-calendar__cell um-calendar__cell--selected" role="gridcell"><span class="um-calendar__number">20</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">21</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">22</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">23</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">24</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">25</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">26</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">27</span></div>
+      <div class="um-calendar__cell um-calendar__cell--today" role="gridcell"><span class="um-calendar__number">28</span></div>
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">29</span></div>
+    </div>
+    <div class="um-calendar__week" role="row">
+      <div class="um-calendar__cell" role="gridcell"><span class="um-calendar__number">30</span></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+      <div class="um-calendar__cell" role="gridcell"></div>
+    </div>
+  </div>
+</div></template>
+        <div class="skin-strip__grid">
+        <div class="skin-strip__cell" data-skin="anime" data-skin-name="动漫" data-um-theme="anime">
+          <span class="skin-strip__label">动漫</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="archive" data-skin-name="档案" data-um-theme="archive">
+          <span class="skin-strip__label">档案</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="aurora" data-skin-name="极光" data-um-theme="aurora">
+          <span class="skin-strip__label">极光</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="bauhaus" data-skin-name="包豪斯" data-um-theme="bauhaus">
+          <span class="skin-strip__label">包豪斯</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="blueprint" data-skin-name="蓝图" data-um-theme="blueprint">
+          <span class="skin-strip__label">蓝图</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="brutal" data-skin-name="粗野派" data-um-theme="brutal">
+          <span class="skin-strip__label">粗野派</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="clay" data-skin-name="陶土" data-um-theme="clay">
+          <span class="skin-strip__label">陶土</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="corporate" data-skin-name="企管" data-um-theme="corporate">
+          <span class="skin-strip__label">企管</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="crypto" data-skin-name="加密" data-um-theme="crypto">
+          <span class="skin-strip__label">加密</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="eco" data-skin-name="环保" data-um-theme="eco">
+          <span class="skin-strip__label">环保</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="fashion" data-skin-name="时装" data-um-theme="fashion">
+          <span class="skin-strip__label">时装</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="finance" data-skin-name="金融" data-um-theme="finance">
+          <span class="skin-strip__label">金融</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="food" data-skin-name="美食" data-um-theme="food">
+          <span class="skin-strip__label">美食</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="forest" data-skin-name="森系" data-um-theme="forest">
+          <span class="skin-strip__label">森系</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="gaming" data-skin-name="电竞" data-um-theme="gaming">
+          <span class="skin-strip__label">电竞</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="glass" data-skin-name="毛玻璃" data-um-theme="glass">
+          <span class="skin-strip__label">毛玻璃</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="instrument" data-skin-name="仪表" data-um-theme="instrument">
+          <span class="skin-strip__label">仪表</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="ios" data-skin-name="苹果风" data-um-theme="ios">
+          <span class="skin-strip__label">苹果风</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="luxury" data-skin-name="奢雅" data-um-theme="luxury">
+          <span class="skin-strip__label">奢雅</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="medical" data-skin-name="医疗" data-um-theme="medical">
+          <span class="skin-strip__label">医疗</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="monochrome" data-skin-name="素白" data-um-theme="monochrome">
+          <span class="skin-strip__label">素白</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="neon" data-skin-name="霓虹" data-um-theme="neon">
+          <span class="skin-strip__label">霓虹</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="night" data-skin-name="夜航" data-um-theme="night">
+          <span class="skin-strip__label">夜航</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="nordic" data-skin-name="北欧" data-um-theme="nordic">
+          <span class="skin-strip__label">北欧</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="pastel" data-skin-name="粉彩" data-um-theme="pastel">
+          <span class="skin-strip__label">粉彩</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="retro" data-skin-name="复古" data-um-theme="retro">
+          <span class="skin-strip__label">复古</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="sakura" data-skin-name="樱见" data-um-theme="sakura">
+          <span class="skin-strip__label">樱见</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="swiss" data-skin-name="瑞士" data-um-theme="swiss">
+          <span class="skin-strip__label">瑞士</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="travel" data-skin-name="旅行" data-um-theme="travel">
+          <span class="skin-strip__label">旅行</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="vaporwave" data-skin-name="蒸汽波" data-um-theme="vaporwave">
+          <span class="skin-strip__label">蒸汽波</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="verdant" data-skin-name="磷光" data-um-theme="verdant">
+          <span class="skin-strip__label">磷光</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        <div class="skin-strip__cell" data-skin="y2k" data-skin-name="千禧" data-um-theme="y2k">
+          <span class="skin-strip__label">千禧</span>
+          <div class="skin-strip__demo"></div>
+        </div>
+        </div>
+      </div>
+<nav class="pager" aria-label="组件翻页">
+        <a class="pager__cell pager__cell--prev" href="banner.html">
+            <span class="pager__dir">上一个</span>
+            <span class="pager__name">Banner <span class="meta">横幅</span></span>
+          </a>
+        <a class="pager__cell pager__cell--next" href="card.html">
+            <span class="pager__dir">下一个</span>
+            <span class="pager__name">Card <span class="meta">卡片</span></span>
+          </a>
+      </nav>
+<footer class="site-foot">
+      <p class="site-foot__row">
+        <span class="site-foot__label">源码</span>
+        <a href="../../components/calendar/style.css"><code>components/calendar/style.css</code></a>
+        <a href="../../components/calendar/manifest.json"><code>manifest.json</code></a>
+        <a href="https://github.com/YHmlz-231H5/UI-Moods/blob/main/components/calendar/manifest.json" rel="noreferrer noopener">GitHub</a>
+      </p>
+      <p class="site-foot__row meta">ui-moods v1.1.1 · 本页由 manifest 生成 · 32 套皮肤</p>
+    </footer>
     </main>
+    <aside class="site-rail">
+      <section class="rail__block">
+        <h2 class="rail__title">皮肤 <span class="meta">32</span></h2>
+        <div class="skin__grid" role="group" aria-label="快速切换皮肤"><button type="button" class="skin__chip" data-theme="anime" aria-current="false" title="Anime · 动漫">
+            <span class="skin__dot" data-um-theme="anime"></span>
+            <span class="skin__name">动漫</span>
+          </button><button type="button" class="skin__chip" data-theme="archive" aria-current="false" title="Archive · 档案">
+            <span class="skin__dot" data-um-theme="archive"></span>
+            <span class="skin__name">档案</span>
+          </button><button type="button" class="skin__chip" data-theme="aurora" aria-current="false" title="Aurora · 极光">
+            <span class="skin__dot" data-um-theme="aurora"></span>
+            <span class="skin__name">极光</span>
+          </button><button type="button" class="skin__chip" data-theme="bauhaus" aria-current="false" title="Bauhaus · 包豪斯">
+            <span class="skin__dot" data-um-theme="bauhaus"></span>
+            <span class="skin__name">包豪斯</span>
+          </button><button type="button" class="skin__chip" data-theme="blueprint" aria-current="false" title="Blueprint · 蓝图">
+            <span class="skin__dot" data-um-theme="blueprint"></span>
+            <span class="skin__name">蓝图</span>
+          </button><button type="button" class="skin__chip" data-theme="brutal" aria-current="false" title="Brutal · 粗野派">
+            <span class="skin__dot" data-um-theme="brutal"></span>
+            <span class="skin__name">粗野派</span>
+          </button><button type="button" class="skin__chip" data-theme="clay" aria-current="false" title="Clay · 陶土">
+            <span class="skin__dot" data-um-theme="clay"></span>
+            <span class="skin__name">陶土</span>
+          </button><button type="button" class="skin__chip" data-theme="corporate" aria-current="false" title="Corporate · 企管">
+            <span class="skin__dot" data-um-theme="corporate"></span>
+            <span class="skin__name">企管</span>
+          </button><button type="button" class="skin__chip" data-theme="crypto" aria-current="false" title="Crypto · 加密">
+            <span class="skin__dot" data-um-theme="crypto"></span>
+            <span class="skin__name">加密</span>
+          </button><button type="button" class="skin__chip" data-theme="eco" aria-current="false" title="Eco · 环保">
+            <span class="skin__dot" data-um-theme="eco"></span>
+            <span class="skin__name">环保</span>
+          </button><button type="button" class="skin__chip" data-theme="fashion" aria-current="false" title="Fashion · 时装">
+            <span class="skin__dot" data-um-theme="fashion"></span>
+            <span class="skin__name">时装</span>
+          </button><button type="button" class="skin__chip" data-theme="finance" aria-current="false" title="Finance · 金融">
+            <span class="skin__dot" data-um-theme="finance"></span>
+            <span class="skin__name">金融</span>
+          </button><button type="button" class="skin__chip" data-theme="food" aria-current="false" title="Food · 美食">
+            <span class="skin__dot" data-um-theme="food"></span>
+            <span class="skin__name">美食</span>
+          </button><button type="button" class="skin__chip" data-theme="forest" aria-current="false" title="Forest · 森系">
+            <span class="skin__dot" data-um-theme="forest"></span>
+            <span class="skin__name">森系</span>
+          </button><button type="button" class="skin__chip" data-theme="gaming" aria-current="false" title="Gaming · 电竞">
+            <span class="skin__dot" data-um-theme="gaming"></span>
+            <span class="skin__name">电竞</span>
+          </button><button type="button" class="skin__chip" data-theme="glass" aria-current="false" title="Glass · 毛玻璃">
+            <span class="skin__dot" data-um-theme="glass"></span>
+            <span class="skin__name">毛玻璃</span>
+          </button><button type="button" class="skin__chip" data-theme="instrument" aria-current="false" title="Instrument · 仪表">
+            <span class="skin__dot" data-um-theme="instrument"></span>
+            <span class="skin__name">仪表</span>
+          </button><button type="button" class="skin__chip" data-theme="ios" aria-current="false" title="iOS · 苹果风">
+            <span class="skin__dot" data-um-theme="ios"></span>
+            <span class="skin__name">苹果风</span>
+          </button><button type="button" class="skin__chip" data-theme="luxury" aria-current="false" title="Luxury · 奢雅">
+            <span class="skin__dot" data-um-theme="luxury"></span>
+            <span class="skin__name">奢雅</span>
+          </button><button type="button" class="skin__chip" data-theme="medical" aria-current="false" title="Medical · 医疗">
+            <span class="skin__dot" data-um-theme="medical"></span>
+            <span class="skin__name">医疗</span>
+          </button><button type="button" class="skin__chip" data-theme="monochrome" aria-current="false" title="Monochrome · 素白">
+            <span class="skin__dot" data-um-theme="monochrome"></span>
+            <span class="skin__name">素白</span>
+          </button><button type="button" class="skin__chip" data-theme="neon" aria-current="false" title="Neon · 霓虹">
+            <span class="skin__dot" data-um-theme="neon"></span>
+            <span class="skin__name">霓虹</span>
+          </button><button type="button" class="skin__chip" data-theme="night" aria-current="false" title="Night · 夜航">
+            <span class="skin__dot" data-um-theme="night"></span>
+            <span class="skin__name">夜航</span>
+          </button><button type="button" class="skin__chip" data-theme="nordic" aria-current="false" title="Nordic · 北欧">
+            <span class="skin__dot" data-um-theme="nordic"></span>
+            <span class="skin__name">北欧</span>
+          </button><button type="button" class="skin__chip" data-theme="pastel" aria-current="false" title="Pastel · 粉彩">
+            <span class="skin__dot" data-um-theme="pastel"></span>
+            <span class="skin__name">粉彩</span>
+          </button><button type="button" class="skin__chip" data-theme="retro" aria-current="false" title="Retro · 复古">
+            <span class="skin__dot" data-um-theme="retro"></span>
+            <span class="skin__name">复古</span>
+          </button><button type="button" class="skin__chip" data-theme="sakura" aria-current="false" title="Sakura · 樱见">
+            <span class="skin__dot" data-um-theme="sakura"></span>
+            <span class="skin__name">樱见</span>
+          </button><button type="button" class="skin__chip" data-theme="swiss" aria-current="false" title="Swiss · 瑞士">
+            <span class="skin__dot" data-um-theme="swiss"></span>
+            <span class="skin__name">瑞士</span>
+          </button><button type="button" class="skin__chip" data-theme="travel" aria-current="false" title="Travel · 旅行">
+            <span class="skin__dot" data-um-theme="travel"></span>
+            <span class="skin__name">旅行</span>
+          </button><button type="button" class="skin__chip" data-theme="vaporwave" aria-current="false" title="Vaporwave · 蒸汽波">
+            <span class="skin__dot" data-um-theme="vaporwave"></span>
+            <span class="skin__name">蒸汽波</span>
+          </button><button type="button" class="skin__chip" data-theme="verdant" aria-current="false" title="Verdant · 磷光">
+            <span class="skin__dot" data-um-theme="verdant"></span>
+            <span class="skin__name">磷光</span>
+          </button><button type="button" class="skin__chip" data-theme="y2k" aria-current="false" title="Y2K · 千禧">
+            <span class="skin__dot" data-um-theme="y2k"></span>
+            <span class="skin__name">千禧</span>
+          </button></div>
+        <p class="rail__hint">点击即时换肤，无刷新。<kbd>[</kbd> <kbd>]</kbd> 可逐套切换。</p>
+      </section>
+      <nav class="rail__toc" aria-label="本页目录">
+        <h2 class="rail__title">本页目录</h2>
+        <ul class="rail__list"><li class="rail__item"><a class="rail__link" href="#examples">示例</a></li><li class="rail__item"><a class="rail__link" href="#classes">类名 Classes</a></li><li class="rail__item"><a class="rail__link" href="#props">属性 Props</a></li><li class="rail__item"><a class="rail__link" href="#slots">插槽 Slots</a></li><li class="rail__item"><a class="rail__link" href="#a11y">无障碍 Accessibility</a></li><li class="rail__item"><a class="rail__link" href="#skins">全部皮肤</a></li></ul>
+      </nav>
+    </aside>
   </div>
 
   <script>window.UM_THEMES = {"light":["anime","archive","bauhaus","brutal","clay","corporate","eco","fashion","food","forest","ios","luxury","medical","monochrome","nordic","pastel","retro","sakura","swiss","travel","y2k"],"dark":["aurora","blueprint","crypto","finance","gaming","glass","instrument","neon","night","vaporwave","verdant"]};
-  window.UM_DEFAULT_THEME = "aurora";</script>
+  window.UM_DEFAULT_THEME = "aurora";
+  window.UM_ALL_THEMES = [{"id":"anime","name":"Anime","nameZh":"动漫","appearance":"light"},{"id":"archive","name":"Archive","nameZh":"档案","appearance":"light"},{"id":"aurora","name":"Aurora","nameZh":"极光","appearance":"dark"},{"id":"bauhaus","name":"Bauhaus","nameZh":"包豪斯","appearance":"light"},{"id":"blueprint","name":"Blueprint","nameZh":"蓝图","appearance":"dark"},{"id":"brutal","name":"Brutal","nameZh":"粗野派","appearance":"light"},{"id":"clay","name":"Clay","nameZh":"陶土","appearance":"light"},{"id":"corporate","name":"Corporate","nameZh":"企管","appearance":"light"},{"id":"crypto","name":"Crypto","nameZh":"加密","appearance":"dark"},{"id":"eco","name":"Eco","nameZh":"环保","appearance":"light"},{"id":"fashion","name":"Fashion","nameZh":"时装","appearance":"light"},{"id":"finance","name":"Finance","nameZh":"金融","appearance":"dark"},{"id":"food","name":"Food","nameZh":"美食","appearance":"light"},{"id":"forest","name":"Forest","nameZh":"森系","appearance":"light"},{"id":"gaming","name":"Gaming","nameZh":"电竞","appearance":"dark"},{"id":"glass","name":"Glass","nameZh":"毛玻璃","appearance":"dark"},{"id":"instrument","name":"Instrument","nameZh":"仪表","appearance":"dark"},{"id":"ios","name":"iOS","nameZh":"苹果风","appearance":"light"},{"id":"luxury","name":"Luxury","nameZh":"奢雅","appearance":"light"},{"id":"medical","name":"Medical","nameZh":"医疗","appearance":"light"},{"id":"monochrome","name":"Monochrome","nameZh":"素白","appearance":"light"},{"id":"neon","name":"Neon","nameZh":"霓虹","appearance":"dark"},{"id":"night","name":"Night","nameZh":"夜航","appearance":"dark"},{"id":"nordic","name":"Nordic","nameZh":"北欧","appearance":"light"},{"id":"pastel","name":"Pastel","nameZh":"粉彩","appearance":"light"},{"id":"retro","name":"Retro","nameZh":"复古","appearance":"light"},{"id":"sakura","name":"Sakura","nameZh":"樱见","appearance":"light"},{"id":"swiss","name":"Swiss","nameZh":"瑞士","appearance":"light"},{"id":"travel","name":"Travel","nameZh":"旅行","appearance":"light"},{"id":"vaporwave","name":"Vaporwave","nameZh":"蒸汽波","appearance":"dark"},{"id":"verdant","name":"Verdant","nameZh":"磷光","appearance":"dark"},{"id":"y2k","name":"Y2K","nameZh":"千禧","appearance":"light"}];</script>
   <script src="../../themes/switcher.js"></script>
   <script src="../../site/assets/site.js"></script>
 </body>

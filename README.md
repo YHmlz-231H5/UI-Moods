@@ -612,7 +612,13 @@ invisible. Measured against the real surface, it reads.
   once, then one file per component, plus `all.css` for a host that wants one
   file.
 - `site/` — the **documentation site** (generated): an overview plus one page
-  per component, with the examples, the API tables and the class list.
+  per component, with the examples, the API tables and the class list. Each
+  component page carries a right-hand rail that switches the skin (all 32,
+  instantly) and outlines the page, a banner showing the component in the
+  skin in force, the source of every example behind one button, and the same
+  component drawn in all 32 skins side by side at the foot. The chrome's own
+  source is `tools/site/site.css` and `tools/site/site.js`; the generator
+  copies it into `site/assets/`.
 - `types/index.d.ts` — the type declarations (generated).
 - `vue/components/<id>.js` — the **Vue 3 wrappers**, one per component.
 - `vue/components/index.js` — the barrel and the plugin (generated).
