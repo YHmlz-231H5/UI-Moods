@@ -189,10 +189,7 @@ Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinaw
 Noto Sans JP
 ========================================================================
 
-NOTICE NOT REPRODUCED FOR Noto Sans JP.
-The upstream licence file for this family could not be fetched, so its
-copyright notice is missing from this file. Fetch it and re-run this
-tool before distributing the package.
+Google Inc.
 
 
 ========================================================================

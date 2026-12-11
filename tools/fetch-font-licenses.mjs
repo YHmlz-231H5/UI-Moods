@@ -49,6 +49,50 @@ async function fetchWithRetry(url, attempts = 5, timeoutMs = 20000) {
   throw last;
 }
 
+/**
+ * The one file that carries the notice, taken from the CDN that serves the
+ * package's files one by one.
+ *
+ * The package itself is the slow way round: the mirror of a Japanese family
+ * carries every subset of it — eighty megabytes — and this link will not
+ * carry that. The CDN serves the same LICENSE file in four kilobytes.
+ */
+async function fetchFromCdn(pkg) {
+  try {
+    const res = await fetchWithRetry(`https://unpkg.com/${pkg}/LICENSE`);
+    const text = await res.text();
+    if (!/This Font Software is licensed under/.test(text)) return null;
+    return text;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The same file, taken out of the package tarball.
+ *
+ * This is the slow path and the fallback: the registry answers for the
+ * metadata, the tarball is fetched whole, and only the licence is unpacked.
+ */
+async function fetchFromTarball(pkg) {
+  try {
+    const meta = await fetchWithRetry(`https://registry.npmjs.org/${pkg}`);
+    const json = await meta.json();
+    const version = json["dist-tags"].latest;
+    const tarball = `https://registry.npmjs.org/${pkg}/-/${pkg.split("/")[1]}-${version}.tgz`;
+    const res = await fetchWithRetry(tarball, 3, 90000);
+    const bytes = Buffer.from(await res.arrayBuffer());
+    const tgz = join(work, "pkg.tgz");
+    const out = join(work, "out");
+    if (!existsSync(out)) mkdirSync(out, { recursive: true });
+    writeFileSync(tgz, bytes);
+    execFileSync("tar", ["-xzf", tgz, "-C", out, "package/LICENSE"], { stdio: "ignore" });
+    return readFileSync(join(out, "package", "LICENSE"), "utf8");
+  } catch {
+    return null;
+  }
+}
+
 /** The npm package that mirrors a font project. */
 const PACKAGE = {
   "M PLUS Rounded 1c": "@fontsource/m-plus-rounded-1c",
@@ -101,23 +145,11 @@ for (const family of manifest.families.map((f) => f.family)) {
   if (cache[family]) {
     licence = cache[family];
   } else if (pkg) {
-    try {
-      const meta = await fetchWithRetry(`https://registry.npmjs.org/${pkg}`);
-      const json = await meta.json();
-      const version = json["dist-tags"].latest;
-      const tarball = `https://registry.npmjs.org/${pkg}/-/${pkg.split("/")[1]}-${version}.tgz`;
-      const res = await fetchWithRetry(tarball, 3, 90000);
-      const bytes = Buffer.from(await res.arrayBuffer());
-      const tgz = join(work, "pkg.tgz");
-      const out = join(work, "out");
-      if (!existsSync(out)) mkdirSync(out, { recursive: true });
-      writeFileSync(tgz, bytes);
-      execFileSync("tar", ["-xzf", tgz, "-C", out, "package/LICENSE"], { stdio: "ignore" });
-      licence = readFileSync(join(out, "package", "LICENSE"), "utf8");
+    licence = (await fetchFromCdn(pkg)) ?? (await fetchFromTarball(pkg));
+    if (!licence) console.error(`${family}: licence not fetched`);
+    else {
       cache[family] = licence;
       writeFileSync(cachePath, JSON.stringify(cache, null, 2), "utf8");
-    } catch (err) {
-      console.error(`${family}: licence not fetched (${err.message})`);
     }
   }
   if (!licence) {
