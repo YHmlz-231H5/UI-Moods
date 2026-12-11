@@ -17,24 +17,24 @@
       <a class="s-nav__link" href="../sakura/specimen.html">← Sakura</a>
     <a class="s-nav__link" href="../travel/specimen.html">Travel →</a> is filled with the two neighbouring moods in registry order,
       so the page says where it sits in the registry.
-    - The typefaces the moods declare are self-hosted:  points at
+    - The typefaces the moods declare are self-hosted:   <link rel="stylesheet" href="../../fonts/fonts.css" /> points at
       fonts/fonts.css, which carries the @font-face rules. Without it the
       specimen paints in whatever the machine happens to have, which is how
       twenty-nine of the thirty-two moods were painting a font that was not
       theirs.
     - No inline executable scripts (community mood safety).
   -->
-  
+    <link rel="stylesheet" href="../../fonts/fonts.css" />
   <style id="mood-tokens">
     :root {
       --mood-colors-bg: #ffffff;
       --mood-colors-panel: #ffffff;
-      --mood-colors-surface: #f4f4f4;
+      --mood-colors-surface: #f1f1f1;
       --mood-colors-text: #111111;
       --mood-colors-text-strong: #000000;
-      --mood-colors-muted: #767676;
-      --mood-colors-border: #d9d9d9;
-      --mood-colors-accent: #e30613;
+      --mood-colors-muted: #6b6b6b;
+      --mood-colors-border: #d0d0d0;
+      --mood-colors-accent: #e2000e;
       --mood-colors-on-accent: #ffffff;
       --mood-colors-ok: #0a7d33;
       --mood-colors-warn: #ffb400;
@@ -43,7 +43,7 @@
       --mood-colors-on-ok-solid: #ffffff;
       --mood-colors-on-warn-solid: #000000;
       --mood-colors-on-danger-solid: #ffffff;
-      --mood-typography-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+      --mood-typography-family: "Arimo", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
       --mood-typography-display-size: 56px;
       --mood-typography-title-size: 18px;
       --mood-typography-body-size: 14px;
@@ -108,15 +108,15 @@
       --mood-components-alert-danger-bg: var(--mood-colors-panel);
       --mood-components-alert-danger-fg: var(--mood-colors-text);
       --mood-components-alert-danger-border: var(--mood-colors-danger);
-      --mood-colors-text-secondary: #6d6d6d;
-      --mood-colors-accent-text: #de0613;
+      --mood-colors-text-secondary: #6b6b6b;
+      --mood-colors-accent-text: #dd000e;
       --mood-colors-ok-text: #0a7d33;
-      --mood-colors-warn-text: #916700;
+      --mood-colors-warn-text: #8f6500;
       --mood-colors-danger-text: #a30014;
-      --mood-colors-focus: #e30613;
-      --mood-colors-surface-flat: #f4f4f4;
+      --mood-colors-focus: #e2000e;
+      --mood-colors-surface-flat: #f1f1f1;
       --mood-colors-panel-flat: #ffffff;
-      --mood-colors-text-disabled: #aeaeae;
+      --mood-colors-text-disabled: #ababab;
     }
     </style>
   <style>

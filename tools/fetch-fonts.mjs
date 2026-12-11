@@ -36,20 +36,16 @@ const fontDir = join(root, "fonts");
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36";
 
-/** The families that have no web face, and the licensed face that stands in.
- *  The keys are the names the registry declares; the values are the faces
- *  this repository ships in their place. */
-const STAND_IN = {
-  Futura: "Jost",
-  Didot: "Playfair Display",
-  "-apple-system": "Inter",
-  "Hiragino Sans": "Noto Sans JP",
-};
-
-/** Families that are system faces on every machine and need no file.
- *  Georgia and Verdana ship with Windows and macOS; Helvetica Neue ships
- *  with macOS only, and the fallback chain already carries Arial. */
-const SYSTEM = new Set(["Georgia", "Verdana", "Helvetica Neue"]);
+/**
+ * Families that are system faces on every machine and need no file.
+ *
+ * Georgia and Verdana ship with Windows and macOS. The faces that only macOS
+ * has — Futura, Didot, -apple-system, Hiragino Sans, Helvetica Neue — are not
+ * here: a mood that names one of them names a face the library cannot ship,
+ * so those moods declare a licensed face this repository does ship, and the
+ * original name stays in the fallback chain behind it.
+ */
+const SYSTEM = new Set(["Georgia", "Verdana"]);
 
 const slug = (family) =>
   family
@@ -131,7 +127,7 @@ for (const m of index.moods) {
     readFileSync(join(root, "moods", m.id, "tokens.json"), "utf8").replace(/^\uFEFF/, ""),
   );
   const declared = tokens.typography.family.split(",")[0].replace(/['"]/g, "").trim();
-  const face = STAND_IN[declared] ?? declared;
+  const face = declared;
   if (SYSTEM.has(face)) continue;
   if (!needed.has(face)) needed.set(face, []);
   needed.get(face).push(m.id);
@@ -157,6 +153,7 @@ const previousByFamily = new Map(previous.map((f) => [f.family, f]));
 for (const [family, moods] of needed) {
   const name = slug(family);
   let form = null;
+  let faces = [];
   let entries = [];
 
   const prior = previousByFamily.get(family);

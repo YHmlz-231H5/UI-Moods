@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T09:45:23.895Z",
+  "generated": "2026-12-11T10:22:40.434Z",
   "license": "OFL-1.1",
   "families": [
     {
@@ -125,15 +125,15 @@
       "bytes": 31076
     },
     {
-      "family": "Playfair Display",
+      "family": "Bodoni Moda",
       "form": "variable",
       "moods": [
         "fashion"
       ],
       "files": [
-        "playfair-display-var.woff2"
+        "bodoni-moda-var.woff2"
       ],
-      "bytes": 38404
+      "bytes": 25884
     },
     {
       "family": "IBM Plex Sans",
@@ -262,6 +262,17 @@
         "noto-sans-jp-var.woff2"
       ],
       "bytes": 24624
+    },
+    {
+      "family": "Arimo",
+      "form": "variable",
+      "moods": [
+        "swiss"
+      ],
+      "files": [
+        "arimo-var.woff2"
+      ],
+      "bytes": 20132
     },
     {
       "family": "Montserrat",

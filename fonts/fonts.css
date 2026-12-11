@@ -155,11 +155,11 @@
 }
 
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Bodoni Moda';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('./playfair-display-var.woff2') format('woff2');
+  src: url('./bodoni-moda-var.woff2') format('woff2');
 }
 
 @font-face {
@@ -304,6 +304,14 @@
   font-weight: 400 700;
   font-display: swap;
   src: url('./noto-sans-jp-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Arimo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./arimo-var.woff2') format('woff2');
 }
 
 @font-face {

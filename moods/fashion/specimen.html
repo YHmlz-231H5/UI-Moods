@@ -17,24 +17,24 @@
       <a class="s-nav__link" href="../eco/specimen.html">← Eco</a>
     <a class="s-nav__link" href="../finance/specimen.html">Finance →</a> is filled with the two neighbouring moods in registry order,
       so the page says where it sits in the registry.
-    - The typefaces the moods declare are self-hosted:  points at
+    - The typefaces the moods declare are self-hosted:   <link rel="stylesheet" href="../../fonts/fonts.css" /> points at
       fonts/fonts.css, which carries the @font-face rules. Without it the
       specimen paints in whatever the machine happens to have, which is how
       twenty-nine of the thirty-two moods were painting a font that was not
       theirs.
     - No inline executable scripts (community mood safety).
   -->
-  
+    <link rel="stylesheet" href="../../fonts/fonts.css" />
   <style id="mood-tokens">
     :root {
-      --mood-colors-bg: #ffffff;
-      --mood-colors-panel: #ffffff;
-      --mood-colors-surface: #f6f6f6;
-      --mood-colors-text: #111111;
-      --mood-colors-text-strong: #000000;
-      --mood-colors-muted: #767676;
-      --mood-colors-border: #e5e5e5;
-      --mood-colors-accent: #1a1a1a;
+      --mood-colors-bg: #f7f4ef;
+      --mood-colors-panel: #fffdfa;
+      --mood-colors-surface: #efe9e0;
+      --mood-colors-text: #17130f;
+      --mood-colors-text-strong: #0d0a07;
+      --mood-colors-muted: #6f665c;
+      --mood-colors-border: #ddd4c7;
+      --mood-colors-accent: #241c14;
       --mood-colors-on-accent: #ffffff;
       --mood-colors-ok: #4f7942;
       --mood-colors-warn: #b3874a;
@@ -43,7 +43,7 @@
       --mood-colors-on-ok-solid: #ffffff;
       --mood-colors-on-warn-solid: #000000;
       --mood-colors-on-danger-solid: #ffffff;
-      --mood-typography-family: "Didot", "Bodoni MT", "Georgia", serif;
+      --mood-typography-family: "Bodoni Moda", "Didot", "Bodoni MT", "Georgia", serif;
       --mood-typography-display-size: 52px;
       --mood-typography-title-size: 18px;
       --mood-typography-body-size: 14px;
@@ -108,15 +108,15 @@
       --mood-components-alert-danger-bg: var(--mood-colors-panel);
       --mood-components-alert-danger-fg: var(--mood-colors-text);
       --mood-components-alert-danger-border: var(--mood-colors-danger);
-      --mood-colors-text-secondary: #6e6e6e;
-      --mood-colors-accent-text: #1a1a1a;
-      --mood-colors-ok-text: #4f7942;
-      --mood-colors-warn-text: #8c693a;
+      --mood-colors-text-secondary: #6e655b;
+      --mood-colors-accent-text: #241c14;
+      --mood-colors-ok-text: #4b723e;
+      --mood-colors-warn-text: #836337;
       --mood-colors-danger-text: #9b2c2c;
-      --mood-colors-focus: #1a1a1a;
-      --mood-colors-surface-flat: #f6f6f6;
-      --mood-colors-panel-flat: #ffffff;
-      --mood-colors-text-disabled: #afafaf;
+      --mood-colors-focus: #241c14;
+      --mood-colors-surface-flat: #efe9e0;
+      --mood-colors-panel-flat: #fffdfa;
+      --mood-colors-text-disabled: #aca49b;
     }
     </style>
   <style>

@@ -5,7 +5,7 @@
   description: Card radius must equal tokens.radii.card
   assert:
     path: radii.card
-    eq: "16px"
+    eq: "12px"
 
 - id: sakura-token-only-colors
   type: token-only

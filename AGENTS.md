@@ -446,10 +446,11 @@ true on screen, and a rule written from the tokens would have been wrong.
     works from a specimen, from the documentation site, and from
     `node_modules`. **Link `fonts/fonts.css` before the stylesheet that uses
     it**; the specimen, the app packs and the documentation site do.
-  - **27 of 32** moods now paint their declared face. The five that do not
-    declare a face only macOS has — Futura (bauhaus), Didot (fashion),
-    `-apple-system` (ios), Hiragino Sans (sakura), Helvetica Neue (swiss) —
-    and are waiting for a licensed stand-in.
+  - **32 of 32** moods now paint their declared face. The five that named a
+    face only macOS has — Futura (bauhaus), Didot (fashion), `-apple-system`
+    (ios), Hiragino Sans (sakura), Helvetica Neue (swiss) — now declare a
+    licensed face the repository ships, with the original name kept behind it
+    in the fallback chain: Jost, Bodoni Moda, Inter, Noto Sans JP, Arimo.
   - The proof is `CSS.getPlatformFontsForNode`, which asks the browser
     which platform font painted a node. **The computed `font-family` is
     not evidence.** Chromium reports an unmatched family as the machine's
@@ -486,11 +487,25 @@ true on screen, and a rule written from the tokens would have been wrong.
   not decide whether it looks different from the other thirty-one.
   - A luminance-only distance calls a green mood and a pink mood
     identical. The distance carries chroma and hue as well.
-- **Some moods are the same mood.** The lowest pairwise scores are
-  **fashion ~ swiss (2.68)** and **pastel ~ sakura (4.39)** against a
-  median of 84.75 — a fifth of the median or less. The corporate and
-  medical specimens differ in a primary colour and nothing else: same
-  layout, same scale, same spacing, same type.
+- **Some moods were the same mood — and three pairs were fixed.** The lowest
+  pairwise scores were **fashion ~ swiss (2.68)**, **pastel ~ sakura (4.39)**
+  and **corporate ~ medical (4.39)** against a median of 84.75 — a fifth of the
+  median or less. The corporate and medical specimens differed in a primary
+  colour and nothing else: same layout, same scale, same spacing, same type.
+  - The split used the two axes that carry the most — **shape (0.409)** and
+    **colour (0.356)** — and kept every mood's own identity: fashion went to a
+    warm paper ground, pastel to a violet, corporate to squarer corners on a
+    cold blue-grey, medical to rounder corners on a clear teal, and the four
+    dark moods (crypto, finance, instrument, gaming) each took the hue its
+    accent already promised, so the colour sits in the ground instead of in a
+    few pixels of accent.
+  - Measured after the split, the same instrument, the same 496 pairs:
+    fashion ~ swiss **2.68 → 59.99**, pastel ~ sakura **4.65 → 26.48**,
+    corporate ~ medical **4.56 → 10.12**, crypto ~ finance **5.68 → 15.02**.
+    The lowest pair of all went from 2.68 to 8.41 and the lowest tenth
+    percentile from 22.13 to 24.29.
+  - **The typefaces did not do this.** Putting every mood in its own face
+    moved the median by +0.1%. Shape and colour move it; type does not.
 - **A score is not a verdict.** The four axes score: shape 0.409,
   colour 0.356, texture 0.294, weight 0.267 — all small. Nothing about
   this registry is strongly differentiated; it is 32 readings of the same

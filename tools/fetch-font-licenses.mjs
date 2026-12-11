@@ -31,11 +31,14 @@ const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchWithRetry(url, attempts = 5) {
+async function fetchWithRetry(url, attempts = 5, timeoutMs = 20000) {
   let last;
   for (let i = 0; i < attempts; i++) {
     try {
-      const res = await fetch(url);
+      // A timeout, because a connection that hangs is worse than one that
+      // fails: without it the run waits for ever on a registry that has
+      // stopped answering, and a tool that hangs is a tool nobody runs.
+      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
       if (!res.ok) throw new Error(`status ${res.status}`);
       return res;
     } catch (err) {
@@ -59,6 +62,8 @@ const PACKAGE = {
   "IBM Plex Mono": "@fontsource/ibm-plex-mono",
   "Nunito Sans": "@fontsource/nunito-sans",
   "Playfair Display": "@fontsource/playfair-display",
+  "Bodoni Moda": "@fontsource/bodoni-moda",
+  Arimo: "@fontsource/arimo",
   "IBM Plex Sans": "@fontsource/ibm-plex-sans",
   Poppins: "@fontsource/poppins",
   "Klee One": "@fontsource/klee-one",
@@ -78,16 +83,28 @@ const PACKAGE = {
 const work = mkdtempSync(join(tmpdir(), "um-ofl-"));
 const parts = [];
 
+// The notices already read, kept in the temporary directory.
+//
+// The npm registry is slow and drops connections, and the notice of a font
+// project does not change between runs. Reading it once is enough.
+const cachePath = join(tmpdir(), "ui-moods-font-licences.json");
+let cache = {};
+try {
+  cache = JSON.parse(readFileSync(cachePath, "utf8"));
+} catch {}
+
 for (const family of manifest.families.map((f) => f.family)) {
   const pkg = PACKAGE[family];
   let licence = null;
-  if (pkg) {
+  if (cache[family]) {
+    licence = cache[family];
+  } else if (pkg) {
     try {
       const meta = await fetchWithRetry(`https://registry.npmjs.org/${pkg}`);
       const json = await meta.json();
       const version = json["dist-tags"].latest;
       const tarball = `https://registry.npmjs.org/${pkg}/-/${pkg.split("/")[1]}-${version}.tgz`;
-      const res = await fetchWithRetry(tarball);
+      const res = await fetchWithRetry(tarball, 3, 90000);
       const bytes = Buffer.from(await res.arrayBuffer());
       const tgz = join(work, "pkg.tgz");
       const out = join(work, "out");
@@ -95,6 +112,8 @@ for (const family of manifest.families.map((f) => f.family)) {
       writeFileSync(tgz, bytes);
       execFileSync("tar", ["-xzf", tgz, "-C", out, "package/LICENSE"], { stdio: "ignore" });
       licence = readFileSync(join(out, "package", "LICENSE"), "utf8");
+      cache[family] = licence;
+      writeFileSync(cachePath, JSON.stringify(cache, null, 2), "utf8");
     } catch (err) {
       console.error(`${family}: licence not fetched (${err.message})`);
     }

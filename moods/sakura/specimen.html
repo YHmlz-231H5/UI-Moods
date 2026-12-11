@@ -17,24 +17,24 @@
       <a class="s-nav__link" href="../retro/specimen.html">← Retro</a>
     <a class="s-nav__link" href="../swiss/specimen.html">Swiss →</a> is filled with the two neighbouring moods in registry order,
       so the page says where it sits in the registry.
-    - The typefaces the moods declare are self-hosted:  points at
+    - The typefaces the moods declare are self-hosted:   <link rel="stylesheet" href="../../fonts/fonts.css" /> points at
       fonts/fonts.css, which carries the @font-face rules. Without it the
       specimen paints in whatever the machine happens to have, which is how
       twenty-nine of the thirty-two moods were painting a font that was not
       theirs.
     - No inline executable scripts (community mood safety).
   -->
-  
+    <link rel="stylesheet" href="../../fonts/fonts.css" />
   <style id="mood-tokens">
     :root {
       --mood-colors-bg: #fdf5f7;
       --mood-colors-panel: #ffffff;
-      --mood-colors-surface: #fbe9ee;
+      --mood-colors-surface: #fbe3e9;
       --mood-colors-text: #5b4750;
       --mood-colors-text-strong: #38262e;
       --mood-colors-muted: #a2858f;
       --mood-colors-border: #f0d8e0;
-      --mood-colors-accent: #e0607e;
+      --mood-colors-accent: #e95973;
       --mood-colors-on-accent: #ffffff;
       --mood-colors-ok: #7fa87f;
       --mood-colors-warn: #d9a441;
@@ -43,16 +43,16 @@
       --mood-colors-on-ok-solid: #38262e;
       --mood-colors-on-warn-solid: #38262e;
       --mood-colors-on-danger-solid: #ffffff;
-      --mood-typography-family: "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mood-typography-family: "Noto Sans JP", "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
       --mood-typography-display-size: 38px;
       --mood-typography-title-size: 16px;
       --mood-typography-body-size: 14px;
       --mood-typography-label-size: 12px;
-      --mood-radii-block: 12px;
+      --mood-radii-block: 10px;
       --mood-radii-button: 999px;
-      --mood-radii-card: 16px;
+      --mood-radii-card: 12px;
       --mood-radii-badge: 999px;
-      --mood-radii-input: 10px;
+      --mood-radii-input: 8px;
       --mood-borders-width: 1px;
       --mood-borders-style: solid;
       --mood-effects-backdrop-filter: blur(10px);
@@ -109,15 +109,15 @@
       --mood-components-alert-danger-bg: var(--mood-colors-panel);
       --mood-components-alert-danger-fg: var(--mood-colors-text);
       --mood-components-alert-danger-border: var(--mood-colors-danger);
-      --mood-colors-text-secondary: #7b626b;
-      --mood-colors-accent-text: #a94d64;
-      --mood-colors-ok-text: #606f5b;
-      --mood-colors-warn-text: #876437;
-      --mood-colors-danger-text: #c0392b;
-      --mood-colors-focus: #d95e7b;
-      --mood-colors-surface-flat: #fbe9ee;
+      --mood-colors-text-secondary: #785f68;
+      --mood-colors-accent-text: #ab475b;
+      --mood-colors-ok-text: #5e6c5a;
+      --mood-colors-warn-text: #846137;
+      --mood-colors-danger-text: #bd392b;
+      --mood-colors-focus: #dd556e;
+      --mood-colors-surface-flat: #fbe3e9;
       --mood-colors-panel-flat: #ffffff;
-      --mood-colors-text-disabled: #baa4ab;
+      --mood-colors-text-disabled: #b8a0a7;
     }
     </style>
   <style>
