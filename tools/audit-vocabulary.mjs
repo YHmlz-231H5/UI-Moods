@@ -94,14 +94,13 @@ for (const id of ids) {
  * How many moods are allowed to disagree about the shape of the semantic
  * layer.
  *
- * Today 22 of 32 do: the danger button has three dialects, two moods
- * declare no danger button at all, and a few carry a `backdropFilter` or a
- * `radius` the majority does not. That is the open milestone M1 in
- * docs/style-goal.md, not a regression — so the gate does not fail on it
- * yet. It fails when the count *rises*, which is what would happen if a
- * change added a fourth dialect.
+ * This was 22 of 32 — the danger button had three dialects and two moods
+ * declared no danger button at all. Milestone M1 in docs/style-goal.md
+ * closed it: every mood now declares the same slots, and the danger button
+ * speaks the mood's own button language. The floor is zero, so a change
+ * that adds a fourth dialect fails the gate.
  */
-const SHAPE_FLOOR = 22;
+const SHAPE_FLOOR = 0;
 
 /**
  * The foreground of a button has to read on the fill it is painted on.
@@ -305,6 +304,5 @@ if (oddShapes.length > SHAPE_FLOOR) {
   process.exit(1);
 }
 console.log(
-  `audit-vocabulary: PASS (${ids.length} 套 mood 的颜色角色与契约一一对应，按钮前景全部可读；` +
-    `异形 ${oddShapes.length}/${SHAPE_FLOOR} 套，是 docs/style-goal.md 里 M1 尚未关闭的部分)`,
+  `audit-vocabulary: PASS (${ids.length} 套 mood 的颜色角色与契约一一对应，按钮前景全部可读，语义形状 ${oddShapes.length}/${SHAPE_FLOOR} 套异形)`,
 );

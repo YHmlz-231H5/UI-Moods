@@ -66,12 +66,15 @@
       --mood-motion-easing: ease;
       --mood-components-button-primary-bg: var(--mood-colors-accent);
       --mood-components-button-primary-fg: var(--mood-colors-on-accent-solid);
+      --mood-components-button-primary-border: var(--mood-colors-accent);
       --mood-components-button-primary-radius: var(--mood-radii-button);
-      --mood-components-button-danger-bg: transparent;
-      --mood-components-button-danger-fg: var(--mood-colors-danger);
+      --mood-components-button-danger-bg: var(--mood-colors-danger);
+      --mood-components-button-danger-fg: var(--mood-colors-on-danger-solid);
       --mood-components-button-danger-border: var(--mood-colors-danger);
+      --mood-components-button-danger-radius: var(--mood-radii-button);
       --mood-components-card-bg: var(--mood-colors-surface);
       --mood-components-card-radius: var(--mood-radii-card);
+      --mood-components-card-shadow: var(--mood-shadows-card);
       --mood-components-badge-neutral-bg: var(--mood-colors-panel);
       --mood-components-badge-neutral-fg: var(--mood-colors-text);
       --mood-components-badge-neutral-border: var(--mood-colors-border);
@@ -246,9 +249,13 @@
       box-shadow: var(--mood-shadows-button);
       cursor: default;
     }
-    button.primary { background: var(--mood-colors-accent); border-color: var(--mood-colors-accent); color: var(--mood-colors-on-accent-solid); }
+    /* The buttons are painted from the mood's own declared semantics, not
+       from a second guess at them. A template that hard-codes the accent
+       says one thing and the tokens say another, and the agent that reads
+       the tokens is the one that ends up with a different button. */
+    button.primary { background: var(--mood-components-button-primary-bg); border-color: var(--mood-components-button-primary-border); color: var(--mood-components-button-primary-fg); border-radius: var(--mood-components-button-primary-radius); }
     button.ok { background: var(--mood-colors-ok); border-color: var(--mood-colors-ok); color: var(--mood-colors-on-ok-solid); }
-    button.danger { background: var(--mood-colors-danger); border-color: var(--mood-colors-danger); color: var(--mood-colors-on-danger-solid); }
+    button.danger { background: var(--mood-components-button-danger-bg); border-color: var(--mood-components-button-danger-border); color: var(--mood-components-button-danger-fg); border-radius: var(--mood-components-button-danger-radius); }
     /* A disabled control is not dimmed with `opacity`. The text takes the
        derived disabled role and the fill becomes the flattened surface, the
        way the component layer does it: opacity is not a colour, so nothing

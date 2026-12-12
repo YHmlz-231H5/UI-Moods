@@ -37,7 +37,7 @@ the part that is **not yet true**:
 | Readable — what the browser really paints | worst 4.47:1 on a travel link | 4.5:1 | **one regression found and fixed** (`tools/pixel-contrast-audit.mjs`) |
 | Distinguishable — two specimens side by side | 496 pairs, lowest **17.29**, median 67.09 | 15 | **held** (`tools/audit-distinctness.mjs`) |
 | Distinguishable — two *screens* side by side | not measured | 25 | **no instrument exists** |
-| Applicable — every mood answers the same questions | 22 of 32 moods have a different component shape | 0 odd | **not held** (`tools/audit-vocabulary.mjs`) |
+| Applicable — every mood answers the same questions | 0 of 32 moods have a different component shape | 0 odd | **held** (`tools/audit-vocabulary.mjs`) |
 | Applicable — a gate runs on every change | CI runs `validate` only | every gate | **not held** (`npm run verify` exists now, CI switched) |
 
 ### A correction worth recording
@@ -65,51 +65,74 @@ number about nothing.
 
 ## Milestones
 
-### M1 · The semantic layer answers one question the same way everywhere
+### M1 · The semantic layer answers one question the same way everywhere — **closed**
 
 An agent reading `moods/<id>/tokens.json` must get the same answer for
 "what does a danger button look like in this mood" whichever mood it opens.
+It used not to:
 
-Today it does not:
-
-- **Three dialects of the danger button.** 16 moods draw it as an outline
-  (transparent ground, danger text, danger border); 6 draw it solid (danger
-  ground, text on it); `archive` draws it as a soft tint with its own
-  `dangerSoft` and `dangerBorder`; and `clay` and `luxury` declare no
+- **Three dialects of the danger button.** 16 moods drew it as an outline
+  (transparent ground, danger text, danger border); 6 drew it solid (danger
+  ground, text on it); `archive` drew it as a soft tint with its own
+  `dangerSoft` and `dangerBorder`; and `clay` and `luxury` declared no
   danger button at all.
-- **The solid variant uses the wrong foreground.** Those 6 moods point the
+- **The solid variant used the wrong foreground.** Those 6 moods pointed the
   button at `{colors.onAccent}` — the foreground for the *accent* fill, not
   for the danger fill. On `anime` that is white on `#ff5c6a`: **3.00:1**. On
-  `y2k`, **3.21:1**. Both are unreadable, and both are readable if the
-  foreground is `onDangerSolid` (4.90:1 and 6.08:1).
-- **22 of 32 moods have a different component shape** from the majority —
-  a `radius` here, a `backdropFilter` there, a missing slot somewhere else.
+  `y2k`, **3.21:1**.
+- **22 of 32 moods had a different component shape** from the majority — a
+  `radius` here, a `backdropFilter` there, a missing slot somewhere else.
+- **The specimen painted the buttons from raw colours** while the tokens
+  said something else, so the two layers could drift apart unnoticed.
 
-**Acceptance.** `tools/audit-vocabulary.mjs` reports **0 odd shapes and 1
-dialect** across the 32 moods; every mood declares a danger button, and its
-foreground clears 4.5:1 on its own fill.
+The rules that closed it:
 
-*Open decision:* which of the dialects becomes the registry's. The
-comparison is on `danger-compare.html`; the measurement already rules two of
-the four out — the outline variant's text reads at 3.58:1 on `clay`'s
-ground, and the plain soft variant at 3.12:1 on `corporate`'s. What is left
-is **solid** (a red button) and **soft with a derived text colour** (a
-quiet tinted button that still reads).
+1. **One schema.** Every mood declares the same slots for the same parts: a
+   button has a ground, a word, an edge and a corner; a card has a ground, a
+   corner and a shadow. An agent finds the same questions in every mood,
+   answered by that mood.
+2. **The danger button speaks the mood's own button language.** A mood
+   whose primary button is solid has a solid danger button; `luxury`, whose
+   primary button is a hairline outline, has an outlined one. The shape
+   follows the identity — what must not vary is the readability: a solid
+   danger button uses `onDangerSolid`, an outlined one prints the mood's
+   danger colour on the ground, and that colour is deepened until it reads.
+   `luxury`'s danger went from `#a04040` to `#8d3d3c` for exactly this
+   reason (4.51:1 on its parchment).
+3. **The word on a button is always legible on that button.** Measured
+   across all 32: the worst is **4.51:1**, the best 21.00:1.
+4. **The specimen paints what the tokens say.** The buttons are drawn from
+   `--mood-components-button-*`, so the declaration an agent reads is the
+   picture a reader sees.
+
+**Acceptance.** `tools/audit-vocabulary.mjs` reports **0 odd shapes and 0
+unreadable buttons** across the 32 moods, and the gate's floor is now zero —
+a change that adds a fourth dialect fails it.
 
 ### M2 · Distinguishability is measured where people look
 
 A specimen is a poster. A product is a screen. The metric must cover both,
 with the same definition.
 
-- The distinctness instrument runs over the app pack's 60 screens and the
-  component pages, using the same module (`tools/lib/distinctness.mjs`).
-- The app floor is **25**: a screen pair below it fails the gate, the way a
+- The distinctness instrument runs over the app pack's screens as well as
+  the 32 specimens, using the same module (`tools/lib/distinctness.mjs`).
+  The picture is the phone, not the page around it: the frame is measured
+  and clipped to, so the fingerprint is of the screen a user would hold.
+- A mood has several screens. Two moods are as far apart as their *least*
+  distinguishable pair of screens, so the number the gate checks is the
+  worst pair of screens between two moods.
+- The app floor is **25**: a mood pair below it fails the gate, the way a
   specimen pair below 15 does now.
 - The pairs the instrument finds are split the way the last seven rounds
   were split — by token edits, keeping each mood's identity.
 
-**Acceptance.** `tools/audit-distinctness.mjs --scope apps` prints the worst
-ten screen pairs and exits non-zero when the lowest is under the floor.
+The app pack covers **14 of the 32 moods** (one mood per app). The other
+eighteen are covered by the specimen measurement; this milestone is about
+the fourteen that ship as products.
+
+**Acceptance.** `tools/audit-distinctness-apps.mjs` prints the worst ten
+mood pairs — and the two screens that made each pair worst — and exits
+non-zero when the lowest is under the floor.
 
 ### M3 · One command proves it, and CI runs it
 
