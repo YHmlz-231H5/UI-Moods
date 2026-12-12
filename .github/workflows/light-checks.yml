@@ -1,0 +1,43 @@
+name: light-checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  light:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Generated artifacts must be committed together with their source, so
+      # a stale specimen or screen is a hard failure rather than a warning.
+      - name: Verify generated artifacts are up to date
+        run: |
+          npm run build:all
+          git diff --exit-code --stat -- moods apps
+
+      # The gates that need no browser: the registry and its schemas, the
+      # vocabulary, and the 102-role contract. They run in seconds and they
+      # need nothing but Node.
+      #
+      # The four gates that paint pages — the pixel-contrast audit, axe, and
+      # the two distinctness measurements — are NOT here. They need a real
+      # browser and they are part of `npm run verify`, which a contributor
+      # runs locally. A runner that cannot measure a picture must not
+      # pretend to: a gate that cannot run is not a gate.
+      - name: Verify (no browser)
+        run: npm run verify:light

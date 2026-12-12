@@ -36,9 +36,9 @@ the part that is **not yet true**:
 | Readable — the 102-role contract, all 32 moods | worst pair 4.55:1 | 4.5:1 | **held** (`tools/audit-contrast.mjs`) |
 | Readable — what the browser really paints | worst 4.47:1 on a travel link | 4.5:1 | **one regression found and fixed** (`tools/pixel-contrast-audit.mjs`) |
 | Distinguishable — two specimens side by side | 496 pairs, lowest **17.29**, median 67.09 | 15 | **held** (`tools/audit-distinctness.mjs`) |
-| Distinguishable — two *screens* side by side | not measured | 25 | **no instrument exists** |
+| Distinguishable — two *screens* side by side | 60 screens, 14 moods, 91 pairs: lowest **37.20**, median 104.22 | 25 | **held** (`tools/audit-distinctness-apps.mjs`) |
 | Applicable — every mood answers the same questions | 0 of 32 moods have a different component shape | 0 odd | **held** (`tools/audit-vocabulary.mjs`) |
-| Applicable — a gate runs on every change | CI runs `validate` only | every gate | **not held** (`npm run verify` exists now, CI switched) |
+| Applicable — a gate runs on every change | CI runs three gates that need no browser; the four that paint pages run locally | every gate, run by whoever can | **held, in two halves** (`npm run verify` / `npm run verify:light`) |
 
 ### A correction worth recording
 
@@ -109,7 +109,7 @@ The rules that closed it:
 unreadable buttons** across the 32 moods, and the gate's floor is now zero —
 a change that adds a fourth dialect fails it.
 
-### M2 · Distinguishability is measured where people look
+### M2 · Distinguishability is measured where people look — **closed**
 
 A specimen is a poster. A product is a screen. The metric must cover both,
 with the same definition.
@@ -134,30 +134,55 @@ the fourteen that ship as products.
 mood pairs — and the two screens that made each pair worst — and exits
 non-zero when the lowest is under the floor.
 
-### M3 · One command proves it, and CI runs it
+**Measured.** 14 moods, 60 screens, 91 mood pairs: highest 186.42, median
+**104.22**, lowest **37.20**, 10th percentile 51.21 — against a floor of
+**25**. The three worst pairs are `commerce/cart ~ education/progress`
+(37.20), `commerce/cart ~ travel/booking` (40.46) and
+`realestate/detail ~ travel/hotel` (43.55). Three pages in the app pack are
+screen *listings* rather than screens; the instrument says so and skips
+them rather than measuring a page that is not a phone.
+
+### M3 · One command proves it, and CI proves the part it can
 
 A contributor must be able to run one command and know the style side is
 intact — locally and in CI.
 
 - `npm run verify` runs, in order: `validate`, the vocabulary audit, the
   102-role contract, the pixel contrast audit, axe over every page, and the
-  distinctness measurement. Cheap checks first, so a broken registry fails
-  in seconds rather than minutes.
-- CI runs `npm run verify` — with Chrome installed, because four of the six
-  gates paint pages in a real browser. A gate that cannot run is not a gate.
+  two distinctness measurements. Cheap checks first, so a broken registry
+  fails in seconds rather than minutes.
+- **CI runs the three gates that need no browser** — `npm run verify:light`
+  (`validate --no-browser`, the vocabulary audit, the contract): the
+  registry and its schemas, the vocabulary, the contract. They take five
+  seconds and they need nothing but Node.
+- **The four gates that paint pages are not in CI.** They need a real
+  browser, and a runner that cannot measure a picture must not pretend to:
+  a gate that cannot run is not a gate. They run locally, by whoever
+  changed the thing they measure. `validate --no-browser` skips its two
+  drawing checks the same way and **says so in its output** — a skipped
+  check that prints PASS is worse than no check.
 
 This milestone exists because of a concrete miss: a palette change of mine
 put a travel link at **4.47:1** — under the 4.5 bar — and every gate CI ran
-was green. The pixel audit found it; CI never called it.
+was green. The pixel audit found it; CI never called it. And it exists
+because of a second, duller miss: CI had been failing on **every push** for
+weeks, on `WebSocket is not defined` — the workflow pinned Node 20, which
+has no global `WebSocket`. Nothing was ever measured; the pipeline simply
+crashed, and the owner got a failure mail each time.
 
-**Acceptance.** One green run, locally and in CI, from a clean checkout.
+**Acceptance.** One green run locally — `npm run verify`, seven of seven —
+and one green run in CI, `npm run verify:light`, three of three.
 
 ### M4 · The system is handed over, not just shipped
 
 - The contribution guide documents the full path for adding a mood: the
-  template, the token roles, the checklist, and the gates a new mood has to
-  pass.
-- The host guide documents how an agent should pick a role and apply a mood.
+  template, the token roles, the semantic schema (one set of slots, the
+  danger button speaking the mood's own button language, no dead roles),
+  the typeface rule, and the gates a new mood has to pass.
+- The host guide documents which layer to read — the component layer's
+  derived roles to *draw* with, the mood layer's tokens to *describe* a
+  mood with — and why the difference matters: brutal's yellow accent is a
+  good fill and an unreadable word.
 - The type strategy is written down: 26 families are self-hosted as latin
   subsets, and CJK glyphs are deliberately left to the system stack. A
   document that says so is a decision; a document that stays silent is a

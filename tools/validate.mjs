@@ -4,6 +4,13 @@
 //
 // Semantics documented in docs/schema-checklist.md. The literal allowlist
 // lives in schemas/allowlist.json so it can be reviewed in one place.
+//
+// `--no-browser` skips the two audits that paint pages in a real browser
+// (the empty-part render and the style layer). Everything else — the
+// registry, the schemas, the references, the contrast contract, the link
+// graphs, the state layer — is plain Node and always runs. CI uses the flag
+// because a runner without a browser cannot measure a picture; the browser
+// audits stay in `npm run verify`, where they belong.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -956,31 +963,36 @@ if (scrimResult.errors.length > 0) {
 
 // an empty part takes no space: a part the wrapper writes out with nothing in
 // it must not leave a band behind on the page
-const emptyParts = await checkEmptyParts();
-if (emptyParts.findings.length > 0 || emptyParts.failed.length > 0) {
-  failed++;
-  console.log(
-    `empty-parts: FAIL (${emptyParts.findings.length} parts take room with nothing in them, ` +
-      `${emptyParts.failed.length} wrappers could not be rendered)`,
-  );
-  for (const r of emptyParts.findings) {
-    console.log(`  - ${r.id}: ${r.cls} stands ${r.h} × ${r.w} empty`);
-  }
-  for (const f of emptyParts.failed) console.log(`  - ${f.id} could not be rendered: ${f.why}`);
+const skipBrowser = process.argv.includes("--no-browser");
+if (skipBrowser) {
+  console.log("empty-parts: SKIPPED (--no-browser)");
 } else {
-  console.log(
-    `empty-parts: PASS (${emptyParts.rendered} wrappers rendered empty, ` +
-      `${emptyParts.allowed} parts allowed to stand empty — tools/audit-empty-parts.mjs)`,
-  );
+  const emptyParts = await checkEmptyParts();
+  if (emptyParts.findings.length > 0 || emptyParts.failed.length > 0) {
+    failed++;
+    console.log(
+      `empty-parts: FAIL (${emptyParts.findings.length} parts take room with nothing in them, ` +
+        `${emptyParts.failed.length} wrappers could not be rendered)`,
+    );
+    for (const r of emptyParts.findings) {
+      console.log(`  - ${r.id}: ${r.cls} stands ${r.h} × ${r.w} empty`);
+    }
+    for (const f of emptyParts.failed) console.log(`  - ${f.id} could not be rendered: ${f.why}`);
+  } else {
+    console.log(
+      `empty-parts: PASS (${emptyParts.rendered} wrappers rendered empty, ` +
+        `${emptyParts.allowed} parts allowed to stand empty — tools/audit-empty-parts.mjs)`,
+    );
+  }
 }
 
 // the style layer: the typeface each mood painted, and the text inside its
 // drawings. The HTML probes never looked inside an <svg>, and that is where
 // the chart's 10-pixel axis label was living below the bar in twenty of the
 // thirty-two moods.
-const styleAudit = await checkStyle();
+const styleAudit = skipBrowser ? { skipped: true } : await checkStyle();
 if (styleAudit.skipped) {
-  console.log("style: SKIPPED (no browser found)");
+  console.log(`style: SKIPPED (${skipBrowser ? "--no-browser" : "no browser found"})`);
 } else if (styleAudit.errors.length > 0) {
   failed++;
   console.log(`style: FAIL (${styleAudit.errors.length} errors)`);

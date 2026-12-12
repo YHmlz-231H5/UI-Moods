@@ -45,7 +45,8 @@ if (!browser) {
   process.exit(0);
 }
 
-const apps = JSON.parse(readFileSync(join(root, "apps.json"), "utf8"));
+const catalogue = JSON.parse(readFileSync(join(root, "apps.json"), "utf8"));
+const apps = Array.isArray(catalogue) ? catalogue : catalogue.apps;
 const port = await freePort();
 const server = startServer(port);
 const base = `http://127.0.0.1:${port}`;

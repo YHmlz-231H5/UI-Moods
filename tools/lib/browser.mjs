@@ -136,6 +136,12 @@ export function launchBrowser(chrome, url, profileDir) {
  * and the answer comes back with that id on it.
  */
 export function connect(wsUrl) {
+  if (typeof WebSocket === "undefined") {
+    throw new Error(
+      "这台 Node 没有全局 WebSocket，跑不了任何浏览器仪器。" +
+        "Node 22 起默认就有；Node 20 需要加 --experimental-websocket。",
+    );
+  }
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(wsUrl);
     let nextId = 1;

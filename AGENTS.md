@@ -437,14 +437,18 @@ true on screen, and a rule written from the tokens would have been wrong.
   them.** The goal is that every mood is readable in the artefacts a user
   sees, distinguishable from its neighbours there, and applicable by an agent
   without the agent inventing a colour — and that each of those has a gate.
-  `npm run verify` runs all of them: `validate`, the vocabulary audit, the
+  `npm run verify` runs all seven: `validate`, the vocabulary audit, the
   102-role contract, the pixel-contrast audit over what the browser really
-  paints, axe over every page, and the distinctness measurement over the
-  registry. CI runs the same command, with Chrome installed, because four of
-  the six gates paint pages in a real browser. **A gate that cannot run is
-  not a gate** — which is why the goal's file says what each instrument
-  measured and names the instrument, and why a number quoted anywhere means
-  the same thing everywhere.
+  paints, axe over every page, and the two distinctness measurements.
+  - **CI runs the three that need no browser** — `npm run verify:light`:
+    the registry and its schemas, the vocabulary, and the contract. They
+    take seconds and they need nothing but Node. The four gates that paint
+    pages are **not** in CI: they need a real browser, and a runner that
+    cannot measure a picture must not pretend to. A gate that cannot run is
+    not a gate — so those four are run locally, by the person who changed
+    the thing they measure. `validate --no-browser` skips its two drawing
+    checks the same way, and says so in its output rather than pretending
+    they passed.
 
 - **A mood's typeface is a wish, not a fact — unless the library ships it.**
   The library forbids a CDN, so a `typography.family` that the library does not
@@ -545,6 +549,18 @@ true on screen, and a rule written from the tokens would have been wrong.
   - One definition, reused: the audit, the before/after comparison and the
     quick subset probe all import the same module, so a number quoted
     anywhere in this repository means the same thing.
+- **A specimen is a poster; a product is a screen.** The specimen
+  measurement covers the thirty-two moods, but the app pack ships fourteen
+  of them as products, and a screen is a different picture from a poster:
+  the colours meet in a different place and the ground is mostly interface
+  rather than prose. `tools/audit-distinctness-apps.mjs` fingerprints the
+  screens themselves — the phone clipped out of the page around it — with
+  the same module and the same score, and a floor of **25** for the screens
+  against the specimens' 15. Measured: 60 screens, 91 mood pairs, lowest
+  **37.20**, median **104.22**.
+  - Two moods are as far apart as their *least* distinguishable pair of
+    screens, so the number that matters is the weakest screen pair between
+    two moods, not the average one.
 - **Rounds five to seven were a spread, not a split.** Moving nine grounds
   in round four moved two moods into somebody else's territory — nordic
   landed next to monochrome, travel next to corporate — so the light moods

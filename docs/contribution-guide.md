@@ -37,7 +37,53 @@ is merged and registered in `moods.json`.
    registry as well as the mood, so a mood that is on disk but not yet
    registered makes the run fail even when the mood itself is sound.
 7. **Validate** — `npx ui-moods validate --mood <id>` must print PASS, and
-   then `npx ui-moods validate` for the whole registry.
+   then `npm run verify` for the whole registry: validate, the vocabulary
+   audit, the 102-role contract, the pixel-contrast audit, axe over every
+   page, the specimen distinctness measurement and the app-screen one.
+   CI runs the three gates that need no browser (`npm run verify:light`);
+   the four that paint pages are yours to run before you push, because they
+   need a real browser and a runner cannot measure a picture it does not
+   have. **They need Node 22** (Node 20 has no global `WebSocket`; Node 20
+   needs `--experimental-websocket`).
+
+## The semantic layer
+
+The component block is not free-form. Two moods that declare different
+slots for the same part are two answers to the same question, and an agent
+that copies one mood's answer into another changes the design by accident.
+`tools/audit-vocabulary.mjs` holds three things, and all three are gates:
+
+- **One schema.** A button declares a ground, a word, an edge and a corner:
+  `components.button.primary` and `components.button.danger` each carry
+  `bg`, `fg`, `border` and `radius`. A card declares `bg`, `radius` and
+  `shadow`. Every mood declares the same slots, so every theme emits the
+  same `--mood-components-*` variable names.
+- **The danger button speaks the mood's own button language.** If your
+  primary button is solid, your danger button is solid and its word is
+  `colors.onDangerSolid`. If your primary button is an outline, your danger
+  button is an outline and its word is `colors.danger` — which then has to
+  reach 4.5:1 on your ground, so deepen it until it does.
+- **No dead roles.** Every colour a mood declares is consumed by the
+  component contract (`tokens/roles.json`), by the mood's own component
+  block, or by the tools that paint the mood's pictures. A colour nobody
+  reads is a token an agent will invent a meaning for.
+
+Two smaller rules ride along: the specimen paints the buttons from
+`--mood-components-button-*`, so a declared button and a drawn button
+cannot drift apart; and a colour literal in `components` is an error —
+every leaf is a `{group.key}` reference or an allowlisted keyword
+(`transparent | none | currentColor | inherit | 0`).
+
+## Typefaces
+
+The library ships its own fonts and forbids a CDN, so a family the registry
+does not ship is a name the machine may or may not have — the registry once
+measured **3 of 32** moods painting their declared face. A new mood should
+therefore name a family from `fonts/fonts.css` (26 families, latin subsets)
+or a family the machine is known to have. **CJK glyphs are deliberately left
+to the system stack**: the shipped subsets are latin, and covering Chinese
+and Japanese is a different order of magnitude in size. Keep the fallback
+chain honest — a real family name, quoted, with the generic keyword last.
 
 ## Rules
 
